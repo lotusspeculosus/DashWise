@@ -1,0 +1,375 @@
+package com.dashwise.ble
+
+import android.annotation.SuppressLint
+import android.bluetooth.BluetoothDevice
+import android.bluetooth.BluetoothGatt
+import android.bluetooth.BluetoothGattCallback
+import android.bluetooth.BluetoothGattCharacteristic
+import android.bluetooth.BluetoothGattDescriptor
+import android.bluetooth.BluetoothGattService
+import android.bluetooth.BluetoothManager
+import android.bluetooth.BluetoothProfile
+import android.bluetooth.BluetoothStatusCodes
+import android.content.Context
+import android.os.Build
+import android.util.Log
+import com.dashwise.DebugLog
+import com.dashwise.elm.LinkLostException
+import com.dashwise.safety.CommandGuard
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withTimeoutOrNull
+import java.io.IOException
+import java.util.UUID
+import java.util.concurrent.atomic.AtomicBoolean
+
+/**
+ * BluetoothGatt wrapper for ELM327 BLE adapters (tested with the Vgate iCar Pro BLE).
+ *
+ * - Connects, raises MTU, discovers services, finds a write + notify characteristic
+ *   (preferred service e7810a71-…, then FFF0/FFE0, then any other service) and enables notifications.
+ * - Keeps reconnecting with backoff until [disconnect] is called.
+ * - [writeCommand] is the only path to the radio; it re-checks the command whitelist.
+ */
+@SuppressLint("MissingPermission") // permissions are requested in the Connect screen before connect()
+class BleTransport(private val context: Context, private val scope: CoroutineScope) {
+
+    sealed interface LinkState {
+        data object Idle : LinkState
+        data class Connecting(val address: String, val step: String) : LinkState
+        data class Ready(val address: String, val name: String?, val mtu: Int) : LinkState
+        data class Waiting(val address: String, val attempt: Int, val reason: String, val retryInMs: Long) : LinkState
+    }
+
+    interface Listener {
+        fun onData(bytes: ByteArray)
+        fun onLinkLost()
+    }
+
+    private val _state = MutableStateFlow<LinkState>(LinkState.Idle)
+    val state: StateFlow<LinkState> = _state.asStateFlow()
+
+    @Volatile private var listener: Listener? = null
+    @Volatile private var active: GattLink? = null
+    private var loopJob: Job? = null
+    private val writeMutex = Mutex()
+
+    private val manager: BluetoothManager? = context.getSystemService(BluetoothManager::class.java)
+
+    fun setListener(l: Listener) {
+        listener = l
+    }
+
+    /** Start (or restart) connecting to [address]; keeps retrying until [disconnect]. */
+    /** Debug builds only: the "Simulator" adapter answers like a real car, without Bluetooth. */
+    val simulatorAllowed: Boolean =
+        (context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
+
+    fun connect(address: String) {
+        val previous = loopJob
+        val sim = address == com.dashwise.sim.Simulator.ADDRESS && simulatorAllowed
+        loopJob = scope.launch {
+            previous?.cancelAndJoin()
+            if (sim) runSimulator() else runLoop(address)
+        }
+    }
+
+    private suspend fun runSimulator() {
+        try {
+            _state.value = LinkState.Connecting(com.dashwise.sim.Simulator.ADDRESS, "Starting simulator")
+            delay(400)
+            com.dashwise.sim.Simulator.reset()
+            com.dashwise.sim.Simulator.active = true
+            DebugLog.log("BLE", "connected to the SIMULATOR (demo car, debug build) – nothing is uploaded")
+            _state.value = LinkState.Ready(com.dashwise.sim.Simulator.ADDRESS, com.dashwise.sim.Simulator.NAME, 247)
+            kotlinx.coroutines.awaitCancellation()
+        } finally {
+            com.dashwise.sim.Simulator.active = false
+        }
+    }
+
+    fun disconnect() {
+        loopJob?.cancel()
+        loopJob = null
+        active?.close()
+        active = null
+        com.dashwise.sim.Simulator.active = false
+        _state.value = LinkState.Idle
+        listener?.onLinkLost()
+    }
+
+    /** Writes one command plus CR. Throws [LinkLostException] if the link is not usable. */
+    suspend fun writeCommand(command: String) {
+        val safe = CommandGuard.requireAllowed(command) // second, independent check
+        if (com.dashwise.sim.Simulator.active) {
+            val reply = com.dashwise.sim.Simulator.reply(safe)
+            scope.launch {
+                delay(if (safe == "ATZ") 600 else 35L + (safe.hashCode() and 0x1F)) // feel like the real adapter
+                listener?.onData(reply.toByteArray(Charsets.US_ASCII))
+            }
+            return
+        }
+        val link = active ?: throw LinkLostException("Not connected")
+        writeMutex.withLock { link.write((safe + "\r").toByteArray(Charsets.US_ASCII)) }
+    }
+
+    private suspend fun runLoop(address: String) {
+        var attempt = 0
+        while (true) {
+            var link: GattLink? = null
+            val reason = try {
+                link = openLink(address)
+                attempt = 0
+                _state.value = LinkState.Ready(address, link.name, link.payloadSize + 3)
+                link.disconnected.await()
+                "Link lost"
+            } catch (e: CancellationException) {
+                link?.close()
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "connect failed", e)
+                DebugLog.log("BLE", "connect failed: ${e.javaClass.simpleName}: ${e.message}")
+                e.message ?: e.javaClass.simpleName
+            }
+            if (active === link) active = null
+            link?.close()
+            listener?.onLinkLost()
+            attempt++
+            val wait = minOf(1000L shl minOf(attempt, 4), 15_000L) // 2 s, 4 s, 8 s, 15 s …
+            _state.value = LinkState.Waiting(address, attempt, reason, wait)
+            delay(wait)
+        }
+    }
+
+    @Suppress("DEPRECATION") // connectGatt(…, TRANSPORT_LE) is deprecated in API 37 but is the call for Android 8–16
+    private suspend fun openLink(address: String): GattLink {
+        val adapter = manager?.adapter ?: throw IOException("No Bluetooth adapter")
+        if (!adapter.isEnabled) throw IOException("Bluetooth is off")
+        val device = adapter.getRemoteDevice(address)
+        val link = GattLink(device.name)
+        try {
+            step(address, "Connecting")
+            link.gatt = device.connectGatt(context, false, link, BluetoothDevice.TRANSPORT_LE)
+                ?: throw IOException("connectGatt returned null")
+            withTimeoutOrNull(15_000) { link.connected.await() } ?: throw IOException("Connect timeout")
+            val gatt = link.gatt!!
+            delay(300) // some adapters drop the first request when it comes straight after connect
+
+            step(address, "Requesting MTU")
+            if (gatt.requestMtu(247)) withTimeoutOrNull(3_000) { link.mtu.await() }
+
+            step(address, "Discovering services")
+            if (!gatt.discoverServices()) throw IOException("discoverServices refused")
+            withTimeoutOrNull(10_000) { link.services.await() } ?: throw IOException("Service discovery timeout")
+
+            val picked = pickCharacteristics(gatt.services)
+            if (picked == null) {
+                DebugLog.log("BLE", "No write + notify characteristic. Services found:\n" + describe(gatt.services))
+                throw IOException("No write + notify characteristic found")
+            }
+            val (writeChar, notifyChar) = picked
+            link.writeChar = writeChar
+            val chosen = "service ${notifyChar.service.uuid} write=${writeChar.uuid} notify=${notifyChar.uuid} mtu=${link.payloadSize + 3}"
+            Log.i(TAG, "Using $chosen")
+            DebugLog.log("BLE", "Using $chosen")
+
+            step(address, "Enabling notifications")
+            if (!gatt.setCharacteristicNotification(notifyChar, true)) throw IOException("setCharacteristicNotification failed")
+            val cccd = notifyChar.getDescriptor(CCCD)
+            if (cccd != null) {
+                val value = if (notifyChar.properties and BluetoothGattCharacteristic.PROPERTY_NOTIFY != 0)
+                    BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE
+                else BluetoothGattDescriptor.ENABLE_INDICATION_VALUE
+                if (!writeDescriptorCompat(gatt, cccd, value)) throw IOException("CCCD write refused")
+                withTimeoutOrNull(5_000) { link.descriptorWritten.await() } ?: throw IOException("CCCD write timeout")
+            }
+            active = link
+            return link
+        } catch (t: Throwable) {
+            link.close()
+            throw t
+        }
+    }
+
+    private fun step(address: String, text: String) {
+        _state.value = LinkState.Connecting(address, text)
+    }
+
+    private fun pickCharacteristics(
+        services: List<BluetoothGattService>,
+    ): Pair<BluetoothGattCharacteristic, BluetoothGattCharacteristic>? {
+        val ordered = services
+            .filter { it.uuid !in GENERIC_SERVICES }
+            .sortedBy {
+                when (it.uuid) {
+                    VLINK_SERVICE -> 0
+                    FFF0, FFE0 -> 1
+                    else -> 2
+                }
+            }
+        for (service in ordered) {
+            val chars = service.characteristics
+            val canNotify = { c: BluetoothGattCharacteristic ->
+                c.properties and (BluetoothGattCharacteristic.PROPERTY_NOTIFY or BluetoothGattCharacteristic.PROPERTY_INDICATE) != 0
+            }
+            val canWrite = { c: BluetoothGattCharacteristic ->
+                c.properties and (BluetoothGattCharacteristic.PROPERTY_WRITE or BluetoothGattCharacteristic.PROPERTY_WRITE_NO_RESPONSE) != 0
+            }
+            chars.firstOrNull { canNotify(it) && canWrite(it) }?.let { return it to it }
+            val n = chars.firstOrNull(canNotify)
+            val w = chars.firstOrNull(canWrite)
+            if (n != null && w != null) return w to n
+        }
+        return null
+    }
+
+    private fun describe(services: List<BluetoothGattService>): String = services.joinToString("\n") { s ->
+        "  ${s.uuid}\n" + s.characteristics.joinToString("\n") { c ->
+            val p = c.properties
+            val flags = listOfNotNull(
+                "read".takeIf { p and BluetoothGattCharacteristic.PROPERTY_READ != 0 },
+                "write".takeIf { p and BluetoothGattCharacteristic.PROPERTY_WRITE != 0 },
+                "writeNoResp".takeIf { p and BluetoothGattCharacteristic.PROPERTY_WRITE_NO_RESPONSE != 0 },
+                "notify".takeIf { p and BluetoothGattCharacteristic.PROPERTY_NOTIFY != 0 },
+                "indicate".takeIf { p and BluetoothGattCharacteristic.PROPERTY_INDICATE != 0 },
+            )
+            "    ${c.uuid} [${flags.joinToString(",")}]"
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun writeDescriptorCompat(gatt: BluetoothGatt, d: BluetoothGattDescriptor, value: ByteArray): Boolean =
+        if (Build.VERSION.SDK_INT >= 33) {
+            gatt.writeDescriptor(d, value) == BluetoothStatusCodes.SUCCESS
+        } else {
+            d.value = value
+            gatt.writeDescriptor(d)
+        }
+
+    /** One GATT connection attempt. A fresh instance per attempt keeps stale callbacks harmless. */
+    private inner class GattLink(val name: String?) : BluetoothGattCallback() {
+        var gatt: BluetoothGatt? = null
+        var writeChar: BluetoothGattCharacteristic? = null
+        @Volatile var payloadSize = 20
+
+        val connected = CompletableDeferred<Unit>()
+        val disconnected = CompletableDeferred<Unit>()
+        val mtu = CompletableDeferred<Int>()
+        val services = CompletableDeferred<Unit>()
+        val descriptorWritten = CompletableDeferred<Unit>()
+        @Volatile private var writeAck: CompletableDeferred<Int>? = null
+        private val closed = AtomicBoolean(false)
+
+        fun close() {
+            if (!closed.compareAndSet(false, true)) return
+            failAll(IOException("Closed"))
+            try {
+                gatt?.disconnect()
+                gatt?.close()
+            } catch (e: Exception) {
+                Log.w(TAG, "close", e)
+            }
+        }
+
+        private fun failAll(e: Exception) {
+            connected.completeExceptionally(e)
+            mtu.completeExceptionally(e)
+            services.completeExceptionally(e)
+            descriptorWritten.completeExceptionally(e)
+            writeAck?.completeExceptionally(e)
+            disconnected.complete(Unit)
+        }
+
+        @Suppress("DEPRECATION")
+        suspend fun write(bytes: ByteArray) {
+            val g = gatt ?: throw LinkLostException()
+            val c = writeChar ?: throw LinkLostException()
+            val type = if (c.properties and BluetoothGattCharacteristic.PROPERTY_WRITE != 0)
+                BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT
+            else BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE
+            var offset = 0
+            while (offset < bytes.size) {
+                val end = minOf(offset + payloadSize, bytes.size)
+                val chunk = bytes.copyOfRange(offset, end)
+                val ack = CompletableDeferred<Int>()
+                writeAck = ack
+                val accepted = if (Build.VERSION.SDK_INT >= 33) {
+                    g.writeCharacteristic(c, chunk, type) == BluetoothStatusCodes.SUCCESS
+                } else {
+                    c.writeType = type
+                    c.value = chunk
+                    g.writeCharacteristic(c)
+                }
+                if (!accepted) throw LinkLostException("GATT write refused")
+                val status = try {
+                    withTimeoutOrNull(2_000) { ack.await() }
+                } catch (e: IOException) {
+                    throw LinkLostException(e.message ?: "Link lost")
+                } ?: throw LinkLostException("GATT write timeout")
+                if (status != BluetoothGatt.GATT_SUCCESS) throw LinkLostException("GATT write status $status")
+                offset = end
+            }
+        }
+
+        override fun onConnectionStateChange(g: BluetoothGatt, status: Int, newState: Int) {
+            if (newState == BluetoothProfile.STATE_CONNECTED && status == BluetoothGatt.GATT_SUCCESS) {
+                connected.complete(Unit)
+            } else if (newState == BluetoothProfile.STATE_DISCONNECTED || status != BluetoothGatt.GATT_SUCCESS) {
+                failAll(IOException("Disconnected (GATT status $status)"))
+            }
+        }
+
+        override fun onMtuChanged(g: BluetoothGatt, mtu: Int, status: Int) {
+            if (status == BluetoothGatt.GATT_SUCCESS) payloadSize = (mtu - 3).coerceIn(20, 244)
+            this.mtu.complete(mtu)
+        }
+
+        override fun onServicesDiscovered(g: BluetoothGatt, status: Int) {
+            if (status == BluetoothGatt.GATT_SUCCESS) services.complete(Unit)
+            else services.completeExceptionally(IOException("Service discovery failed ($status)"))
+        }
+
+        override fun onDescriptorWrite(g: BluetoothGatt, d: BluetoothGattDescriptor, status: Int) {
+            if (status == BluetoothGatt.GATT_SUCCESS) descriptorWritten.complete(Unit)
+            else descriptorWritten.completeExceptionally(IOException("CCCD write failed ($status)"))
+        }
+
+        override fun onCharacteristicWrite(g: BluetoothGatt, c: BluetoothGattCharacteristic, status: Int) {
+            writeAck?.complete(status)
+        }
+
+        // Android 13+
+        override fun onCharacteristicChanged(g: BluetoothGatt, c: BluetoothGattCharacteristic, value: ByteArray) {
+            listener?.onData(value)
+        }
+
+        // Android 8–12
+        @Deprecated("Replaced by the overload with a value parameter on API 33")
+        @Suppress("DEPRECATION")
+        override fun onCharacteristicChanged(g: BluetoothGatt, c: BluetoothGattCharacteristic) {
+            c.value?.let { listener?.onData(it.copyOf()) }
+        }
+    }
+
+    companion object {
+        private const val TAG = "BleTransport"
+        val VLINK_SERVICE: UUID = UUID.fromString("e7810a71-73ae-499d-8c15-faa9aef0c3f2")
+        val FFF0: UUID = uuid16(0xFFF0)
+        val FFE0: UUID = uuid16(0xFFE0)
+        private val CCCD: UUID = uuid16(0x2902)
+        private val GENERIC_SERVICES = setOf(uuid16(0x1800), uuid16(0x1801), uuid16(0x180A), uuid16(0x180F))
+
+        fun uuid16(short: Int): UUID =
+            UUID.fromString(String.format(java.util.Locale.ROOT, "0000%04x-0000-1000-8000-00805f9b34fb", short))
+    }
+}

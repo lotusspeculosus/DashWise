@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-files-path name="logs" path="logs/" />
+    <external-files-path name="exports" path="exports/" />
+    <external-files-path name="decode" path="decode/" />
+    <external-files-path name="debug" path="debug/" />
+</paths>

@@ -1,0 +1,22 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/app/build/
+/captures
+.externalNativeBuild
+.cxx
+.kotlin/
+
+# build output and signing keys
+*.apk
+*.aab
+*.jks
+*.keystore
+/app/release/
+
+# Only the Android app is published: no server / web code, no helper scripts
+/server/
+/tools/

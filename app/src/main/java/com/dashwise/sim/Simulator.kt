@@ -1,0 +1,188 @@
+package com.dashwise.sim
+
+import android.os.SystemClock
+import com.dashwise.elm.hex2
+import java.util.Locale
+import kotlin.math.PI
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.roundToInt
+import kotlin.math.sin
+import kotlin.random.Random
+
+/**
+ * A pretend adapter + car for testing without the car (debug builds only; picked as the
+ * "Simulator" adapter). It behaves like the real car did in the 2026-11-28 log:
+ *  - 0100 sent to 7E0 → 7F 01 11, the same request via 7DF works (engine answers as 7E8)
+ *  - the same supported-PID bitmaps (BE3FB813 / A005A001 / 6AD00000)
+ *  - 0902 → NO DATA, every 22xxxx → 7F 22 11
+ * Live values follow a short loop: cold start, idle, then city/motorway driving with boost.
+ *
+ * Commands reach this class only after [com.dashwise.safety.CommandGuard] accepted them.
+ */
+object Simulator {
+    const val ADDRESS = "SIMULATOR"
+    const val NAME = "Simulator (demo car)"
+
+    /** True while the app is connected to the simulator (uploads and trip history are skipped). */
+    @Volatile var active = false
+
+    private var header = "7DF"
+    private var startedAt = 0L
+    private val rnd = Random(42)
+
+    fun reset() {
+        header = "7DF"
+        startedAt = SystemClock.elapsedRealtime()
+    }
+
+    /** The adapter's text reply to one command, including the final '>' prompt. */
+    fun reply(command: String): String {
+        val cmd = command.trim().uppercase(Locale.ROOT).replace(" ", "")
+        val body = when {
+            cmd == "ATZ" -> { header = "7DF"; "\r\rELM327 v2.3" }
+            cmd == "ATI" -> "ELM327 v2.3"
+            cmd == "ATRV" -> String.format(Locale.ROOT, "%.1fV", volts())
+            cmd == "ATDPN" -> "A6"
+            cmd == "ATDP" -> "ISO 15765-4 (CAN 11/500)"
+            cmd.startsWith("ATSH") -> { header = cmd.substring(4); "OK" }
+            cmd == "ATE0" -> "ATE0\rOK" // the real Vgate echoes this one before echo goes off
+            cmd.startsWith("AT") -> "OK"
+            else -> obd(cmd)
+        }
+        return body + "\r\r>"
+    }
+
+    private fun frame(vararg bytes: Int): String =
+        "7E8" + hex2(bytes.size) + bytes.joinToString("") { hex2(it) }
+
+    private fun obd(cmd: String): String {
+        if (cmd.length < 2) return "?"
+        val service = cmd.substring(0, 2).toIntOrNull(16) ?: return "?"
+        return when (service) {
+            0x01 -> {
+                if (header == "7E0") return frame(0x7F, 0x01, 0x11) // like the real ECM
+                if (header != "7DF") return "NO DATA"
+                val pid = cmd.substring(2, 4).toInt(16)
+                pidData(pid)?.let { frame(0x41, pid, *it) } ?: "NO DATA"
+            }
+            0x03 -> frame(0x43, 0x00) // no stored codes
+            0x09 -> "NO DATA"         // like many cars, no VIN this way
+            0x22 -> if (header == "7DF") "NO DATA" else frame(0x7F, 0x22, 0x11)
+            0x21 -> if (header == "7E0" && cmd == "2100") engineBlock() else "NO DATA"
+            else -> "NO DATA"
+        }
+    }
+
+    // ---- the pretend engine -------------------------------------------------------------------
+
+    private fun t(): Double = (SystemClock.elapsedRealtime() - startedAt) / 1000.0
+
+    /**
+     * Where we are in the loop: 20 s idle after start, then repeating 90 s driving + 40 s standing
+     * still (engine idling – lets you test the "parked" unlock). Null = standing still.
+     */
+    private fun drivePhase(): Double? {
+        val tt = t()
+        if (tt < 20) return null
+        val inLoop = (tt - 20) % 130
+        return if (inLoop < 90) inLoop / 90.0 else null
+    }
+
+    /** 0…1 accelerator. */
+    private fun pedal(): Double {
+        val p = drivePhase() ?: return 0.0
+        val base = 0.25 + 0.2 * sin(p * 2 * PI) + 0.35 * max(0.0, sin(p * 6 * PI)) // a few hard pulls
+        return base.coerceIn(0.0, 1.0)
+    }
+
+    private fun speed(): Double {
+        val p = drivePhase() ?: return 0.0
+        return (60 + 45 * sin(p * 2 * PI - PI / 2) + 10 * sin(p * 9 * PI)).coerceAtLeast(0.0)
+    }
+
+    private fun rpm(): Double {
+        val v = speed()
+        if (v < 1) return 820 + rnd.nextDouble(-20.0, 20.0)
+        val gear = when { v < 20 -> 1; v < 40 -> 2; v < 60 -> 3; v < 85 -> 4; v < 110 -> 5; else -> 6 }
+        val ratio = doubleArrayOf(0.0, 120.0, 72.0, 50.0, 39.0, 32.0, 27.0)[gear]
+        return (v * ratio + 600 * pedal()).coerceIn(800.0, 6200.0)
+    }
+
+    private fun coolant() = min(90.0, 7 + t() * 0.9)       // starts at 7 °C like the log, warm after ~90 s
+    /** Calculated oil temperature: lags coolant while warming up, ends a few °C above it (like the real drive). */
+    private fun oil() = min(95.0, 7 + max(0.0, t() - 15) * 0.6)
+
+    /**
+     * Pretend Suzuki engine data block (21 00): 208 data bytes, mostly 0xFF like the real one, with
+     * oil temperature (byte 8), STFT (17), LTFT (21), coolant (42) and intake air (43). Multi-frame ISO-TP.
+     */
+    private fun engineBlock(): String {
+        fun a(v: Double) = v.roundToInt().coerceIn(0, 255)
+        val data = IntArray(208) { 0xFF }
+        data[8] = a(oil() + 40)
+        data[17] = a(128 + rnd.nextDouble(-4.0, 4.0))
+        data[21] = a(128 + 9.0)
+        data[42] = a(coolant() + 40)
+        data[43] = a(iat() + 40)
+        val payload = intArrayOf(0x61, 0x00) + data
+        val lines = mutableListOf<String>()
+        lines += "7E8" + hex2(0x10 or (payload.size shr 8)) + hex2(payload.size and 0xFF) + payload.take(6).joinToString("") { hex2(it) }
+        var i = 6
+        var seq = 1
+        while (i < payload.size) {
+            val chunk = payload.drop(i).take(7)
+            lines += "7E8" + hex2(0x20 or (seq and 0x0F)) + chunk.joinToString("") { hex2(it) } + "00".repeat(7 - chunk.size)
+            i += 7
+            seq++
+        }
+        return lines.joinToString("\r")
+    }
+    private fun iat() = 3 + min(25.0, t() * 0.15) + 8 * pedal()
+    private fun mapKpa() = if (speed() < 1) 32.0 else 35 + 170 * pedal()
+    private fun volts() = if (t() < 3) 12.3 else 14.1 + rnd.nextDouble(-0.05, 0.05)
+
+    private fun pidData(pid: Int): IntArray? {
+        fun a(v: Double) = v.roundToInt().coerceIn(0, 255)
+        fun ab(v: Double): IntArray { val x = v.roundToInt().coerceIn(0, 65535); return intArrayOf(x shr 8, x and 0xFF) }
+        fun pct(p: Double) = a(p * 255.0 / 100.0)
+        val load = (20 + 75 * pedal()).coerceAtMost(100.0)
+        return when (pid) {
+            0x00 -> intArrayOf(0xBE, 0x3F, 0xB8, 0x13)
+            0x20 -> intArrayOf(0xA0, 0x05, 0xA0, 0x01)
+            0x40 -> intArrayOf(0x6A, 0xD0, 0x00, 0x00)
+            0x01 -> intArrayOf(0x00, 0x07, 0xE5, 0x00)              // MIL off, 0 codes
+            0x03 -> intArrayOf(0x02, 0x00)                           // closed loop
+            0x04 -> intArrayOf(pct(load))
+            0x05 -> intArrayOf(a(coolant() + 40))
+            0x06 -> intArrayOf(a(128 + rnd.nextDouble(-4.0, 4.0)))   // STFT ±3 %
+            0x07 -> intArrayOf(a(128 + 3.0))                          // LTFT +2.3 %
+            0x0B -> intArrayOf(a(mapKpa()))
+            0x0C -> ab(rpm() * 4)
+            0x0D -> intArrayOf(a(speed()))
+            0x0E -> intArrayOf(a((12 - 8 * pedal() + 64) * 2))
+            0x0F -> intArrayOf(a(iat() + 40))
+            0x10 -> ab((2.5 + rpm() / 6000.0 * 110 * (0.2 + pedal())) * 100)
+            0x11 -> intArrayOf(pct(15 + 80 * pedal()))
+            0x13 -> intArrayOf(0x03)
+            0x14 -> intArrayOf(a((0.45 + 0.4 * sin(t() * 5)) * 200), 0xFF)
+            0x15 -> intArrayOf(a(0.72 * 200), 0xFF)
+            0x1C -> intArrayOf(0x06)
+            0x1F -> ab(t())
+            0x21 -> ab(0.0)
+            0x23 -> ab((50 + 150 * pedal()) * 100 / 10)
+            0x2E -> intArrayOf(pct(12.0))
+            0x30 -> intArrayOf(12)
+            0x31 -> ab(1520.0)
+            0x33 -> intArrayOf(102)
+            0x42 -> ab(volts() * 1000)
+            0x43 -> ab(load * 255 / 100 * 1.1)
+            0x45 -> intArrayOf(pct(70 * pedal()))
+            0x47 -> intArrayOf(pct(17 + 75 * pedal()))
+            0x49 -> intArrayOf(pct(15 + 80 * pedal()))
+            0x4A -> intArrayOf(pct(7 + 40 * pedal()))
+            0x4C -> intArrayOf(pct(10 + 80 * pedal()))
+            else -> null // not supported, like on the real car
+        }
+    }
+}

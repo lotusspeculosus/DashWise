@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dashboard design switch: four tiles. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeLineJoin="round"
+        android:pathData="M4,4 h7 v7 h-7 Z M13,4 h7 v7 h-7 Z M4,13 h7 v7 h-7 Z M13,13 h7 v7 h-7 Z" />
+</vector>

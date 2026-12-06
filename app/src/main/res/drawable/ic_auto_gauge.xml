@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generic gauge (half dial with needle) for Android Auto tiles without their own icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,4C6.48,4 2,8.48 2,14c0,1.85 0.5,3.58 1.38,5.06l1.73,-1A7.94,7.94 0,0 1,4 14c0,-4.42 3.58,-8 8,-8s8,3.58 8,8c0,1.47 -0.4,2.85 -1.1,4.05l1.73,1A9.94,9.94 0,0 0,22 14c0,-5.52 -4.48,-10 -10,-10z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M16.6,8.7l-4.2,3.9a2,2 0,1 0,1.6 1.6z" />
+</vector>

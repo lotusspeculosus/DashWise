@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "vehicle": "",
+  "fields": {
+    "header": "ECU request ID the DID was read from, e.g. \"7E0\" (engine) or \"7E1\"",
+    "did": "4 hex digits, e.g. \"1234\"",
+    "name": "what the value is",
+    "unit": "e.g. \"°C\", \"rpm\", \"%\", \"bar\", \"\" for none",
+    "formula": "A = first byte after the DID, B = second … Operators + - * / ( ). Functions: s8(A), s16(A,B), u16(A,B), bit(A,n). Examples: \"A-40\", \"(A*256+B)/4\"",
+    "source": "where it comes from (forum link, own test)",
+    "notes": "optional"
+  },
+  "entries": []
+}

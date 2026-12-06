@@ -1,0 +1,259 @@
+package com.dashwise
+
+import android.content.Context
+import org.json.JSONArray
+import org.json.JSONObject
+
+enum class GaugeStyle { ROUND, BAR, NUMBER }
+
+/** One gauge on the Live screen. [span] is its width in grid columns (1–3). */
+data class GaugeItem(
+    val signalId: String,
+    val style: GaugeStyle,
+    val span: Int,
+    val settings: GaugeSettings = GaugeSettings(),
+)
+
+/**
+ * The user's own choices for one gauge. Limits and range are stored in the signal's own (metric)
+ * unit, so switching to imperial keeps them correct. Null means "use the app default".
+ */
+data class GaugeSettings(
+    val imperial: Boolean = false,
+    val decimals: Int? = null,
+    val min: Double? = null,
+    val max: Double? = null,
+    val warnAbove: Double? = null,
+    val alarmAbove: Double? = null,
+    val warnBelow: Double? = null,
+    val alarmBelow: Double? = null,
+    val showPeaks: Boolean = true,
+) {
+    val hasLimits: Boolean get() = warnAbove != null || alarmAbove != null || warnBelow != null || alarmBelow != null
+
+    /**
+     * 0 = fine … 0.5 = warning … 1 = alarm, from the user's own limits. Between a warning and an
+     * alarm limit the colour moves gradually from orange towards red.
+     */
+    fun severity(v: Double): Float {
+        fun side(warn: Double?, alarm: Double?, past: (Double, Double) -> Boolean, dist: (Double, Double) -> Double): Float = when {
+            alarm != null && past(v, alarm) -> 1f
+            warn != null && past(v, warn) ->
+                if (alarm != null && dist(alarm, warn) > 0) (0.5 + 0.45 * dist(v, warn) / dist(alarm, warn)).toFloat().coerceIn(0.5f, 0.95f)
+                else 0.6f
+            else -> 0f
+        }
+        val above = side(warnAbove, alarmAbove, { x, l -> x >= l }, { x, l -> x - l })
+        val below = side(warnBelow, alarmBelow, { x, l -> x <= l }, { x, l -> l - x })
+        return maxOf(above, below)
+    }
+
+    fun toJson(): JSONObject = JSONObject().apply {
+        if (imperial) put("imperial", true)
+        decimals?.let { put("decimals", it) }
+        min?.let { put("min", it) }
+        max?.let { put("max", it) }
+        warnAbove?.let { put("warnAbove", it) }
+        alarmAbove?.let { put("alarmAbove", it) }
+        warnBelow?.let { put("warnBelow", it) }
+        alarmBelow?.let { put("alarmBelow", it) }
+        if (!showPeaks) put("showPeaks", false)
+    }
+
+    companion object {
+        private fun JSONObject.d(key: String): Double? = if (has(key) && !isNull(key)) optDouble(key).takeIf { !it.isNaN() } else null
+
+        fun fromJson(o: JSONObject?): GaugeSettings {
+            if (o == null) return GaugeSettings()
+            return GaugeSettings(
+                imperial = o.optBoolean("imperial", false),
+                decimals = if (o.has("decimals")) o.optInt("decimals").coerceIn(0, 4) else null,
+                min = o.d("min"),
+                max = o.d("max"),
+                warnAbove = o.d("warnAbove"),
+                alarmAbove = o.d("alarmAbove"),
+                warnBelow = o.d("warnBelow"),
+                alarmBelow = o.d("alarmBelow"),
+                showPeaks = o.optBoolean("showPeaks", true),
+            )
+        }
+    }
+}
+
+class Prefs(context: Context) {
+    private val sp = context.getSharedPreferences("dashwise", Context.MODE_PRIVATE)
+
+    var lastAddress: String?
+        get() = sp.getString("lastAddress", null)
+        set(v) = sp.edit().putString("lastAddress", v).apply()
+
+    var lastName: String?
+        get() = sp.getString("lastName", null)
+        set(v) = sp.edit().putString("lastName", v).apply()
+
+    var autoConnect: Boolean
+        get() = sp.getBoolean("autoConnect", true)
+        set(v) = sp.edit().putBoolean("autoConnect", v).apply()
+
+    var logSignals: Set<String>
+        get() = sp.getStringSet("logSignals", null) ?: setOf("rpm", "speed", "stft", "ltft", "maf", "map", "coolant", "iat")
+        set(v) = sp.edit().putStringSet("logSignals", v).apply()
+
+    var scanHeader: String
+        get() = sp.getString("scanHeader", "7E0") ?: "7E0"
+        set(v) = sp.edit().putString("scanHeader", v).apply()
+
+    // ---- Cloud (your own API) ----------------------------------------------------------------
+
+    /** The server is built into the app (BuildConfig.SERVER_URL); it is never typed in or shown. */
+    var cloudUrl: String
+        get() = BuildConfig.SERVER_URL.ifBlank { sp.getString("cloudUrl", "") ?: "" }
+        set(v) = sp.edit().putString("cloudUrl", v).apply()
+
+    val serverBuiltIn: Boolean get() = BuildConfig.SERVER_URL.isNotBlank()
+
+    var cloudToken: String
+        get() = sp.getString("cloudToken", "") ?: ""
+        set(v) = sp.edit().putString("cloudToken", v).apply()
+
+    /**
+     * Uploading is off until the user switches it on (privacy by default). Phones that were already
+     * set up before this default changed (they have a stored key) keep uploading as before.
+     */
+    var cloudAutoUpload: Boolean
+        get() = sp.getBoolean("cloudAutoUpload", (sp.getString("cloudToken", "") ?: "").isNotEmpty())
+        set(v) = sp.edit().putBoolean("cloudAutoUpload", v).apply()
+
+    /** The Google account this phone is signed in with ("" = signed out). */
+    var cloudEmail: String
+        get() = sp.getString("cloudEmail", "") ?: ""
+        set(v) = sp.edit().putString("cloudEmail", v).apply()
+
+    var cloudWifiOnly: Boolean
+        get() = sp.getBoolean("cloudWifiOnly", false)
+        set(v) = sp.edit().putBoolean("cloudWifiOnly", v).apply()
+
+    // ---- Driving features ---------------------------------------------------------------------
+
+    /** Start/stop the CSV logger with the engine and upload afterwards. */
+    var autoTrips: Boolean
+        get() = sp.getBoolean("autoTrips", true)
+        set(v) = sp.edit().putBoolean("autoTrips", v).apply()
+
+    var cooldownTimer: Boolean
+        get() = sp.getBoolean("cooldownTimer", true)
+        set(v) = sp.edit().putBoolean("cooldownTimer", v).apply()
+
+    var warmUpGuide: Boolean
+        get() = sp.getBoolean("warmUpGuide", true)
+        set(v) = sp.edit().putBoolean("warmUpGuide", v).apply()
+
+    var lockWhileDriving: Boolean
+        get() = sp.getBoolean("lockWhileDriving", true)
+        set(v) = sp.edit().putBoolean("lockWhileDriving", v).apply()
+
+    /** AUTO (light sensor), DAY or NIGHT. */
+    var nightMode: String
+        get() = sp.getString("nightMode", "AUTO") ?: "AUTO"
+        set(v) = sp.edit().putString("nightMode", v).apply()
+
+    var nightDim: Boolean
+        get() = sp.getBoolean("nightDim", true)
+        set(v) = sp.edit().putBoolean("nightDim", v).apply()
+
+    // ---- Live layouts ------------------------------------------------------------------------
+
+    var currentLayout: String
+        get() = sp.getString("currentLayout", DEFAULT_LAYOUT) ?: DEFAULT_LAYOUT
+        set(v) = sp.edit().putString("currentLayout", v).apply()
+
+    fun layouts(): Map<String, List<GaugeItem>> {
+        val text = sp.getString("layouts", null) ?: return emptyMap()
+        return try {
+            val o = JSONObject(text)
+            o.keys().asSequence().associateWith { name ->
+                val arr = o.getJSONArray(name)
+                (0 until arr.length()).mapNotNull { i ->
+                    val g = arr.getJSONObject(i)
+                    val style = runCatching { GaugeStyle.valueOf(g.getString("style")) }.getOrNull() ?: return@mapNotNull null
+                    GaugeItem(
+                        g.getString("id"), style, g.optInt("span", 1).coerceIn(1, 3),
+                        GaugeSettings.fromJson(g.optJSONObject("settings")),
+                    )
+                }.distinctBy { it.signalId }
+            }
+        } catch (e: Exception) {
+            emptyMap()
+        }
+    }
+
+    fun saveLayouts(layouts: Map<String, List<GaugeItem>>) {
+        val o = JSONObject()
+        for ((name, items) in layouts) {
+            val arr = JSONArray()
+            items.forEach {
+                val g = JSONObject().put("id", it.signalId).put("style", it.style.name).put("span", it.span)
+                val s = it.settings.toJson()
+                if (s.length() > 0) g.put("settings", s)
+                arr.put(g)
+            }
+            o.put(name, arr)
+        }
+        sp.edit().putString("layouts", o.toString()).apply()
+    }
+
+    // ---- Android Auto ------------------------------------------------------------------------
+
+    /** The six tiles on the car screen: signal ids, or "@trip" / "@check" for the special tiles. */
+    var autoTiles: List<String>
+        get() {
+            val raw = sp.getString("autoTiles", null) ?: return DEFAULT_AUTO_TILES
+            val list = raw.split(',').map { it.trim() }.filter { it.isNotEmpty() }
+            return if (list.size == AUTO_TILE_COUNT) list else DEFAULT_AUTO_TILES
+        }
+        set(v) = sp.edit().putString("autoTiles", v.take(AUTO_TILE_COUNT).joinToString(",")).apply()
+
+    /** Full-screen dashboard drawn on the car display (needs Android Auto to allow the app, e.g. via UnknownAuto). */
+    var autoFullscreen: Boolean
+        get() = sp.getBoolean("autoFullscreen", true)
+        set(v) = sp.edit().putBoolean("autoFullscreen", v).apply()
+
+    /** When Android Auto starts and DashWise isn't open on the car screen: show a "tap to open" pop-up there. */
+    var autoOpen: Boolean
+        get() = sp.getBoolean("autoOpen", true)
+        set(v) = sp.edit().putBoolean("autoOpen", v).apply()
+
+    /** Name of the [com.dashwise.auto.DashRenderer.Style] used on the car display. */
+    var autoDashStyle: String
+        get() = sp.getString("autoDashStyle", "GRID") ?: "GRID"
+        set(v) = sp.edit().putString("autoDashStyle", v).apply()
+
+    /** The eight values on the full-screen dashboard, in order (designs with fewer cards use the first ones). */
+    var dashTiles: List<String>
+        get() {
+            val raw = sp.getString("dashTiles", null) ?: return DEFAULT_DASH_TILES
+            val list = raw.split(',').map { it.trim() }.filter { it.isNotEmpty() }
+            return if (list.size == DASH_TILE_COUNT) list else DEFAULT_DASH_TILES
+        }
+        set(v) = sp.edit().putString("dashTiles", v.take(DASH_TILE_COUNT).joinToString(",")).apply()
+
+    /** Mode 01 PIDs the car reported last time (hex, comma separated). */
+    var supportedPids: Set<Int>
+        get() = (sp.getString("supportedPids", "") ?: "").split(',').mapNotNull { it.trim().toIntOrNull(16) }.toSet()
+        set(v) = sp.edit().putString("supportedPids", v.sorted().joinToString(",") { Integer.toHexString(it) }).apply()
+
+    /** Hash of the last car profile sent to the server (so it is only uploaded when it changes). */
+    var carProfileHash: String?
+        get() = sp.getString("carProfileHash", null)
+        set(v) = sp.edit().putString("carProfileHash", v).apply()
+
+    companion object {
+        const val DEFAULT_LAYOUT = "Default"
+        const val AUTO_TILE_COUNT = 6
+        const val TILE_TRIP = "@trip"
+        const val TILE_CHECK = "@check"
+        val DEFAULT_AUTO_TILES = listOf("coolant", "battery", "boost", "ltft", TILE_TRIP, TILE_CHECK)
+        const val DASH_TILE_COUNT = 8
+        val DEFAULT_DASH_TILES = listOf("rpm", "speed", "boost", "coolant", "ltft", "stft", "iat", "battery")
+    }
+}
