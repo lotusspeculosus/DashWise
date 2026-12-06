@@ -1,5 +1,7 @@
 package com.dashwise.ui.logger
 
+import com.dashwise.i18n.t
+
 import android.app.Application
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -124,7 +126,7 @@ fun LoggerScreen(vm: LoggerViewModel = viewModel()) {
     val driveVm: DriveViewModel = viewModel()
     var rightTab by rememberSaveable { mutableIntStateOf(0) }
     askFile?.let { f ->
-        AskClaudeDialog("Logger CSV", listOf(f to "log"), onDismiss = { askFile = null }, vm = cloudVm)
+        AskClaudeDialog(t("Logger CSV"), listOf(f to "log"), onDismiss = { askFile = null }, vm = cloudVm)
     }
 
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
@@ -138,7 +140,7 @@ fun LoggerScreen(vm: LoggerViewModel = viewModel()) {
 
     // Tablet: recorder + values left, trips/logs right. Phone: stacked.
     TwoPane(firstWeight = 1.2f, secondWeight = 1f, firstScrolls = false, compactSecondHeight = 560.dp, first = { compact ->
-            ScreenTitle("Logger", "Timestamped CSV, one row per poll cycle. Keeps running with the screen off.")
+            ScreenTitle(t("Logger"), t("Timestamped CSV, one row per poll cycle. Keeps running with the screen off."))
             LockedNotice()
 
             SectionCard {
@@ -149,14 +151,14 @@ fun LoggerScreen(vm: LoggerViewModel = viewModel()) {
                     Spacer(Modifier.size(if (compact) 16.dp else 28.dp))
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text(
-                            if (state.recording) "Recording" else "Ready to record",
+                            if (state.recording) "Recording" else t("Ready to record"),
                             style = MaterialTheme.typography.headlineSmall,
                             color = if (state.recording) Palette.Alarm else Palette.Text,
                         )
                         Row(horizontalArrangement = Arrangement.spacedBy(if (compact) 18.dp else 32.dp)) {
-                            Stat("Time", if (state.recording) formatDuration(now - state.startedAt) else "0:00")
-                            Stat("Rows", "${state.rows}")
-                            Stat("Values", "${selected.size}")
+                            Stat(t("Time"), if (state.recording) formatDuration(now - state.startedAt) else "0:00")
+                            Stat(t("Rows"), "${state.rows}")
+                            Stat(t("Values"), "${selected.size}")
                         }
                         state.file?.let { Text(it.name, style = MaterialTheme.typography.bodySmall, color = Palette.TextDim) }
                         state.error?.let { Text(it, color = Palette.Alarm) }
@@ -166,10 +168,10 @@ fun LoggerScreen(vm: LoggerViewModel = viewModel()) {
 
             SectionCard(
                 modifier = if (compact) Modifier.fillMaxWidth().height(380.dp) else Modifier.weight(1f),
-                title = "Values to record",
+                title = t("Values to record"),
                 trailing = {
-                    SmallTextButton("All", { vm.selectAll(true) }, enabled = !state.recording && !locked)
-                    SmallTextButton("None", { vm.selectAll(false) }, enabled = !state.recording && !locked, color = Palette.TextDim)
+                    SmallTextButton(t("All"), { vm.selectAll(true) }, enabled = !state.recording && !locked)
+                    SmallTextButton(t("None"), { vm.selectAll(false) }, enabled = !state.recording && !locked, color = Palette.TextDim)
                 },
             ) {
                 LazyVerticalGrid(
@@ -187,14 +189,14 @@ fun LoggerScreen(vm: LoggerViewModel = viewModel()) {
     }, second = { paneModifier, _ ->
         SectionCard(
             modifier = paneModifier,
-            title = if (rightTab == 0) "Trips" else "Saved logs",
-            subtitle = if (rightTab == 0) "Recorded automatically with the engine" else "Share to Drive, e-mail, Files …",
+            title = if (rightTab == 0) "Trips" else t("Saved logs"),
+            subtitle = if (rightTab == 0) t("Recorded automatically with the engine") else t("Share to Drive, e-mail, Files …"),
             trailing = { Segmented(listOf("Trips", "Logs"), rightTab, { rightTab = it }) },
         ) {
             if (rightTab == 0) {
                 TripsList(driveVm, locked)
             } else if (files.isEmpty()) {
-                EmptyState("No logs yet", "Start a recording and it will appear here.")
+                EmptyState(t("No logs yet"), t("Start a recording and it will appear here."))
             } else {
                 LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(files, key = { it.absolutePath }) { f ->
@@ -213,19 +215,19 @@ fun LoggerScreen(vm: LoggerViewModel = viewModel()) {
                                     UploadBadge(cloudItems[f.absolutePath])
                                 }
                                 Text(
-                                    "${DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(f.lastModified()))} · ${f.length() / 1024} KB",
+                                    t("%1\$s · %2\$s KB", DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(f.lastModified())), f.length() / 1024),
                                     style = MaterialTheme.typography.bodySmall, color = Palette.TextDim,
                                 )
                             }
                             Row(Modifier.horizontalScroll(rememberScrollState())) {
                                 if (cloudReady && !active && !locked) {
                                     if (cloudItems[f.absolutePath]?.status != CloudSync.Status.DONE) {
-                                        SmallTextButton("Upload", { cloudVm.cloud.enqueue(f, "log") })
+                                        SmallTextButton(t("Upload"), { cloudVm.cloud.enqueue(f, "log") })
                                     }
-                                    if (cloudVm.cloud.analysisEnabled) SmallTextButton("Ask Claude", { askFile = f })
+                                    if (cloudVm.cloud.analysisEnabled) SmallTextButton(t("Ask Claude"), { askFile = f })
                                 }
-                                SmallTextButton("Share", { Share.files(context, listOf(f)) })
-                                SmallTextButton("Delete", { vm.delete(f) }, color = Palette.Alarm, enabled = !(state.recording && state.file == f) && !locked)
+                                SmallTextButton(t("Share"), { Share.files(context, listOf(f)) })
+                                SmallTextButton(t("Delete"), { vm.delete(f) }, color = Palette.Alarm, enabled = !(state.recording && state.file == f) && !locked)
                             }
                         }
                     }

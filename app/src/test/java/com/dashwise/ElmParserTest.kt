@@ -1,5 +1,6 @@
 package com.dashwise
 
+import com.dashwise.elm.BusMode
 import com.dashwise.elm.ElmParser
 import com.dashwise.elm.ObdSession
 import com.dashwise.elm.ReplyStatus
@@ -77,10 +78,32 @@ class ElmParserTest {
     }
 
     @Test
+    fun can29BitReplies() {
+        // 29-bit CAN, headers on: 8-digit IDs; engine answers as 18DAF110
+        val r = ElmParser.parse("0100", "18DAF110064100BE3EB811\r18DAF11806410088000000\r", BusMode.CAN29)
+        assertEquals("18DAF110", r.positiveHeader(0x01, intArrayOf(0x00), prefer = "18DAF110"))
+        assertArrayEquals(intArrayOf(0xBE, 0x3E, 0xB8, 0x11), r.positive(0x01, intArrayOf(0x00), "18DAF110"))
+        // the same line is NOT a valid 11-bit frame set (wrong length parity), so modes don't mix up
+        assertEquals(ReplyStatus.NO_DATA, ElmParser.parse("0100", "18DAF110064100BE3EB811\r", BusMode.CAN11).status)
+    }
+
+    @Test
+    fun legacyKLineReplies() {
+        // K-line / J1850, headers off: every line is a whole reply; "BUS INIT" chatter is ignored
+        val r = ElmParser.parse("0100", "BUS INIT: ...OK\r4100BE3EB811\r", BusMode.LEGACY)
+        assertEquals(ReplyStatus.OK, r.status)
+        assertArrayEquals(intArrayOf(0xBE, 0x3E, 0xB8, 0x11), r.positive(0x01, intArrayOf(0x00)))
+        // mode 03 on K-line: no count byte, 3 codes per line, several lines
+        val d = ElmParser.parse("03", "430171030200000\r".replace("0171030200000", "017103020000"), BusMode.LEGACY)
+        assertArrayEquals(intArrayOf(0x01, 0x71, 0x03, 0x02, 0x00, 0x00), d.positive(0x03))
+    }
+
+    @Test
     fun helpers() {
         assertEquals("7E8", ObdSession.responseHeaderFor("7E0"))
         assertEquals("7E9", ObdSession.responseHeaderFor("7E1"))
         assertNull(ObdSession.responseHeaderFor("7DF"))
+        assertNull(ObdSession.responseHeaderFor(ObdSession.DEFAULT_HEADER))
         assertEquals("P0301", ObdSession.decodeDtc(0x03, 0x01))
         assertEquals("U0100", ObdSession.decodeDtc(0xC1, 0x00))
         assertEquals(12.6, LiveEngine.parseVolts("12.6V")!!, 1e-9)

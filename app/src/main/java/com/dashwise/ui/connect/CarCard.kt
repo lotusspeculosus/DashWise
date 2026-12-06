@@ -1,5 +1,7 @@
 package com.dashwise.ui.connect
 
+import com.dashwise.i18n.t
+
 import android.app.Application
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -66,24 +68,24 @@ fun CarCard(vm: CarViewModel = viewModel()) {
 
     val sup = supported
     SectionCard(
-        title = "Your car",
-        subtitle = if (sup == null) "Connect once with the ignition on to see what the engine ECU offers"
-        else "What the engine ECU reported it supports",
-        trailing = { if (sup != null) GhostButton("Show list", { open = true }) },
+        title = t("Your car"),
+        subtitle = if (sup == null) t("Connect once with the ignition on to see what the engine ECU offers")
+        else t("What the engine ECU reported it supports"),
+        trailing = { if (sup != null) GhostButton(t("Show list"), { open = true }) },
     ) {
         if (sup == null) {
-            Text("Not read yet.", color = Palette.TextDim)
+            Text(t("Not read yet."), color = Palette.TextDim)
         } else {
             val rows = remember(sup) { CarProfile.rows(sup) }
             Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-                Stat("Standard values", "${rows.count { it.supported && it.signalId != null }} of ${rows.count { it.signalId != null }}")
-                Stat("Asked via", if (session is ObdSession.State.Ready) vm.obdHeader else "—")
+                Stat(t("Standard values"), "${rows.count { it.supported && it.signalId != null }} of ${rows.count { it.signalId != null }}")
+                Stat(t("Asked via"), if (session is ObdSession.State.Ready) vm.obdHeader else "—")
                 Stat(
-                    "Mode 22",
+                    t("Mode 22"),
                     when {
                         scan.serviceRefused -> "refused"
                         scan.found > 0 -> "${scan.found} DIDs"
-                        else -> "not scanned"
+                        else -> t("not scanned")
                     },
                     valueColor = if (scan.serviceRefused) Palette.Warn else Palette.Text,
                 )
@@ -91,9 +93,9 @@ fun CarCard(vm: CarViewModel = viewModel()) {
             if (scan.serviceRefused) {
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "The ECU answers \"service not supported\" (NRC 11) to every mode 22 request, so manufacturer " +
-                        "values can't be read this way. Standard values still work, and on Suzuki engines the oil temperature " +
-                        "comes from the engine data block (21 00) instead.",
+                    t("The ECU answers \"service not supported\" (NRC 11) to every mode 22 request, so manufacturer ") +
+                        t("values can't be read this way. Standard values still work, and on Suzuki engines the oil temperature ") +
+                        t("comes from the engine data block (21 00) instead."),
                     style = MaterialTheme.typography.bodySmall, color = Palette.TextDim,
                 )
             }
@@ -107,11 +109,11 @@ fun CarCard(vm: CarViewModel = viewModel()) {
         AlertDialog(
             onDismissRequest = { open = false },
             containerColor = Palette.CardHigh,
-            title = { Text("What your car supports") },
+            title = { Text(t("What your car supports")) },
             text = {
                 Column {
                     Text(
-                        "From the 0100/0120/0140 answers of the engine ECU. \"+ Live\" adds it to the current layout ($current).",
+                        t("From the 0100/0120/0140 answers of the engine ECU. \"+ Live\" adds it to the current layout (%1\$s).", current),
                         style = MaterialTheme.typography.bodySmall, color = Palette.TextDim,
                     )
                     Spacer(Modifier.height(8.dp))
@@ -123,28 +125,28 @@ fun CarCard(vm: CarViewModel = viewModel()) {
                                     Text(r.name, color = if (r.supported) Palette.Text else Palette.TextFaint, style = MaterialTheme.typography.bodyLarge)
                                     Text(
                                         String.format(Locale.ROOT, "PID %02X", r.pid) + (if (r.unit.isNotEmpty()) " · ${r.unit}" else "") +
-                                            if (r.supported) "" else " · not supported",
+                                            if (r.supported) "" else t(" · not supported"),
                                         style = MaterialTheme.typography.bodySmall, color = Palette.TextFaint,
                                     )
                                 }
                                 val id = r.signalId
                                 when {
                                     !r.supported || id == null -> Unit
-                                    id in onLayout -> Text("on Live", style = MaterialTheme.typography.labelSmall, color = Palette.TextDim)
-                                    else -> SmallTextButton("+ Live", { vm.addToLive(id) }, enabled = !locked)
+                                    id in onLayout -> Text(t("on Live"), style = MaterialTheme.typography.labelSmall, color = Palette.TextDim)
+                                    else -> SmallTextButton(t("+ Live"), { vm.addToLive(id) }, enabled = !locked)
                                 }
                             }
                         }
                         item {
                             SmallTextButton(
-                                if (showMissing) "Hide what your car doesn't have" else "Also show what your car doesn't have (${rows.count { !it.supported }})",
+                                if (showMissing) t("Hide what your car doesn't have") else t("Also show what your car doesn't have (%1\$s)", rows.count { !it.supported }),
                                 { showMissing = !showMissing }, color = Palette.TextDim,
                             )
                         }
                     }
                 }
             },
-            confirmButton = { SmallTextButton("Close", { open = false }) },
+            confirmButton = { SmallTextButton(t("Close"), { open = false }) },
         )
     }
 }

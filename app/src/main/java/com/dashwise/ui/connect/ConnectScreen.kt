@@ -1,5 +1,7 @@
 package com.dashwise.ui.connect
 
+import com.dashwise.i18n.t
+
 import android.Manifest
 import android.app.Application
 import android.bluetooth.BluetoothAdapter
@@ -160,7 +162,7 @@ class ConnectViewModel(app: Application) : AndroidViewModel(app) {
             val found = _devices.value
             com.dashwise.DebugLog.log(
                 "BLESCAN",
-                "${found.size} devices, ${found.count { it.name == null }} unnamed; named: " +
+                t("%1\$s devices, %2\$s unnamed; named: ", found.size, found.count { it.name == null }) +
                     found.filter { it.name != null }.joinToString { "${it.name} (${it.rssi} dBm${if (it.likelyObd) ", OBD" else ""})" },
             )
         }
@@ -178,6 +180,13 @@ class ConnectViewModel(app: Application) : AndroidViewModel(app) {
 
     fun disconnect() = c.disconnect()
     fun reinit() = c.session.reinitialize()
+
+    private val _paired = MutableStateFlow<List<FoundDevice>>(emptyList())
+    /** Paired classic-Bluetooth adapters (refreshed when the screen opens or after pairing). */
+    val paired: StateFlow<List<FoundDevice>> = _paired.asStateFlow()
+    fun refreshPaired() {
+        _paired.value = c.bleScanner.pairedClassic()
+    }
 
     fun setAutoConnect(v: Boolean) {
         c.prefs.autoConnect = v
@@ -210,40 +219,40 @@ fun ConnectionSettings(vm: ConnectViewModel = viewModel()) {
     val autoConnect by vm.autoConnect.collectAsStateWithLifecycle()
 
     if (!permitted) {
-        SectionCard(title = "Bluetooth permission needed", subtitle = "Used to find and talk to the OBD adapter. Location is never used.") {
-            BigButton("Grant permissions", { permissionLauncher.launch(requiredPermissions()) }, Modifier.fillMaxWidth())
+        SectionCard(title = t("Bluetooth permission needed"), subtitle = t("Used to find and talk to the OBD adapter. Location is never used.")) {
+            BigButton(t("Grant permissions"), { permissionLauncher.launch(requiredPermissions()) }, Modifier.fillMaxWidth())
         }
     } else if (!btOn) {
-        SectionCard(title = "Bluetooth is off") {
-            BigButton("Turn Bluetooth on", { enableLauncher.launch(Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)) }, Modifier.fillMaxWidth())
+        SectionCard(title = t("Bluetooth is off")) {
+            BigButton(t("Turn Bluetooth on"), { enableLauncher.launch(Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)) }, Modifier.fillMaxWidth())
         }
     }
 
     StatusCard(link, session, onDisconnect = vm::disconnect, onReinit = vm::reinit)
 
     SectionCard(
-        title = "Adapters nearby",
-        subtitle = if (scanning) "Scanning…" else "Plug the adapter in and switch the ignition on",
+        title = t("Adapters nearby"),
+        subtitle = if (scanning) "Scanning…" else t("Plug the adapter in and switch the ignition on"),
         trailing = {
             if (scanning) {
                 CircularProgressIndicator(Modifier.size(24.dp), color = Palette.Accent, strokeWidth = 3.dp)
                 Spacer(Modifier.width(12.dp))
-                SmallTextButton("Stop", vm::stopScan)
+                SmallTextButton(t("Stop"), vm::stopScan)
             } else {
-                BigButton("Scan", { vm.scan() }, enabled = permitted && btOn && !locked)
+                BigButton(t("Scan"), { vm.scan() }, enabled = permitted && btOn && !locked)
             }
         },
     ) {
         if (vm.simulatorAllowed) {
             DeviceRow(
                 com.dashwise.sim.Simulator.NAME,
-                "Test build only · a pretend car with moving values · nothing is uploaded or saved as a trip",
+                t("Test build only · a pretend car with moving values · nothing is uploaded or saved as a trip"),
                 highlight = false, enabled = !locked,
             ) { vm.connect(com.dashwise.sim.Simulator.ADDRESS, com.dashwise.sim.Simulator.NAME) }
         }
         error?.let { Text(it, color = Palette.Alarm, style = MaterialTheme.typography.bodyMedium) }
         if (devices.isEmpty() && !scanning) {
-            Text("No devices yet. Tap Scan.", color = Palette.TextDim)
+            Text(t("No devices yet. Tap Scan."), color = Palette.TextDim)
         }
         // Most nearby BLE devices (phones, watches, TVs, beacons) have no name. The adapter
         // advertises one (e.g. "Vlink", "OBDII", "ELM327"), so unnamed devices are hidden by default.
@@ -251,19 +260,19 @@ fun ConnectionSettings(vm: ConnectViewModel = viewModel()) {
         val named = devices.filter { !it.likelyObd && it.name != null }
         val unnamed = devices.filter { !it.likelyObd && it.name == null }
         if (adapters.isNotEmpty()) {
-            Text("OBD adapter", style = MaterialTheme.typography.labelMedium, color = Palette.Accent)
+            Text(t("OBD adapter"), style = MaterialTheme.typography.labelMedium, color = Palette.Accent)
             adapters.forEach { d ->
-                DeviceRow(com.dashwise.ble.AdapterNames.display(d.name) ?: "OBD adapter", "${d.address} · signal ${d.rssi} dBm · tap to connect", highlight = true, enabled = !locked) { vm.connect(d.address, d.name) }
+                DeviceRow(com.dashwise.ble.AdapterNames.display(d.name) ?: t("OBD adapter"), t("%1\$s · signal %2\$s dBm · tap to connect", d.address, d.rssi), highlight = true, enabled = !locked) { vm.connect(d.address, d.name) }
             }
         } else if (devices.isNotEmpty()) {
             Text(
-                "No adapter recognised yet. Plug the adapter into the OBD port and switch the ignition on, then tap Scan again. If yours has an unusual name, look under Other devices.",
+                t("No adapter recognised yet. Plug the adapter into the OBD port and switch the ignition on, then tap Scan again. If yours has an unusual name, look under Other devices."),
                 style = MaterialTheme.typography.bodyMedium, color = Palette.Warn,
             )
         }
         if (named.isNotEmpty()) {
             Spacer(Modifier.height(8.dp))
-            Text("Other devices", style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
+            Text(t("Other devices"), style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
             named.forEach { d ->
                 DeviceRow(com.dashwise.ble.AdapterNames.display(d.name) ?: "", "${d.address} · ${d.rssi} dBm", highlight = false, enabled = !locked) { vm.connect(d.address, d.name) }
             }
@@ -271,24 +280,57 @@ fun ConnectionSettings(vm: ConnectViewModel = viewModel()) {
         if (unnamed.isNotEmpty()) {
             Spacer(Modifier.height(4.dp))
             SmallTextButton(
-                if (showUnnamed) "Hide ${unnamed.size} unnamed devices" else "Show ${unnamed.size} unnamed devices",
+                if (showUnnamed) t("Hide %1\$s unnamed devices", unnamed.size) else t("Show %1\$s unnamed devices", unnamed.size),
                 { showUnnamed = !showUnnamed }, color = Palette.TextDim,
             )
             if (showUnnamed) {
                 unnamed.forEach { d ->
-                    DeviceRow("Unnamed device", "${d.address} · ${d.rssi} dBm", highlight = false, enabled = !locked) { vm.connect(d.address, d.name) }
+                    DeviceRow(t("Unnamed device"), "${d.address} · ${d.rssi} dBm", highlight = false, enabled = !locked) { vm.connect(d.address, d.name) }
                 }
             }
         }
     }
 
+    // Classic-Bluetooth adapters: paired once in Android's settings, then listed here.
+    val paired by vm.paired.collectAsStateWithLifecycle()
+    androidx.compose.runtime.LaunchedEffect(permitted, btOn) { if (permitted) vm.refreshPaired() }
+    androidx.lifecycle.compose.LifecycleResumeEffect(permitted) {
+        if (permitted) vm.refreshPaired()
+        onPauseOrDispose { }
+    }
+    SectionCard(
+        title = t("Paired adapters (classic Bluetooth)"),
+        subtitle = t("Most cheap ELM327 adapters use classic Bluetooth. Pair them once in Android's Bluetooth settings ") +
+            t("(the PIN is usually 1234 or 0000), then pick them here."),
+    ) {
+        if (!permitted) {
+            Text(t("Allow Bluetooth above first."), color = Palette.TextDim)
+        } else if (paired.isEmpty()) {
+            Text(t("No paired classic-Bluetooth devices."), color = Palette.TextDim)
+        } else {
+            paired.forEach { d ->
+                DeviceRow(
+                    com.dashwise.ble.AdapterNames.display(d.name) ?: t("Paired device"),
+                    d.address + if (d.likelyObd) t(" · looks like an OBD adapter · tap to connect") else t(" · tap to connect"),
+                    highlight = d.likelyObd, enabled = !locked,
+                ) { vm.connect(d.address, d.name) }
+            }
+        }
+        SmallTextButton(t("Open Bluetooth settings to pair"), {
+            try {
+                context.startActivity(android.content.Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS))
+            } catch (e: android.content.ActivityNotFoundException) {
+            }
+        })
+    }
+
     if (known.isNotEmpty()) {
-        SectionCard(title = "Known adapters") {
+        SectionCard(title = t("Known adapters")) {
             known.forEach { k ->
                 DeviceRow(com.dashwise.ble.AdapterNames.display(k.name) ?: "Adapter", k.address, highlight = false, enabled = !locked, onClick = { vm.connect(k.address, k.name) })
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Auto-connect on start", Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                Text(t("Auto-connect on start"), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
                 Switch(
                     checked = autoConnect, onCheckedChange = vm::setAutoConnect, enabled = !locked,
                     colors = SwitchDefaults.colors(checkedTrackColor = Palette.Accent, checkedThumbColor = Palette.OnAccent),
@@ -310,20 +352,20 @@ fun AdapterTrafficCard(vm: ConnectViewModel = viewModel()) {
     LaunchedEffect(traffic.size / 20) { logSize = withContext(Dispatchers.IO) { DebugLog.sizeBytes() } }
 
     SectionCard(
-        title = "Adapter traffic",
-        subtitle = "Read-only whitelist (01, 03, 09, 22 + safe AT) · also saved to the debug log (${logSize / 1024} KB)",
+        title = t("Adapter traffic"),
+        subtitle = t("Read-only whitelist (01, 03, 09, 22 + safe AT) · also saved to the debug log (%1\$s KB)", logSize / 1024),
         trailing = {
-            SmallTextButton("Share log", {
+            SmallTextButton(t("Share log"), {
                 scope.launch {
                     val files = withContext(Dispatchers.IO) { DebugLog.filesForSharing() }
                     if (files.isEmpty()) {
-                        Toast.makeText(context, "The debug log is empty", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, t("The debug log is empty"), Toast.LENGTH_SHORT).show()
                     } else {
-                        Share.files(context, files, "DashWise debug log")
+                        Share.files(context, files, t("DashWise debug log"))
                     }
                 }
             })
-            SmallTextButton("Clear", { confirmClear = true }, color = Palette.TextDim, enabled = !locked)
+            SmallTextButton(t("Clear"), { confirmClear = true }, color = Palette.TextDim, enabled = !locked)
         },
     ) {
         val listState = rememberLazyListState()
@@ -335,8 +377,8 @@ fun AdapterTrafficCard(vm: ConnectViewModel = viewModel()) {
             if (traffic.isEmpty()) {
                 item {
                     Text(
-                        "Commands and replies appear here once connected. If something goes wrong, " +
-                            "tap Share log afterwards: the file keeps everything, including crashes.",
+                        t("Commands and replies appear here once connected. If something goes wrong, ") +
+                            t("tap Share log afterwards: the file keeps everything, including crashes."),
                         color = Palette.TextFaint, style = MaterialTheme.typography.bodyMedium,
                     )
                 }
@@ -360,10 +402,10 @@ fun AdapterTrafficCard(vm: ConnectViewModel = viewModel()) {
         AlertDialog(
             onDismissRequest = { confirmClear = false },
             containerColor = Palette.CardHigh,
-            title = { Text("Clear the debug log?") },
-            text = { Text("Deletes the saved log file on this phone. Share it first if you still need it.") },
+            title = { Text(t("Clear the debug log?")) },
+            text = { Text(t("Deletes the saved log file on this phone. Share it first if you still need it.")) },
             confirmButton = {
-                SmallTextButton("Clear", {
+                SmallTextButton(t("Clear"), {
                     confirmClear = false
                     scope.launch {
                         withContext(Dispatchers.IO) { DebugLog.clear() }
@@ -371,7 +413,7 @@ fun AdapterTrafficCard(vm: ConnectViewModel = viewModel()) {
                     }
                 }, color = Palette.Alarm)
             },
-            dismissButton = { SmallTextButton("Cancel", { confirmClear = false }, color = Palette.TextDim) },
+            dismissButton = { SmallTextButton(t("Cancel"), { confirmClear = false }, color = Palette.TextDim) },
         )
     }
 }
@@ -380,16 +422,16 @@ fun AdapterTrafficCard(vm: ConnectViewModel = viewModel()) {
 private fun StatusCard(link: BleTransport.LinkState, session: ObdSession.State, onDisconnect: () -> Unit, onReinit: () -> Unit) {
     val obd = (LocalContext.current.applicationContext as com.dashwise.ObdApp).container.session
     val (headline, detail, color) = when (link) {
-        is BleTransport.LinkState.Idle -> Triple("Not connected", "Pick an adapter below.", Palette.TextDim)
+        is BleTransport.LinkState.Idle -> Triple(t("Not connected"), t("Pick an adapter below."), Palette.TextDim)
         is BleTransport.LinkState.Connecting -> Triple("Connecting", link.step, Palette.Warn)
         is BleTransport.LinkState.Waiting -> Triple(
-            "Reconnecting", "Attempt ${link.attempt}: ${link.reason}. Next try in ${link.retryInMs / 1000} s.", Palette.Warn,
+            "Reconnecting", t("Attempt %1\$s: %2\$s. Next try in %3\$s s.", link.attempt, link.reason, link.retryInMs / 1000), Palette.Warn,
         )
         is BleTransport.LinkState.Ready -> when (session) {
-            is ObdSession.State.Ready -> Triple("Connected", "${session.adapter} · engine answers as ${obd.obdRx} (asked via ${obd.obdHeader})", Palette.Ok)
-            is ObdSession.State.Initializing -> Triple("Initializing adapter", session.step, Palette.Warn)
-            is ObdSession.State.InitFailed -> Triple("ECU not answering", "${session.message} (attempt ${session.attempt})", Palette.Warn)
-            ObdSession.State.Offline -> Triple("Connected", "Waiting for adapter…", Palette.Warn)
+            is ObdSession.State.Ready -> Triple("Connected", t("%1\$s · engine answers as %2\$s (asked via %3\$s)", session.adapter, obd.obdRx, obd.obdHeader), Palette.Ok)
+            is ObdSession.State.Initializing -> Triple(t("Initializing adapter"), session.step, Palette.Warn)
+            is ObdSession.State.InitFailed -> Triple(t("ECU not answering"), t("%1\$s (attempt %2\$s)", session.message, session.attempt), Palette.Warn)
+            ObdSession.State.Offline -> Triple("Connected", t("Waiting for adapter…"), Palette.Warn)
         }
     }
     SectionCard {
@@ -405,16 +447,16 @@ private fun StatusCard(link: BleTransport.LinkState, session: ObdSession.State, 
             Spacer(Modifier.height(16.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(32.dp)) {
                 Stat("VIN", session.vin ?: "—")
-                Stat("MTU", "${link.mtu}")
-                Stat("Adapter", com.dashwise.ble.AdapterNames.display(link.name) ?: "—")
+                Stat(if (link.mtu > 0) "MTU" else "Link", if (link.mtu > 0) "${link.mtu}" else "Classic")
+                Stat(t("Adapter"), com.dashwise.ble.AdapterNames.display(link.name) ?: "—")
             }
         }
         if (link !is BleTransport.LinkState.Idle) {
             Spacer(Modifier.height(16.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 val locked = LocalDriving.current
-                GhostButton("Disconnect", onDisconnect, color = Palette.Alarm, enabled = !locked)
-                if (link is BleTransport.LinkState.Ready) GhostButton("Re-initialize", onReinit, enabled = !locked)
+                GhostButton(t("Disconnect"), onDisconnect, color = Palette.Alarm, enabled = !locked)
+                if (link is BleTransport.LinkState.Ready) GhostButton(t("Re-initialize"), onReinit, enabled = !locked)
             }
         }
     }
@@ -437,6 +479,6 @@ private fun DeviceRow(title: String, subtitle: String, highlight: Boolean, enabl
             Text(title, style = MaterialTheme.typography.titleMedium, color = if (highlight) Palette.Accent else Palette.Text)
             Text(subtitle, style = MaterialTheme.typography.bodySmall, color = Palette.TextDim)
         }
-        Text("Connect", style = MaterialTheme.typography.labelLarge, color = Palette.Accent)
+        Text(t("Connect"), style = MaterialTheme.typography.labelLarge, color = Palette.Accent)
     }
 }

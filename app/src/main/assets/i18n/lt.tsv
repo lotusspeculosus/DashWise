@@ -1,0 +1,712 @@
+# DashWise lt – generated, 711/723 strings. Native review welcome.
+No stored trouble codes.	Išsaugotų klaidų kodų nėra.
+Could not read codes: %1$s	Nepavyko nuskaityti kodų: %1$s
+Your car	Jūsų automobilis
+Health, last drive and connection at a glance	Būklė, paskutinė kelionė ir ryšys vienu žvilgsniu
+Stored trouble codes	Išsaugoti klaidų kodai
+Clearing codes (mode 04) is blocked by the safety whitelist.	Kodų trynimą (04 režimas) blokuoja saugos sąrašas.
+Close	Uždaryti
+your adapter	jūsų adapteris
+Live data from the engine via %1$s	Variklio duomenys realiuoju laiku per %1$s
+Not connected	Neprisijungta
+Plug in %1$s and switch the ignition on	Prijunkite %1$s ir įjunkite degimą
+No adapter set up yet	Adapteris dar nenustatytas
+Engine not answering	Variklis neatsako
+Switch the ignition on – the app keeps trying	Įjunkite degimą – programėlė vis bando
+Looking for %1$s	Ieškoma: %1$s
+Next try in %1$s s	Kitas bandymas po %1$s s
+Talking to %1$s	Prisijungta: %1$s
+Allow Bluetooth	Leisti Bluetooth
+Open Live	Atidaryti Live
+Disconnect	Atsijungti
+Connect to %1$s	Prisijungti: %1$s
+Find your adapter	Rasti adapterį
+Stop	Sustabdyti
+Car health	Automobilio būklė
+From this engine start	Nuo šio užvedimo
+From your last drive	Iš paskutinės kelionės
+Measured every time the engine starts	Matuojama kiekvieno užvedimo metu
+%.1f V now	dabar %.1f V
+rest %.1f V	ramybė %.1f V
+cranking %.1f V	užvedimas %.1f V
+Weak – have it tested	Silpnas – patikrinkite
+Trouble codes	Klaidų kodai
+Read at engine start	Nuskaityta užvedant
+None stored	Išsaugotų nėra
+ · warning light on	 · dega variklio lemputė
+Fuel trim (long-term)	Mišinio korekcija (ilgalaikė)
+last trip	paskutinė kelionė
+After the first warm drive	Po pirmos kelionės su šiltu varikliu
+Slightly high	Šiek tiek aukšta
+Read trouble codes now	Nuskaityti kodus dabar
+Diagnosis ›	Diagnostika ›
+Driving now	Kelionėje
+Last drive	Paskutinė kelionė
+Tap for details	Palieskite, kad pamatytumėte išsamiau
+Distance	Atstumas
+%.1f km	%.1f km
+Time	Laikas
+Top speed	Didžiausias greitis
+%.0f km/h	%.0f km/h
+No drives yet. They are recorded automatically while the adapter is connected and the engine runs.	Kelionių dar nėra. Jos išsaugomos automatiškai, kai adapteris prijungtas ir variklis veikia.
+Average	Vidurkis
+Max coolant	Aušinimo skystis maks.
+Max oil	Alyva maks.
+Max boost	Pripūtimo slėgis maks.
+%.2f bar	%.2f bar
+Economy	Sąnaudos
+%.1f L/100 km	%.1f l/100 km
+Fuel	Degalai
+Cost	Kaina
+No drive uploaded yet	Dar neįkelta nė viena kelionė
+Last drive: upload failed	Paskutinė kelionė: įkelti nepavyko
+Last drive: waiting to upload	Paskutinė kelionė: laukia įkėlimo
+Last drive uploaded ✓	Paskutinė kelionė įkelta ✓
+Cloud backup	Atsarginė kopija debesyje
+What your car supports	Ką palaiko jūsų automobilis
+%1$s standard values reported	Pranešta %1$s standartinių verčių
+Read the first time you connect	Nuskaitoma pirmo prisijungimo metu
+Contacting the server…	Jungiamasi prie serverio…
+Signing in…	Prisijungiama…
+Sign-in returned an unexpected credential.	Prisijungimas grąžino netikėtus duomenis.
+Google sign-in failed: %1$s	Prisijungti per Google nepavyko: %1$s
+The server refused the sign-in: %1$s	Serveris atmetė prisijungimą: %1$s
+Signing out…	Atsijungiama…
+Deleting your account…	Ištrinama paskyra…
+Your account and all your data on the server have been deleted. Files on this phone are untouched.	Jūsų paskyra ir visi duomenys serveryje ištrinti. Šio telefono failai nepaliesti.
+Could not delete: %1$s	Ištrinti nepavyko: %1$s
+Downloading your data…	Atsisiunčiami jūsų duomenys…
+My DashWise data	Mano DashWise duomenys
+Could not download: %1$s	Atsisiųsti nepavyko: %1$s
+Signed in	Prisijungta
+Old access code	Senas prieigos kodas
+Not signed in	Neprisijungta
+Keep your drives on the server and look back at your car's history	Laikykite keliones serveryje ir peržiūrėkite automobilio istoriją
+This build has no server built in (dashwise.serverUrl in local.properties).	Šioje versijoje nėra integruoto serverio (dashwise.serverUrl faile local.properties).
+Sign-in is not available yet (the server could not be reached, or it still runs the old version).	Prisijungimas dar negalimas (serveris nepasiekiamas arba sena versija).
+Sign-in is not set up on the server yet.	Prisijungimas serveryje dar nenustatytas.
+Try again	Bandyti dar kartą
+Sign in with your Google account to back up your drives. Only you can see your data. 	Prisijunkite su Google paskyra, kad sukurtumėte kelionių atsargines kopijas. Savo duomenis matote tik jūs. 
+The server stores your e-mail address and the files you choose to upload – nothing else. 	Serveris saugo jūsų el. pašto adresą ir įkeltus failus – nieko daugiau. 
+Bluetooth addresses, nearby devices, your phone model and your VIN are removed before upload.	Bluetooth adresai, netoliese esantys įrenginiai, telefono modelis ir VIN pašalinami prieš įkeliant.
+Sign in with Google	Prisijungti per Google
+Privacy policy	Privatumo politika
+This phone still uses the old shared access code. Sign in with Google to switch to your own account.	Šis telefonas vis dar naudoja seną bendrą prieigos kodą. Prisijunkite per Google, kad pereitumėte prie savo paskyros.
+Signed in as %1$s	Prisijungta kaip %1$s
+ of %1$s used	 iš %1$s panaudota
+ · files are kept %1$s days	 · failai saugomi %1$s d.
+Uploading is off	Įkėlimas išjungtas
+Last drive: upload failed – 	Paskutinė kelionė: įkelti nepavyko – 
+Last drive: uploading…	Paskutinė kelionė: įkeliama…
+Last drive: waiting for Wi-Fi	Paskutinė kelionė: laukiama Wi-Fi
+Last drive: waiting for internet	Paskutinė kelionė: laukiama interneto
+Upload my drives automatically	Automatiškai įkelti mano keliones
+Only over Wi-Fi	Tik per Wi-Fi
+Upload debug log	Įkelti derinimo žurnalą
+Retry	Bandyti dar kartą
+Your data	Jūsų duomenys
+Download my data	Atsisiųsti mano duomenis
+Delete account	Ištrinti paskyrą
+Sign out	Atsijungti
+Analyses	Analizės
+Delete your account?	Ištrinti jūsų paskyrą?
+This permanently deletes your account and every file and analysis stored on the server. 	Tai visam laikui ištrina jūsų paskyrą ir visus serveryje saugomus failus bei analizes. 
+Logs on this phone are not touched. Type your e-mail address to confirm.	Šio telefono žurnalai nepaliečiami. Patvirtinimui įveskite savo el. pašto adresą.
+Delete everything	Ištrinti viską
+Cancel	Atšaukti
+No browser found	Naršyklė nerasta
+Uploaded	Įkelta
+Uploading	Įkeliama
+Waiting	Laukiama
+Upload failed	Įkelti nepavyko
+Done	Atlikta
+Failed	Nepavyko
+Working	Apdorojama
+Ask Claude	Klausti Claude
+Question (optional)	Klausimas (neprivaloma)
+e.g. Is the warm-up normal? What could DID 1100 be?	pvz. Ar įšilimas normalus? Kas galėtų būti DID 1100?
+Runs on your server with your Anthropic key; billed per use (typically a few cents).	Veikia jūsų serveryje su jūsų Anthropic raktu; mokama pagal naudojimą (paprastai keli centai).
+Send	Siųsti
+Not found.	Nerasta.
+Uploading files…	Įkeliami failai…
+Waiting for the server…	Laukiama serverio…
+Claude is analysing… %1$s:%2$s	Claude analizuoja… %1$s:%2$s
+Question: %1$s	Klausimas: %1$s
+Note: %1$s	Pastaba: %1$s
+%1$s in / %2$s out tokens	%1$s žetonų įvestis / %2$s išvestis
+Copy	Kopijuoti
+Delete	Ištrinti
+Connect once with the ignition on to see what the engine ECU offers	Vieną kartą prisijunkite įjungę degimą, kad pamatytumėte, ką siūlo variklio valdymo blokas
+What the engine ECU reported it supports	Ką variklio valdymo blokas nurodo kaip palaikoma
+Show list	Rodyti sąrašą
+Not read yet.	Dar nenuskaityta.
+Standard values	Standartinės vertės
+Asked via	Užklausta
+Mode 22	22 režimas
+not scanned	nenuskenuota
+The ECU answers "service not supported" (NRC 11) to every mode 22 request, so manufacturer 	Valdymo blokas į kiekvieną 22 režimo užklausą atsako „paslauga nepalaikoma“ (NRC 11), todėl gamintojo verčių 
+values can't be read this way. Standard values still work, and on Suzuki engines the oil temperature 	taip nuskaityti negalima. Standartinės vertės veikia toliau, o Suzuki varikliuose alyvos temperatūra 
+comes from the engine data block (21 00) instead.	vietoj to gaunama iš variklio duomenų bloko (21 00).
+From the 0100/0120/0140 answers of the engine ECU. "+ Live" adds it to the current layout (%1$s).	Iš variklio valdymo bloko 0100/0120/0140 atsakymų. „+ Live“ prideda ją prie dabartinio išdėstymo (%1$s).
+ · not supported	 · nepalaikoma
+on Live	Live rodinyje
++ Live	+ Live
+Hide what your car doesn't have	Slėpti tai, ko jūsų automobilis neturi
+Also show what your car doesn't have (%1$s)	Rodyti ir tai, ko jūsų automobilis neturi (%1$s)
+%1$s devices, %2$s unnamed; named: 	%1$s įrenginiai, %2$s be pavadinimo; su pavadinimu: 
+Bluetooth permission needed	Reikia Bluetooth leidimo
+Used to find and talk to the OBD adapter. Location is never used.	Naudojama OBD adapteriui rasti ir su juo bendrauti. Vieta niekada nenaudojama.
+Grant permissions	Suteikti leidimus
+Bluetooth is off	Bluetooth išjungtas
+Turn Bluetooth on	Įjungti Bluetooth
+Adapters nearby	Netoliese esantys adapteriai
+Plug the adapter in and switch the ignition on	Prijunkite adapterį ir įjunkite degimą
+Scan	Ieškoti
+Test build only · a pretend car with moving values · nothing is uploaded or saved as a trip	Tik kūrimo versija · imituojamas automobilis su kintančiomis vertėmis · niekas nesiunčiama ir neišsaugoma kaip kelionė
+No devices yet. Tap Scan.	Įrenginių dar nėra. Palieskite Ieškoti.
+OBD adapter	OBD adapteris
+%1$s · signal %2$s dBm · tap to connect	%1$s · signalas %2$s dBm · palieskite, kad prisijungtumėte
+No adapter recognised yet. Plug the adapter into the OBD port and switch the ignition on, then tap Scan again. If yours has an unusual name, look under Other devices.	Adapteris dar neatpažintas. Įjunkite adapterį į OBD lizdą, įjunkite degimą ir vėl palieskite Ieškoti. Jei jūsų adapterio pavadinimas neįprastas, žr. Kiti įrenginiai.
+Other devices	Kiti įrenginiai
+Hide %1$s unnamed devices	Slėpti %1$s įrenginius be pavadinimo
+Show %1$s unnamed devices	Rodyti %1$s įrenginius be pavadinimo
+Unnamed device	Įrenginys be pavadinimo
+Paired adapters (classic Bluetooth)	Susieti adapteriai (klasikinis Bluetooth)
+Most cheap ELM327 adapters use classic Bluetooth. Pair them once in Android's Bluetooth settings 	Dauguma pigių ELM327 adapterių naudoja klasikinį Bluetooth. Vieną kartą susiekite juos Android Bluetooth nustatymuose 
+(the PIN is usually 1234 or 0000), then pick them here.	(PIN paprastai yra 1234 arba 0000), tada pasirinkite juos čia.
+Allow Bluetooth above first.	Pirmiausia aukščiau leiskite Bluetooth.
+No paired classic-Bluetooth devices.	Nėra susietų klasikinio Bluetooth įrenginių.
+Paired device	Susietas įrenginys
+ · looks like an OBD adapter · tap to connect	 · panašu į OBD adapterį · palieskite, kad prisijungtumėte
+ · tap to connect	 · palieskite, kad prisijungtumėte
+Open Bluetooth settings to pair	Atidaryti Bluetooth nustatymus susiejimui
+Known adapters	Žinomi adapteriai
+Auto-connect on start	Automatiškai prisijungti paleidžiant
+Adapter traffic	Adapterio srautas
+Read-only whitelist (01, 03, 09, 22 + safe AT) · also saved to the debug log (%1$s KB)	Tik skaitymo sąrašas (01, 03, 09, 22 + saugios AT) · taip pat įrašoma į derinimo žurnalą (%1$s kB)
+Share log	Bendrinti žurnalą
+The debug log is empty	Derinimo žurnalas tuščias
+DashWise debug log	DashWise derinimo žurnalas
+Clear	Išvalyti
+Commands and replies appear here once connected. If something goes wrong, 	Komandos ir atsakymai čia rodomi prisijungus. Jei kas nors nepavyksta, 
+tap Share log afterwards: the file keeps everything, including crashes.	tada palieskite Bendrinti žurnalą: failas išsaugo viską, net strigtis.
+Clear the debug log?	Išvalyti derinimo žurnalą?
+Deletes the saved log file on this phone. Share it first if you still need it.	Ištrina išsaugotą žurnalo failą iš šio telefono. Jei jo dar reikia, pirmiausia jį bendrinkite.
+Pick an adapter below.	Pasirinkite adapterį žemiau.
+Attempt %1$s: %2$s. Next try in %3$s s.	Bandymas %1$s: %2$s. Kitas bandymas po %3$s s.
+%1$s · engine answers as %2$s (asked via %3$s)	%1$s · variklis atsako iš %2$s (užklausta %3$s)
+Initializing adapter	Inicijuojamas adapteris
+ECU not answering	Valdymo blokas neatsako
+%1$s (attempt %2$s)	%1$s (bandymas %2$s)
+Waiting for adapter…	Laukiama adapterio…
+Adapter	Adapteris
+Re-initialize	Inicijuoti iš naujo
+Connect	Prisijungti
+Engine cold – keep below %1$s rpm	Šaltas variklis – laikykitės žemiau %1$s aps./min
+Gentle throttle until it warms up (%1$s %2$s).	Švelniai su akceleratoriumi, kol įšils (%1$s %2$s).
+Warming up – keep below %1$s rpm	Šyla – laikykitės žemiau %1$s aps./min
+Almost there (%1$s %2$s).	Beveik paruošta (%1$s %2$s).
+Engine warm ✓	Variklis šiltas ✓
+Full power available (%1$s %2$s).	Visa galia prieinama (%1$s %2$s).
+OK to switch off ✓	Galima išjungti ✓
+The turbo has cooled down.	Turbina atvėso.
+Turbo cool-down	Turbinos aušinimas
+You drove hard just now. Let the engine idle before switching off.	Ką tik važiavote aktyviai. Prieš išjungdami leiskite varikliui padirbėti tuščiąja eiga.
+charging %.1f V	įkrovimas %.1f V
+no trouble codes	klaidų kodų nėra
+Car check: OK ✓	Patikra: OK ✓
+Car check running…	Vyksta patikra…
+Car check: attention	Patikra: dėmesio
+Trip summary	Kelionės santrauka
+Avg speed	Vidutinis greitis
+Max rpm	Maks. apsukos
+Fuel used	Sunaudota degalų
+Calculated from air flow and fuel trims – usually within 5–10 % of the pump.	Apskaičiuota iš oro srauto ir mišinio korekcijų – paprastai 5–10 % tikslumu, palyginti su kolonėle.
+LTFT (warm)	LTFT (šiltas)
+Warm-up	Įšilimas
+Car check	Patikra
+Rest %.1f V	Ramybė %.1f V
+Cranking %.1f V	Užvedimas %.1f V
+Charging %.1f V	Įkrovimas %.1f V
+No trouble codes	Klaidų kodų nėra
+Not measured (app connected after the engine started).	Neišmatuota (programėlė prisijungė po užvedimo).
+Warnings	Įspėjimai
+Uploaded ✓	Įkelta ✓
+Upload waiting	Įkėlimas laukia
+Not uploaded	Neįkelta
+No trips yet	Kelionių dar nėra
+Trips are recorded automatically when the engine runs while the adapter is connected.	Kelionės išsaugomos automatiškai, kai variklis veikia ir adapteris prijungtas.
+%.1f km · 	%.1f km · 
+ · max %.0f °C	 · maks. %.0f °C
+Check	Patikra
+Driving	Kelionė
+Locked while driving	Užrakinta vairuojant
+Automatic features for long rides	Automatinės funkcijos ilgoms kelionėms
+Record trips automatically (engine on → log, off → save & upload)	Išsaugoti keliones automatiškai (variklis veikia → žurnalas, išjungtas → išsaugoti ir įkelti)
+Turbo cool-down timer after hard driving	Turbinos aušinimo laikmatis po aktyvaus važiavimo
+Warm-up guide (lower rev limit while cold)	Įšilimo vadovas (mažesnė apsukų riba, kai šaltas)
+Lock settings and editing while driving	Užrakinti nustatymus ir redagavimą vairuojant
+For fuel use, economy (L/100 km) and the cost of every trip.	Degalų sąnaudoms (l/100 km) ir kiekvienos kelionės kainai.
+Fuel type	Degalai
+Diesel engines run lean at a changing mixture, so consumption can only be shown when the engine reports its own fuel rate (PID 5E).	Dyzeliniai varikliai dirba su liesu, kintančiu mišiniu, todėl sąnaudos gali būti rodomos tik tada, kai variklis praneša savo degalų srautą (PID 5E).
+Price per litre (%1$s) – optional	Litro kaina (%1$s) – neprivaloma
+Display	Ekranas
+Night mode	Naktinis režimas
+Auto (light sensor)	Automatiškai (šviesos jutiklis)
+Dim the screen at night	Pritemdyti ekraną naktį
+Units for all gauges	Visų prietaisų vienetai
+Sets every gauge on every layout at once. You can still change single gauges by tapping them.	Nustato visus prietaisus visuose išdėstymuose iš karto. Atskirus prietaisus vis tiek galima pakeisti palietus.
+Metric (°C, bar, km/h)	Metriniai (°C, bar, km/h)
+Imperial (°F, psi, mph)	Imperiniai (°F, psi, mph)
+Android Auto	Android Auto
+Full-screen dashboard drawn by DashWise, or the classic Android Auto card grid. Changes show up on the car screen straight away.	DashWise piešiamas viso ekrano prietaisų skydelis arba klasikinis Android Auto kortelių tinklelis. Pakeitimai automobilio ekrane matomi iš karto.
+Open DashWise when Android Auto starts	Atidaryti DashWise, kai paleidžiamas Android Auto
+Android Auto reopens the last navigation app it showed – usually DashWise. If another app comes up instead, the car screen shows "Tap to open DashWise".	Android Auto iš naujo atidaro paskutinę rodytą navigacijos programėlę – paprastai DashWise. Jei vietoj jos atsiranda kita programėlė, automobilio ekrane rodoma „Palieskite, kad atidarytumėte DashWise“.
+Full-screen dashboard	Viso ekrano prietaisų skydelis
+Needs Android Auto to trust the app (Play, or UnknownAuto for sideloaded builds). Switch off if the car shows an error.	Android Auto turi pasitikėti programėle (Play arba UnknownAuto savo diegimams). Išjunkite, jei automobilis rodo klaidą.
+Classic grid: six cards in Android Auto's own layout.	Klasikinis tinklelis: šešios kortelės paties Android Auto išdėstyme.
+Design	Išvaizda
+Eight cards, 4 × 2 – like the phone's Live screen.	Aštuonios kortelės, 4 × 2 – kaip telefono Live rodinys.
+Big ring in the middle (value 1 around value 2), three cards left and right.	Didelis žiedas centre (1 vertė aplink 2 vertę), trys kortelės kairėje ir dešinėje.
+Six huge numbers on black, no boxes – easiest to read at night. Uses values 1–6.	Šeši milžiniški skaičiai ant juodo fono, be rėmelių – naktį lengviausiai įskaitomi. Naudoja vertes 1–6.
+Shift-light bar from value 1, big value 1 and 2, four cards below. Uses values 1–6.	Pavarų perjungimo juosta iš 1 vertės, didelės 1 ir 2 vertės, keturios kortelės apačioje. Naudoja vertes 1–6.
+Live – exactly what the car screen shows	Live – tiksliai tai, ką rodo automobilio ekranas
+Example values – connect to the car to see your own	Pavyzdinės vertės – prisijunkite prie automobilio, kad pamatytumėte savo
+Standard	Standartinis
+Wide	Platus
+Classic grid: Android Auto arranges these cards itself – an approximation.	Klasikinis tinklelis: Android Auto pats išdėsto korteles – apytiksliai.
+Wide: head units with a long, low screen.	Platus: multimedijos įrenginiai su ilgu, žemu ekranu.
+Standard: most head units (and the test head unit).	Standartinis: dauguma multimedijos įrenginių (ir bandomasis įrenginys).
+Dashboard values	Prietaisų skydelio vertės
+Default	Numatytoji
+Trip (distance · time)	Kelionė (atstumas · laikas)
+special card	speciali kortelė
+special card · battery + trouble codes at start	speciali kortelė · akumuliatorius + kodai užvedant
+Dashboard value %1$s	Prietaisų skydelio vertė %1$s
+Android Auto tiles	Android Auto plytelės
+special tile · opens trip details	speciali plytelė · atidaro kelionės informaciją
+special tile · battery + trouble codes at start	speciali plytelė · akumuliatorius + kodai užvedant
+Tile %1$s on the car screen	Plytelė %1$s automobilio ekrane
+Driving – settings and editing are locked until you stop.	Kelionėje – nustatymai ir redagavimas užrakinti, kol sustosite.
+your confirmed DID %1$s %2$s	jūsų patvirtintas DID %1$s %2$s
+adapter voltage	adapterio įtampa
+MAP − baro	MAP − atmosferos slėgis
+calculated by the engine · Suzuki data block 21 00	apskaičiuoja variklis · Suzuki duomenų blokas 21 00
+calculated from air flow and fuel trims (or the engine's fuel rate)	apskaičiuota iš oro srauto ir mišinio korekcijų (arba variklio degalų srauto)
+ · not checked yet (connect first)	 · dar nepatikrinta (pirmiausia prisijunkite)
+ · not supported by your car	 · jūsų automobilis nepalaiko
+Search, e.g. oil, load, lambda	Ieškoti, pvz. alyva, apkrova, lambda
+Nothing your car supports matches.	Niekas iš to, ką palaiko jūsų automobilis, neatitinka.
+Hide %1$s values your car doesn't have	Slėpti %1$s vertes, kurių jūsų automobilis neturi
+Show %1$s values your car doesn't have	Rodyti %1$s vertes, kurių jūsų automobilis neturi
+on screen · swaps	ekrane · pakeičia
+Gauge range (%1$s) – empty = default	Prietaiso diapazonas (%1$s) – tuščia = numatytasis
+Your own limits (%1$s) – orange = warning, red = alarm	Savos ribos (%1$s) – oranžinė = įspėjimas, raudona = aliarmas
+Warn above	Įspėjimas virš
+Alarm above	Aliarmas virš
+Warn below	Įspėjimas žemiau
+Alarm below	Aliarmas žemiau
+Leave all four empty to keep the app's built-in colours.	Palikite visus keturis tuščius, kad išliktų programėlės spalvos.
+Without limits the gauge stays blue.	Be ribų prietaisas lieka mėlynas.
+Show lowest / highest	Rodyti min. / maks.
+This trip: lowest %1$s, 	Ši kelionė: min. %1$s, 
+No values yet this trip.	Šioje kelionėje verčių dar nėra.
+Reset	Nustatyti iš naujo
+Save	Išsaugoti
+Save as…	Išsaugoti kaip…
+Read DTCs	Skaityti DTC
+Parked only	Tik stovint
+Edit layout	Redaguoti išdėstymą
++ Add gauge	+ Pridėti prietaisą
+Tap a gauge to change its value, units, limits or peaks.	Palieskite prietaisą, kad pakeistumėte vertę, vienetus, ribas ar pikus.
+Add a gauge	Pridėti prietaisą
+Save layout as	Išsaugoti išdėstymą kaip
+e.g. Track, Warm-up	pvz. Trasa, Įšilimas
+Stored trouble codes (mode 03)	Išsaugoti klaidų kodai (03 režimas)
+Gauge settings	Prietaiso nustatymai
+Logger CSV	CSV žurnalas
+Logger	Žurnalas
+Timestamped CSV, one row per poll cycle. Keeps running with the screen off.	CSV su laiko žymomis, viena eilutė kiekvienam nuskaitymo ciklui. Tęsiama ir išjungus ekraną.
+Ready to record	Paruošta įrašyti
+Rows	Eilutės
+Values	Vertės
+Values to record	Įrašomos vertės
+All	Visos
+None	Jokių
+Saved logs	Išsaugoti žurnalai
+Recorded automatically with the engine	Automatiškai išsaugota kartu su varikliu
+Share to Drive, e-mail, Files …	Bendrinti į Drive, el. paštą, Failus …
+No logs yet	Žurnalų dar nėra
+Start a recording and it will appear here.	Pradėkite įrašymą ir jis atsiras čia.
+%1$s · %2$s KB	%1$s · %2$s kB
+Upload	Įkelti
+Share	Bendrinti
+Reconnecting in %1$s s	Prisijungiama iš naujo po %1$s s
+Initializing · %1$s	Inicijuojama · %1$s
+Adapter OK · ECU not answering	Adapteris OK · valdymo blokas neatsako
+REC log	REC žurnalas
+REC decode	REC dekodavimas
+Scan %1$s %	Skenuojama %1$s %
+Turbo cooled ✓	Turbina atvėsusi ✓
+Turbo cool-down 0:%02d	Turbinos aušinimas 0:%02d
+☾ Auto	☾ Auto
+☀ Auto	☀ Auto
+☾ Night	☾ Naktis
+☀ Day	☀ Diena
+Reading trouble codes…	Nuskaitomi klaidų kodai…
+Reading emission readiness…	Nuskaitomas parengtumas…
+Reading freeze frame…	Nuskaitomas freeze frame…
+Could not read – is the ignition on?	Nuskaityti nepavyko – ar įjungtas degimas?
+Diagnosis	Diagnostika
+Trouble codes in plain language, emission readiness and freeze frame. Read-only: nothing is changed or cleared.	Klaidų kodai suprantama kalba, išmetamųjų dujų bandymo parengtumas ir freeze frame. Tik skaitymas: niekas nekeičiama ir netrinama.
+Read now	Nuskaityti dabar
+Connect to the car first (ignition on).	Pirmiausia prisijunkite prie automobilio (degimas įjungtas).
+No stored trouble codes ✓	Išsaugotų klaidų kodų nėra ✓
+DashWise cannot clear codes (read-only on purpose). A code that stays after repair is cleared by a workshop or comes back if the fault is still there.	DashWise negali trinti kodų (tyčia tik skaitymas). Kodą, kuris lieka po remonto, ištrina servisas, arba jis grįžta, jei gedimas išlieka.
+Emission readiness	Išmetamųjų dujų parengtumas
+The engine's own self-tests. An emission test that uses OBD wants them all complete and no warning light.	Paties variklio savitikros. Išmetamųjų dujų patikrai per OBD reikia, kad visos būtų baigtos ir variklio lemputė nedegtų.
+The engine does not report readiness.	Variklis nepraneša parengtumo.
+Warning light is on – not ready	Dega variklio lemputė – neparuošta
+Ready – all %1$s self-tests complete ✓	Paruošta – visos %1$s savitikros baigtos ✓
+Not ready yet – %1$s of %2$s self-tests still running	Dar neparuošta – %1$s iš %2$s savitikrų dar vyksta
+not yet	dar ne
+Self-tests finish during normal driving: a cold start, then 15–20 minutes of mixed town and steady motorway driving, sometimes spread over a few days. 	Savitikros baigiamos įprastai važiuojant: šaltas užvedimas, tada 15–20 minučių mišraus važiavimo mieste ir tolygaus greitkelyje, kartais per kelias dienas. 
+They start again after the battery was disconnected or codes were cleared.	Jos prasideda iš naujo atjungus akumuliatorių arba ištrynus kodus.
+%1$s engine · %2$s stored code(s) reported	%1$s variklis · pranešta %2$s išsaugotų kodų
+Freeze frame	Freeze frame
+The engine values saved at the moment a trouble code was stored – speed, temperature, load …	Variklio vertės, užfiksuotos tuo metu, kai atsirado klaidos kodas – greitis, temperatūra, apkrova …
+Not available yet: reading freeze frames (OBD mode 02) is not on the app's safety whitelist.	Dar negalima: freeze frame nuskaitymo (OBD 02 režimas) nėra programėlės saugos sąraše.
+No freeze frame stored ✓	Išsaugoto freeze frame nėra ✓
+Stored by %1$s – %2$s	Užfiksuota kodui %1$s – %2$s
+Serious – have it checked now	Rimta – nedelsdami patikrinkite
+Have it checked soon	Netrukus patikrinkite
+Check when convenient	Patikrinkite, kai bus patogu
+ · manufacturer-specific	 · būdinga gamintojui
+ · reported by 	 · pranešė: 
+the engine (7E8)	variklis (7E8)
+the transmission (7E9)	pavarų dėžė (7E9)
+Could not send – try again later.	Išsiųsti nepavyko – bandykite vėliau.
+Feedback & ideas	Atsiliepimai ir idėjos
+Missing a value, a gauge, a feature? Found a bug? Every message is read and helps make DashWise better.	Trūksta vertės, prietaiso ar funkcijos? Radote klaidą? Kiekviena žinutė perskaitoma ir padeda tobulinti DashWise.
+This build has no feedback server set up.	Šioje versijoje nėra atsiliepimų serverio.
+What is it about?	Apie ką kalbama?
+Your idea – what should DashWise do?	Jūsų idėja – ką turėtų daryti DashWise?
+What happened, and what did you expect?	Kas nutiko ir ko tikėjotės?
+Your question	Jūsų klausimas
+Your message	Jūsų žinutė
+Your e-mail (optional – only if you'd like a reply)	Jūsų el. paštas (neprivaloma – tik jei norite atsakymo)
+Attach the debug log (helps with problems). Bluetooth addresses, nearby device names, the phone model and your VIN are removed first.	Pridėti derinimo žurnalą (padeda esant problemoms). Bluetooth adresai, netoliese esančių įrenginių pavadinimai, telefono modelis ir VIN pirmiausia pašalinami.
+Thank you! Your message arrived (#%1$s).	Ačiū! Jūsų žinutė gauta (#%1$s).
+Sent anonymously: not linked to your account, no location. Sent along: your message, the type, the app and 	Siunčiama anonimiškai: nesusieta su jūsų paskyra, be vietos. Įtraukiama: jūsų žinutė, tipas, programėlės ir 
+Android version, your e-mail only if you fill it in, and the debug log only if ticked. See Settings → Privacy.	Android versija, jūsų el. paštas tik jei jį įvesite, ir žurnalas tik jei pažymėtas. Žr. Nustatymai → Privatumas.
+%,.0f km	%,.0f km
+Cars	Automobiliai
+Each car keeps its own trips, fuel settings, odometer and maintenance. When a car connects, DashWise recognises it by its VIN and switches to it.	Kiekvienas automobilis turi savo keliones, degalų nustatymus, ridą ir priežiūrą. Kai automobilis prisijungia, DashWise atpažįsta jį pagal VIN ir persijungia į jį.
+  ·  in use	  ·  naudojamas
+VIN not read yet	VIN dar nenuskaitytas
+Rename	Pervadinti
+Name of another car	Antrojo automobilio pavadinimas
+Add	Pridėti
+Tap a car to use it. A car that connects with a VIN DashWise hasn't seen yet gets its own profile automatically. The VIN stays on this phone.	Palieskite automobilį, kad jį naudotumėte. Automobilis, prisijungiantis su DashWise nežinomu VIN, automatiškai gauna savo profilį. VIN lieka šiame telefone.
+Rename car	Pervadinti automobilį
+Delete %1$s?	Ištrinti %1$s?
+Its odometer, maintenance reminders and service history are removed from this phone. Trips stay in the trip list files.	Jo rida, priežiūros priminimai ir serviso istorija bus pašalinti iš šio telefono. Kelionės lieka kelionių failuose.
+Odometer · %1$s	Ridos skaitiklis · %1$s
+Enter the reading once; DashWise then adds the distance of every trip.	Įveskite rodmenį vieną kartą; tada DashWise prideda kiekvienos kelionės atstumą.
+Read from the car itself.	Nuskaityta tiesiai iš automobilio.
+Your reading plus the distance DashWise measured since. Correct it now and then.	Jūsų įvestas rodmuo plius atstumas, kurį DashWise išmatavo nuo tada. Retkarčiais jį pataisykite.
+Not set	Nenustatyta
+Measured by DashWise for this car: %1$s	DashWise išmatuota šiam automobiliui: %1$s
+Odometer now (km)	Rida dabar (km)
+Set	Nustatyti
+Reminders	Priminimai
+Common intervals to start with – check your service book and adjust them. You get a notification when something is due.	Pradžiai įprasti intervalai – patikrinkite serviso knygelę ir juos pakoreguokite. Gausite pranešimą, kai kas nors bus atliktina.
+No reminders. Add one below.	Priminimų nėra. Pridėkite vieną žemiau.
+not recorded yet – log a service to start	dar neužregistruota – užregistruokite servisą, kad pradėtumėte
+Add reminder	Pridėti priminimą
+Restore common ones	Atkurti įprastus
+Log a service	Užregistruoti servisą
+Service history	Serviso istorija
+Nothing logged yet.	Dar nieko neužregistruota.
+Total spent: 	Iš viso išleista: 
+every %,d km	kas %,d km
+no interval	be intervalo
+New reminder	Naujas priminimas
+Edit reminder	Redaguoti priminimą
+What	Kas
+Every … km (empty = no distance limit)	Kas … km (tuščia = be atstumo ribos)
+Every … months (empty = no time limit)	Kas … mėn. (tuščia = be laiko ribos)
+Give it a name and at least one interval.	Įveskite pavadinimą ir bent vieną intervalą.
+Delete this reminder	Ištrinti šį priminimą
+Date: 	Data: 
+Odometer at the service (km) – optional	Rida serviso metu (km) – neprivaloma
+Odometer at the service (km)	Rida serviso metu (km)
+What was done	Kas atlikta
+Cost (%1$s) – optional	Kaina (%1$s) – neprivaloma
+Note – optional	Pastaba – neprivaloma
+No odometer is set for this car yet, so this reading is also used as today's odometer.	Šiam automobiliui rida dar nenustatyta, todėl šis rodmuo naudojamas ir kaip šiandienos rodmuo.
+Maintenance · %1$s	Priežiūra · %1$s
+Open ›	Atidaryti ›
+Log your last service to get oil-change and service reminders.	Užregistruokite paskutinį servisą, kad gautumėte alyvos keitimo ir serviso priminimus.
+All good.	Viskas gerai.
+ Next: %1$s 	 Kitas: %1$s 
+Performance	Našumas
+Only on a closed track or where it is legal and safe. Results appear after the run – keep your eyes on the road.	Tik uždaroje trasoje arba ten, kur tai teisėta ir saugu. Rezultatai rodomi po važiavimo – žiūrėkite į kelią.
+While this page is open only speed and rpm are read, as fast as possible, for accurate times. Other values pause.	Kol šis puslapis atidarytas, tiksliam laikui kuo greičiau nuskaitomas tik greitis ir apsukos. Kitos vertės pristabdytos.
+Connect to the car to use the timers.	Prisijunkite prie automobilio, kad galėtumėte naudoti laikmačius.
+Timers	Laikmačiai
+Ready – accelerate through 80 km/h	Paruošta – įsibėgėkite virš 80 km/h
+Slow down below 75 km/h to arm	Sulėtinkite žemiau 75 km/h, kad parengtumėte
+Ready – starts when you pull away	Paruošta – prasidės, kai pajudėsite
+Stop the car to arm	Sustabdykite automobilį, kad parengtumėte
+no run yet	važiavimo dar nėra
+Timed from the car's own speed (several samples a second, interpolated): about ±0.2 s.	Matuojama pagal paties automobilio greitį (keli rodmenys per sekundę, interpoliuota): apie ±0,2 s.
+Clear all results	Išvalyti visus rezultatus
+G-force	G jėga
+From the phone's motion sensors. Mount the phone firmly; any angle works.	Iš telefono judesio jutiklių. Tvirtai pritvirtinkite telefoną; tinka bet koks kampas.
+This phone has no suitable motion sensors.	Šis telefonas neturi tinkamų judesio jutiklių.
+Accel	Greit.
+Brake	Stabdys
+Left	Kairė
+Right	Dešinė
+Pull away or brake firmly once: DashWise then learns which way is forward and shows cornering forces too.	Vieną kartą stipriai įsibėgėkite arba stabdykite: taip DashWise sužino, kur yra priekis, ir rodo ir šonines jėgas.
+Reset peaks	Nustatyti pikus iš naujo
+Adapter, scanning, auto-connect, simulator	Adapteris, paieška, automatinis prisijungimas, simuliatorius
+Google sign-in, uploading, download or delete your data	Google prisijungimas, įkėlimas, duomenų atsisiuntimas ar ištrynimas
+Automatic trips, cool-down timer, warm-up guide, lock while driving	Automatinės kelionės, aušinimo laikmatis, įšilimo vadovas, užraktas vairuojant
+The six cards on the car screen	Šešios kortelės automobilio ekrane
+Night mode, dimming, metric or imperial	Naktinis režimas, pritemdymas, metriniai ar imperiniai
+Several cars, each with its own trips and settings, recognised by VIN	Keli automobiliai, kiekvienas su savo kelionėmis ir nustatymais, atpažįstami pagal VIN
+Oil change and service reminders, odometer, service history	Alyvos keitimo ir serviso priminimai, rida, serviso istorija
+Which values your engine supports	Kokias vertes palaiko jūsų variklis
+Trouble codes explained, emission readiness, freeze frame	Paaiškinti klaidų kodai, išmetamųjų dujų parengtumas, freeze frame
+0–100, 80–120 and 1/4 mile timers, G-force meter	0–100, 80–120 ir 1/4 mylios laikmačiai, G jėgos matuoklis
+What is stored, what is uploaded	Kas išsaugoma, kas įkeliama
+Scanner, Decode, adapter traffic, debug log	Skeneris, Dekodavimas, adapterio srautas, derinimo žurnalas
+Send an idea, a problem or a question to the developer	Nusiųskite kūrėjui idėją, problemą ar klausimą
+Version, what you need, safety, legal	Versija, ko jums reikia, sauga, teisinė informacija
+Mode 22 DID scanner	22 režimo DID skeneris
+Find what manufacturer values and engine data bytes mean	Sužinokite, ką reiškia gamintojo vertės ir variklio duomenų baitai
+Settings	Nustatymai
+‹ Settings	‹ Nustatymai
+Tools	Įrankiai
+For finding values the standard OBD list doesn't have. Kept out of the way here because most people never need them.	Vertėms, kurių nėra standartiniame OBD sąraše, rasti. Čia nuošalyje, nes daugumai žmonių jų niekada neprireikia.
+Scanner (mode 22)	Skeneris (22 režimas)
+Sweeps manufacturer DIDs on one control unit. Many engines refuse mode 22 – Suzuki engines too, so on those it finds nothing	Peržiūri gamintojo DID viename valdymo bloke. Daugelis variklių atmeta 22 režimą – įskaitant Suzuki variklius, kur jis nieko neranda
+Works out what a value means: DIDs the scanner found, or the bytes of the engine data block 21 00 (appears by itself on Suzuki engines). Suggestions stay guesses until you confirm	Sužinokite, ką reiškia vertė: skenerio rasti DID arba variklio duomenų bloko 21 00 baitai (Suzuki varikliuose atsiranda patys). Pasiūlymai yra spėjimai, kol juos patvirtinsite
+Service 21 test (test build)	21 paslaugos testas (kūrimo versija)
+Sends the read-only engine request 21 00 every 2 s for 15 minutes 	Siunčia varikliui tik skaitymo užklausą 21 00 kas 2 s 15 minučių 
+and logs the raw answers next to coolant, intake air, MAF, rpm and battery. Start it parked, then drive. 	ir registruoja neapdorotus atsakymus kartu su aušinimo skysčiu, įsiurbiamu oru, MAF, apsukomis ir akumuliatoriumi. Pradėkite stovėdami, tada važiuokite. 
+Nothing else in the app uses this.	Niekas kitas programėlėje to nenaudoja.
+Start test	Pradėti testą
+Sample %1$s / %2$s · %3$s min left	Mėginys %1$s / %2$s · liko %3$s min
+Connect to the car first	Pirmiausia prisijunkite prie automobilio
+Done – %1$s samples logged	Atlikta – užregistruota %1$s mėginių
+Not run yet	Dar nevykdyta
+Privacy	Privatumas
+On this phone	Šiame telefone
+Logs, trips and recordings stay on the phone unless you switch on uploading (Settings → Cloud backup). 	Žurnalai, kelionės ir įrašai lieka telefone, nebent įjungsite įkėlimą (Nustatymai → Atsarginė kopija debesyje). 
+The app does not use GPS or your location.	Programėlė nenaudoja GPS ar jūsų vietos.
+When uploading	Įkeliant
+The server stores your e-mail address, your Google account id and the files you upload. Only you can see them. 	Serveris saugo jūsų el. pašto adresą, Google paskyros ID ir įkeltus failus. Juos matote tik jūs. 
+Before upload the app removes Bluetooth addresses, names of nearby devices, the phone model and your VIN.	Prieš įkeliant programėlė pašalina Bluetooth adresus, netoliese esančių įrenginių pavadinimus, telefono modelį ir VIN.
+Feedback	Atsiliepimai
+Feedback (Settings → Feedback & ideas) is sent anonymously: your message, its type, the app and Android version, 	Atsiliepimai (Nustatymai → Atsiliepimai ir idėjos) siunčiami anonimiškai: jūsų žinutė, jos tipas, programėlės ir Android versija, 
+your e-mail only if you fill it in, and a scrubbed debug log only if you tick it.	jūsų el. paštas tik jei jį įvesite, ir išvalytas žurnalas tik jei pažymėtas.
+Your rights	Jūsų teisės
+Download or delete everything at any time in Settings → Cloud backup, or on the account web page.	Atsisiųskite arba ištrinkite viską bet kada skiltyje Nustatymai → Atsarginė kopija debesyje arba paskyros tinklalapyje.
+Account page	Paskyros puslapis
+DashWise	DashWise
+Live engine data, trip logging and car health for Android and Android Auto	Variklio duomenys realiuoju laiku, kelionių registravimas ir automobilio būklė Android ir Android Auto
+%1$s (build %2$s)	%1$s (versija %2$s)
+ · test build	 · kūrimo versija
+Not reachable right now	Šiuo metu nepasiekiama
+What you need	Ko jums reikia
+An ELM327-compatible OBD2 adapter with Bluetooth LE or classic Bluetooth. Tested with the Vgate iCar Pro BLE.	Su ELM327 suderinamas OBD2 adapteris su Bluetooth LE arba klasikiniu Bluetooth. Išbandyta su Vgate iCar Pro BLE.
+Any car whose OBD2 port uses CAN 11-bit at 500 kbit/s – that is most petrol and diesel cars from about 2008 on.	Automobilio, kurio OBD2 lizdas naudoja 11 bitų CAN 500 kbit/s greičiu – dauguma benzininių ir dyzelinių automobilių maždaug nuo 2008 m.
+Android 8.0 or newer. Android Auto is optional.	Android 8.0 arba naujesnės. Android Auto neprivalomas.
+Safe by design	Saugus pagal sumanymą
+DashWise only reads. It can send nothing but the standard read requests (OBD services 01, 03, 09 and 22) 	DashWise tik skaito. Jis gali siųsti tik standartines skaitymo užklausas (OBD paslaugos 01, 03, 09 ir 22) 
+and one Suzuki read request for the engine data block (21 00). 	ir vieną Suzuki skaitymo užklausą variklio duomenų blokui (21 00). 
+Writing settings, clearing trouble codes, actuator tests and resets are blocked in the code, so the app cannot change anything in your car.	Nustatymų rašymas, klaidų kodų trynimas, vykdiklių testai ir atstatymai užblokuoti kode, todėl programėlė negali nieko pakeisti jūsų automobilyje.
+Keep your eyes on the road. Values are for information only and are not a replacement for a workshop diagnosis.	Žiūrėkite į kelią. Vertės yra tik informacinės ir nepakeičia serviso diagnostikos.
+Legal	Teisinė informacija
+DashWise is an independent app. It is not made by, affiliated with or endorsed by any car maker, Vgate or Google. 	DashWise yra nepriklausoma programėlė. Jos nesukūrė, su ja nesusijęs ir jos nepatvirtino joks automobilių gamintojas, Vgate ar Google. 
+Product names are used only to describe compatibility. Android and Android Auto are trademarks of Google LLC.	Produktų pavadinimai naudojami tik suderinamumui apibūdinti. Android ir Android Auto yra Google LLC prekių ženklai.
+Manage your data	Tvarkykite savo duomenis
+Engine speed	Variklio apsukos
+Long-term fuel trim	Ilgalaikė mišinio korekcija
+Short-term fuel trim	Trumpalaikė mišinio korekcija
+Intake air	Įsiurbiamas oras
+Oil temperature	Alyvos temperatūra
+Unknown value	Nežinoma vertė
+Max boost 	Pripūtimo slėgis maks. 
+Avg speed 	Vidutinis greitis 
+Calculated · warming up	Apskaičiuota · šyla
+Calculated by the engine	Apskaičiuoja variklis
+Cold – keep revs low	Šaltas – mažos apsukos
+Warming up	Šyla
+Not supported	Nepalaikoma
+Charging OK	Įkrovimas OK
+Starts with the engine	Prasideda kartu su varikliu
+Engine off	Variklis išjungtas
+Runs at engine start	Atliekama užvedant
+Attention · tap	Dėmesio · palieskite
+All good	Viskas gerai
+Tap to open the dashboard	Palieskite, kad atidarytumėte prietaisų skydelį
+Tap the screen, then Connect	Palieskite ekraną, tada Prisijungti
+Switch the ignition on – DashWise keeps trying	Įjunkite degimą – DashWise vis bando
+Looking for the OBD adapter	Ieškoma OBD adapterio
+Dashboard unavailable – reopen DashWise to retry	Prietaisų skydelis nepasiekiamas – atidarykite DashWise iš naujo
+Big numbers	Dideli skaičiai
+Top 112 km/h	Pikas 112 km/h
+Avg speed 54 km/h	Vidurkis 54 km/h
+Max boost 0.58	Pripūtimas maks. 0,58
+Min–max +4.6 / +7.9	Min–maks +4,6 / +7,9
+Min–max −3.1 / +4.7	Min–maks −3,1 / +4,7
+Cranking 10.4 V · rest 12.6 V	Užvedimas 10,4 V · ramybė 12,6 V
+Avg 41 km/h · max 112	Vid. 41 km/h · maks. 112
+Rest 12.6 V · crank 10.4 V	Ramybė 12,6 V · užvedimas 10,4 V
+Pick your adapter in DashWise on the phone first	Pirmiausia pasirinkite adapterį telefono DashWise
+Allow Bluetooth in DashWise on the phone first	Pirmiausia leiskite Bluetooth telefono DashWise
+Open DashWise on the phone once and connect to the adapter.	Vieną kartą atidarykite DashWise telefone ir prisijunkite prie adapterio.
+Switch the ignition on. The app keeps trying.	Įjunkite degimą. Programėlė vis bando.
+Looking for the OBD adapter.	Ieškoma OBD adapterio.
+DashWise · %1$s	DashWise · %1$s
+Codes	Kodai
+Trip	Kelionė
+OK to switch off	Galima išjungti
+\nYou drove hard just now. Let the engine idle before switching off.	\nKą tik važiavote aktyviai. Prieš išjungdami leiskite varikliui padirbėti tuščiąja eiga.
+Clearing codes	Kodų trynimas
+Not possible: the app only reads (safety whitelist).	Neįmanoma: programėlė tik skaito (saugos sąrašas).
+This trip	Ši kelionė
+ · max %.0f km/h	 · maks. %.0f km/h
+Last trip	Paskutinė kelionė
+Car check: OK	Patikra: OK
+Measured at engine start.	Išmatuota užvedant.
+No trip yet	Kelionės dar nėra
+Start the engine with the adapter connected.	Užveskite variklį su prijungtu adapteriu.
+My car	Mano automobilis
+Car %1$s	Automobilis %1$s
+Recognised %1$s	Atpažinta: %1$s
+New car: %1$s. Rename it in Settings → Cars.	Naujas automobilis: %1$s. Pervadinkite jį skiltyje Nustatymai → Automobiliai.
+Maintenance due	Servisas pavėluotas
+Maintenance soon	Servisas netrukus
+%,.0f km overdue	pavėluota %,.0f km
+in %,.0f km	po %,.0f km
+%1$s days overdue	pavėluota %1$s d.
+in %1$s days	po %1$s d.
+in %1$s months	po %1$s mėn.
+not recorded yet	dar neužregistruota
+RPM	Apsukos
+Speed	Greitis
+Throttle	Droselis
+Coolant	Aušinimo skystis
+Oil temp	Alyvos temp.
+MAF	Oro srautas
+MAP	Kolektoriaus slėgis
+Baro	Atmosferos slėgis
+Boost	Pripūtimo slėgis
+Fuel rail	Degalų magistralė
+Timing adv	Uždegimo paankstinimas
+Battery	Akumuliatorius
+Fuel use	Degalų sąnaudos
+Engine load	Variklio apkrova
+Fuel pressure	Degalų slėgis
+Run time since start	Veikimo laikas nuo užvedimo
+Distance with MIL on	Atstumas degant lemputei
+Fuel rail (rel. vacuum)	Degalų magistralė (sant. vakuumas)
+O2 B1S1 lambda	O2 B1S1 lambda
+Commanded EGR	Nurodytas EGR
+EGR error	EGR klaida
+Commanded evap purge	Nurodytas prapūtimas
+Fuel level	Degalų lygis
+Warm-ups since codes cleared	Įšilimai nuo ištrynimo
+Distance since codes cleared	Atstumas nuo ištrynimo
+Evap vapour pressure	Bako garų slėgis
+O2 B1S1 lambda (wide-band)	O2 B1S1 lambda (plačiajuostė)
+Catalyst temp B1S1	Katalizatoriaus temp. B1S1
+Catalyst temp B2S1	Katalizatoriaus temp. B2S1
+Catalyst temp B1S2	Katalizatoriaus temp. B1S2
+Catalyst temp B2S2	Katalizatoriaus temp. B2S2
+ECU voltage	Valdymo bloko įtampa
+Absolute load	Absoliuti apkrova
+Commanded lambda	Nurodyta lambda
+Relative throttle	Santykinis droselis
+Ambient air	Lauko oras
+Throttle position B	Droselis B
+Throttle position C	Droselis C
+Accelerator pedal D	Akceleratoriaus pedalas D
+Accelerator pedal E	Akceleratoriaus pedalas E
+Accelerator pedal F	Akceleratoriaus pedalas F
+Commanded throttle	Nurodytas droselis
+Time with MIL on	Laikas degant lemputei
+Time since codes cleared	Laikas nuo ištrynimo
+Ethanol	Etanolis
+Relative pedal	Santykinis pedalas
+Injection timing	Įpurškimo momentas
+Fuel rate	Degalų srautas
+Driver demand torque	Pageidaujamas sukimo momentas
+Actual torque	Faktinis sukimo momentas
+Reference torque	Atskaitos sukimo momentas
+Odometer	Ridos skaitiklis
+Car	Automobilis
+Live	Live
+0–100 km/h	0–100 km/h
+80–120 km/h	80–120 km/h
+1/4 mile	1/4 mylios
+Petrol (E5)	Benzinas (E5)
+Petrol E10	Benzinas E10
+Diesel	Dyzelinas
+LPG	Autodujos (LPG)
+last %1$s trips	paskutinės %1$s kelionės
+Version	Versija
+Connected	Prisijungta
+Checking…	Tikrinama…
+Phone	Telefonas
+App updates	Programėlės naujiniai
+No update server in this build.	Šioje versijoje nėra naujinių serverio.
+Last checked: %1$s	Paskutinį kartą tikrinta: %1$s
+Checking for updates…	Ieškoma naujinių…
+DashWise is up to date	DashWise naujausios versijos
+Update %1$s is available	Yra naujinys %1$s
+Downloading update %1$s… %2$s	Atsisiunčiamas naujinys %1$s… %2$s
+Update %1$s is ready to install	Naujinys %1$s paruoštas įdiegti
+What’s new	Kas naujo
+Install	Įdiegti
+Download	Atsisiųsti
+Check now	Tikrinti dabar
+Download updates automatically	Automatiškai atsisiųsti naujinius
+Only download on Wi-Fi	Atsisiųsti tik per Wi-Fi
+Updates come from your own server. Android shows its own install screen – nothing is installed without your OK.	Naujiniai gaunami iš jūsų paties serverio. Android rodo savo diegimo ekraną – be jūsų sutikimo niekas neįdiegiama.
+After an update installed this way, Android Auto may treat DashWise as sideloaded. If it disappears from the car screen, install it once more over USB with adb install -i com.android.vending, or turn on Unknown sources in Android Auto’s developer settings.	Po taip įdiegto naujinio Android Auto gali laikyti DashWise įdiegta ne iš Play. Jei ji dingsta iš automobilio ekrano, dar kartą įdiekite ją per USB komanda adb install -i com.android.vending arba Android Auto kūrėjo nustatymuose įjunkite „Nežinomi šaltiniai“.
+Update check failed: %1$s	Nepavyko patikrinti naujinių: %1$s
+The update is signed with a different key and can’t be installed.	Naujinys pasirašytas kitu raktu ir jo negalima įdiegti.
+Download failed: %1$s	Atsisiųsti nepavyko: %1$s
+interrupted	nutraukta
+The download was damaged. It will be tried again.	Atsisiųstas failas buvo sugadintas. Bus bandoma dar kartą.
+This file is not a DashWise update.	Šis failas nėra DashWise naujinys.
+Allow DashWise to install apps, then tap Install again.	Leiskite DashWise diegti programėles, tada vėl palieskite Įdiegti.
+Tap to install version %1$s	Palieskite, kad įdiegtumėte versiją %1$s
+Tap to download version %1$s	Palieskite, kad atsisiųstumėte versiją %1$s
+DashWise update ready	DashWise naujinys paruoštas
+DashWise update available	Yra DashWise naujinys
+Starting simulator	Paleidžiamas simuliatorius
+Connecting (classic Bluetooth)	Jungiamasi (klasikinis Bluetooth)
+Connecting	Jungiamasi
+Requesting MTU	Prašoma MTU
+Discovering services	Ieškoma paslaugų
+Enabling notifications	Įjungiami pranešimai
+OBD connection	OBD ryšys
+Off	Išjungta
+Reconnecting (attempt %1$s)	Jungiamasi iš naujo (bandymas %1$s)
+Adapter connected, ECU not answering	Adapteris prijungtas, valdymo blokas neatsako
+logging %1$s rows	registruojama: %1$s eilučių
+decode recording	įrašas iššifravimui
+scan %1$s	skenavimas %1$s
+Connection	Ryšys
+Maintenance	Priežiūra
+Advanced	Išplėstiniai
+About	Apie
+Scanner	Skeneris
+Decode	Iššifravimas

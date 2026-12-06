@@ -42,6 +42,11 @@ class DriveMonitor(
     private val cloud: CloudSync,
     private val scope: CoroutineScope,
 ) {
+    /** Which car is driving (set by the app container from the garage). */
+    var carId: () -> String? = { null }
+    /** Called for each real (not simulated, not too short) trip that was saved. */
+    var onTripSaved: (TripSummary) -> Unit = {}
+
     private val _moving = MutableStateFlow(false)
     val moving: StateFlow<Boolean> = _moving.asStateFlow()
 
@@ -90,6 +95,8 @@ class DriveMonitor(
         var maxRpm: Double? = null
         var maxCoolant: Double? = null
         var maxOil: Double? = null
+        var fuelL = 0.0
+        var fuelSeen = false
         var maxIat: Double? = null
         var maxBoost: Double? = null
         var stftSum = 0.0; var stftN = 0
@@ -192,7 +199,7 @@ class DriveMonitor(
         // Oil temperature: the Suzuki engine block (21 00), the standard PID 5C, else a confirmed DID named "…oil…".
         val oilSignal = live.available.value.firstOrNull { it.id == com.dashwise.obd.Signals.OIL.id && live.isSupported(it) == true }
             ?: live.available.value.firstOrNull { it.id == com.dashwise.obd.Signals.OIL_PID_ID }
-            ?: live.available.value.firstOrNull { it.kind == Kind.DID && it.label.contains("oil", ignoreCase = true) }
+            ?: live.available.value.firstOrNull { it.kind == Kind.DID && it.labelEn.contains("oil", ignoreCase = true) }
         val oil = oilSignal?.let { fresh(it.id, 20_000) }
         val (temp, source) = if (oil != null) oil to "oil" else fresh("coolant", 20_000) to "coolant"
         val level = when {
@@ -229,6 +236,10 @@ class DriveMonitor(
             a.maxSpeed = maxOf(a.maxSpeed ?: speed, speed)
         }
         if (rpm != null) a.maxRpm = maxOf(a.maxRpm ?: rpm, rpm)
+        fresh(com.dashwise.obd.Signals.FUEL_RATE.id, 5_000)?.let { lh ->
+            a.fuelL += lh * dt / 3600.0
+            a.fuelSeen = true
+        }
         val coolant = fresh("coolant", 20_000)
         val iat = fresh("iat", 20_000)
         val boost = fresh("boost", 4_000)
@@ -351,6 +362,8 @@ class DriveMonitor(
             maxRpm = a.maxRpm,
             maxCoolant = a.maxCoolant,
             maxOil = a.maxOil,
+            fuelUsedL = if (a.fuelSeen) a.fuelL else null,
+            fuelCost = if (a.fuelSeen && prefs.fuelPrice > 0) a.fuelL * prefs.fuelPrice else null,
             maxIat = a.maxIat,
             maxBoost = a.maxBoost,
             avgStftWarm = if (a.stftN > 0) a.stftSum / a.stftN else null,
@@ -361,6 +374,7 @@ class DriveMonitor(
                 listOfNotNull(cutShort?.let { "Engine switched off $it s before the turbo cool-down finished" }),
             cooldownCutShortS = cutShort,
             logFile = a.logFile,
+            carId = carId(),
         )
         DebugLog.log("DRIVE", "trip ended: ${durationS}s, ${"%.1f".format(Locale.ROOT, a.distanceKm)} km, warnings=${summary.warnings.size}")
         if (durationS < 60 && a.distanceKm < 0.2) return // ignore very short starts
@@ -370,6 +384,7 @@ class DriveMonitor(
             return
         }
         _trips.value = (listOf(summary) + _trips.value).take(300)
+        runCatching { onTripSaved(summary) }.onFailure { DebugLog.error("DRIVE", "trip hook failed", it) }
         scope.launch(Dispatchers.IO) {
             saveTrips()
             val dir = File(context.getExternalFilesDir(null), "trips").apply { mkdirs() }

@@ -1,5 +1,6 @@
 package com.dashwise.ui.scanner
 
+
 import android.app.Application
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement

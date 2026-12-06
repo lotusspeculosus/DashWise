@@ -101,8 +101,18 @@ class LiveEngine(private val session: ObdSession, scope: CoroutineScope) {
         if (id == null) _extremes.value = emptyMap() else _extremes.update { it - id }
     }
 
+    /** The fuel in the tank (consumption calculation); set from the app settings. */
+    @Volatile var fuelType: () -> FuelType = { FuelType.PETROL }
+
+    private fun fuelPossible(): Boolean? {
+        if (_supported.value == null) return null
+        val has5e = 0x5E in _supported.value!!
+        return has5e || (decoderFor(Signals.MAF) != null && fuelType().afr != null)
+    }
+
     /** true / false once the bitmaps are read, null before that (or for DIDs: always true). */
     fun isSupported(signal: Signal): Boolean? {
+        if (signal.kind == Kind.CALC) return fuelPossible()
         if (signal.kind == Kind.DID || signal.kind == Kind.BATTERY) return true
         if (signal.kind == Kind.LOCAL) return localSupported[localKey(signal)]
         if (_supported.value == null) return null
@@ -120,13 +130,27 @@ class LiveEngine(private val session: ObdSession, scope: CoroutineScope) {
         }
     }
 
+    /**
+     * Focus mode (performance timers): read only these ids, as fast as possible. Everything else
+     * pauses until [setFocus] is called with null.
+     */
+    @Volatile private var focus: Set<String>? = null
+
+    fun setFocus(ids: Set<String>?) {
+        focus = ids
+    }
+
     /** Ids to read this cycle: everything wanted plus what the driving features rely on. */
     private fun pollIds(): Set<String> {
+        focus?.let { return it }
         val ids = HashSet<String>(ESSENTIALS)
         wanted.value.values.forEach { ids.addAll(it) }
         if (Signals.BOOST.id in ids) {
             ids.add(Signals.MAP.id)
             ids.add(Signals.BARO.id)
+        }
+        if (Signals.FUEL_RATE.id in ids || Signals.ECONOMY.id in ids) {
+            ids.addAll(listOf(Signals.MAF.id, Signals.SPEED.id, Signals.STFT.id, Signals.LTFT.id, PidCatalog.signalId(0x5E)))
         }
         return ids
     }
@@ -170,6 +194,11 @@ class LiveEngine(private val session: ObdSession, scope: CoroutineScope) {
     private suspend fun localBlock(header: String, lid: Int): IntArray? = localMutex.withLock {
         val key = "$header:$lid"
         if (localSupported[key] == false) return@withLock null
+        if (session.bus != com.dashwise.elm.BusMode.CAN11) { // the Suzuki block lives on 11-bit CAN only
+            localSupported[key] = false
+            rebuildAvailable()
+            return@withLock null
+        }
         val now = SystemClock.elapsedRealtime()
         localBlocks[key]?.let { (at, data) -> if (now - at < LOCAL_INTERVAL_MS) return@withLock data }
         val data = session.readLocalId(header, lid)
@@ -201,12 +230,14 @@ class LiveEngine(private val session: ObdSession, scope: CoroutineScope) {
             val slowTurn = cycle % 5 == 0
             val ids = pollIds()
             for (signal in _available.value) {
-                if (signal.kind == Kind.BOOST) continue
+                if (signal.kind == Kind.BOOST || signal.kind == Kind.CALC) continue
                 if (signal.kind != Kind.DID && signal.id !in ids) continue
+                if (focus != null && signal.kind == Kind.DID) continue
                 if (!signal.fast && !slowTurn && signal.kind != Kind.LOCAL) continue // LOCAL paces itself
                 read(signal)
             }
             updateBoost()
+            updateFuel()
             val values = _readings.value.mapValues { it.value.value }
             _snapshots.tryEmit(Snapshot(System.currentTimeMillis(), values))
             appendHistory(values)
@@ -245,7 +276,7 @@ class LiveEngine(private val session: ObdSession, scope: CoroutineScope) {
                     val block = localBlock(signal)
                     block?.getOrNull(field.index)?.let(field.fn)
                 }
-                Kind.BOOST -> return
+                Kind.BOOST, Kind.CALC -> return
             }
             put(signal.id, Reading(value, now, if (value == null) "no data" else null))
         } catch (e: LinkLostException) {
@@ -271,6 +302,29 @@ class LiveEngine(private val session: ObdSession, scope: CoroutineScope) {
         } else if (_readings.value[Signals.BOOST.id]?.value != null) {
             put(Signals.BOOST.id, Reading(null, now, "no MAP"))
         }
+    }
+
+    /**
+     * Fuel use: the engine's own fuel rate (PID 5E) when it has one, otherwise from MAF and the fuel
+     * trims for the chosen fuel. Only from values read just now, so it goes blank with the engine.
+     */
+    private fun updateFuel() {
+        val now = System.currentTimeMillis()
+        fun fresh(id: String, ms: Long) = _readings.value[id]?.takeIf { now - it.updatedAt < ms }?.value
+        val lh = fresh(PidCatalog.signalId(0x5E), 5_000) ?: fresh(Signals.MAF.id, 5_000)?.let { maf ->
+            val trim = (fresh(Signals.STFT.id, 10_000) ?: 0.0) + (fresh(Signals.LTFT.id, 30_000) ?: 0.0)
+            fuelType().litresPerHour(maf, trim)
+        }
+        if (lh == null) {
+            if (_readings.value[Signals.FUEL_RATE.id]?.value != null) {
+                put(Signals.FUEL_RATE.id, Reading(null, now, "no data"))
+                put(Signals.ECONOMY.id, Reading(null, now, "no data"))
+            }
+            return
+        }
+        put(Signals.FUEL_RATE.id, Reading(lh, now))
+        val speed = fresh(Signals.SPEED.id, 5_000)
+        put(Signals.ECONOMY.id, Reading(speed?.let { FuelType.per100km(lh, it) }, now, if (speed == null || speed < 5) "standing still" else null))
     }
 
     private fun appendHistory(values: Map<String, Double?>) {
@@ -336,7 +390,7 @@ class LiveEngine(private val session: ObdSession, scope: CoroutineScope) {
         const val HISTORY = 90
 
         /** Always read while polling: trips, warm-up guide, cool-down timer and car check use them. */
-        val ESSENTIALS = setOf("rpm", "speed", "coolant", "iat", "boost", "map", "baro", "stft", "ltft", "battery", Signals.OIL_PID_ID, Signals.OIL.id)
+        val ESSENTIALS = setOf("rpm", "speed", "coolant", "iat", "boost", "map", "baro", "stft", "ltft", "battery", Signals.OIL_PID_ID, Signals.OIL.id, "fuel_lh")
 
         /** How often the 21 00 engine block is read (oil temperature changes ≤ 1 °C per 2 s). */
         const val LOCAL_INTERVAL_MS = 2_000L

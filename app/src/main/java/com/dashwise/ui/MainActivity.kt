@@ -1,5 +1,7 @@
 package com.dashwise.ui
 
+import com.dashwise.i18n.t
+
 import android.app.Application
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -83,7 +85,18 @@ class MainActivity : ComponentActivity() {
             statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
         )
+        intent?.getStringExtra(com.dashwise.garage.GarageStore.EXTRA_OPEN)?.let { pendingPage.value = it }
         setContent { DashWiseTheme { AppRoot() } }
+    }
+
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        intent.getStringExtra(com.dashwise.garage.GarageStore.EXTRA_OPEN)?.let { pendingPage.value = it }
+    }
+
+    companion object {
+        /** A page a notification asked to open ("maintenance"). */
+        val pendingPage = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
     }
 
     override fun onStop() {
@@ -115,19 +128,20 @@ data class AppStatus(
 
 class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val c = container
+    val garageEvents = c.garage.events
     val status: StateFlow<AppStatus> = combine(
         c.transport.state, c.session.state, c.live.readings, c.logger.state,
         combine(c.recorder.state, c.scanner.progress) { r, s -> r to s },
     ) { link, session, readings, log, (rec, scan) ->
         val (text, level) = when (link) {
-            is BleTransport.LinkState.Idle -> "Off" to ConnLevel.OFF
+            is BleTransport.LinkState.Idle -> t("Off") to ConnLevel.OFF
             is BleTransport.LinkState.Connecting -> "${link.step}…" to ConnLevel.BUSY
-            is BleTransport.LinkState.Waiting -> "Reconnecting in ${link.retryInMs / 1000} s" to ConnLevel.BUSY
+            is BleTransport.LinkState.Waiting -> t("Reconnecting in %1\$s s", link.retryInMs / 1000) to ConnLevel.BUSY
             is BleTransport.LinkState.Ready -> when (session) {
-                is ObdSession.State.Ready -> "Connected" to ConnLevel.OK
-                is ObdSession.State.Initializing -> "Initializing · ${session.step}" to ConnLevel.BUSY
-                is ObdSession.State.InitFailed -> "Adapter OK · ECU not answering" to ConnLevel.PROBLEM
-                ObdSession.State.Offline -> "Connected" to ConnLevel.BUSY
+                is ObdSession.State.Ready -> t("Connected") to ConnLevel.OK
+                is ObdSession.State.Initializing -> t("Initializing · %1\$s", session.step) to ConnLevel.BUSY
+                is ObdSession.State.InitFailed -> t("Adapter OK · ECU not answering") to ConnLevel.PROBLEM
+                ObdSession.State.Offline -> t("Connected") to ConnLevel.BUSY
             }
         }
         AppStatus(
@@ -149,6 +163,27 @@ fun AppRoot(vm: MainViewModel = viewModel()) {
     var settingsPage by rememberSaveable { mutableStateOf<SettingsPage?>(null) }
     val status by vm.status.collectAsStateWithLifecycle()
 
+    // Opened from a maintenance or update notification.
+    val pending by MainActivity.pendingPage.collectAsStateWithLifecycle()
+    LaunchedEffect(pending) {
+        val page = when (pending) {
+            "maintenance" -> SettingsPage.MAINTENANCE
+            "about" -> SettingsPage.ABOUT // update notification
+            else -> null
+        }
+        if (page != null) {
+            settingsPage = page
+            tab = Tab.SETTINGS
+            leftConnectOnce = true
+        }
+        if (pending != null) MainActivity.pendingPage.value = null
+    }
+    // "Recognised your other car" etc.
+    val context = androidx.compose.ui.platform.LocalContext.current
+    LaunchedEffect(Unit) {
+        vm.garageEvents.collect { android.widget.Toast.makeText(context, it, android.widget.Toast.LENGTH_LONG).show() }
+    }
+
     // First time the ECU is ready, jump to the Live screen.
     LaunchedEffect(status.level) {
         if (status.level == ConnLevel.OK && tab == Tab.CAR && !leftConnectOnce) {
@@ -167,7 +202,7 @@ fun AppRoot(vm: MainViewModel = viewModel()) {
     val cloudItems by driveVm.cloudItems.collectAsStateWithLifecycle()
     NightModeController(nightMode)
     val night = NightState.isNight
-    val activity = LocalContext.current as? android.app.Activity
+    val activity = androidx.activity.compose.LocalActivity.current
     LaunchedEffect(night, nightDim) {
         activity?.window?.let { w ->
             val lp = w.attributes
@@ -198,7 +233,7 @@ fun AppRoot(vm: MainViewModel = viewModel()) {
                             leftConnectOnce = true
                         },
                         icon = { Icon(painterResource(t.icon), contentDescription = null) },
-                        label = { Text(t.label, style = MaterialTheme.typography.labelMedium) },
+                        label = { Text(com.dashwise.i18n.I18n.t(t.label), style = MaterialTheme.typography.labelMedium) },
                         colors = NavigationBarItemDefaults.colors(
                             selectedIconColor = Palette.OnAccent,
                             selectedTextColor = Palette.Accent,
@@ -262,12 +297,12 @@ private fun TopStatusBar(
             ConnLevel.OFF -> Palette.TextDim
         }
         StatusPill(s.text, color, pulsing = s.level == ConnLevel.BUSY)
-        AnimatedVisibility(s.logging) { StatusPill("REC log", Palette.Alarm, pulsing = true) }
-        AnimatedVisibility(s.decodeRecording) { StatusPill("REC decode", Palette.Alarm, pulsing = true) }
-        s.scanPercent?.let { StatusPill("Scan $it %", Palette.Accent) }
+        AnimatedVisibility(s.logging) { StatusPill(t("REC log"), Palette.Alarm, pulsing = true) }
+        AnimatedVisibility(s.decodeRecording) { StatusPill(t("REC decode"), Palette.Alarm, pulsing = true) }
+        s.scanPercent?.let { StatusPill(t("Scan %1\$s %", it), Palette.Accent) }
         AnimatedVisibility(cooldown.active) {
             StatusPill(
-                if (cooldown.done) "Turbo cooled ✓" else String.format(java.util.Locale.ROOT, "Turbo cool-down 0:%02d", cooldown.remainingS),
+                if (cooldown.done) t("Turbo cooled ✓") else String.format(java.util.Locale.ROOT, t("Turbo cool-down 0:%02d"), cooldown.remainingS),
                 if (cooldown.done) Palette.Ok else Palette.Warn, pulsing = !cooldown.done,
             )
         }
@@ -275,9 +310,9 @@ private fun TopStatusBar(
         Box(Modifier.clickable(onClick = onNightClick)) {
             StatusPill(
                 when (nightMode) {
-                    "AUTO" -> if (night) "☾ Auto" else "☀ Auto"
-                    "NIGHT" -> "☾ Night"
-                    else -> "☀ Day"
+                    "AUTO" -> if (night) t("☾ Auto") else t("☀ Auto")
+                    "NIGHT" -> t("☾ Night")
+                    else -> t("☀ Day")
                 },
                 Palette.TextDim,
             )

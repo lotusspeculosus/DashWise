@@ -1,5 +1,7 @@
 package com.dashwise.ui.cloud
 
+import com.dashwise.i18n.t
+
 import android.app.Application
 import android.widget.Toast
 import androidx.compose.foundation.background
@@ -91,14 +93,14 @@ class CloudViewModel(app: Application) : AndroidViewModel(app) {
     fun test() = viewModelScope.launch { cloud.test() }
 
     fun retryServer() = viewModelScope.launch {
-        _busy.value = "Contacting the server…"
+        _busy.value = t("Contacting the server…")
         cloud.refreshServerConfig()
         _busy.value = null
     }
 
     /** Google sign-in sheet → ID token → this phone's own key from the server. */
     fun signIn(activity: android.app.Activity, clientId: String) = viewModelScope.launch {
-        _busy.value = "Signing in…"
+        _busy.value = t("Signing in…")
         try {
             val option = GetSignInWithGoogleOption.Builder(clientId).build()
             val request = GetCredentialRequest.Builder().addCredentialOption(option).build()
@@ -107,33 +109,33 @@ class CloudViewModel(app: Application) : AndroidViewModel(app) {
             if (c is CustomCredential && c.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
                 cloud.signInWithIdToken(GoogleIdTokenCredential.createFrom(c.data).idToken)
             } else {
-                _message.value = "Sign-in returned an unexpected credential."
+                _message.value = t("Sign-in returned an unexpected credential.")
             }
         } catch (e: GetCredentialCancellationException) {
             // closed the sheet – nothing to say
         } catch (e: GetCredentialException) {
             DebugLog.log("CLOUD", "Google sign-in failed: ${e.type}: ${e.message}")
-            _message.value = "Google sign-in failed: ${e.message ?: e.type}"
+            _message.value = t("Google sign-in failed: %1\$s", e.message ?: e.type)
         } catch (e: com.dashwise.cloud.CloudException) {
-            _message.value = "The server refused the sign-in: ${e.message}"
+            _message.value = t("The server refused the sign-in: %1\$s", e.message)
         } finally {
             _busy.value = null
         }
     }
 
     fun signOut() = viewModelScope.launch {
-        _busy.value = "Signing out…"
+        _busy.value = t("Signing out…")
         cloud.signOut()
         _busy.value = null
     }
 
     fun deleteAccount() = viewModelScope.launch {
-        _busy.value = "Deleting your account…"
+        _busy.value = t("Deleting your account…")
         try {
             cloud.deleteAccount()
-            _message.value = "Your account and all your data on the server have been deleted. Files on this phone are untouched."
+            _message.value = t("Your account and all your data on the server have been deleted. Files on this phone are untouched.")
         } catch (e: com.dashwise.cloud.CloudException) {
-            _message.value = "Could not delete: ${e.message}"
+            _message.value = t("Could not delete: %1\$s", e.message)
         } finally {
             _busy.value = null
         }
@@ -141,12 +143,12 @@ class CloudViewModel(app: Application) : AndroidViewModel(app) {
 
     /** "Download my data" from the server, then the share sheet so you can save it anywhere. */
     fun exportMyData(context: android.content.Context) = viewModelScope.launch {
-        _busy.value = "Downloading your data…"
+        _busy.value = t("Downloading your data…")
         try {
             val file = cloud.exportMyData()
-            Share.files(context, listOf(file), "My DashWise data")
+            Share.files(context, listOf(file), t("My DashWise data"))
         } catch (e: com.dashwise.cloud.CloudException) {
-            _message.value = "Could not download: ${e.message}"
+            _message.value = t("Could not download: %1\$s", e.message)
         } finally {
             _busy.value = null
         }
@@ -198,16 +200,16 @@ fun CloudCard(vm: CloudViewModel = viewModel()) {
     LaunchedEffect(signedIn) { if (signedIn) vm.cloud.refreshAccount() }
 
     val (statusText, statusKind) = when {
-        signedIn && server is CloudSync.ServerState.Ok -> "Signed in" to BadgeKind.CONFIRMED
+        signedIn && server is CloudSync.ServerState.Ok -> t("Signed in") to BadgeKind.CONFIRMED
         signedIn && server is CloudSync.ServerState.Failed -> "Problem" to BadgeKind.REJECTED
         signedIn -> "Checking…" to BadgeKind.NEUTRAL
-        legacy -> "Old access code" to BadgeKind.NEUTRAL
-        else -> "Not signed in" to BadgeKind.NEUTRAL
+        legacy -> t("Old access code") to BadgeKind.NEUTRAL
+        else -> t("Not signed in") to BadgeKind.NEUTRAL
     }
 
     SectionCard(
-        title = "Cloud backup",
-        subtitle = "Keep your drives on the server and look back at your car's history",
+        title = t("Cloud backup"),
+        subtitle = t("Keep your drives on the server and look back at your car's history"),
         trailing = { Badge(statusText, statusKind) },
     ) {
         busy?.let {
@@ -231,37 +233,37 @@ fun CloudCard(vm: CloudViewModel = viewModel()) {
             val clientId = serverConfig?.googleClientId
             when {
                 !vm.cloud.config().hasUrl -> Text(
-                    "This build has no server built in (dashwise.serverUrl in local.properties).",
+                    t("This build has no server built in (dashwise.serverUrl in local.properties)."),
                     color = Palette.Warn, style = MaterialTheme.typography.bodyMedium,
                 )
                 clientId == null -> {
                     Text(
-                        if (serverConfig == null) "Sign-in is not available yet (the server could not be reached, or it still runs the old version)."
-                        else "Sign-in is not set up on the server yet.",
+                        if (serverConfig == null) t("Sign-in is not available yet (the server could not be reached, or it still runs the old version).")
+                        else t("Sign-in is not set up on the server yet."),
                         style = MaterialTheme.typography.bodyMedium, color = Palette.TextDim,
                     )
-                    SmallTextButton("Try again", vm::retryServer, enabled = busy == null)
+                    SmallTextButton(t("Try again"), vm::retryServer, enabled = busy == null)
                 }
                 else -> {
                     Text(
-                        "Sign in with your Google account to back up your drives. Only you can see your data. " +
-                            "The server stores your e-mail address and the files you choose to upload – nothing else. " +
-                            "Bluetooth addresses, nearby devices, your phone model and your VIN are removed before upload.",
+                        t("Sign in with your Google account to back up your drives. Only you can see your data. ") +
+                            t("The server stores your e-mail address and the files you choose to upload – nothing else. ") +
+                            t("Bluetooth addresses, nearby devices, your phone model and your VIN are removed before upload."),
                         style = MaterialTheme.typography.bodyMedium, color = Palette.TextDim,
                     )
                     Spacer(Modifier.height(10.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        BigButton("Sign in with Google", {
+                        BigButton(t("Sign in with Google"), {
                             context.findActivity()?.let { vm.signIn(it, clientId) }
                         }, enabled = busy == null && !locked)
-                        serverConfig?.privacyUrl?.let { url -> SmallTextButton("Privacy policy", { openUrl(context, url) }, color = Palette.TextDim) }
+                        serverConfig?.privacyUrl?.let { url -> SmallTextButton(t("Privacy policy"), { openUrl(context, url) }, color = Palette.TextDim) }
                     }
                 }
             }
             if (legacy) {
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "This phone still uses the old shared access code. Sign in with Google to switch to your own account.",
+                    t("This phone still uses the old shared access code. Sign in with Google to switch to your own account."),
                     style = MaterialTheme.typography.bodySmall, color = Palette.Warn,
                 )
                 Spacer(Modifier.height(10.dp))
@@ -270,12 +272,12 @@ fun CloudCard(vm: CloudViewModel = viewModel()) {
 
         if (signedIn || legacy) {
             if (signedIn) {
-                Text("Signed in as $email", style = MaterialTheme.typography.bodyMedium, color = Palette.TextDim)
+                Text(t("Signed in as %1\$s", email), style = MaterialTheme.typography.bodyMedium, color = Palette.TextDim)
                 account?.let { a ->
                     val mb = { b: Long -> String.format(Locale.ROOT, "%.1f MB", b / 1048576.0) }
                     Text(
-                        "${mb(a.bytes)}" + (if (a.quotaBytes > 0) " of ${mb(a.quotaBytes)} used" else " used") +
-                            (if (a.retentionDays > 0) " · files are kept ${a.retentionDays} days" else ""),
+                        "${mb(a.bytes)}" + (if (a.quotaBytes > 0) t(" of %1\$s used", mb(a.quotaBytes)) else " used") +
+                            (if (a.retentionDays > 0) t(" · files are kept %1\$s days", a.retentionDays) else ""),
                         style = MaterialTheme.typography.bodySmall, color = Palette.TextFaint,
                     )
                 }
@@ -284,35 +286,35 @@ fun CloudCard(vm: CloudViewModel = viewModel()) {
             val last = lastSession(items.values)
             val failed = items.values.any { it.status == CloudSync.Status.ERROR }
             val (lastText, lastColor) = when {
-                !autoUpload -> "Uploading is off" to Palette.TextDim
-                last == null -> "No drive uploaded yet" to Palette.TextDim
+                !autoUpload -> t("Uploading is off") to Palette.TextDim
+                last == null -> t("No drive uploaded yet") to Palette.TextDim
                 last.any { it.status == CloudSync.Status.ERROR } ->
-                    ("Last drive: upload failed – " + (last.first { it.status == CloudSync.Status.ERROR }.error ?: "error")) to Palette.Alarm
-                last.any { it.status == CloudSync.Status.UPLOADING } -> "Last drive: uploading…" to Palette.Accent
+                    (t("Last drive: upload failed – ") + (last.first { it.status == CloudSync.Status.ERROR }.error ?: "error")) to Palette.Alarm
+                last.any { it.status == CloudSync.Status.UPLOADING } -> t("Last drive: uploading…") to Palette.Accent
                 last.any { it.status == CloudSync.Status.PENDING } ->
-                    (if (online) "Last drive: waiting to upload" else if (wifiOnly) "Last drive: waiting for Wi-Fi" else "Last drive: waiting for internet") to Palette.Warn
-                else -> "Last drive uploaded ✓" to Palette.Ok
+                    (if (online) t("Last drive: waiting to upload") else if (wifiOnly) t("Last drive: waiting for Wi-Fi") else t("Last drive: waiting for internet")) to Palette.Warn
+                else -> t("Last drive uploaded ✓") to Palette.Ok
             }
             Text(lastText, style = MaterialTheme.typography.bodyLarge, color = lastColor)
-            ToggleRow("Upload my drives automatically", autoUpload, !locked, vm.cloud::setAutoUpload)
-            ToggleRow("Only over Wi-Fi", wifiOnly, !locked, vm.cloud::setWifiOnly)
+            ToggleRow(t("Upload my drives automatically"), autoUpload, !locked, vm.cloud::setAutoUpload)
+            ToggleRow(t("Only over Wi-Fi"), wifiOnly, !locked, vm.cloud::setWifiOnly)
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                SmallTextButton("Upload debug log", { vm.uploadDebugLog() }, enabled = !locked)
-                if (failed) SmallTextButton("Retry", { vm.cloud.retryFailed() })
+                SmallTextButton(t("Upload debug log"), { vm.uploadDebugLog() }, enabled = !locked)
+                if (failed) SmallTextButton(t("Retry"), { vm.cloud.retryFailed() })
             }
             if (signedIn) {
                 Spacer(Modifier.height(6.dp))
-                Text("Your data", style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
+                Text(t("Your data"), style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    SmallTextButton("Download my data", { vm.exportMyData(context) }, enabled = busy == null)
-                    SmallTextButton("Delete account", { confirmDelete = true }, color = Palette.Alarm, enabled = busy == null && !locked)
-                    SmallTextButton("Sign out", vm::signOut, color = Palette.TextDim, enabled = busy == null && !locked)
+                    SmallTextButton(t("Download my data"), { vm.exportMyData(context) }, enabled = busy == null)
+                    SmallTextButton(t("Delete account"), { confirmDelete = true }, color = Palette.Alarm, enabled = busy == null && !locked)
+                    SmallTextButton(t("Sign out"), vm::signOut, color = Palette.TextDim, enabled = busy == null && !locked)
                 }
-                serverConfig?.privacyUrl?.let { url -> SmallTextButton("Privacy policy", { openUrl(context, url) }, color = Palette.TextDim) }
+                serverConfig?.privacyUrl?.let { url -> SmallTextButton(t("Privacy policy"), { openUrl(context, url) }, color = Palette.TextDim) }
             }
             if (server is CloudSync.ServerState.Ok && vm.cloud.analysisEnabled && analyses.isNotEmpty()) {
                 Spacer(Modifier.height(10.dp))
-                Text("Analyses", style = MaterialTheme.typography.titleSmall)
+                Text(t("Analyses"), style = MaterialTheme.typography.titleSmall)
                 analyses.take(6).forEach { a ->
                     Row(
                         Modifier
@@ -337,12 +339,12 @@ fun CloudCard(vm: CloudViewModel = viewModel()) {
         var typed by remember { mutableStateOf("") }
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
-            title = { Text("Delete your account?") },
+            title = { Text(t("Delete your account?")) },
             text = {
                 Column {
                     Text(
-                        "This permanently deletes your account and every file and analysis stored on the server. " +
-                            "Logs on this phone are not touched. Type your e-mail address to confirm.",
+                        t("This permanently deletes your account and every file and analysis stored on the server. ") +
+                            t("Logs on this phone are not touched. Type your e-mail address to confirm."),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Spacer(Modifier.height(8.dp))
@@ -350,12 +352,12 @@ fun CloudCard(vm: CloudViewModel = viewModel()) {
                 }
             },
             confirmButton = {
-                SmallTextButton("Delete everything", {
+                SmallTextButton(t("Delete everything"), {
                     confirmDelete = false
                     vm.deleteAccount()
                 }, color = Palette.Alarm, enabled = typed.trim().equals(email, ignoreCase = true))
             },
-            dismissButton = { SmallTextButton("Cancel", { confirmDelete = false }, color = Palette.TextDim) },
+            dismissButton = { SmallTextButton(t("Cancel"), { confirmDelete = false }, color = Palette.TextDim) },
             containerColor = Palette.CardHigh,
         )
     }
@@ -369,7 +371,7 @@ private fun openUrl(context: android.content.Context, url: String) {
     try {
         context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
     } catch (e: android.content.ActivityNotFoundException) {
-        Toast.makeText(context, "No browser found", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, t("No browser found"), Toast.LENGTH_SHORT).show()
     }
 }
 
@@ -400,19 +402,19 @@ fun lastSession(items: Collection<CloudSync.Item>): List<CloudSync.Item>? {
 fun UploadBadge(item: CloudSync.Item?) {
     when (item?.status) {
         null -> Unit
-        CloudSync.Status.DONE -> Badge("Uploaded", BadgeKind.CONFIRMED)
-        CloudSync.Status.UPLOADING -> Badge("Uploading", BadgeKind.DATABASE)
-        CloudSync.Status.PENDING -> Badge("Waiting", BadgeKind.NEUTRAL)
-        CloudSync.Status.ERROR -> Badge("Upload failed", BadgeKind.REJECTED)
+        CloudSync.Status.DONE -> Badge(t("Uploaded"), BadgeKind.CONFIRMED)
+        CloudSync.Status.UPLOADING -> Badge(t("Uploading"), BadgeKind.DATABASE)
+        CloudSync.Status.PENDING -> Badge(t("Waiting"), BadgeKind.NEUTRAL)
+        CloudSync.Status.ERROR -> Badge(t("Upload failed"), BadgeKind.REJECTED)
     }
 }
 
 @Composable
 private fun AnalysisStatusBadge(a: CloudSync.LocalAnalysis) {
     when (a.status) {
-        "done" -> Badge("Done", BadgeKind.CONFIRMED)
-        "error" -> Badge("Failed", BadgeKind.REJECTED)
-        else -> Badge("Working", BadgeKind.DATABASE)
+        "done" -> Badge(t("Done"), BadgeKind.CONFIRMED)
+        "error" -> Badge(t("Failed"), BadgeKind.REJECTED)
+        else -> Badge(t("Working"), BadgeKind.DATABASE)
     }
 }
 
@@ -437,7 +439,7 @@ fun AskClaudeDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = Palette.CardHigh,
-        title = { Text("Ask Claude") },
+        title = { Text(t("Ask Claude")) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(title, style = MaterialTheme.typography.titleSmall)
@@ -446,18 +448,18 @@ fun AskClaudeDialog(
                     style = MaterialTheme.typography.bodySmall, color = Palette.TextDim,
                 )
                 OutlinedTextField(
-                    question, { question = it }, label = { Text("Question (optional)") },
-                    placeholder = { Text("e.g. Is the warm-up normal? What could DID 1100 be?") },
+                    question, { question = it }, label = { Text(t("Question (optional)")) },
+                    placeholder = { Text(t("e.g. Is the warm-up normal? What could DID 1100 be?")) },
                     modifier = Modifier.fillMaxWidth(), minLines = 2,
                 )
                 Text(
-                    "Runs on your server with your Anthropic key; billed per use (typically a few cents).",
+                    t("Runs on your server with your Anthropic key; billed per use (typically a few cents)."),
                     style = MaterialTheme.typography.bodySmall, color = Palette.TextFaint,
                 )
             }
         },
-        confirmButton = { SmallTextButton("Send", { key = vm.cloud.analyze(files, question.trim(), title) }) },
-        dismissButton = { SmallTextButton("Cancel", onDismiss, color = Palette.TextDim) },
+        confirmButton = { SmallTextButton(t("Send"), { key = vm.cloud.analyze(files, question.trim(), title) }) },
+        dismissButton = { SmallTextButton(t("Cancel"), onDismiss, color = Palette.TextDim) },
     )
 }
 
@@ -481,36 +483,36 @@ fun AnalysisDialog(vm: CloudViewModel, key: Long, onDismiss: () -> Unit) {
         text = {
             Column(Modifier.heightIn(max = 520.dp).verticalScroll(rememberScrollState())) {
                 when {
-                    a == null -> Text("Not found.")
+                    a == null -> Text(t("Not found."))
                     !a.finished -> Row(verticalAlignment = Alignment.CenterVertically) {
                         CircularProgressIndicator(Modifier.size(22.dp), color = Palette.Accent, strokeWidth = 3.dp)
                         Spacer(Modifier.size(12.dp))
                         val secs = (now - a.key) / 1000
                         Text(
                             when (a.status) {
-                                "uploading" -> "Uploading files…"
-                                "queued" -> "Waiting for the server…"
-                                else -> "Claude is analysing… ${secs / 60}:${String.format(Locale.ROOT, "%02d", secs % 60)}"
+                                "uploading" -> t("Uploading files…")
+                                "queued" -> t("Waiting for the server…")
+                                else -> t("Claude is analysing… %1\$s:%2\$s", secs / 60, String.format(Locale.ROOT, "%02d", secs % 60))
                             },
                         )
                     }
                     a.status == "error" -> Text(a.error ?: "Failed.", color = Palette.Alarm)
                     else -> {
                         if (a.question.isNotBlank()) {
-                            Text("Question: ${a.question}", style = MaterialTheme.typography.bodySmall, color = Palette.TextDim)
+                            Text(t("Question: %1\$s", a.question), style = MaterialTheme.typography.bodySmall, color = Palette.TextDim)
                             Spacer(Modifier.height(8.dp))
                         }
                         SelectionContainer { Text(a.result.orEmpty(), style = MaterialTheme.typography.bodyLarge) }
                         a.notes.forEach {
                             Spacer(Modifier.height(6.dp))
-                            Text("Note: $it", style = MaterialTheme.typography.bodySmall, color = Palette.Guess)
+                            Text(t("Note: %1\$s", it), style = MaterialTheme.typography.bodySmall, color = Palette.Guess)
                         }
                         Spacer(Modifier.height(8.dp))
                         val cost = CloudSync.estimateUsd(a.model, a.inputTokens, a.outputTokens)
                         Text(
                             listOfNotNull(
                                 a.model,
-                                a.inputTokens?.let { "${it} in / ${a.outputTokens} out tokens" },
+                                a.inputTokens?.let { t("%1\$s in / %2\$s out tokens", it, a.outputTokens) },
                                 cost?.let { String.format(Locale.ROOT, "≈ $%.2f", it) },
                             ).joinToString(" · "),
                             style = MaterialTheme.typography.labelSmall, color = Palette.TextFaint,
@@ -519,15 +521,15 @@ fun AnalysisDialog(vm: CloudViewModel, key: Long, onDismiss: () -> Unit) {
                 }
             }
         },
-        confirmButton = { SmallTextButton("Close", onDismiss) },
+        confirmButton = { SmallTextButton(t("Close"), onDismiss) },
         dismissButton = {
             if (a?.status == "done") {
                 Row {
-                    SmallTextButton("Copy", {
+                    SmallTextButton(t("Copy"), {
                         Share.copyText(context, "Analysis", a.result.orEmpty())
                         Toast.makeText(context, "Copied", Toast.LENGTH_SHORT).show()
                     })
-                    SmallTextButton("Delete", {
+                    SmallTextButton(t("Delete"), {
                         vm.cloud.deleteAnalysis(key)
                         onDismiss()
                     }, color = Palette.Alarm)

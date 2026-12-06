@@ -1,5 +1,6 @@
 package com.dashwise.ui.decode
 
+
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
@@ -9,6 +10,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -139,10 +142,10 @@ fun DecodeScreen(vm: DecodeViewModel = viewModel()) {
             LockedNotice()
             if (compact) {
                 ScreenTitle("Decode", "Record unknown DIDs next to standard PIDs")
-                Segmented(listOf("Live bytes", "Suggestions", "Recordings"), section, { section = it })
+                Segmented(listOf("Live bytes", "Suggestions", "Recordings", "Community"), section, { section = it })
             } else {
                 ScreenTitle("Decode", "Record unknown DIDs next to standard PIDs") {
-                    Segmented(listOf("Live bytes", "Suggestions", "Recordings"), section, { section = it })
+                    Segmented(listOf("Live bytes", "Suggestions", "Recordings", "Community"), section, { section = it })
                 }
             }
             RecordCard(vm, rec.recording, rec.startedAt, rec.pidSamples, rec.didSamples, watched.size)
@@ -155,6 +158,7 @@ fun DecodeScreen(vm: DecodeViewModel = viewModel()) {
                 when (section) {
                     0 -> LiveBytesSection(vm, watched, users)
                     1 -> SuggestionsSection(vm, users)
+                    3 -> CommunitySection(vm, users)
                     else -> RecordingsSection(vm, rec.recording, rec.file) { section = 1 }
                 }
             }
@@ -569,6 +573,82 @@ private fun EditDidDialog(
         confirmButton = { SmallTextButton("Save as confirmed", { error = onSave(name, unit, formula) }, enabled = parsed != null && name.isNotBlank()) },
         dismissButton = { SmallTextButton("Cancel", onDismiss, color = Palette.TextDim) },
     )
+}
+
+// ---- Community ------------------------------------------------------------------------------
+
+@Composable
+private fun CommunitySection(vm: DecodeViewModel, users: List<UserDidEntity>) {
+    val st by vm.community.collectAsStateWithLifecycle()
+    val family = vm.family
+    var trying by remember { mutableStateOf<com.dashwise.community.Community.Decode?>(null) }
+    Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Dimens.Gap)) {
+        SectionCard(
+            title = "Community decodes",
+            subtitle = "Decodes other drivers confirmed for the same kind of car. They are guesses from strangers: " +
+                "compare with a value you know (a dashboard gauge, a standard PID) before trusting one.",
+        ) {
+            Text(
+                family?.let { "Your car: ${it.label} – grouped with cars of the same model, engine and year." }
+                    ?: "DashWise hasn't read this car's VIN yet. Connect once; without it, it can't tell which cars are like yours.",
+                style = MaterialTheme.typography.bodySmall, color = Palette.TextDim,
+            )
+            Spacer(Modifier.height(10.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("Share my confirmed decodes", style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        "Sent anonymously: the car type code (not your VIN), name, unit and formula. Nothing else.",
+                        style = MaterialTheme.typography.bodySmall, color = Palette.TextDim,
+                    )
+                }
+                androidx.compose.material3.Switch(st.share, vm::setCommunityShare, enabled = vm.serverAvailable)
+            }
+            Spacer(Modifier.height(10.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                SmallTextButton("Check for decodes", vm::fetchCommunity, enabled = !st.busy && family != null && vm.serverAvailable)
+                if (st.share) SmallTextButton("Share now", { vm.shareNow() }, enabled = !st.busy && family != null, color = Palette.TextDim)
+            }
+            if (!vm.serverAvailable) Text("Not available in this build (no server).", color = Palette.TextDim, style = MaterialTheme.typography.bodySmall)
+            st.message?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Palette.TextDim) }
+        }
+        st.list?.groupBy { it.header to it.did }?.forEach { (key, options) ->
+            val mine = users.firstOrNull { it.header == key.first && it.did == key.second }
+            SectionCard(
+                title = com.dashwise.obd.EngineBlock.title(key.first, key.second),
+                subtitle = mine?.let { "Yours: ${it.name} = ${it.formula} ${it.unit}".trim() + if (it.status == com.dashwise.data.DidStatus.REJECTED) " (rejected)" else "" },
+                padding = androidx.compose.foundation.layout.PaddingValues(16.dp),
+            ) {
+                options.sortedByDescending { it.cars }.forEach { d ->
+                    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text("${d.name}  ·  ${d.formula} ${d.unit}".trim(), style = MaterialTheme.typography.bodyLarge)
+                            Text(
+                                (if (d.cars == 1) "1 car" else "${d.cars} cars") + " · guess until you check it",
+                                style = MaterialTheme.typography.bodySmall, color = Palette.Guess,
+                            )
+                        }
+                        SmallTextButton("Check", { trying = d })
+                    }
+                }
+            }
+        }
+    }
+    trying?.let { d ->
+        EditDidDialog(
+            title = "Check " + com.dashwise.obd.EngineBlock.title(d.header, d.did),
+            initialName = d.name,
+            initialUnit = d.unit,
+            initialFormula = d.formula,
+            sampleBytes = vm.sampleFor(d.header, d.did),
+            onDismiss = { trying = null },
+            onSave = { name, unit, formula ->
+                val err = vm.adopt(d, name, unit, formula)
+                if (err == null) trying = null
+                err
+            },
+        )
+    }
 }
 
 // ---- Recordings -----------------------------------------------------------------------------

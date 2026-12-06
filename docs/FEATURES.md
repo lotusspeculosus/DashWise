@@ -3,6 +3,10 @@
 DashWise has four tabs: **Car · Live · Logger · Settings**. Everything that connects to the car only
 *reads* (see [SAFETY.md](SAFETY.md)).
 
+The app is translated into the 24 official EU languages and follows the phone's language (Android 13+
+also lets you pick a language for DashWise alone in the system settings). Abbreviations such as RPM or
+STFT stay as they are.
+
 ## Car (home screen)
 
 - **Connection** – status and one button that fits the situation: *Allow Bluetooth*, *Connect to
@@ -43,15 +47,34 @@ DashWise has four tabs: **Car · Live · Logger · Settings**. Everything that c
 
 | Page | What it does |
 |---|---|
-| Connection | Bluetooth permission, scan for adapters, known adapters, auto-connect, connection details. Debug builds add a **simulator** (a pretend car with moving values) |
+| Connection | Bluetooth permission, scan for Bluetooth LE adapters, paired classic-Bluetooth adapters, known adapters, auto-connect, connection details. Debug builds add a **simulator** (a pretend car with moving values) |
 | Cloud backup | Optional uploads to your own server: Sign in with Google, last-drive upload status, auto-upload, Wi-Fi only, download or delete all your data |
 | Driving | Automatic trips, turbo cool-down timer, warm-up guide, lock settings while driving |
 | Android Auto | Full screen or classic grid, the four designs, which values go where, live preview, open DashWise when Android Auto starts ([ANDROID_AUTO.md](ANDROID_AUTO.md)) |
 | Display | Night mode (auto / day / night), dim at night, metric or imperial for every gauge in one tap |
+| Cars | Several cars, each with its own trips, fuel type, fuel price and maintenance. Recognised by the VIN when you connect ("new car" / "recognised your other car") |
+| Maintenance | Oil-change and service reminders by distance and/or months, service history, odometer (from the car via PID A6 when it has one, otherwise entered once and counted up by trips) |
 | Your car | Which standard values your engine reports, mode 22 / data block status |
+| Diagnosis | Stored trouble codes explained in plain words with a severity (generic SAE codes), emission readiness monitors. Freeze frames are prepared but stay off until mode 02 is on the whitelist ([SAFETY.md](SAFETY.md)) |
+| Performance | 0–100 km/h, 80–120 km/h and 1/4-mile timers (only speed and rpm are read while the page is open, for accurate times) and a G-force meter |
 | Privacy | What stays on the phone and what is uploaded (the app never uses GPS) |
 | Advanced | **Scanner** (mode 22 DID sweep), **Decode**, adapter traffic log, debug log |
-| About | Version, what you need, safety, legal |
+| Feedback & ideas | Send an idea, a problem or a question to the developer – anonymously (message, type, app/Android version; an e-mail only if you want a reply; a scrubbed debug log only if ticked). Needs a build with a server set up |
+| About | Version, **app updates**, what you need, safety, legal |
+
+## App updates (Settings → About)
+
+Only in builds with your own server. The app asks the server every few hours (and at start-up) whether
+there is a newer build. It then downloads it, on Wi-Fi only unless you change that. A broken download
+continues where it stopped. Before offering the build, the app checks its size, SHA-256, package name,
+build number and signing key. When it's ready, a notification says "Tap to install", and Android shows
+its own install screen. Nothing is installed without your OK. The first time, Android asks you to allow
+DashWise to install apps.
+
+"Check now" checks straight away and downloads on any network. A build installed this way no longer
+carries the Play installer tag, so Android Auto may hide DashWise afterwards: install once over USB
+with `adb install -i com.android.vending`, or turn on *Unknown sources* in Android Auto
+([ANDROID_AUTO.md](ANDROID_AUTO.md)).
 
 ## Decode tool (Settings → Advanced)
 
@@ -70,6 +93,11 @@ For values that the standard OBD list doesn't have.
 
 The bundled DID database (`app/src/main/assets/did_database.json`) ships **empty** on purpose:
 only values you confirm yourself end up as gauges.
+
+**Community decodes** (optional, builds with a server): if you opt in, the decodes you confirmed are
+shared with drivers of the same kind of car. A "family" is a hash of VIN positions 1–8 and 10; the
+serial number is never used. Decodes from others always show as guesses with the number of cars that
+shared them, and become gauges only when you take one over yourself.
 
 ## Scanner (Settings → Advanced)
 

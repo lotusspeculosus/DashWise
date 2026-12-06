@@ -1,0 +1,712 @@
+# DashWise cs – generated, 711/723 strings. Native review welcome.
+No stored trouble codes.	Žádné uložené chybové kódy.
+Could not read codes: %1$s	Načtení kódů selhalo: %1$s
+Your car	Vaše auto
+Health, last drive and connection at a glance	Stav, poslední jízda a připojení na první pohled
+Stored trouble codes	Uložené chybové kódy
+Clearing codes (mode 04) is blocked by the safety whitelist.	Mazání kódů (režim 04) je blokováno bezpečnostním seznamem.
+Close	Zavřít
+your adapter	váš adaptér
+Live data from the engine via %1$s	Živá data motoru přes %1$s
+Not connected	Nepřipojeno
+Plug in %1$s and switch the ignition on	Zapojte %1$s a zapněte zapalování
+No adapter set up yet	Adaptér zatím není nastaven
+Engine not answering	Motor neodpovídá
+Switch the ignition on – the app keeps trying	Zapněte zapalování – aplikace to dál zkouší
+Looking for %1$s	Hledání: %1$s
+Next try in %1$s s	Další pokus za %1$s s
+Talking to %1$s	Připojeno: %1$s
+Allow Bluetooth	Povolit Bluetooth
+Open Live	Otevřít Live
+Disconnect	Odpojit
+Connect to %1$s	Připojit: %1$s
+Find your adapter	Najít adaptér
+Stop	Zastavit
+Car health	Stav auta
+From this engine start	Z tohoto startu
+From your last drive	Z poslední jízdy
+Measured every time the engine starts	Měří se při každém startu
+%.1f V now	nyní %.1f V
+rest %.1f V	klid %.1f V
+cranking %.1f V	start %.1f V
+Weak – have it tested	Slabá – nechte otestovat
+Trouble codes	Chybové kódy
+Read at engine start	Načteno při startu
+None stored	Žádné uložené
+ · warning light on	 · kontrolka motoru svítí
+Fuel trim (long-term)	Korekce směsi (dlouhodobá)
+last trip	poslední jízda
+After the first warm drive	Po první zahřáté jízdě
+Slightly high	Mírně vysoká
+Read trouble codes now	Načíst kódy nyní
+Diagnosis ›	Diagnostika ›
+Driving now	Na cestě
+Last drive	Poslední jízda
+Tap for details	Klepněte pro podrobnosti
+Distance	Vzdálenost
+%.1f km	%.1f km
+Time	Čas
+Top speed	Max. rychlost
+%.0f km/h	%.0f km/h
+No drives yet. They are recorded automatically while the adapter is connected and the engine runs.	Zatím žádné jízdy. Ukládají se automaticky, když je adaptér připojen a motor běží.
+Average	Průměr
+Max coolant	Chladicí kapalina max.
+Max oil	Olej max.
+Max boost	Plnicí tlak max.
+%.2f bar	%.2f bar
+Economy	Spotřeba
+%.1f L/100 km	%.1f l/100 km
+Fuel	Palivo
+Cost	Cena
+No drive uploaded yet	Zatím nebyla nahrána žádná jízda
+Last drive: upload failed	Poslední jízda: nahrávání selhalo
+Last drive: waiting to upload	Poslední jízda: čeká na nahrání
+Last drive uploaded ✓	Poslední jízda nahrána ✓
+Cloud backup	Cloudová záloha
+What your car supports	Co vaše auto podporuje
+%1$s standard values reported	Hlášeno %1$s standardních hodnot
+Read the first time you connect	Načte se při prvním připojení
+Contacting the server…	Připojování k serveru…
+Signing in…	Přihlašování…
+Sign-in returned an unexpected credential.	Přihlášení vrátilo neočekávané údaje.
+Google sign-in failed: %1$s	Přihlášení přes Google selhalo: %1$s
+The server refused the sign-in: %1$s	Server přihlášení odmítl: %1$s
+Signing out…	Odhlašování…
+Deleting your account…	Mazání účtu…
+Your account and all your data on the server have been deleted. Files on this phone are untouched.	Váš účet a všechna data na serveru byla smazána. Soubory v tomto telefonu zůstaly nedotčeny.
+Could not delete: %1$s	Smazání selhalo: %1$s
+Downloading your data…	Stahování vašich dat…
+My DashWise data	Moje data DashWise
+Could not download: %1$s	Stahování selhalo: %1$s
+Signed in	Přihlášeno
+Old access code	Starý přístupový kód
+Not signed in	Nepřihlášeno
+Keep your drives on the server and look back at your car's history	Uchovávejte své jízdy na serveru a prohlížejte historii auta
+This build has no server built in (dashwise.serverUrl in local.properties).	Tato verze nemá vestavěný server (dashwise.serverUrl v local.properties).
+Sign-in is not available yet (the server could not be reached, or it still runs the old version).	Přihlášení zatím není k dispozici (server nedostupný nebo ve staré verzi).
+Sign-in is not set up on the server yet.	Přihlášení na serveru zatím není nastaveno.
+Try again	Zkusit znovu
+Sign in with your Google account to back up your drives. Only you can see your data. 	Přihlaste se účtem Google a zálohujte své jízdy. Vaše data vidíte jen vy. 
+The server stores your e-mail address and the files you choose to upload – nothing else. 	Server ukládá vaši e-mailovou adresu a soubory, které nahrajete – nic jiného. 
+Bluetooth addresses, nearby devices, your phone model and your VIN are removed before upload.	Adresy Bluetooth, zařízení v okolí, model telefonu a VIN jsou před nahráním odstraněny.
+Sign in with Google	Přihlásit se přes Google
+Privacy policy	Zásady ochrany soukromí
+This phone still uses the old shared access code. Sign in with Google to switch to your own account.	Tento telefon stále používá starý sdílený přístupový kód. Přihlaste se přes Google a přejděte na vlastní účet.
+Signed in as %1$s	Přihlášeno jako %1$s
+ of %1$s used	 z %1$s využito
+ · files are kept %1$s days	 · soubory se uchovávají %1$s dní
+Uploading is off	Nahrávání je vypnuto
+Last drive: upload failed – 	Poslední jízda: nahrávání selhalo – 
+Last drive: uploading…	Poslední jízda: nahrávání…
+Last drive: waiting for Wi-Fi	Poslední jízda: čeká na Wi-Fi
+Last drive: waiting for internet	Poslední jízda: čeká na internet
+Upload my drives automatically	Automaticky nahrávat moje jízdy
+Only over Wi-Fi	Pouze přes Wi-Fi
+Upload debug log	Nahrát ladicí protokol
+Retry	Zkusit znovu
+Your data	Vaše data
+Download my data	Stáhnout moje data
+Delete account	Smazat účet
+Sign out	Odhlásit se
+Analyses	Analýzy
+Delete your account?	Smazat váš účet?
+This permanently deletes your account and every file and analysis stored on the server. 	Tím trvale smažete svůj účet a všechny soubory a analýzy uložené na serveru. 
+Logs on this phone are not touched. Type your e-mail address to confirm.	Protokoly v tomto telefonu zůstanou nedotčeny. Pro potvrzení zadejte svou e-mailovou adresu.
+Delete everything	Smazat vše
+Cancel	Zrušit
+No browser found	Nebyl nalezen žádný prohlížeč
+Uploaded	Nahráno
+Uploading	Nahrávání
+Waiting	Čeká
+Upload failed	Nahrávání selhalo
+Done	Hotovo
+Failed	Selhalo
+Working	Zpracovává se
+Ask Claude	Zeptat se Clauda
+Question (optional)	Otázka (nepovinná)
+e.g. Is the warm-up normal? What could DID 1100 be?	např. Je zahřívání normální? Co by mohl být DID 1100?
+Runs on your server with your Anthropic key; billed per use (typically a few cents).	Běží na vašem serveru s vaším klíčem Anthropic; účtuje se podle využití (obvykle pár centů).
+Send	Odeslat
+Not found.	Nenalezeno.
+Uploading files…	Nahrávání souborů…
+Waiting for the server…	Čekání na server…
+Claude is analysing… %1$s:%2$s	Claude analyzuje… %1$s:%2$s
+Question: %1$s	Otázka: %1$s
+Note: %1$s	Poznámka: %1$s
+%1$s in / %2$s out tokens	%1$s tokenů vstup / %2$s výstup
+Copy	Kopírovat
+Delete	Smazat
+Connect once with the ignition on to see what the engine ECU offers	Připojte se jednou se zapnutým zapalováním a uvidíte, co řídicí jednotka motoru nabízí
+What the engine ECU reported it supports	Co řídicí jednotka motoru hlásí jako podporované
+Show list	Zobrazit seznam
+Not read yet.	Zatím nenačteno.
+Standard values	Standardní hodnoty
+Asked via	Dotazováno na
+Mode 22	Režim 22
+not scanned	neskenováno
+The ECU answers "service not supported" (NRC 11) to every mode 22 request, so manufacturer 	Řídicí jednotka odpovídá na každý požadavek režimu 22 „služba není podporována“ (NRC 11), takže hodnoty výrobce 
+values can't be read this way. Standard values still work, and on Suzuki engines the oil temperature 	tímto způsobem číst nelze. Standardní hodnoty fungují dál a u motorů Suzuki se teplota oleje 
+comes from the engine data block (21 00) instead.	čte místo toho z datového bloku motoru (21 00).
+From the 0100/0120/0140 answers of the engine ECU. "+ Live" adds it to the current layout (%1$s).	Z odpovědí řídicí jednotky motoru 0100/0120/0140. „+ Live“ ji přidá do aktuálního rozložení (%1$s).
+ · not supported	 · nepodporováno
+on Live	V Live
++ Live	+ Live
+Hide what your car doesn't have	Skrýt, co vaše auto nemá
+Also show what your car doesn't have (%1$s)	Zobrazit i to, co vaše auto nemá (%1$s)
+%1$s devices, %2$s unnamed; named: 	%1$s zařízení, %2$s bez názvu; pojmenovaná: 
+Bluetooth permission needed	Je potřeba oprávnění Bluetooth
+Used to find and talk to the OBD adapter. Location is never used.	Slouží k nalezení OBD adaptéru a komunikaci s ním. Poloha se nikdy nepoužívá.
+Grant permissions	Udělit oprávnění
+Bluetooth is off	Bluetooth je vypnutý
+Turn Bluetooth on	Zapnout Bluetooth
+Adapters nearby	Adaptéry v okolí
+Plug the adapter in and switch the ignition on	Zapojte adaptér a zapněte zapalování
+Scan	Hledat
+Test build only · a pretend car with moving values · nothing is uploaded or saved as a trip	Pouze ladicí verze · simulované auto s měnícími se hodnotami · nic se neodesílá ani neukládá jako jízda
+No devices yet. Tap Scan.	Zatím žádná zařízení. Klepněte na Hledat.
+OBD adapter	OBD adaptér
+%1$s · signal %2$s dBm · tap to connect	%1$s · signál %2$s dBm · klepnutím připojíte
+No adapter recognised yet. Plug the adapter into the OBD port and switch the ignition on, then tap Scan again. If yours has an unusual name, look under Other devices.	Zatím nebyl rozpoznán žádný adaptér. Zapojte adaptér do zásuvky OBD, zapněte zapalování a znovu klepněte na Hledat. Pokud má váš adaptér neobvyklý název, podívejte se do Ostatní zařízení.
+Other devices	Ostatní zařízení
+Hide %1$s unnamed devices	Skrýt %1$s zařízení bez názvu
+Show %1$s unnamed devices	Zobrazit %1$s zařízení bez názvu
+Unnamed device	Zařízení bez názvu
+Paired adapters (classic Bluetooth)	Spárované adaptéry (klasický Bluetooth)
+Most cheap ELM327 adapters use classic Bluetooth. Pair them once in Android's Bluetooth settings 	Většina levných adaptérů ELM327 používá klasický Bluetooth. Spárujte je jednou v nastavení Bluetooth systému Android 
+(the PIN is usually 1234 or 0000), then pick them here.	(PIN je obvykle 1234 nebo 0000) a pak je vyberte zde.
+Allow Bluetooth above first.	Nejprve povolte Bluetooth výše.
+No paired classic-Bluetooth devices.	Žádná spárovaná zařízení s klasickým Bluetooth.
+Paired device	Spárované zařízení
+ · looks like an OBD adapter · tap to connect	 · vypadá jako OBD adaptér · klepnutím připojíte
+ · tap to connect	 · klepnutím připojíte
+Open Bluetooth settings to pair	Otevřít nastavení Bluetooth pro spárování
+Known adapters	Známé adaptéry
+Auto-connect on start	Automaticky připojit při spuštění
+Adapter traffic	Provoz adaptéru
+Read-only whitelist (01, 03, 09, 22 + safe AT) · also saved to the debug log (%1$s KB)	Seznam jen pro čtení (01, 03, 09, 22 + bezpečné AT) · ukládá se i do ladicího protokolu (%1$s kB)
+Share log	Sdílet protokol
+The debug log is empty	Ladicí protokol je prázdný
+DashWise debug log	Ladicí protokol DashWise
+Clear	Vymazat
+Commands and replies appear here once connected. If something goes wrong, 	Příkazy a odpovědi se zde zobrazí po připojení. Pokud se něco pokazí, 
+tap Share log afterwards: the file keeps everything, including crashes.	klepněte potom na Sdílet protokol: soubor uchovává vše, včetně pádů.
+Clear the debug log?	Vymazat ladicí protokol?
+Deletes the saved log file on this phone. Share it first if you still need it.	Smaže uložený soubor protokolu z tohoto telefonu. Pokud ho ještě potřebujete, nejprve ho sdílejte.
+Pick an adapter below.	Vyberte adaptér níže.
+Attempt %1$s: %2$s. Next try in %3$s s.	Pokus %1$s: %2$s. Další pokus za %3$s s.
+%1$s · engine answers as %2$s (asked via %3$s)	%1$s · motor odpovídá z %2$s (dotaz na %3$s)
+Initializing adapter	Inicializace adaptéru
+ECU not answering	Řídicí jednotka neodpovídá
+%1$s (attempt %2$s)	%1$s (pokus %2$s)
+Waiting for adapter…	Čekání na adaptér…
+Adapter	Adaptér
+Re-initialize	Znovu inicializovat
+Connect	Připojit
+Engine cold – keep below %1$s rpm	Studený motor – držte se pod %1$s ot/min
+Gentle throttle until it warms up (%1$s %2$s).	Jemně s plynem, dokud se nezahřeje (%1$s %2$s).
+Warming up – keep below %1$s rpm	Zahřívání – držte se pod %1$s ot/min
+Almost there (%1$s %2$s).	Skoro hotovo (%1$s %2$s).
+Engine warm ✓	Motor zahřátý ✓
+Full power available (%1$s %2$s).	Plný výkon k dispozici (%1$s %2$s).
+OK to switch off ✓	Můžete vypnout ✓
+The turbo has cooled down.	Turbo vychladlo.
+Turbo cool-down	Chlazení turba
+You drove hard just now. Let the engine idle before switching off.	Právě jste jeli naplno. Nechte motor běžet na volnoběh, než ho vypnete.
+charging %.1f V	dobíjení %.1f V
+no trouble codes	žádné chybové kódy
+Car check: OK ✓	Kontrola: OK ✓
+Car check running…	Kontrola probíhá…
+Car check: attention	Kontrola: pozor
+Trip summary	Shrnutí jízdy
+Avg speed	Průměrná rychlost
+Max rpm	Max. otáčky
+Fuel used	Spotřebované palivo
+Calculated from air flow and fuel trims – usually within 5–10 % of the pump.	Vypočteno z průtoku vzduchu a korekcí směsi – obvykle s přesností 5–10 % oproti čerpací stanici.
+LTFT (warm)	LTFT (zahřátý)
+Warm-up	Zahřívání
+Car check	Kontrola
+Rest %.1f V	Klid %.1f V
+Cranking %.1f V	Start %.1f V
+Charging %.1f V	Dobíjení %.1f V
+No trouble codes	Žádné chybové kódy
+Not measured (app connected after the engine started).	Neměřeno (aplikace se připojila po startu).
+Warnings	Varování
+Uploaded ✓	Nahráno ✓
+Upload waiting	Nahrání čeká
+Not uploaded	Nenahráno
+No trips yet	Zatím žádné jízdy
+Trips are recorded automatically when the engine runs while the adapter is connected.	Jízdy se ukládají automaticky, když motor běží a adaptér je připojen.
+%.1f km · 	%.1f km · 
+ · max %.0f °C	 · max. %.0f °C
+Check	Kontrola
+Driving	Jízda
+Locked while driving	Během jízdy zamčeno
+Automatic features for long rides	Automatické funkce pro dlouhé cesty
+Record trips automatically (engine on → log, off → save & upload)	Ukládat jízdy automaticky (motor běží → záznam, vypnut → uložit a nahrát)
+Turbo cool-down timer after hard driving	Časovač chlazení turba po ostré jízdě
+Warm-up guide (lower rev limit while cold)	Průvodce zahříváním (nižší limit otáček za studena)
+Lock settings and editing while driving	Během jízdy zamknout nastavení a úpravy
+For fuel use, economy (L/100 km) and the cost of every trip.	Pro spotřebu paliva (l/100 km) a cenu každé jízdy.
+Fuel type	Palivo
+Diesel engines run lean at a changing mixture, so consumption can only be shown when the engine reports its own fuel rate (PID 5E).	Dieselové motory jedou s chudou, proměnlivou směsí, takže spotřebu lze zobrazit jen tehdy, když motor hlásí vlastní průtok paliva (PID 5E).
+Price per litre (%1$s) – optional	Cena za litr (%1$s) – nepovinné
+Display	Zobrazení
+Night mode	Noční režim
+Auto (light sensor)	Automaticky (senzor světla)
+Dim the screen at night	V noci ztlumit obrazovku
+Units for all gauges	Jednotky všech budíků
+Sets every gauge on every layout at once. You can still change single gauges by tapping them.	Nastaví všechny budíky ve všech rozloženích najednou. Jednotlivé budíky lze stále změnit klepnutím.
+Metric (°C, bar, km/h)	Metrické (°C, bar, km/h)
+Imperial (°F, psi, mph)	Imperiální (°F, psi, mph)
+Android Auto	Android Auto
+Full-screen dashboard drawn by DashWise, or the classic Android Auto card grid. Changes show up on the car screen straight away.	Celoobrazovkový přístrojový panel kreslený aplikací DashWise, nebo klasická mřížka karet Android Auto. Změny se na obrazovce auta projeví okamžitě.
+Open DashWise when Android Auto starts	Otevřít DashWise při spuštění Android Auto
+Android Auto reopens the last navigation app it showed – usually DashWise. If another app comes up instead, the car screen shows "Tap to open DashWise".	Android Auto znovu otevře naposledy zobrazenou navigační aplikaci – obvykle DashWise. Pokud se místo ní zobrazí jiná aplikace, obrazovka auta ukáže „Klepnutím otevřete DashWise“.
+Full-screen dashboard	Celoobrazovkový přístrojový panel
+Needs Android Auto to trust the app (Play, or UnknownAuto for sideloaded builds). Switch off if the car shows an error.	Android Auto musí aplikaci důvěřovat (Play nebo UnknownAuto pro vlastní instalace). Vypněte, pokud auto ukazuje chybu.
+Classic grid: six cards in Android Auto's own layout.	Klasická mřížka: šest karet ve vlastním rozložení Android Auto.
+Design	Vzhled
+Eight cards, 4 × 2 – like the phone's Live screen.	Osm karet, 4 × 2 – jako zobrazení Live v telefonu.
+Big ring in the middle (value 1 around value 2), three cards left and right.	Velký prstenec uprostřed (hodnota 1 kolem hodnoty 2), tři karty vlevo a vpravo.
+Six huge numbers on black, no boxes – easiest to read at night. Uses values 1–6.	Šest obřích čísel na černém, bez rámečků – v noci nejlépe čitelné. Používá hodnoty 1–6.
+Shift-light bar from value 1, big value 1 and 2, four cards below. Uses values 1–6.	Ukazatel řazení z hodnoty 1, velké hodnoty 1 a 2, čtyři karty pod nimi. Používá hodnoty 1–6.
+Live – exactly what the car screen shows	Live – přesně to, co ukazuje obrazovka auta
+Example values – connect to the car to see your own	Ukázkové hodnoty – připojte se k autu a uvidíte své
+Standard	Standardní
+Wide	Široká
+Classic grid: Android Auto arranges these cards itself – an approximation.	Klasická mřížka: Android Auto rozmisťuje karty sám – přibližné.
+Wide: head units with a long, low screen.	Široká: rádia s dlouhou, nízkou obrazovkou.
+Standard: most head units (and the test head unit).	Standardní: většina rádií (a testovací jednotka).
+Dashboard values	Hodnoty přístrojového panelu
+Default	Výchozí
+Trip (distance · time)	Jízda (vzdálenost · čas)
+special card	speciální karta
+special card · battery + trouble codes at start	speciální karta · baterie + kódy při startu
+Dashboard value %1$s	Hodnota panelu %1$s
+Android Auto tiles	Dlaždice Android Auto
+special tile · opens trip details	speciální dlaždice · otevře podrobnosti jízdy
+special tile · battery + trouble codes at start	speciální dlaždice · baterie + kódy při startu
+Tile %1$s on the car screen	Dlaždice %1$s na obrazovce auta
+Driving – settings and editing are locked until you stop.	Na cestě – nastavení a úpravy jsou zamčeny, dokud nezastavíte.
+your confirmed DID %1$s %2$s	vámi potvrzený DID %1$s %2$s
+adapter voltage	napětí adaptéru
+MAP − baro	MAP − atmosférický tlak
+calculated by the engine · Suzuki data block 21 00	počítáno motorem · datový blok Suzuki 21 00
+calculated from air flow and fuel trims (or the engine's fuel rate)	vypočteno z průtoku vzduchu a korekcí směsi (nebo průtoku paliva motoru)
+ · not checked yet (connect first)	 · zatím nezkontrolováno (nejprve se připojte)
+ · not supported by your car	 · vaše auto nepodporuje
+Search, e.g. oil, load, lambda	Hledat, např. olej, zatížení, lambda
+Nothing your car supports matches.	Nic z toho, co vaše auto podporuje, neodpovídá.
+Hide %1$s values your car doesn't have	Skrýt %1$s hodnot, které vaše auto nemá
+Show %1$s values your car doesn't have	Zobrazit %1$s hodnot, které vaše auto nemá
+on screen · swaps	na obrazovce · přepne
+Gauge range (%1$s) – empty = default	Rozsah budíku (%1$s) – prázdné = výchozí
+Your own limits (%1$s) – orange = warning, red = alarm	Vlastní limity (%1$s) – oranžová = varování, červená = alarm
+Warn above	Varování nad
+Alarm above	Alarm nad
+Warn below	Varování pod
+Alarm below	Alarm pod
+Leave all four empty to keep the app's built-in colours.	Nechte všechna čtyři pole prázdná a ponechte barvy aplikace.
+Without limits the gauge stays blue.	Bez limitů zůstane budík modrý.
+Show lowest / highest	Zobrazit min. / max.
+This trip: lowest %1$s, 	Tato jízda: min. %1$s, 
+No values yet this trip.	Na této jízdě zatím žádné hodnoty.
+Reset	Vynulovat
+Save	Uložit
+Save as…	Uložit jako…
+Read DTCs	Číst DTC
+Parked only	Jen při parkování
+Edit layout	Upravit rozložení
++ Add gauge	+ Přidat budík
+Tap a gauge to change its value, units, limits or peaks.	Klepnutím na budík změníte hodnotu, jednotky, limity nebo špičky.
+Add a gauge	Přidat budík
+Save layout as	Uložit rozložení jako
+e.g. Track, Warm-up	např. Okruh, Zahřívání
+Stored trouble codes (mode 03)	Uložené chybové kódy (režim 03)
+Gauge settings	Nastavení budíku
+Logger CSV	Záznam CSV
+Logger	Záznam
+Timestamped CSV, one row per poll cycle. Keeps running with the screen off.	CSV s časovými značkami, jeden řádek na cyklus čtení. Pokračuje i při vypnuté obrazovce.
+Ready to record	Připraveno k záznamu
+Rows	Řádky
+Values	Hodnoty
+Values to record	Hodnoty k záznamu
+All	Vše
+None	Nic
+Saved logs	Uložené záznamy
+Recorded automatically with the engine	Automaticky uloženo s motorem
+Share to Drive, e-mail, Files …	Sdílet na Disk, e-mail, Soubory …
+No logs yet	Zatím žádné záznamy
+Start a recording and it will appear here.	Spusťte záznam a objeví se zde.
+%1$s · %2$s KB	%1$s · %2$s kB
+Upload	Nahrát
+Share	Sdílet
+Reconnecting in %1$s s	Opětovné připojení za %1$s s
+Initializing · %1$s	Inicializace · %1$s
+Adapter OK · ECU not answering	Adaptér OK · řídicí jednotka neodpovídá
+REC log	REC záznam
+REC decode	REC dekódování
+Scan %1$s %	Skenování %1$s %
+Turbo cooled ✓	Turbo vychladlo ✓
+Turbo cool-down 0:%02d	Chlazení turba 0:%02d
+☾ Auto	☾ Auto
+☀ Auto	☀ Auto
+☾ Night	☾ Noc
+☀ Day	☀ Den
+Reading trouble codes…	Čtení chybových kódů…
+Reading emission readiness…	Čtení připravenosti…
+Reading freeze frame…	Čtení freeze frame…
+Could not read – is the ignition on?	Čtení selhalo – je zapalování zapnuté?
+Diagnosis	Diagnostika
+Trouble codes in plain language, emission readiness and freeze frame. Read-only: nothing is changed or cleared.	Chybové kódy srozumitelně, připravenost emisních testů a freeze frame. Jen pro čtení: nic se nemění ani nemaže.
+Read now	Načíst nyní
+Connect to the car first (ignition on).	Nejprve se připojte k autu (zapalování zapnuto).
+No stored trouble codes ✓	Žádné uložené chybové kódy ✓
+DashWise cannot clear codes (read-only on purpose). A code that stays after repair is cleared by a workshop or comes back if the fault is still there.	DashWise nemůže kódy mazat (záměrně jen pro čtení). Kód, který po opravě zůstane, vymaže servis, nebo se vrátí, pokud závada trvá.
+Emission readiness	Připravenost emisí
+The engine's own self-tests. An emission test that uses OBD wants them all complete and no warning light.	Vlastní autotesty motoru. Emisní kontrola přes OBD vyžaduje, aby byly všechny hotové a kontrolka motoru nesvítila.
+The engine does not report readiness.	Motor nehlásí připravenost.
+Warning light is on – not ready	Kontrolka motoru svítí – nepřipraveno
+Ready – all %1$s self-tests complete ✓	Připraveno – všech %1$s autotestů dokončeno ✓
+Not ready yet – %1$s of %2$s self-tests still running	Zatím nepřipraveno – %1$s z %2$s autotestů stále probíhá
+not yet	zatím ne
+Self-tests finish during normal driving: a cold start, then 15–20 minutes of mixed town and steady motorway driving, sometimes spread over a few days. 	Autotesty se dokončí při běžné jízdě: studený start a poté 15–20 minut smíšené jízdy po městě a ustálené jízdy po dálnici, někdy během několika dní. 
+They start again after the battery was disconnected or codes were cleared.	Začínají znovu po odpojení baterie nebo vymazání kódů.
+%1$s engine · %2$s stored code(s) reported	Motor %1$s · hlášeno %2$s uložených kódů
+Freeze frame	Freeze frame
+The engine values saved at the moment a trouble code was stored – speed, temperature, load …	Hodnoty motoru zaznamenané v okamžiku vzniku chybového kódu – rychlost, teplota, zatížení …
+Not available yet: reading freeze frames (OBD mode 02) is not on the app's safety whitelist.	Zatím není k dispozici: čtení freeze frame (OBD režim 02) není na bezpečnostním seznamu aplikace.
+No freeze frame stored ✓	Žádný uložený freeze frame ✓
+Stored by %1$s – %2$s	Zaznamenáno pro %1$s – %2$s
+Serious – have it checked now	Vážné – nechte ihned zkontrolovat
+Have it checked soon	Nechte brzy zkontrolovat
+Check when convenient	Zkontrolujte, až se to hodí
+ · manufacturer-specific	 · specifické pro výrobce
+ · reported by 	 · hlášeno: 
+the engine (7E8)	motor (7E8)
+the transmission (7E9)	převodovka (7E9)
+Could not send – try again later.	Odeslání selhalo – zkuste to později.
+Feedback & ideas	Zpětná vazba a nápady
+Missing a value, a gauge, a feature? Found a bug? Every message is read and helps make DashWise better.	Chybí hodnota, budík nebo funkce? Našli jste chybu? Každou zprávu čteme a pomáhá DashWise zlepšovat.
+This build has no feedback server set up.	Tato verze nemá server pro zpětnou vazbu.
+What is it about?	O co jde?
+Your idea – what should DashWise do?	Váš nápad – co by měl DashWise umět?
+What happened, and what did you expect?	Co se stalo a co jste očekávali?
+Your question	Vaše otázka
+Your message	Vaše zpráva
+Your e-mail (optional – only if you'd like a reply)	Váš e-mail (nepovinný – jen pokud chcete odpověď)
+Attach the debug log (helps with problems). Bluetooth addresses, nearby device names, the phone model and your VIN are removed first.	Přiložit ladicí protokol (pomáhá u problémů). Adresy Bluetooth, názvy zařízení v okolí, model telefonu a VIN se nejprve odstraní.
+Thank you! Your message arrived (#%1$s).	Děkujeme! Vaše zpráva dorazila (#%1$s).
+Sent anonymously: not linked to your account, no location. Sent along: your message, the type, the app and 	Odesláno anonymně: nepropojeno s vaším účtem, bez polohy. Obsahuje: vaši zprávu, typ, verzi aplikace a 
+Android version, your e-mail only if you fill it in, and the debug log only if ticked. See Settings → Privacy.	Androidu, váš e-mail jen pokud jej vyplníte, a protokol jen pokud je zaškrtnut. Viz Nastavení → Soukromí.
+%,.0f km	%,.0f km
+Cars	Auta
+Each car keeps its own trips, fuel settings, odometer and maintenance. When a car connects, DashWise recognises it by its VIN and switches to it.	Každé auto má vlastní jízdy, nastavení paliva, stav tachometru a údržbu. Když se auto připojí, DashWise ho rozpozná podle VIN a přepne na něj.
+  ·  in use	  ·  používáno
+VIN not read yet	VIN zatím nenačteno
+Rename	Přejmenovat
+Name of another car	Název druhého auta
+Add	Přidat
+Tap a car to use it. A car that connects with a VIN DashWise hasn't seen yet gets its own profile automatically. The VIN stays on this phone.	Klepnutím na auto ho začnete používat. Auto, které se připojí s VIN, jež DashWise nezná, dostane automaticky vlastní profil. VIN zůstává v tomto telefonu.
+Rename car	Přejmenovat auto
+Delete %1$s?	Smazat %1$s?
+Its odometer, maintenance reminders and service history are removed from this phone. Trips stay in the trip list files.	Jeho stav tachometru, připomínky údržby a servisní historie budou z tohoto telefonu odstraněny. Jízdy zůstanou v souborech jízd.
+Odometer · %1$s	Tachometr · %1$s
+Enter the reading once; DashWise then adds the distance of every trip.	Zadejte stav jednou; DashWise pak přičítá vzdálenost každé jízdy.
+Read from the car itself.	Načteno přímo z auta.
+Your reading plus the distance DashWise measured since. Correct it now and then.	Váš zadaný stav plus vzdálenost, kterou DashWise od té doby naměřil. Občas ho opravte.
+Not set	Nenastaveno
+Measured by DashWise for this car: %1$s	Naměřeno aplikací DashWise pro toto auto: %1$s
+Odometer now (km)	Tachometr nyní (km)
+Set	Nastavit
+Reminders	Připomínky
+Common intervals to start with – check your service book and adjust them. You get a notification when something is due.	Na začátek běžné intervaly – zkontrolujte servisní knížku a upravte je. Upozorníme vás, když něco nastane.
+No reminders. Add one below.	Žádné připomínky. Přidejte jednu níže.
+not recorded yet – log a service to start	zatím nezaznamenáno – zaznamenejte servis a začněte
+Add reminder	Přidat připomínku
+Restore common ones	Obnovit běžné
+Log a service	Zaznamenat servis
+Service history	Servisní historie
+Nothing logged yet.	Zatím nic zaznamenáno.
+Total spent: 	Celkem utraceno: 
+every %,d km	každých %,d km
+no interval	bez intervalu
+New reminder	Nová připomínka
+Edit reminder	Upravit připomínku
+What	Co
+Every … km (empty = no distance limit)	Každých … km (prázdné = bez limitu vzdálenosti)
+Every … months (empty = no time limit)	Každých … měsíců (prázdné = bez časového limitu)
+Give it a name and at least one interval.	Zadejte název a alespoň jeden interval.
+Delete this reminder	Smazat tuto připomínku
+Date: 	Datum: 
+Odometer at the service (km) – optional	Tachometr při servisu (km) – nepovinné
+Odometer at the service (km)	Tachometr při servisu (km)
+What was done	Co bylo provedeno
+Cost (%1$s) – optional	Cena (%1$s) – nepovinné
+Note – optional	Poznámka – nepovinné
+No odometer is set for this car yet, so this reading is also used as today's odometer.	Pro toto auto ještě není nastaven tachometr, proto se tento stav použije i jako dnešní stav.
+Maintenance · %1$s	Údržba · %1$s
+Open ›	Otevřít ›
+Log your last service to get oil-change and service reminders.	Zaznamenejte poslední servis a dostávejte připomínky výměny oleje a servisu.
+All good.	Vše v pořádku.
+ Next: %1$s 	 Další: %1$s 
+Performance	Výkon
+Only on a closed track or where it is legal and safe. Results appear after the run – keep your eyes on the road.	Jen na uzavřené trati nebo tam, kde je to legální a bezpečné. Výsledky se zobrazí po jízdě – sledujte silnici.
+While this page is open only speed and rpm are read, as fast as possible, for accurate times. Other values pause.	Když je tato stránka otevřená, čte se co nejrychleji jen rychlost a otáčky pro přesné časy. Ostatní hodnoty jsou pozastaveny.
+Connect to the car to use the timers.	Pro měření časů se připojte k autu.
+Timers	Měření času
+Ready – accelerate through 80 km/h	Připraveno – zrychlete nad 80 km/h
+Slow down below 75 km/h to arm	Zpomalte pod 75 km/h pro připravení
+Ready – starts when you pull away	Připraveno – začne, jakmile se rozjedete
+Stop the car to arm	Zastavte auto pro připravení
+no run yet	zatím žádná jízda
+Timed from the car's own speed (several samples a second, interpolated): about ±0.2 s.	Měřeno z vlastní rychlosti auta (několik měření za sekundu, interpolováno): asi ±0,2 s.
+Clear all results	Vymazat všechny výsledky
+G-force	G-síla
+From the phone's motion sensors. Mount the phone firmly; any angle works.	Z pohybových senzorů telefonu. Telefon pevně uchyťte; jakýkoli úhel je v pořádku.
+This phone has no suitable motion sensors.	Tento telefon nemá vhodné pohybové senzory.
+Accel	Zrychl.
+Brake	Brzda
+Left	Vlevo
+Right	Vpravo
+Pull away or brake firmly once: DashWise then learns which way is forward and shows cornering forces too.	Jednou silně zrychlete nebo zabrzděte: DashWise se tak naučí, kde je vpředu, a ukáže i boční síly.
+Reset peaks	Vynulovat špičky
+Adapter, scanning, auto-connect, simulator	Adaptér, hledání, automatické připojení, simulátor
+Google sign-in, uploading, download or delete your data	Přihlášení Google, nahrávání, stažení nebo smazání dat
+Automatic trips, cool-down timer, warm-up guide, lock while driving	Automatické jízdy, časovač chlazení, průvodce zahříváním, zámek během jízdy
+The six cards on the car screen	Šest karet na obrazovce auta
+Night mode, dimming, metric or imperial	Noční režim, ztlumení, metrické nebo imperiální
+Several cars, each with its own trips and settings, recognised by VIN	Více aut, každé s vlastními jízdami a nastavením, rozpoznáno podle VIN
+Oil change and service reminders, odometer, service history	Připomínky výměny oleje a servisu, tachometr, servisní historie
+Which values your engine supports	Jaké hodnoty váš motor podporuje
+Trouble codes explained, emission readiness, freeze frame	Vysvětlené chybové kódy, připravenost emisí, freeze frame
+0–100, 80–120 and 1/4 mile timers, G-force meter	Měření 0–100, 80–120 a 1/4 míle, měřič G-síly
+What is stored, what is uploaded	Co se ukládá, co se nahrává
+Scanner, Decode, adapter traffic, debug log	Skener, Dekódování, provoz adaptéru, ladicí protokol
+Send an idea, a problem or a question to the developer	Pošlete vývojáři nápad, problém nebo otázku
+Version, what you need, safety, legal	Verze, co potřebujete, bezpečnost, právní informace
+Mode 22 DID scanner	Skener DID režimu 22
+Find what manufacturer values and engine data bytes mean	Zjistěte, co znamenají hodnoty výrobce a bajty dat motoru
+Settings	Nastavení
+‹ Settings	‹ Nastavení
+Tools	Nástroje
+For finding values the standard OBD list doesn't have. Kept out of the way here because most people never need them.	Pro hledání hodnot, které ve standardním seznamu OBD nejsou. Zde stranou, protože je většina lidí nikdy nepotřebuje.
+Scanner (mode 22)	Skener (režim 22)
+Sweeps manufacturer DIDs on one control unit. Many engines refuse mode 22 – Suzuki engines too, so on those it finds nothing	Prochází DID výrobce na jedné řídicí jednotce. Mnoho motorů režim 22 odmítá – včetně motorů Suzuki, kde nic nenajde
+Works out what a value means: DIDs the scanner found, or the bytes of the engine data block 21 00 (appears by itself on Suzuki engines). Suggestions stay guesses until you confirm	Zjistí, co hodnota znamená: DID nalezené skenerem nebo bajty datového bloku motoru 21 00 (u motorů Suzuki se objeví samy). Návrhy jsou odhady, dokud je nepotvrdíte
+Service 21 test (test build)	Test služby 21 (ladicí verze)
+Sends the read-only engine request 21 00 every 2 s for 15 minutes 	Posílá požadavek jen pro čtení 21 00 motoru každé 2 s po dobu 15 minut 
+and logs the raw answers next to coolant, intake air, MAF, rpm and battery. Start it parked, then drive. 	a zaznamenává surové odpovědi spolu s chladicí kapalinou, nasávaným vzduchem, MAF, otáčkami a baterií. Začněte zaparkovaní, pak jeďte. 
+Nothing else in the app uses this.	Nic jiného v aplikaci toto nepoužívá.
+Start test	Spustit test
+Sample %1$s / %2$s · %3$s min left	Vzorek %1$s / %2$s · zbývá %3$s min
+Connect to the car first	Nejprve se připojte k autu
+Done – %1$s samples logged	Hotovo – zaznamenáno %1$s vzorků
+Not run yet	Zatím nespuštěno
+Privacy	Soukromí
+On this phone	V tomto telefonu
+Logs, trips and recordings stay on the phone unless you switch on uploading (Settings → Cloud backup). 	Protokoly, jízdy a záznamy zůstávají v telefonu, pokud nezapnete nahrávání (Nastavení → Cloudová záloha). 
+The app does not use GPS or your location.	Aplikace nepoužívá GPS ani vaši polohu.
+When uploading	Při nahrávání
+The server stores your e-mail address, your Google account id and the files you upload. Only you can see them. 	Server ukládá vaši e-mailovou adresu, ID účtu Google a soubory, které nahrajete. Vidíte je jen vy. 
+Before upload the app removes Bluetooth addresses, names of nearby devices, the phone model and your VIN.	Před nahráním aplikace odstraní adresy Bluetooth, názvy zařízení v okolí, model telefonu a VIN.
+Feedback	Zpětná vazba
+Feedback (Settings → Feedback & ideas) is sent anonymously: your message, its type, the app and Android version, 	Zpětná vazba (Nastavení → Zpětná vazba a nápady) se odesílá anonymně: vaše zpráva, její typ, verze aplikace a Androidu, 
+your e-mail only if you fill it in, and a scrubbed debug log only if you tick it.	váš e-mail jen pokud jej vyplníte, a očištěný protokol jen pokud je zaškrtnut.
+Your rights	Vaše práva
+Download or delete everything at any time in Settings → Cloud backup, or on the account web page.	Vše si kdykoli stáhněte nebo smažte v Nastavení → Cloudová záloha nebo na webové stránce účtu.
+Account page	Stránka účtu
+DashWise	DashWise
+Live engine data, trip logging and car health for Android and Android Auto	Živá data motoru, záznam jízd a stav auta pro Android a Android Auto
+%1$s (build %2$s)	%1$s (sestavení %2$s)
+ · test build	 · ladicí verze
+Not reachable right now	Momentálně nedostupné
+What you need	Co potřebujete
+An ELM327-compatible OBD2 adapter with Bluetooth LE or classic Bluetooth. Tested with the Vgate iCar Pro BLE.	Adaptér OBD2 kompatibilní s ELM327 s Bluetooth LE nebo klasickým Bluetooth. Testováno s Vgate iCar Pro BLE.
+Any car whose OBD2 port uses CAN 11-bit at 500 kbit/s – that is most petrol and diesel cars from about 2008 on.	Auto, jehož zásuvka OBD2 používá 11bitový CAN při 500 kbit/s – většina benzinových a dieselových aut zhruba od roku 2008.
+Android 8.0 or newer. Android Auto is optional.	Android 8.0 nebo novější. Android Auto je volitelné.
+Safe by design	Bezpečné již z principu
+DashWise only reads. It can send nothing but the standard read requests (OBD services 01, 03, 09 and 22) 	DashWise pouze čte. Může posílat jen standardní požadavky na čtení (služby OBD 01, 03, 09 a 22) 
+and one Suzuki read request for the engine data block (21 00). 	a jeden požadavek Suzuki na čtení datového bloku motoru (21 00). 
+Writing settings, clearing trouble codes, actuator tests and resets are blocked in the code, so the app cannot change anything in your car.	Zápis nastavení, mazání chybových kódů, testy akčních členů a resety jsou v kódu blokovány, takže aplikace nemůže ve vašem autě nic změnit.
+Keep your eyes on the road. Values are for information only and are not a replacement for a workshop diagnosis.	Sledujte silnici. Hodnoty jsou jen informativní a nenahrazují diagnostiku v servisu.
+Legal	Právní informace
+DashWise is an independent app. It is not made by, affiliated with or endorsed by any car maker, Vgate or Google. 	DashWise je nezávislá aplikace. Nevytvořil ji, není spojena s ani schválena žádným výrobcem aut, společností Vgate ani Google. 
+Product names are used only to describe compatibility. Android and Android Auto are trademarks of Google LLC.	Názvy produktů slouží jen k popisu kompatibility. Android a Android Auto jsou ochranné známky společnosti Google LLC.
+Manage your data	Spravovat svá data
+Engine speed	Otáčky motoru
+Long-term fuel trim	Dlouhodobá korekce směsi
+Short-term fuel trim	Krátkodobá korekce směsi
+Intake air	Nasávaný vzduch
+Oil temperature	Teplota oleje
+Unknown value	Neznámá hodnota
+Max boost 	Plnicí tlak max. 
+Avg speed 	Průměrná rychlost 
+Calculated · warming up	Vypočteno · zahřívá se
+Calculated by the engine	Počítáno motorem
+Cold – keep revs low	Studený – nízké otáčky
+Warming up	Zahřívání
+Not supported	Nepodporováno
+Charging OK	Dobíjení OK
+Starts with the engine	Začíná s motorem
+Engine off	Motor vypnut
+Runs at engine start	Proběhne při startu
+Attention · tap	Pozor · klepněte
+All good	Vše v pořádku
+Tap to open the dashboard	Klepnutím otevřete přístrojový panel
+Tap the screen, then Connect	Klepněte na obrazovku a pak na Připojit
+Switch the ignition on – DashWise keeps trying	Zapněte zapalování – DashWise to dál zkouší
+Looking for the OBD adapter	Hledání OBD adaptéru
+Dashboard unavailable – reopen DashWise to retry	Přístrojový panel nedostupný – znovu otevřete DashWise
+Big numbers	Velká čísla
+Top 112 km/h	Špička 112 km/h
+Avg speed 54 km/h	Průměr 54 km/h
+Max boost 0.58	Plnicí tlak max. 0,58
+Min–max +4.6 / +7.9	Min–max +4,6 / +7,9
+Min–max −3.1 / +4.7	Min–max −3,1 / +4,7
+Cranking 10.4 V · rest 12.6 V	Start 10,4 V · klid 12,6 V
+Avg 41 km/h · max 112	Prům. 41 km/h · max. 112
+Rest 12.6 V · crank 10.4 V	Klid 12,6 V · start 10,4 V
+Pick your adapter in DashWise on the phone first	Nejprve vyberte adaptér v DashWise v telefonu
+Allow Bluetooth in DashWise on the phone first	Nejprve povolte Bluetooth v DashWise v telefonu
+Open DashWise on the phone once and connect to the adapter.	Jednou otevřete DashWise v telefonu a připojte se k adaptéru.
+Switch the ignition on. The app keeps trying.	Zapněte zapalování. Aplikace to dál zkouší.
+Looking for the OBD adapter.	Hledání OBD adaptéru.
+DashWise · %1$s	DashWise · %1$s
+Codes	Kódy
+Trip	Jízda
+OK to switch off	Můžete vypnout
+\nYou drove hard just now. Let the engine idle before switching off.	\nPrávě jste jeli naplno. Nechte motor běžet na volnoběh, než ho vypnete.
+Clearing codes	Mazání kódů
+Not possible: the app only reads (safety whitelist).	Není možné: aplikace pouze čte (bezpečnostní seznam).
+This trip	Tato jízda
+ · max %.0f km/h	 · max. %.0f km/h
+Last trip	Poslední jízda
+Car check: OK	Kontrola: OK
+Measured at engine start.	Změřeno při startu.
+No trip yet	Zatím žádná jízda
+Start the engine with the adapter connected.	Nastartujte motor s připojeným adaptérem.
+My car	Moje auto
+Car %1$s	Auto %1$s
+Recognised %1$s	Rozpoznáno: %1$s
+New car: %1$s. Rename it in Settings → Cars.	Nové auto: %1$s. Přejmenujte ho v Nastavení → Auta.
+Maintenance due	Servis je po termínu
+Maintenance soon	Servis brzy
+%,.0f km overdue	o %,.0f km po termínu
+in %,.0f km	za %,.0f km
+%1$s days overdue	%1$s dní po termínu
+in %1$s days	za %1$s dní
+in %1$s months	za %1$s měsíců
+not recorded yet	zatím nezaznamenáno
+RPM	Otáčky
+Speed	Rychlost
+Throttle	Škrticí klapka
+Coolant	Chladicí kapalina
+Oil temp	Teplota oleje
+MAF	Průtok vzduchu
+MAP	Tlak v sání
+Baro	Atmosférický tlak
+Boost	Plnicí tlak
+Fuel rail	Palivová lišta
+Timing adv	Předstih zapalování
+Battery	Baterie
+Fuel use	Spotřeba paliva
+Engine load	Zatížení motoru
+Fuel pressure	Tlak paliva
+Run time since start	Doba chodu od startu
+Distance with MIL on	Vzdálenost se svítící kontrolkou
+Fuel rail (rel. vacuum)	Palivová lišta (rel. podtlak)
+O2 B1S1 lambda	O2 B1S1 lambda
+Commanded EGR	Požadované EGR
+EGR error	Chyba EGR
+Commanded evap purge	Požadované odvětrání
+Fuel level	Hladina paliva
+Warm-ups since codes cleared	Zahřátí od vymazání
+Distance since codes cleared	Vzdálenost od vymazání
+Evap vapour pressure	Tlak par v nádrži
+O2 B1S1 lambda (wide-band)	O2 B1S1 lambda (širokopásmová)
+Catalyst temp B1S1	Teplota katalyzátoru B1S1
+Catalyst temp B2S1	Teplota katalyzátoru B2S1
+Catalyst temp B1S2	Teplota katalyzátoru B1S2
+Catalyst temp B2S2	Teplota katalyzátoru B2S2
+ECU voltage	Napětí řídicí jednotky
+Absolute load	Absolutní zatížení
+Commanded lambda	Požadovaná lambda
+Relative throttle	Relativní škrticí klapka
+Ambient air	Venkovní vzduch
+Throttle position B	Škrticí klapka B
+Throttle position C	Škrticí klapka C
+Accelerator pedal D	Pedál plynu D
+Accelerator pedal E	Pedál plynu E
+Accelerator pedal F	Pedál plynu F
+Commanded throttle	Požadovaná škrticí klapka
+Time with MIL on	Čas se svítící kontrolkou
+Time since codes cleared	Čas od vymazání
+Ethanol	Etanol
+Relative pedal	Relativní pedál
+Injection timing	Časování vstřiku
+Fuel rate	Průtok paliva
+Driver demand torque	Požadovaný točivý moment
+Actual torque	Skutečný točivý moment
+Reference torque	Referenční točivý moment
+Odometer	Tachometr
+Car	Auto
+Live	Live
+0–100 km/h	0–100 km/h
+80–120 km/h	80–120 km/h
+1/4 mile	1/4 míle
+Petrol (E5)	Benzin (E5)
+Petrol E10	Benzin E10
+Diesel	Diesel
+LPG	LPG
+last %1$s trips	posledních %1$s jízd
+Version	Verze
+Connected	Připojeno
+Checking…	Kontrola…
+Phone	Telefon
+App updates	Aktualizace aplikace
+No update server in this build.	Tato verze nemá aktualizační server.
+Last checked: %1$s	Naposledy zkontrolováno: %1$s
+Checking for updates…	Hledání aktualizací…
+DashWise is up to date	DashWise je aktuální
+Update %1$s is available	Je k dispozici aktualizace %1$s
+Downloading update %1$s… %2$s	Stahování aktualizace %1$s… %2$s
+Update %1$s is ready to install	Aktualizace %1$s je připravena k instalaci
+What’s new	Co je nového
+Install	Instalovat
+Download	Stáhnout
+Check now	Zkontrolovat nyní
+Download updates automatically	Stahovat aktualizace automaticky
+Only download on Wi-Fi	Stahovat jen přes Wi-Fi
+Updates come from your own server. Android shows its own install screen – nothing is installed without your OK.	Aktualizace přicházejí z vašeho vlastního serveru. Android zobrazí vlastní instalační obrazovku – bez vašeho souhlasu se nic nenainstaluje.
+After an update installed this way, Android Auto may treat DashWise as sideloaded. If it disappears from the car screen, install it once more over USB with adb install -i com.android.vending, or turn on Unknown sources in Android Auto’s developer settings.	Po takto nainstalované aktualizaci může Android Auto považovat DashWise za aplikaci mimo Obchod Play. Pokud zmizí z obrazovky auta, nainstalujte ji ještě jednou přes USB příkazem adb install -i com.android.vending, nebo zapněte „Neznámé zdroje“ v nastavení pro vývojáře Android Auto.
+Update check failed: %1$s	Kontrola aktualizací selhala: %1$s
+The update is signed with a different key and can’t be installed.	Aktualizace je podepsána jiným klíčem a nelze ji nainstalovat.
+Download failed: %1$s	Stahování selhalo: %1$s
+interrupted	přerušeno
+The download was damaged. It will be tried again.	Stažený soubor byl poškozen. Zkusí se to znovu.
+This file is not a DashWise update.	Tento soubor není aktualizace DashWise.
+Allow DashWise to install apps, then tap Install again.	Povolte DashWise instalovat aplikace a pak znovu klepněte na Instalovat.
+Tap to install version %1$s	Klepnutím nainstalujete verzi %1$s
+Tap to download version %1$s	Klepnutím stáhnete verzi %1$s
+DashWise update ready	Aktualizace DashWise připravena
+DashWise update available	K dispozici aktualizace DashWise
+Starting simulator	Spouštění simulátoru
+Connecting (classic Bluetooth)	Připojování (klasický Bluetooth)
+Connecting	Připojování
+Requesting MTU	Žádost o MTU
+Discovering services	Hledání služeb
+Enabling notifications	Zapínání oznámení
+OBD connection	Připojení OBD
+Off	Vypnuto
+Reconnecting (attempt %1$s)	Opětovné připojení (pokus %1$s)
+Adapter connected, ECU not answering	Adaptér připojen, řídicí jednotka neodpovídá
+logging %1$s rows	záznam: %1$s řádků
+decode recording	záznam pro dekódování
+scan %1$s	skenování %1$s
+Connection	Připojení
+Maintenance	Údržba
+Advanced	Pokročilé
+About	O aplikaci
+Scanner	Skener
+Decode	Dekódování

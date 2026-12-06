@@ -1,5 +1,7 @@
 package com.dashwise.auto
 
+import com.dashwise.i18n.t
+
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -22,7 +24,7 @@ object DashRenderer {
     enum class Style(val title: String, val cards: Int) {
         GRID("Cards", 8),
         COCKPIT("Cockpit", 8),
-        BIG("Big numbers", 6),
+        BIG(t("Big numbers"), 6),
         SPORT("Sport", 6),
     }
 

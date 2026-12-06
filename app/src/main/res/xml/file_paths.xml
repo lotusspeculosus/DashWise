@@ -4,4 +4,5 @@
     <external-files-path name="exports" path="exports/" />
     <external-files-path name="decode" path="decode/" />
     <external-files-path name="debug" path="debug/" />
+    <cache-path name="updates" path="updates/" />
 </paths>

@@ -1,5 +1,7 @@
 package com.dashwise.auto
 
+import com.dashwise.i18n.t
+
 import android.graphics.Rect
 import android.graphics.RectF
 import androidx.car.app.AppManager
@@ -107,9 +109,9 @@ class DashboardScreen(ctx: CarContext, private val c: AppContainer) : Screen(ctx
         val session = c.session.state.value
         return when {
             link is BleTransport.LinkState.Ready && session is ObdSession.State.Ready -> null
-            link is BleTransport.LinkState.Idle -> DashRenderer.Overlay("Not connected", "Tap the screen, then Connect")
-            link is BleTransport.LinkState.Ready && session is ObdSession.State.InitFailed -> DashRenderer.Overlay("Engine not answering", "Switch the ignition on – DashWise keeps trying")
-            else -> DashRenderer.Overlay("Connecting…", "Looking for the OBD adapter")
+            link is BleTransport.LinkState.Idle -> DashRenderer.Overlay(t("Not connected"), t("Tap the screen, then Connect"))
+            link is BleTransport.LinkState.Ready && session is ObdSession.State.InitFailed -> DashRenderer.Overlay(t("Engine not answering"), t("Switch the ignition on – DashWise keeps trying"))
+            else -> DashRenderer.Overlay("Connecting…", t("Looking for the OBD adapter"))
         }
     }
 
@@ -164,7 +166,7 @@ class DashboardScreen(ctx: CarContext, private val c: AppContainer) : Screen(ctx
             fellBack = true
             DebugLog.log("AUTO", "drawing surface still unusable – showing the classic cards")
             lifecycleScope.launch {
-                androidx.car.app.CarToast.makeText(carContext, "Dashboard unavailable – reopen DashWise to retry", androidx.car.app.CarToast.LENGTH_LONG).show()
+                androidx.car.app.CarToast.makeText(carContext, t("Dashboard unavailable – reopen DashWise to retry"), androidx.car.app.CarToast.LENGTH_LONG).show()
                 if (screenManager.top === this@DashboardScreen) screenManager.push(StatusScreen(carContext, c))
             }
         }

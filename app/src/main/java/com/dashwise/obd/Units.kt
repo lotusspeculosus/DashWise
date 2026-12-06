@@ -16,6 +16,8 @@ object Units {
         "km" to Conv("mi", { it * 0.621371 }, { it / 0.621371 }),
         "L/h" to Conv("gal/h", { it * 0.264172 }, { it / 0.264172 }),
         "Nm" to Conv("lb·ft", { it * 0.737562 }, { it / 0.737562 }),
+        // UK miles per (imperial) gallon – an inverse scale: lower L/100 km = higher mpg
+        "L/100km" to Conv("mpg", { if (it > 0.05) 282.481 / it else 0.0 }, { if (it > 0.05) 282.481 / it else 0.0 }),
     )
 
     /** True when the unit has an imperial counterpart (so the toggle makes sense). */

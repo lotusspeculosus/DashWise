@@ -7,7 +7,7 @@ import kotlin.math.abs
 /** How to turn the data bytes of a mode 01 reply (after 41 PID) into a number. */
 class Decoder(val pid: Int, val bytes: Int, val fn: (IntArray) -> Double)
 
-enum class Kind { PID, BATTERY, BOOST, DID, LOCAL }
+enum class Kind { PID, BATTERY, BOOST, DID, LOCAL, CALC }
 
 /**
  * A value inside a manufacturer data block read with service 21 (only 21 00 on the engine is
@@ -51,7 +51,7 @@ class GaugeSpec(
  */
 class Signal(
     val id: String,
-    val label: String,
+    label: String,
     val unit: String,
     val csvName: String,
     val decimals: Int,
@@ -64,7 +64,12 @@ class Signal(
     val formula: Formula? = null,
     /** For [Kind.LOCAL]: where the value sits in the 21 xx block ([header] is the ECU, 7E0). */
     val local: LocalField? = null,
-)
+) {
+    /** The English name (as in CSV files and the code). */
+    val labelEn: String = label
+    /** The name in the phone's language. */
+    val label: String get() = com.dashwise.i18n.I18n.t(labelEn)
+}
 
 object Signals {
     private fun ab(d: IntArray) = 256.0 * d[0] + d[1]
@@ -172,10 +177,16 @@ object Signals {
         GaugeSpec(10.0, 16.0, GaugeSpec.band(11.5, 12.2, 14.8, 15.5)), kind = Kind.BATTERY,
     )
 
+    /** Fuel use (L/h), calculated from MAF + fuel trims, or the engine's own fuel rate (PID 5E). */
+    val FUEL_RATE = Signal("fuel_lh", "Fuel use", "L/h", "fuel_lh", 2, true, GaugeSpec(0.0, 25.0), kind = Kind.CALC)
+
+    /** Consumption while driving (L/100 km); empty while standing still. */
+    val ECONOMY = Signal("fuel_l100", "Economy", "L/100km", "fuel_l100km", 1, true, GaugeSpec(0.0, 20.0), kind = Kind.CALC)
+
     /** Hand-made signals (with fallbacks and colour limits) – these make up the default layout. */
     val CURATED: List<Signal> = listOf(
         RPM, SPEED, BOOST, STFT, LTFT, THROTTLE, MAF, MAP, RAIL, TIMING,
-        O2_LAMBDA, O2_S1_V, O2_S2_V, COOLANT, OIL, IAT, BARO, BATTERY,
+        O2_LAMBDA, O2_S1_V, O2_S2_V, COOLANT, OIL, IAT, BARO, BATTERY, ECONOMY, FUEL_RATE,
     )
 
     /** Curated signals followed by every other standard mode 01 value from [PidCatalog]. */

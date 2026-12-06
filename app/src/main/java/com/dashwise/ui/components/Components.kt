@@ -1,5 +1,6 @@
 package com.dashwise.ui.components
 
+
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -490,3 +491,10 @@ fun formatDuration(ms: Long): String {
     return if (s >= 3600) String.format(Locale.ROOT, "%d:%02d:%02d", s / 3600, (s / 60) % 60, s % 60)
     else String.format(Locale.ROOT, "%d:%02d", s / 60, s % 60)
 }
+
+
+/** The phone's currency symbol (€ when unknown). */
+fun currencySymbol(): String = runCatching { java.util.Currency.getInstance(java.util.Locale.getDefault()).symbol }.getOrDefault("€")
+
+/** An amount of money in the phone's currency, e.g. "€ 3.12". */
+fun money(amount: Double): String = currencySymbol() + " " + String.format(java.util.Locale.ROOT, "%.2f", amount)

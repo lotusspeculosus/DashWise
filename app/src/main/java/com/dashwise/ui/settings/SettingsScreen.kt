@@ -1,5 +1,7 @@
 package com.dashwise.ui.settings
 
+import com.dashwise.i18n.t
+
 import android.app.Application
 import android.content.Intent
 import android.net.Uri
@@ -53,17 +55,22 @@ import com.dashwise.ui.theme.Palette
 
 /** The pages of the Settings tab. [inList] false = only reachable from inside another page. */
 enum class SettingsPage(val title: String, val subtitle: String, val inList: Boolean = true) {
-    CONNECTION("Connection", "Adapter, scanning, auto-connect, simulator"),
-    CLOUD("Cloud backup", "Google sign-in, uploading, download or delete your data"),
-    DRIVING("Driving", "Automatic trips, cool-down timer, warm-up guide, lock while driving"),
-    ANDROID_AUTO("Android Auto", "The six cards on the car screen"),
-    DISPLAY("Display", "Night mode, dimming, metric or imperial"),
-    YOUR_CAR("Your car", "Which values your engine supports"),
-    PRIVACY("Privacy", "What is stored, what is uploaded"),
-    ADVANCED("Advanced", "Scanner, Decode, adapter traffic, debug log"),
-    ABOUT("About", "Version, what you need, safety, legal"),
-    SCANNER("Scanner", "Mode 22 DID scanner", inList = false),
-    DECODE("Decode", "Find what manufacturer values and engine data bytes mean", inList = false),
+    CONNECTION("Connection", t("Adapter, scanning, auto-connect, simulator")),
+    CLOUD(t("Cloud backup"), t("Google sign-in, uploading, download or delete your data")),
+    DRIVING("Driving", t("Automatic trips, cool-down timer, warm-up guide, lock while driving")),
+    ANDROID_AUTO(t("Android Auto"), t("The six cards on the car screen")),
+    DISPLAY("Display", t("Night mode, dimming, metric or imperial")),
+    CARS("Cars", t("Several cars, each with its own trips and settings, recognised by VIN")),
+    MAINTENANCE("Maintenance", t("Oil change and service reminders, odometer, service history")),
+    YOUR_CAR(t("Your car"), t("Which values your engine supports")),
+    DIAGNOSIS("Diagnosis", t("Trouble codes explained, emission readiness, freeze frame")),
+    PERFORMANCE("Performance", t("0–100, 80–120 and 1/4 mile timers, G-force meter")),
+    PRIVACY("Privacy", t("What is stored, what is uploaded")),
+    ADVANCED("Advanced", t("Scanner, Decode, adapter traffic, debug log")),
+    FEEDBACK(t("Feedback & ideas"), t("Send an idea, a problem or a question to the developer")),
+    ABOUT("About", t("Version, what you need, safety, legal")),
+    SCANNER("Scanner", t("Mode 22 DID scanner"), inList = false),
+    DECODE("Decode", t("Find what manufacturer values and engine data bytes mean"), inList = false),
 }
 
 class SettingsViewModel(app: Application) : AndroidViewModel(app) {
@@ -87,14 +94,14 @@ fun SettingsScreen(page: SettingsPage?, onPage: (SettingsPage?) -> Unit) {
         null -> SettingsList(onPage)
         // Scanner and Decode are full screens of their own, with a small back bar on top.
         SettingsPage.SCANNER, SettingsPage.DECODE -> Column(Modifier.fillMaxSize()) {
-            BackBar(page.title) { onPage(SettingsPage.ADVANCED) }
+            BackBar(t(page.title)) { onPage(SettingsPage.ADVANCED) }
             Box(Modifier.weight(1f)) { if (page == SettingsPage.SCANNER) ScannerScreen() else DecodeScreen() }
         }
         else -> Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = Dimens.ScreenPadding),
             verticalArrangement = Arrangement.spacedBy(Dimens.Gap),
         ) {
-            BackBar(page.title) { onPage(null) }
+            BackBar(t(page.title)) { onPage(null) }
             LockedNotice()
             Column(Modifier.widthIn(max = 900.dp), verticalArrangement = Arrangement.spacedBy(Dimens.Gap)) {
                 PageContent(page, onPage)
@@ -109,7 +116,7 @@ private fun SettingsList(onPage: (SettingsPage) -> Unit) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = Dimens.ScreenPadding, vertical = 12.dp),
     ) {
-        ScreenTitle("Settings")
+        ScreenTitle(t("Settings"))
         Spacer(Modifier.height(8.dp))
         SectionCard(modifier = Modifier.widthIn(max = 900.dp)) {
             SettingsPage.entries.filter { it.inList }.forEach { p ->
@@ -123,8 +130,8 @@ private fun SettingsList(onPage: (SettingsPage) -> Unit) {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(Modifier.weight(1f)) {
-                        Text(p.title, style = MaterialTheme.typography.titleMedium, color = Palette.Text)
-                        Text(p.subtitle, style = MaterialTheme.typography.bodySmall, color = Palette.TextDim)
+                        Text(t(p.title), style = MaterialTheme.typography.titleMedium, color = Palette.Text)
+                        Text(t(p.subtitle), style = MaterialTheme.typography.bodySmall, color = Palette.TextDim)
                     }
                     Text("›", style = MaterialTheme.typography.headlineSmall, color = Palette.TextFaint)
                 }
@@ -137,7 +144,7 @@ private fun SettingsList(onPage: (SettingsPage) -> Unit) {
 @Composable
 private fun BackBar(title: String, onBack: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        SmallTextButton("‹ Settings", onBack, color = Palette.Accent)
+        SmallTextButton(t("‹ Settings"), onBack, color = Palette.Accent)
         Spacer(Modifier.weight(1f))
         Text(title, style = MaterialTheme.typography.titleLarge, color = Palette.Text, modifier = Modifier.padding(end = 8.dp))
     }
@@ -152,16 +159,21 @@ private fun PageContent(page: SettingsPage, onPage: (SettingsPage?) -> Unit) {
         SettingsPage.DRIVING -> DrivingSettingsCard(driveVm)
         SettingsPage.ANDROID_AUTO -> AutoTilesCard(driveVm)
         SettingsPage.DISPLAY -> DisplaySettingsCard(driveVm)
+        SettingsPage.CARS -> CarsCard()
+        SettingsPage.MAINTENANCE -> MaintenanceCard()
         SettingsPage.YOUR_CAR -> CarCard()
+        SettingsPage.DIAGNOSIS -> DiagnosisCard()
+        SettingsPage.PERFORMANCE -> PerformanceCard()
         SettingsPage.PRIVACY -> PrivacyCard()
         SettingsPage.ADVANCED -> {
-            SectionCard(title = "Tools", subtitle = "For finding values the standard OBD list doesn't have. Kept out of the way here because most people never need them.") {
-                ToolRow("Scanner (mode 22)", "Sweeps manufacturer DIDs on one control unit. Many engines refuse mode 22 – Suzuki engines too, so on those it finds nothing") { onPage(SettingsPage.SCANNER) }
-                ToolRow("Decode", "Works out what a value means: DIDs the scanner found, or the bytes of the engine data block 21 00 (appears by itself on Suzuki engines). Suggestions stay guesses until you confirm") { onPage(SettingsPage.DECODE) }
+            SectionCard(title = t("Tools"), subtitle = t("For finding values the standard OBD list doesn't have. Kept out of the way here because most people never need them.")) {
+                ToolRow(t("Scanner (mode 22)"), t("Sweeps manufacturer DIDs on one control unit. Many engines refuse mode 22 – Suzuki engines too, so on those it finds nothing")) { onPage(SettingsPage.SCANNER) }
+                ToolRow("Decode", t("Works out what a value means: DIDs the scanner found, or the bytes of the engine data block 21 00 (appears by itself on Suzuki engines). Suggestions stay guesses until you confirm")) { onPage(SettingsPage.DECODE) }
             }
             if (BuildConfig.DEBUG) LocalIdTestCard()
             AdapterTrafficCard()
         }
+        SettingsPage.FEEDBACK -> FeedbackCard()
         SettingsPage.ABOUT -> AboutCard()
         SettingsPage.SCANNER, SettingsPage.DECODE -> Unit // handled in SettingsScreen
     }
@@ -188,24 +200,24 @@ private fun LocalIdTestCard(vm: SettingsViewModel = viewModel()) {
     val session by vm.session.collectAsStateWithLifecycle()
     val ready = session is com.dashwise.elm.ObdSession.State.Ready
     SectionCard(
-        title = "Service 21 test (test build)",
-        subtitle = "Sends the read-only engine request 21 00 every 2 s for 15 minutes " +
-            "and logs the raw answers next to coolant, intake air, MAF, rpm and battery. Start it parked, then drive. " +
-            "Nothing else in the app uses this.",
+        title = t("Service 21 test (test build)"),
+        subtitle = t("Sends the read-only engine request 21 00 every 2 s for 15 minutes ") +
+            t("and logs the raw answers next to coolant, intake air, MAF, rpm and battery. Start it parked, then drive. ") +
+            t("Nothing else in the app uses this."),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (st.running) {
-                SmallTextButton("Stop", { vm.localIdTest.stop() }, color = Palette.Alarm)
+                SmallTextButton(t("Stop"), { vm.localIdTest.stop() }, color = Palette.Alarm)
             } else {
-                SmallTextButton("Start test", { vm.localIdTest.start() }, color = Palette.Accent, enabled = ready)
+                SmallTextButton(t("Start test"), { vm.localIdTest.start() }, color = Palette.Accent, enabled = ready)
             }
             Spacer(Modifier.weight(1f))
             Text(
                 when {
-                    st.running -> "Sample ${st.sample} / ${st.total} · ${(st.total - st.sample) * 2 / 60} min left"
-                    !ready -> "Connect to the car first"
-                    st.sample > 0 -> "Done – ${st.sample} samples logged"
-                    else -> "Not run yet"
+                    st.running -> t("Sample %1\$s / %2\$s · %3\$s min left", st.sample, st.total, (st.total - st.sample) * 2 / 60)
+                    !ready -> t("Connect to the car first")
+                    st.sample > 0 -> t("Done – %1\$s samples logged", st.sample)
+                    else -> t("Not run yet")
                 },
                 style = MaterialTheme.typography.bodyMedium, color = Palette.TextDim,
             )
@@ -221,31 +233,38 @@ private fun LocalIdTestCard(vm: SettingsViewModel = viewModel()) {
 private fun PrivacyCard(vm: SettingsViewModel = viewModel()) {
     val cfg by vm.serverConfig.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    SectionCard(title = "Privacy") {
-        Text("On this phone", style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
+    SectionCard(title = t("Privacy")) {
+        Text(t("On this phone"), style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
         Text(
-            "Logs, trips and recordings stay on the phone unless you switch on uploading (Settings → Cloud backup). " +
-                "The app does not use GPS or your location.",
+            t("Logs, trips and recordings stay on the phone unless you switch on uploading (Settings → Cloud backup). ") +
+                t("The app does not use GPS or your location."),
             style = MaterialTheme.typography.bodyMedium,
         )
         Spacer(Modifier.height(10.dp))
-        Text("When uploading", style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
+        Text(t("When uploading"), style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
         Text(
-            "The server stores your e-mail address, your Google account id and the files you upload. Only you can see them. " +
-                "Before upload the app removes Bluetooth addresses, names of nearby devices, the phone model and your VIN.",
+            t("The server stores your e-mail address, your Google account id and the files you upload. Only you can see them. ") +
+                t("Before upload the app removes Bluetooth addresses, names of nearby devices, the phone model and your VIN."),
             style = MaterialTheme.typography.bodyMedium,
         )
         Spacer(Modifier.height(10.dp))
-        Text("Your rights", style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
+        Text(t("Feedback"), style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
         Text(
-            "Download or delete everything at any time in Settings → Cloud backup, or on the account web page.",
+            t("Feedback (Settings → Feedback & ideas) is sent anonymously: your message, its type, the app and Android version, ") +
+                t("your e-mail only if you fill it in, and a scrubbed debug log only if you tick it."),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        Spacer(Modifier.height(10.dp))
+        Text(t("Your rights"), style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
+        Text(
+            t("Download or delete everything at any time in Settings → Cloud backup, or on the account web page."),
             style = MaterialTheme.typography.bodyMedium,
         )
         cfg?.privacyUrl?.let { url ->
             Spacer(Modifier.height(6.dp))
             Row {
-                SmallTextButton("Privacy policy", { open(context, url) })
-                cfg?.accountUrl?.let { a -> SmallTextButton("Account page", { open(context, a) }) }
+                SmallTextButton(t("Privacy policy"), { open(context, url) })
+                cfg?.accountUrl?.let { a -> SmallTextButton(t("Account page"), { open(context, a) }) }
             }
         }
     }
@@ -256,50 +275,51 @@ private fun AboutCard(vm: SettingsViewModel = viewModel()) {
     val server by vm.server.collectAsStateWithLifecycle()
     val cfg by vm.serverConfig.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    SectionCard(title = "DashWise", subtitle = "Live engine data, trip logging and car health for Android and Android Auto") {
+    SectionCard(title = t("DashWise"), subtitle = t("Live engine data, trip logging and car health for Android and Android Auto")) {
         AboutRow(
-            "Version",
-            "${BuildConfig.VERSION_NAME} (build ${BuildConfig.VERSION_CODE})" + if (BuildConfig.DEBUG) " · test build" else "",
+            t("Version"),
+            t("%1\$s (build %2\$s)", BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE) + if (BuildConfig.DEBUG) t(" · test build") else "",
         )
         AboutRow(
-            "Cloud backup",
+            t("Cloud backup"),
             when (val s = server) {
-                is CloudSync.ServerState.Ok -> "Connected"
-                is CloudSync.ServerState.Failed -> "Not reachable right now"
-                CloudSync.ServerState.NotSet -> "Not signed in"
-                CloudSync.ServerState.Unknown -> "Checking…"
+                is CloudSync.ServerState.Ok -> t("Connected")
+                is CloudSync.ServerState.Failed -> t("Not reachable right now")
+                CloudSync.ServerState.NotSet -> t("Not signed in")
+                CloudSync.ServerState.Unknown -> t("Checking…")
             },
         )
     }
-    SectionCard(title = "What you need") {
-        AboutRow("Adapter", "An ELM327-compatible Bluetooth LE (Bluetooth 4.0) OBD2 adapter. Tested with the Vgate iCar Pro BLE.")
-        AboutRow("Car", "Any car whose OBD2 port uses CAN 11-bit at 500 kbit/s – that is most petrol and diesel cars from about 2008 on.")
-        AboutRow("Phone", "Android 8.0 or newer. Android Auto is optional.")
+    UpdateCard()
+    SectionCard(title = t("What you need")) {
+        AboutRow(t("Adapter"), t("An ELM327-compatible OBD2 adapter with Bluetooth LE or classic Bluetooth. Tested with the Vgate iCar Pro BLE."))
+        AboutRow(t("Car"), t("Any car whose OBD2 port uses CAN 11-bit at 500 kbit/s – that is most petrol and diesel cars from about 2008 on."))
+        AboutRow(t("Phone"), t("Android 8.0 or newer. Android Auto is optional."))
     }
-    SectionCard(title = "Safe by design") {
+    SectionCard(title = t("Safe by design")) {
         Text(
-            "DashWise only reads. It can send nothing but the standard read requests (OBD services 01, 03, 09 and 22) " +
-                "and one Suzuki read request for the engine data block (21 00). " +
-                "Writing settings, clearing trouble codes, actuator tests and resets are blocked in the code, so the app cannot change anything in your car.",
+            t("DashWise only reads. It can send nothing but the standard read requests (OBD services 01, 03, 09 and 22) ") +
+                t("and one Suzuki read request for the engine data block (21 00). ") +
+                t("Writing settings, clearing trouble codes, actuator tests and resets are blocked in the code, so the app cannot change anything in your car."),
             style = MaterialTheme.typography.bodyMedium,
         )
         Spacer(Modifier.height(8.dp))
         Text(
-            "Keep your eyes on the road. Values are for information only and are not a replacement for a workshop diagnosis.",
+            t("Keep your eyes on the road. Values are for information only and are not a replacement for a workshop diagnosis."),
             style = MaterialTheme.typography.bodyMedium, color = Palette.TextDim,
         )
     }
-    SectionCard(title = "Legal") {
+    SectionCard(title = t("Legal")) {
         Text(
-            "DashWise is an independent app. It is not made by, affiliated with or endorsed by any car maker, Vgate or Google. " +
-                "Product names are used only to describe compatibility. Android and Android Auto are trademarks of Google LLC.",
+            t("DashWise is an independent app. It is not made by, affiliated with or endorsed by any car maker, Vgate or Google. ") +
+                t("Product names are used only to describe compatibility. Android and Android Auto are trademarks of Google LLC."),
             style = MaterialTheme.typography.bodySmall, color = Palette.TextDim,
         )
         cfg?.privacyUrl?.let { url ->
             Spacer(Modifier.height(6.dp))
             Row {
-                SmallTextButton("Privacy policy", { open(context, url) })
-                cfg?.accountUrl?.let { a -> SmallTextButton("Manage your data", { open(context, a) }) }
+                SmallTextButton(t("Privacy policy"), { open(context, url) })
+                cfg?.accountUrl?.let { a -> SmallTextButton(t("Manage your data"), { open(context, a) }) }
             }
         }
     }

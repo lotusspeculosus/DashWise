@@ -1,5 +1,7 @@
 package com.dashwise.auto
 
+import com.dashwise.i18n.t
+
 import android.Manifest
 import android.content.Intent
 import android.content.pm.ApplicationInfo
@@ -130,12 +132,12 @@ internal fun toggleConnection(ctx: CarContext, c: AppContainer) {
     }
     val address = c.prefs.lastAddress
     if (address == null) {
-        androidx.car.app.CarToast.makeText(ctx, "Pick your adapter in DashWise on the phone first", androidx.car.app.CarToast.LENGTH_LONG).show()
+        androidx.car.app.CarToast.makeText(ctx, t("Pick your adapter in DashWise on the phone first"), androidx.car.app.CarToast.LENGTH_LONG).show()
         return
     }
     val perm = if (Build.VERSION.SDK_INT >= 31) Manifest.permission.BLUETOOTH_CONNECT else Manifest.permission.ACCESS_FINE_LOCATION
     if (ContextCompat.checkSelfPermission(ctx, perm) != PackageManager.PERMISSION_GRANTED) {
-        androidx.car.app.CarToast.makeText(ctx, "Allow Bluetooth in DashWise on the phone first", androidx.car.app.CarToast.LENGTH_LONG).show()
+        androidx.car.app.CarToast.makeText(ctx, t("Allow Bluetooth in DashWise on the phone first"), androidx.car.app.CarToast.LENGTH_LONG).show()
         return
     }
     try {
@@ -203,12 +205,12 @@ class StatusScreen(ctx: CarContext, private val c: AppContainer) : Screen(ctx) {
         val session = c.session.state.value
         if (link !is BleTransport.LinkState.Ready || session !is ObdSession.State.Ready) {
             val (title, text) = when {
-                link is BleTransport.LinkState.Idle -> "Not connected" to "Open DashWise on the phone once and connect to the adapter."
-                link is BleTransport.LinkState.Ready && session is ObdSession.State.InitFailed -> "ECU not answering" to "Switch the ignition on. The app keeps trying."
-                else -> "Connecting…" to "Looking for the OBD adapter."
+                link is BleTransport.LinkState.Idle -> t("Not connected") to t("Open DashWise on the phone once and connect to the adapter.")
+                link is BleTransport.LinkState.Ready && session is ObdSession.State.InitFailed -> t("ECU not answering") to t("Switch the ignition on. The app keeps trying.")
+                else -> "Connecting…" to t("Looking for the OBD adapter.")
             }
             return MessageTemplate.Builder(text)
-                .setHeader(Header.Builder().setTitle("DashWise · $title").setStartHeaderAction(Action.APP_ICON).build())
+                .setHeader(Header.Builder().setTitle(t("DashWise · %1\$s", title)).setStartHeaderAction(Action.APP_ICON).build())
                 .setIcon(icon(carContext, R.drawable.ic_auto_link, ACCENT))
                 .addAction(
                     Action.Builder().setTitle(if (link is BleTransport.LinkState.Idle) "Connect" else "Disconnect").setOnClickListener {
@@ -233,21 +235,25 @@ class StatusScreen(ctx: CarContext, private val c: AppContainer) : Screen(ctx) {
         return GridTemplate.Builder()
             .setHeader(
                 Header.Builder()
-                    .setTitle("DashWise")
+                    .setTitle(t("DashWise"))
                     .setStartHeaderAction(Action.APP_ICON)
-                    .addEndHeaderAction(Action.Builder().setTitle("Codes").setOnClickListener { screenManager.push(CodesScreen(carContext, c)) }.build())
-                    .addEndHeaderAction(Action.Builder().setTitle("Trip").setOnClickListener { screenManager.push(TripScreen(carContext, c)) }.build())
+                    .addEndHeaderAction(Action.Builder().setTitle(t("Codes")).setOnClickListener { screenManager.push(CodesScreen(carContext, c)) }.build())
+                    .addEndHeaderAction(Action.Builder().setTitle(t("Trip")).setOnClickListener { screenManager.push(TripScreen(carContext, c)) }.build())
                     .build(),
             )
             .setSingleList(items.build())
             .apply {
                 // Bigger tiles where the car supports it (Car API 7+); older head units use their default size.
                 val api = runCatching { carContext.carAppApiLevel }.getOrDefault(1) // unknown before the host handshake
-                if (api >= 7) {
-                    setItemSize(GridTemplate.ITEM_SIZE_LARGE)
-                }
+                if (api >= 7) largeItems(this)
             }
             .build()
+    }
+
+    /** Car API 7+ only (checked by the caller); the library marks the size setting experimental. */
+    @androidx.annotation.OptIn(androidx.car.app.annotations.ExperimentalCarApi::class)
+    private fun largeItems(b: GridTemplate.Builder) {
+        b.setItemSize(GridTemplate.ITEM_SIZE_LARGE)
     }
 
     private fun valueTile(id: String): GridItem {
@@ -311,18 +317,18 @@ class CooldownScreen(ctx: CarContext, private val c: AppContainer, private val o
             screenManager.pop()
         }.build()
         return if (cd.done) {
-            MessageTemplate.Builder("The turbo has cooled down.")
+            MessageTemplate.Builder(t("The turbo has cooled down."))
                 .setIcon(icon(carContext, R.drawable.ic_auto_check, CarColor.GREEN))
-                .setHeader(Header.Builder().setTitle("OK to switch off").setStartHeaderAction(Action.BACK).build())
+                .setHeader(Header.Builder().setTitle(t("OK to switch off")).setStartHeaderAction(Action.BACK).build())
                 .addAction(ok)
                 .build()
         } else {
             MessageTemplate.Builder(
                 String.format(Locale.ROOT, "%d:%02d", cd.remainingS / 60, cd.remainingS % 60) +
-                    "\nYou drove hard just now. Let the engine idle before switching off.",
+                    t("\nYou drove hard just now. Let the engine idle before switching off."),
             )
                 .setIcon(icon(carContext, R.drawable.ic_auto_timer, CarColor.YELLOW))
-                .setHeader(Header.Builder().setTitle("Turbo cool-down").setStartHeaderAction(Action.BACK).build())
+                .setHeader(Header.Builder().setTitle(t("Turbo cool-down")).setStartHeaderAction(Action.BACK).build())
                 .addAction(ok)
                 .build()
         }
@@ -339,9 +345,9 @@ class CodesScreen(ctx: CarContext, private val c: AppContainer) : Screen(ctx) {
             text = try {
                 val result = c.session.readDtcs()
                 val codes = result.values.flatten().distinct()
-                if (codes.isEmpty()) "No stored trouble codes." else codes.joinToString(", ")
+                if (codes.isEmpty()) t("No stored trouble codes.") else codes.joinToString(", ")
             } catch (e: ObdException) {
-                "Could not read codes: ${e.message}"
+                t("Could not read codes: %1\$s", e.message)
             }
             invalidate()
         }
@@ -353,11 +359,11 @@ class CodesScreen(ctx: CarContext, private val c: AppContainer) : Screen(ctx) {
         if (t == null) {
             pane.setLoading(true)
         } else {
-            pane.addRow(Row.Builder().setTitle("Stored trouble codes").addText(t).build())
-            pane.addRow(Row.Builder().setTitle("Clearing codes").addText("Not possible: the app only reads (safety whitelist).").build())
+            pane.addRow(Row.Builder().setTitle(t("Stored trouble codes")).addText(t).build())
+            pane.addRow(Row.Builder().setTitle(t("Clearing codes")).addText(t("Not possible: the app only reads (safety whitelist).")).build())
         }
         return PaneTemplate.Builder(pane.build())
-            .setHeader(Header.Builder().setTitle("Trouble codes").setStartHeaderAction(Action.BACK).build())
+            .setHeader(Header.Builder().setTitle(t("Trouble codes")).setStartHeaderAction(Action.BACK).build())
             .build()
     }
 }
@@ -378,34 +384,34 @@ class TripScreen(ctx: CarContext, private val c: AppContainer) : Screen(ctx) {
 
     override fun onGetTemplate(): Template {
         val trip = c.drive.trip.value
-        val last = c.drive.trips.value.firstOrNull()
+        val last = c.activeTrips.value.firstOrNull()
         val h = c.drive.health.value
         val pane = Pane.Builder()
         if (trip != null) {
             pane.addRow(
-                Row.Builder().setTitle("This trip")
-                    .addText(String.format(Locale.ROOT, "%.1f km · ", trip.distanceKm) + clock(trip.durationS) +
-                        (trip.maxSpeed?.let { String.format(Locale.ROOT, " · max %.0f km/h", it) } ?: ""))
+                Row.Builder().setTitle(t("This trip"))
+                    .addText(String.format(Locale.ROOT, t("%.1f km · "), trip.distanceKm) + clock(trip.durationS) +
+                        (trip.maxSpeed?.let { String.format(Locale.ROOT, t(" · max %.0f km/h"), it) } ?: ""))
                     .build(),
             )
         } else if (last != null) {
             pane.addRow(
-                Row.Builder().setTitle("Last trip")
-                    .addText(String.format(Locale.ROOT, "%.1f km · ", last.distanceKm) + clock(last.durationS) +
-                        (last.maxCoolant?.let { String.format(Locale.ROOT, " · max %.0f °C", it) } ?: ""))
+                Row.Builder().setTitle(t("Last trip"))
+                    .addText(String.format(Locale.ROOT, t("%.1f km · "), last.distanceKm) + clock(last.durationS) +
+                        (last.maxCoolant?.let { String.format(Locale.ROOT, t(" · max %.0f °C"), it) } ?: ""))
                     .build(),
             )
         }
         if (h != null) {
             pane.addRow(
-                Row.Builder().setTitle(if (h.ok) "Car check: OK" else "Car check: attention")
+                Row.Builder().setTitle(if (h.ok) t("Car check: OK") else t("Car check: attention"))
                     .addText(
                         if (h.ok) {
                             listOfNotNull(
-                                h.restV?.let { String.format(Locale.ROOT, "Rest %.1f V", it) },
-                                h.crankV?.let { String.format(Locale.ROOT, "Cranking %.1f V", it) },
-                                h.runV?.let { String.format(Locale.ROOT, "Charging %.1f V", it) },
-                            ).joinToString(" · ").ifEmpty { "Measured at engine start." }
+                                h.restV?.let { String.format(Locale.ROOT, t("Rest %.1f V"), it) },
+                                h.crankV?.let { String.format(Locale.ROOT, t("Cranking %.1f V"), it) },
+                                h.runV?.let { String.format(Locale.ROOT, t("Charging %.1f V"), it) },
+                            ).joinToString(" · ").ifEmpty { t("Measured at engine start.") }
                         } else {
                             h.problems.joinToString(" · ")
                         },
@@ -414,10 +420,10 @@ class TripScreen(ctx: CarContext, private val c: AppContainer) : Screen(ctx) {
             )
         }
         if (trip == null && last == null && h == null) {
-            pane.addRow(Row.Builder().setTitle("No trip yet").addText("Start the engine with the adapter connected.").build())
+            pane.addRow(Row.Builder().setTitle(t("No trip yet")).addText(t("Start the engine with the adapter connected.")).build())
         }
         return PaneTemplate.Builder(pane.build())
-            .setHeader(Header.Builder().setTitle("Trip").setStartHeaderAction(Action.BACK).build())
+            .setHeader(Header.Builder().setTitle(t("Trip")).setStartHeaderAction(Action.BACK).build())
             .build()
     }
 }

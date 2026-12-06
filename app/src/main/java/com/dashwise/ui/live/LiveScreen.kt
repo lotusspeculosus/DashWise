@@ -1,5 +1,7 @@
 package com.dashwise.ui.live
 
+import com.dashwise.i18n.t
+
 import android.app.Application
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
@@ -133,10 +135,10 @@ class LiveViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             _dtcs.value = try {
                 val result = c.session.readDtcs()
-                if (result.isEmpty() || result.values.all { it.isEmpty() }) "No stored trouble codes."
+                if (result.isEmpty() || result.values.all { it.isEmpty() }) t("No stored trouble codes.")
                 else result.entries.joinToString("\n") { (ecu, codes) -> "$ecu: ${codes.ifEmpty { listOf("none") }.joinToString(", ")}" }
             } catch (e: ObdException) {
-                "Could not read codes: ${e.message}"
+                t("Could not read codes: %1\$s", e.message)
             }
         }
     }
@@ -212,12 +214,12 @@ fun LiveScreen(vm: LiveViewModel = viewModel()) {
             }
             Text(if (cycleMs > 0) "$cycleMs ms/cycle" else "", style = MaterialTheme.typography.labelMedium, color = Palette.TextFaint)
             if (editing) {
-                SmallTextButton("Save as…", { saveDialog = true })
-                SmallTextButton("Delete", vm::deleteLayout, color = Palette.Alarm, enabled = layouts.size > 1)
-                BigButton("Done", { editing = false })
+                SmallTextButton(t("Save as…"), { saveDialog = true })
+                SmallTextButton(t("Delete"), vm::deleteLayout, color = Palette.Alarm, enabled = layouts.size > 1)
+                BigButton(t("Done"), { editing = false })
             } else {
-                GhostButton(if (compact) "DTCs" else "Read DTCs", vm::readDtcs)
-                GhostButton(if (locked) "Parked only" else if (compact) "Edit" else "Edit layout", { editing = true }, enabled = !locked)
+                GhostButton(if (compact) "DTCs" else t("Read DTCs"), vm::readDtcs)
+                GhostButton(if (locked) t("Parked only") else if (compact) "Edit" else t("Edit layout"), { editing = true }, enabled = !locked)
             }
         }
 
@@ -229,8 +231,8 @@ fun LiveScreen(vm: LiveViewModel = viewModel()) {
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                ChoiceChip("+ Add gauge", false) { addDialog = true }
-                Text("Tap a gauge to change its value, units, limits or peaks.", color = Palette.TextDim, style = MaterialTheme.typography.bodyMedium)
+                ChoiceChip(t("+ Add gauge"), false) { addDialog = true }
+                Text(t("Tap a gauge to change its value, units, limits or peaks."), color = Palette.TextDim, style = MaterialTheme.typography.bodyMedium)
             }
         }
 
@@ -282,11 +284,11 @@ fun LiveScreen(vm: LiveViewModel = viewModel()) {
     if (addDialog) {
         AlertDialog(
             onDismissRequest = { addDialog = false },
-            title = { Text("Add a gauge") },
+            title = { Text(t("Add a gauge")) },
             text = {
                 SignalPicker(entries.filter { !it.inUse }, null, { id -> vm.add(id); addDialog = false })
             },
-            confirmButton = { SmallTextButton("Close", { addDialog = false }) },
+            confirmButton = { SmallTextButton(t("Close"), { addDialog = false }) },
             containerColor = Palette.CardHigh,
         )
     }
@@ -295,10 +297,10 @@ fun LiveScreen(vm: LiveViewModel = viewModel()) {
         var name by remember { mutableStateOf("") }
         AlertDialog(
             onDismissRequest = { saveDialog = false },
-            title = { Text("Save layout as") },
-            text = { OutlinedTextField(name, { name = it }, singleLine = true, placeholder = { Text("e.g. Track, Warm-up") }) },
-            confirmButton = { SmallTextButton("Save", { vm.saveLayoutAs(name); saveDialog = false }, enabled = name.isNotBlank()) },
-            dismissButton = { SmallTextButton("Cancel", { saveDialog = false }, color = Palette.TextDim) },
+            title = { Text(t("Save layout as")) },
+            text = { OutlinedTextField(name, { name = it }, singleLine = true, placeholder = { Text(t("e.g. Track, Warm-up")) }) },
+            confirmButton = { SmallTextButton(t("Save"), { vm.saveLayoutAs(name); saveDialog = false }, enabled = name.isNotBlank()) },
+            dismissButton = { SmallTextButton(t("Cancel"), { saveDialog = false }, color = Palette.TextDim) },
             containerColor = Palette.CardHigh,
         )
     }
@@ -306,18 +308,18 @@ fun LiveScreen(vm: LiveViewModel = viewModel()) {
     dtcs?.let { text ->
         AlertDialog(
             onDismissRequest = vm::closeDtcs,
-            title = { Text("Stored trouble codes (mode 03)") },
+            title = { Text(t("Stored trouble codes (mode 03)")) },
             text = {
                 Column {
                     Text(text, style = MaterialTheme.typography.bodyLarge)
                     Spacer(Modifier.height(12.dp))
                     Text(
-                        "Clearing codes (mode 04) is blocked by the safety whitelist.",
+                        t("Clearing codes (mode 04) is blocked by the safety whitelist."),
                         style = MaterialTheme.typography.bodySmall, color = Palette.TextDim,
                     )
                 }
             },
-            confirmButton = { SmallTextButton("Close", vm::closeDtcs) },
+            confirmButton = { SmallTextButton(t("Close"), vm::closeDtcs) },
             containerColor = Palette.CardHigh,
         )
     }
@@ -346,7 +348,7 @@ private fun GaugeTile(
             .border(1.dp, if (editing) Palette.Accent.copy(alpha = 0.6f) else Palette.Outline.copy(alpha = 0.5f), RoundedCornerShape(Dimens.CardRadius))
             .animateContentSize()
             .then(
-                if (onOpen != null) Modifier.combinedClickable(onClick = onOpen, onLongClick = onOpen, onClickLabel = "Gauge settings")
+                if (onOpen != null) Modifier.combinedClickable(onClick = onOpen, onLongClick = onOpen, onClickLabel = t("Gauge settings"))
                 else Modifier,
             ),
     ) {

@@ -17,6 +17,7 @@ import com.dashwise.ObdApp
 import com.dashwise.R
 import com.dashwise.ble.BleTransport
 import com.dashwise.elm.ObdSession
+import com.dashwise.i18n.t
 import com.dashwise.ui.MainActivity
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainScope
@@ -43,7 +44,7 @@ class ObdService : Service() {
         c = (application as ObdApp).container
         val nm = getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL, "OBD connection", NotificationManager.IMPORTANCE_LOW),
+            NotificationChannel(CHANNEL, t("OBD connection"), NotificationManager.IMPORTANCE_LOW),
         )
     }
 
@@ -77,20 +78,20 @@ class ObdService : Service() {
                     buildString {
                         append(
                             when (link) {
-                                is BleTransport.LinkState.Idle -> "Off"
+                                is BleTransport.LinkState.Idle -> t("Off")
                                 is BleTransport.LinkState.Connecting -> link.step + "…"
-                                is BleTransport.LinkState.Waiting -> "Reconnecting (attempt ${link.attempt})"
+                                is BleTransport.LinkState.Waiting -> t("Reconnecting (attempt %1\$s)", link.attempt)
                                 is BleTransport.LinkState.Ready -> when (s) {
-                                    is ObdSession.State.Ready -> "Connected"
-                                    is ObdSession.State.Initializing -> "Initializing adapter"
-                                    is ObdSession.State.InitFailed -> "Adapter connected, ECU not answering"
-                                    ObdSession.State.Offline -> "Connected"
+                                    is ObdSession.State.Ready -> t("Connected")
+                                    is ObdSession.State.Initializing -> t("Initializing adapter")
+                                    is ObdSession.State.InitFailed -> t("Adapter connected, ECU not answering")
+                                    ObdSession.State.Offline -> t("Connected")
                                 }
                             },
                         )
-                        if (log.recording) append(" · logging ${log.rows} rows")
-                        if (rec.recording) append(" · decode recording")
-                        if (scan.running) append(" · scan ${(scan.fraction * 100).toInt()} %")
+                        if (log.recording) append(" · " + t("logging %1\$s rows", log.rows))
+                        if (rec.recording) append(" · " + t("decode recording"))
+                        if (scan.running) append(" · " + t("scan %1\$s", "${(scan.fraction * 100).toInt()} %"))
                     }
                 }.distinctUntilChanged().collect { text ->
                     getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID, notification(text))
@@ -113,7 +114,7 @@ class ObdService : Service() {
             ),
         )
         .addAction(
-            0, "Disconnect",
+            0, t("Disconnect"),
             PendingIntent.getService(
                 this, 1, Intent(this, ObdService::class.java).setAction(ACTION_STOP),
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,

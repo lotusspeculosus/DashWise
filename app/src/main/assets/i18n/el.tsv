@@ -1,0 +1,712 @@
+# DashWise el – generated, 711/723 strings. Native review welcome.
+No stored trouble codes.	Δεν υπάρχουν αποθηκευμένοι κωδικοί σφαλμάτων.
+Could not read codes: %1$s	Η ανάγνωση των κωδικών απέτυχε: %1$s
+Your car	Το αυτοκίνητό σας
+Health, last drive and connection at a glance	Κατάσταση, τελευταία διαδρομή και σύνδεση με μια ματιά
+Stored trouble codes	Αποθηκευμένοι κωδικοί σφαλμάτων
+Clearing codes (mode 04) is blocked by the safety whitelist.	Η διαγραφή κωδικών (λειτουργία 04) αποκλείεται από τη λίστα ασφαλείας.
+Close	Κλείσιμο
+your adapter	τον προσαρμογέα σας
+Live data from the engine via %1$s	Ζωντανά δεδομένα κινητήρα μέσω %1$s
+Not connected	Χωρίς σύνδεση
+Plug in %1$s and switch the ignition on	Συνδέστε το %1$s και ανοίξτε τη μίζα
+No adapter set up yet	Δεν έχει ρυθμιστεί ακόμη προσαρμογέας
+Engine not answering	Ο κινητήρας δεν απαντά
+Switch the ignition on – the app keeps trying	Ανοίξτε τη μίζα – η εφαρμογή συνεχίζει να προσπαθεί
+Looking for %1$s	Αναζήτηση: %1$s
+Next try in %1$s s	Νέα προσπάθεια σε %1$s δ
+Talking to %1$s	Συνδέθηκε: %1$s
+Allow Bluetooth	Να επιτρέπεται το Bluetooth
+Open Live	Άνοιγμα Live
+Disconnect	Αποσύνδεση
+Connect to %1$s	Σύνδεση: %1$s
+Find your adapter	Εύρεση προσαρμογέα
+Stop	Διακοπή
+Car health	Κατάσταση αυτοκινήτου
+From this engine start	Από αυτή την εκκίνηση
+From your last drive	Από την τελευταία διαδρομή
+Measured every time the engine starts	Μετριέται σε κάθε εκκίνηση
+%.1f V now	τώρα %.1f V
+rest %.1f V	ηρεμία %.1f V
+cranking %.1f V	εκκίνηση %.1f V
+Weak – have it tested	Αδύναμη – ελέγξτε την
+Trouble codes	Κωδικοί σφαλμάτων
+Read at engine start	Διαβάστηκαν στην εκκίνηση
+None stored	Κανένας αποθηκευμένος
+ · warning light on	 · η λυχνία κινητήρα είναι αναμμένη
+Fuel trim (long-term)	Διόρθωση μείγματος (μακροπρόθεσμη)
+last trip	τελευταία διαδρομή
+After the first warm drive	Μετά την πρώτη ζεστή διαδρομή
+Slightly high	Λίγο υψηλή
+Read trouble codes now	Ανάγνωση κωδικών τώρα
+Diagnosis ›	Διάγνωση ›
+Driving now	Σε διαδρομή
+Last drive	Τελευταία διαδρομή
+Tap for details	Πατήστε για λεπτομέρειες
+Distance	Απόσταση
+%.1f km	%.1f km
+Time	Χρόνος
+Top speed	Μέγιστη ταχύτητα
+%.0f km/h	%.0f km/h
+No drives yet. They are recorded automatically while the adapter is connected and the engine runs.	Δεν υπάρχουν ακόμη διαδρομές. Αποθηκεύονται αυτόματα όταν ο προσαρμογέας είναι συνδεδεμένος και ο κινητήρας λειτουργεί.
+Average	Μέσος όρος
+Max coolant	Ψυκτικό μέγ.
+Max oil	Λάδι μέγ.
+Max boost	Πίεση υπερπλήρωσης μέγ.
+%.2f bar	%.2f bar
+Economy	Κατανάλωση
+%.1f L/100 km	%.1f L/100 km
+Fuel	Καύσιμο
+Cost	Κόστος
+No drive uploaded yet	Δεν έχει μεταφορτωθεί ακόμη καμία διαδρομή
+Last drive: upload failed	Τελευταία διαδρομή: η μεταφόρτωση απέτυχε
+Last drive: waiting to upload	Τελευταία διαδρομή: αναμονή μεταφόρτωσης
+Last drive uploaded ✓	Η τελευταία διαδρομή μεταφορτώθηκε ✓
+Cloud backup	Αντίγραφο ασφαλείας στο cloud
+What your car supports	Τι υποστηρίζει το αυτοκίνητό σας
+%1$s standard values reported	Αναφέρθηκαν %1$s τυπικές τιμές
+Read the first time you connect	Διαβάζεται στην πρώτη σύνδεση
+Contacting the server…	Σύνδεση με τον διακομιστή…
+Signing in…	Σύνδεση…
+Sign-in returned an unexpected credential.	Η σύνδεση επέστρεψε απροσδόκητα στοιχεία.
+Google sign-in failed: %1$s	Η σύνδεση Google απέτυχε: %1$s
+The server refused the sign-in: %1$s	Ο διακομιστής απέρριψε τη σύνδεση: %1$s
+Signing out…	Αποσύνδεση…
+Deleting your account…	Διαγραφή λογαριασμού…
+Your account and all your data on the server have been deleted. Files on this phone are untouched.	Ο λογαριασμός σας και όλα τα δεδομένα στον διακομιστή διαγράφηκαν. Τα αρχεία σε αυτό το τηλέφωνο δεν επηρεάστηκαν.
+Could not delete: %1$s	Η διαγραφή απέτυχε: %1$s
+Downloading your data…	Λήψη των δεδομένων σας…
+My DashWise data	Τα δεδομένα μου στο DashWise
+Could not download: %1$s	Η λήψη απέτυχε: %1$s
+Signed in	Συνδεδεμένος
+Old access code	Παλιός κωδικός πρόσβασης
+Not signed in	Μη συνδεδεμένος
+Keep your drives on the server and look back at your car's history	Κρατήστε τις διαδρομές σας στον διακομιστή και δείτε το ιστορικό του αυτοκινήτου
+This build has no server built in (dashwise.serverUrl in local.properties).	Αυτή η έκδοση δεν έχει ενσωματωμένο διακομιστή (dashwise.serverUrl στο local.properties).
+Sign-in is not available yet (the server could not be reached, or it still runs the old version).	Η σύνδεση δεν είναι ακόμη διαθέσιμη (διακομιστής μη προσβάσιμος ή παλιά έκδοση).
+Sign-in is not set up on the server yet.	Η σύνδεση δεν έχει ρυθμιστεί ακόμη στον διακομιστή.
+Try again	Δοκιμή ξανά
+Sign in with your Google account to back up your drives. Only you can see your data. 	Συνδεθείτε με τον λογαριασμό σας Google για να κρατάτε αντίγραφα των διαδρομών σας. Μόνο εσείς βλέπετε τα δεδομένα σας. 
+The server stores your e-mail address and the files you choose to upload – nothing else. 	Ο διακομιστής αποθηκεύει τη διεύθυνση email σας και τα αρχεία που μεταφορτώνετε – τίποτε άλλο. 
+Bluetooth addresses, nearby devices, your phone model and your VIN are removed before upload.	Οι διευθύνσεις Bluetooth, οι κοντινές συσκευές, το μοντέλο τηλεφώνου και το VIN αφαιρούνται πριν από τη μεταφόρτωση.
+Sign in with Google	Σύνδεση με Google
+Privacy policy	Πολιτική απορρήτου
+This phone still uses the old shared access code. Sign in with Google to switch to your own account.	Αυτό το τηλέφωνο χρησιμοποιεί ακόμη τον παλιό κοινό κωδικό πρόσβασης. Συνδεθείτε με Google για να μεταβείτε σε δικό σας λογαριασμό.
+Signed in as %1$s	Συνδεδεμένος ως %1$s
+ of %1$s used	 από %1$s σε χρήση
+ · files are kept %1$s days	 · τα αρχεία διατηρούνται %1$s ημέρες
+Uploading is off	Η μεταφόρτωση είναι απενεργοποιημένη
+Last drive: upload failed – 	Τελευταία διαδρομή: η μεταφόρτωση απέτυχε – 
+Last drive: uploading…	Τελευταία διαδρομή: μεταφόρτωση…
+Last drive: waiting for Wi-Fi	Τελευταία διαδρομή: αναμονή για Wi-Fi
+Last drive: waiting for internet	Τελευταία διαδρομή: αναμονή για internet
+Upload my drives automatically	Αυτόματη μεταφόρτωση των διαδρομών μου
+Only over Wi-Fi	Μόνο μέσω Wi-Fi
+Upload debug log	Μεταφόρτωση αρχείου καταγραφής εντοπισμού σφαλμάτων
+Retry	Δοκιμή ξανά
+Your data	Τα δεδομένα σας
+Download my data	Λήψη των δεδομένων μου
+Delete account	Διαγραφή λογαριασμού
+Sign out	Αποσύνδεση
+Analyses	Αναλύσεις
+Delete your account?	Διαγραφή του λογαριασμού σας;
+This permanently deletes your account and every file and analysis stored on the server. 	Αυτό διαγράφει οριστικά τον λογαριασμό σας και όλα τα αρχεία και τις αναλύσεις που είναι αποθηκευμένα στον διακομιστή. 
+Logs on this phone are not touched. Type your e-mail address to confirm.	Τα αρχεία καταγραφής σε αυτό το τηλέφωνο δεν επηρεάζονται. Πληκτρολογήστε τη διεύθυνση email σας για επιβεβαίωση.
+Delete everything	Διαγραφή όλων
+Cancel	Ακύρωση
+No browser found	Δεν βρέθηκε πρόγραμμα περιήγησης
+Uploaded	Μεταφορτώθηκε
+Uploading	Μεταφόρτωση
+Waiting	Σε αναμονή
+Upload failed	Η μεταφόρτωση απέτυχε
+Done	Ολοκληρώθηκε
+Failed	Απέτυχε
+Working	Σε επεξεργασία
+Ask Claude	Ρωτήστε τον Claude
+Question (optional)	Ερώτηση (προαιρετικά)
+e.g. Is the warm-up normal? What could DID 1100 be?	π.χ. Είναι φυσιολογική η προθέρμανση; Τι μπορεί να είναι το DID 1100;
+Runs on your server with your Anthropic key; billed per use (typically a few cents).	Εκτελείται στον διακομιστή σας με το κλειδί σας Anthropic· χρεώνεται ανά χρήση (συνήθως λίγα λεπτά).
+Send	Αποστολή
+Not found.	Δεν βρέθηκε.
+Uploading files…	Μεταφόρτωση αρχείων…
+Waiting for the server…	Αναμονή για τον διακομιστή…
+Claude is analysing… %1$s:%2$s	Ο Claude αναλύει… %1$s:%2$s
+Question: %1$s	Ερώτηση: %1$s
+Note: %1$s	Σημείωση: %1$s
+%1$s in / %2$s out tokens	%1$s tokens εισόδου / %2$s εξόδου
+Copy	Αντιγραφή
+Delete	Διαγραφή
+Connect once with the ignition on to see what the engine ECU offers	Συνδεθείτε μία φορά με ανοιχτή μίζα για να δείτε τι προσφέρει ο εγκέφαλος του κινητήρα
+What the engine ECU reported it supports	Τι αναφέρει ο εγκέφαλος του κινητήρα ως υποστηριζόμενο
+Show list	Εμφάνιση λίστας
+Not read yet.	Δεν έχει διαβαστεί ακόμη.
+Standard values	Τυπικές τιμές
+Asked via	Ερώτημα προς
+Mode 22	Λειτουργία 22
+not scanned	δεν σαρώθηκε
+The ECU answers "service not supported" (NRC 11) to every mode 22 request, so manufacturer 	Ο εγκέφαλος απαντά σε κάθε αίτημα λειτουργίας 22 με «η υπηρεσία δεν υποστηρίζεται» (NRC 11), οπότε οι τιμές του κατασκευαστή 
+values can't be read this way. Standard values still work, and on Suzuki engines the oil temperature 	δεν μπορούν να διαβαστούν έτσι. Οι τυπικές τιμές λειτουργούν κανονικά, και στους κινητήρες Suzuki η θερμοκρασία λαδιού 
+comes from the engine data block (21 00) instead.	προέρχεται αντί γι’ αυτό από το μπλοκ δεδομένων του κινητήρα (21 00).
+From the 0100/0120/0140 answers of the engine ECU. "+ Live" adds it to the current layout (%1$s).	Από τις απαντήσεις 0100/0120/0140 του εγκεφάλου του κινητήρα. Το «+ Live» την προσθέτει στην τρέχουσα διάταξη (%1$s).
+ · not supported	 · δεν υποστηρίζεται
+on Live	Στο Live
++ Live	+ Live
+Hide what your car doesn't have	Απόκρυψη όσων δεν έχει το αυτοκίνητό σας
+Also show what your car doesn't have (%1$s)	Εμφάνιση και όσων δεν έχει το αυτοκίνητό σας (%1$s)
+%1$s devices, %2$s unnamed; named: 	%1$s συσκευές, %2$s χωρίς όνομα· με όνομα: 
+Bluetooth permission needed	Απαιτείται άδεια Bluetooth
+Used to find and talk to the OBD adapter. Location is never used.	Χρησιμοποιείται για την εύρεση του προσαρμογέα OBD και την επικοινωνία μαζί του. Η τοποθεσία δεν χρησιμοποιείται ποτέ.
+Grant permissions	Παραχώρηση αδειών
+Bluetooth is off	Το Bluetooth είναι απενεργοποιημένο
+Turn Bluetooth on	Ενεργοποίηση Bluetooth
+Adapters nearby	Κοντινοί προσαρμογείς
+Plug the adapter in and switch the ignition on	Συνδέστε τον προσαρμογέα και ανοίξτε τη μίζα
+Scan	Αναζήτηση
+Test build only · a pretend car with moving values · nothing is uploaded or saved as a trip	Μόνο έκδοση ανάπτυξης · προσομοιωμένο αυτοκίνητο με μεταβαλλόμενες τιμές · τίποτα δεν αποστέλλεται ούτε αποθηκεύεται ως διαδρομή
+No devices yet. Tap Scan.	Δεν υπάρχουν ακόμη συσκευές. Πατήστε Αναζήτηση.
+OBD adapter	Προσαρμογέας OBD
+%1$s · signal %2$s dBm · tap to connect	%1$s · σήμα %2$s dBm · πατήστε για σύνδεση
+No adapter recognised yet. Plug the adapter into the OBD port and switch the ignition on, then tap Scan again. If yours has an unusual name, look under Other devices.	Δεν αναγνωρίστηκε ακόμη προσαρμογέας. Συνδέστε τον προσαρμογέα στην υποδοχή OBD, ανοίξτε τη μίζα και πατήστε ξανά Αναζήτηση. Αν ο προσαρμογέας σας έχει ασυνήθιστο όνομα, δείτε στις Άλλες συσκευές.
+Other devices	Άλλες συσκευές
+Hide %1$s unnamed devices	Απόκρυψη %1$s συσκευών χωρίς όνομα
+Show %1$s unnamed devices	Εμφάνιση %1$s συσκευών χωρίς όνομα
+Unnamed device	Συσκευή χωρίς όνομα
+Paired adapters (classic Bluetooth)	Συζευγμένοι προσαρμογείς (κλασικό Bluetooth)
+Most cheap ELM327 adapters use classic Bluetooth. Pair them once in Android's Bluetooth settings 	Οι περισσότεροι φθηνοί προσαρμογείς ELM327 χρησιμοποιούν κλασικό Bluetooth. Κάντε σύζευξη μία φορά στις ρυθμίσεις Bluetooth του Android 
+(the PIN is usually 1234 or 0000), then pick them here.	(το PIN είναι συνήθως 1234 ή 0000) και μετά επιλέξτε τους εδώ.
+Allow Bluetooth above first.	Επιτρέψτε πρώτα το Bluetooth παραπάνω.
+No paired classic-Bluetooth devices.	Δεν υπάρχουν συζευγμένες συσκευές κλασικού Bluetooth.
+Paired device	Συζευγμένη συσκευή
+ · looks like an OBD adapter · tap to connect	 · μοιάζει με προσαρμογέα OBD · πατήστε για σύνδεση
+ · tap to connect	 · πατήστε για σύνδεση
+Open Bluetooth settings to pair	Άνοιγμα ρυθμίσεων Bluetooth για σύζευξη
+Known adapters	Γνωστοί προσαρμογείς
+Auto-connect on start	Αυτόματη σύνδεση κατά την εκκίνηση
+Adapter traffic	Κίνηση προσαρμογέα
+Read-only whitelist (01, 03, 09, 22 + safe AT) · also saved to the debug log (%1$s KB)	Λίστα μόνο ανάγνωσης (01, 03, 09, 22 + ασφαλή AT) · αποθηκεύεται και στο αρχείο καταγραφής (%1$s kB)
+Share log	Κοινοποίηση αρχείου καταγραφής
+The debug log is empty	Το αρχείο καταγραφής είναι κενό
+DashWise debug log	Αρχείο καταγραφής DashWise
+Clear	Εκκαθάριση
+Commands and replies appear here once connected. If something goes wrong, 	Οι εντολές και οι απαντήσεις εμφανίζονται εδώ μετά τη σύνδεση. Αν κάτι πάει στραβά, 
+tap Share log afterwards: the file keeps everything, including crashes.	πατήστε μετά Κοινοποίηση αρχείου καταγραφής: το αρχείο κρατά τα πάντα, ακόμη και τα κρασαρίσματα.
+Clear the debug log?	Εκκαθάριση του αρχείου καταγραφής;
+Deletes the saved log file on this phone. Share it first if you still need it.	Διαγράφει το αποθηκευμένο αρχείο καταγραφής από αυτό το τηλέφωνο. Κοινοποιήστε το πρώτα αν το χρειάζεστε ακόμη.
+Pick an adapter below.	Επιλέξτε έναν προσαρμογέα παρακάτω.
+Attempt %1$s: %2$s. Next try in %3$s s.	Προσπάθεια %1$s: %2$s. Νέα προσπάθεια σε %3$s δ.
+%1$s · engine answers as %2$s (asked via %3$s)	%1$s · ο κινητήρας απαντά από %2$s (ερώτημα προς %3$s)
+Initializing adapter	Αρχικοποίηση προσαρμογέα
+ECU not answering	Ο εγκέφαλος δεν απαντά
+%1$s (attempt %2$s)	%1$s (προσπάθεια %2$s)
+Waiting for adapter…	Αναμονή για τον προσαρμογέα…
+Adapter	Προσαρμογέας
+Re-initialize	Επαναρχικοποίηση
+Connect	Σύνδεση
+Engine cold – keep below %1$s rpm	Κρύος κινητήρας – μείνετε κάτω από %1$s σ.α.λ.
+Gentle throttle until it warms up (%1$s %2$s).	Απαλά με το γκάζι μέχρι να ζεσταθεί (%1$s %2$s).
+Warming up – keep below %1$s rpm	Προθέρμανση – μείνετε κάτω από %1$s σ.α.λ.
+Almost there (%1$s %2$s).	Σχεδόν έτοιμος (%1$s %2$s).
+Engine warm ✓	Ο κινητήρας ζεστάθηκε ✓
+Full power available (%1$s %2$s).	Πλήρης ισχύς διαθέσιμη (%1$s %2$s).
+OK to switch off ✓	Μπορείτε να σβήσετε ✓
+The turbo has cooled down.	Το turbo κρύωσε.
+Turbo cool-down	Ψύξη turbo
+You drove hard just now. Let the engine idle before switching off.	Μόλις οδηγήσατε δυναμικά. Αφήστε τον κινητήρα στο ρελαντί πριν τον σβήσετε.
+charging %.1f V	φόρτιση %.1f V
+no trouble codes	κανένας κωδικός σφάλματος
+Car check: OK ✓	Έλεγχος: OK ✓
+Car check running…	Έλεγχος σε εξέλιξη…
+Car check: attention	Έλεγχος: προσοχή
+Trip summary	Σύνοψη διαδρομής
+Avg speed	Μέση ταχύτητα
+Max rpm	Μέγ. στροφές
+Fuel used	Καύσιμο που καταναλώθηκε
+Calculated from air flow and fuel trims – usually within 5–10 % of the pump.	Υπολογισμένο από τη ροή αέρα και τις διορθώσεις μείγματος – συνήθως με ακρίβεια 5–10 % σε σχέση με την αντλία.
+LTFT (warm)	LTFT (ζεστός)
+Warm-up	Προθέρμανση
+Car check	Έλεγχος
+Rest %.1f V	Ηρεμία %.1f V
+Cranking %.1f V	Εκκίνηση %.1f V
+Charging %.1f V	Φόρτιση %.1f V
+No trouble codes	Κανένας κωδικός σφάλματος
+Not measured (app connected after the engine started).	Δεν μετρήθηκε (η εφαρμογή συνδέθηκε μετά την εκκίνηση).
+Warnings	Προειδοποιήσεις
+Uploaded ✓	Μεταφορτώθηκε ✓
+Upload waiting	Μεταφόρτωση σε αναμονή
+Not uploaded	Δεν μεταφορτώθηκε
+No trips yet	Δεν υπάρχουν ακόμη διαδρομές
+Trips are recorded automatically when the engine runs while the adapter is connected.	Οι διαδρομές αποθηκεύονται αυτόματα όταν ο κινητήρας λειτουργεί και ο προσαρμογέας είναι συνδεδεμένος.
+%.1f km · 	%.1f km · 
+ · max %.0f °C	 · μέγ. %.0f °C
+Check	Έλεγχος
+Driving	Διαδρομή
+Locked while driving	Κλειδωμένο κατά την οδήγηση
+Automatic features for long rides	Αυτόματες λειτουργίες για μεγάλα ταξίδια
+Record trips automatically (engine on → log, off → save & upload)	Αυτόματη αποθήκευση διαδρομών (κινητήρας σε λειτουργία → καταγραφή, σβηστός → αποθήκευση και μεταφόρτωση)
+Turbo cool-down timer after hard driving	Χρονόμετρο ψύξης turbo μετά από δυναμική οδήγηση
+Warm-up guide (lower rev limit while cold)	Οδηγός προθέρμανσης (χαμηλότερο όριο στροφών όταν είναι κρύος)
+Lock settings and editing while driving	Κλείδωμα ρυθμίσεων και επεξεργασίας κατά την οδήγηση
+For fuel use, economy (L/100 km) and the cost of every trip.	Για την κατανάλωση καυσίμου (L/100 km) και το κόστος κάθε διαδρομής.
+Fuel type	Καύσιμο
+Diesel engines run lean at a changing mixture, so consumption can only be shown when the engine reports its own fuel rate (PID 5E).	Οι κινητήρες ντίζελ λειτουργούν με φτωχό, μεταβλητό μείγμα, οπότε η κατανάλωση μπορεί να εμφανιστεί μόνο αν ο κινητήρας αναφέρει τη δική του ροή καυσίμου (PID 5E).
+Price per litre (%1$s) – optional	Τιμή ανά λίτρο (%1$s) – προαιρετικά
+Display	Οθόνη
+Night mode	Νυχτερινή λειτουργία
+Auto (light sensor)	Αυτόματα (αισθητήρας φωτός)
+Dim the screen at night	Χαμήλωμα οθόνης τη νύχτα
+Units for all gauges	Μονάδες για όλα τα όργανα
+Sets every gauge on every layout at once. You can still change single gauges by tapping them.	Ρυθμίζει όλα τα όργανα σε όλες τις διατάξεις ταυτόχρονα. Μεμονωμένα όργανα αλλάζουν ακόμη με ένα πάτημα.
+Metric (°C, bar, km/h)	Μετρικό (°C, bar, km/h)
+Imperial (°F, psi, mph)	Αγγλοσαξονικό (°F, psi, mph)
+Android Auto	Android Auto
+Full-screen dashboard drawn by DashWise, or the classic Android Auto card grid. Changes show up on the car screen straight away.	Ταμπλό πλήρους οθόνης σχεδιασμένο από το DashWise ή το κλασικό πλέγμα καρτών του Android Auto. Οι αλλαγές εμφανίζονται αμέσως στην οθόνη του αυτοκινήτου.
+Open DashWise when Android Auto starts	Άνοιγμα του DashWise όταν ξεκινά το Android Auto
+Android Auto reopens the last navigation app it showed – usually DashWise. If another app comes up instead, the car screen shows "Tap to open DashWise".	Το Android Auto ανοίγει ξανά την τελευταία εφαρμογή πλοήγησης που εμφανίστηκε – συνήθως το DashWise. Αν εμφανιστεί άλλη εφαρμογή, η οθόνη του αυτοκινήτου δείχνει «Πατήστε για άνοιγμα του DashWise».
+Full-screen dashboard	Ταμπλό πλήρους οθόνης
+Needs Android Auto to trust the app (Play, or UnknownAuto for sideloaded builds). Switch off if the car shows an error.	Το Android Auto πρέπει να εμπιστεύεται την εφαρμογή (Play ή UnknownAuto για δικές σας εγκαταστάσεις). Απενεργοποιήστε αν το αυτοκίνητο δείχνει σφάλμα.
+Classic grid: six cards in Android Auto's own layout.	Κλασικό πλέγμα: έξι κάρτες στη δική του διάταξη του Android Auto.
+Design	Εμφάνιση
+Eight cards, 4 × 2 – like the phone's Live screen.	Οκτώ κάρτες, 4 × 2 – όπως η προβολή Live του τηλεφώνου.
+Big ring in the middle (value 1 around value 2), three cards left and right.	Μεγάλος δακτύλιος στο κέντρο (τιμή 1 γύρω από την τιμή 2), τρεις κάρτες αριστερά και δεξιά.
+Six huge numbers on black, no boxes – easiest to read at night. Uses values 1–6.	Έξι τεράστιοι αριθμοί σε μαύρο, χωρίς πλαίσια – οι πιο ευανάγνωστοι τη νύχτα. Χρησιμοποιεί τις τιμές 1–6.
+Shift-light bar from value 1, big value 1 and 2, four cards below. Uses values 1–6.	Μπάρα αλλαγής ταχυτήτων από την τιμή 1, μεγάλες τιμές 1 και 2, τέσσερις κάρτες από κάτω. Χρησιμοποιεί τις τιμές 1–6.
+Live – exactly what the car screen shows	Live – ακριβώς ό,τι δείχνει η οθόνη του αυτοκινήτου
+Example values – connect to the car to see your own	Ενδεικτικές τιμές – συνδεθείτε στο αυτοκίνητο για να δείτε τις δικές σας
+Standard	Τυπική
+Wide	Φαρδιά
+Classic grid: Android Auto arranges these cards itself – an approximation.	Κλασικό πλέγμα: το Android Auto διατάσσει μόνο του τις κάρτες – κατά προσέγγιση.
+Wide: head units with a long, low screen.	Φαρδιά: μονάδες με μακριά, χαμηλή οθόνη.
+Standard: most head units (and the test head unit).	Τυπική: οι περισσότερες μονάδες (και η μονάδα δοκιμών).
+Dashboard values	Τιμές ταμπλό
+Default	Προεπιλογή
+Trip (distance · time)	Διαδρομή (απόσταση · χρόνος)
+special card	ειδική κάρτα
+special card · battery + trouble codes at start	ειδική κάρτα · μπαταρία + κωδικοί στην εκκίνηση
+Dashboard value %1$s	Τιμή ταμπλό %1$s
+Android Auto tiles	Πλακίδια Android Auto
+special tile · opens trip details	ειδικό πλακίδιο · ανοίγει τις λεπτομέρειες διαδρομής
+special tile · battery + trouble codes at start	ειδικό πλακίδιο · μπαταρία + κωδικοί στην εκκίνηση
+Tile %1$s on the car screen	Πλακίδιο %1$s στην οθόνη του αυτοκινήτου
+Driving – settings and editing are locked until you stop.	Σε διαδρομή – οι ρυθμίσεις και η επεξεργασία είναι κλειδωμένες μέχρι να σταματήσετε.
+your confirmed DID %1$s %2$s	DID που επιβεβαιώσατε: %1$s %2$s
+adapter voltage	τάση προσαρμογέα
+MAP − baro	MAP − ατμοσφαιρική πίεση
+calculated by the engine · Suzuki data block 21 00	υπολογίζεται από τον κινητήρα · μπλοκ δεδομένων Suzuki 21 00
+calculated from air flow and fuel trims (or the engine's fuel rate)	υπολογισμένο από τη ροή αέρα και τις διορθώσεις μείγματος (ή από τη ροή καυσίμου του κινητήρα)
+ · not checked yet (connect first)	 · δεν ελέγχθηκε ακόμη (συνδεθείτε πρώτα)
+ · not supported by your car	 · δεν υποστηρίζεται από το αυτοκίνητό σας
+Search, e.g. oil, load, lambda	Αναζήτηση, π.χ. λάδι, φορτίο, λάμδα
+Nothing your car supports matches.	Τίποτα από όσα υποστηρίζει το αυτοκίνητό σας δεν ταιριάζει.
+Hide %1$s values your car doesn't have	Απόκρυψη %1$s τιμών που δεν έχει το αυτοκίνητό σας
+Show %1$s values your car doesn't have	Εμφάνιση %1$s τιμών που δεν έχει το αυτοκίνητό σας
+on screen · swaps	στην οθόνη · αντικαθιστά
+Gauge range (%1$s) – empty = default	Εύρος οργάνου (%1$s) – κενό = προεπιλογή
+Your own limits (%1$s) – orange = warning, red = alarm	Δικά σας όρια (%1$s) – πορτοκαλί = προειδοποίηση, κόκκινο = συναγερμός
+Warn above	Προειδοποίηση πάνω από
+Alarm above	Συναγερμός πάνω από
+Warn below	Προειδοποίηση κάτω από
+Alarm below	Συναγερμός κάτω από
+Leave all four empty to keep the app's built-in colours.	Αφήστε και τα τέσσερα κενά για να κρατήσετε τα χρώματα της εφαρμογής.
+Without limits the gauge stays blue.	Χωρίς όρια το όργανο μένει μπλε.
+Show lowest / highest	Εμφάνιση ελάχ. / μέγ.
+This trip: lowest %1$s, 	Αυτή η διαδρομή: ελάχ. %1$s, 
+No values yet this trip.	Δεν υπάρχουν ακόμη τιμές σε αυτή τη διαδρομή.
+Reset	Επαναφορά
+Save	Αποθήκευση
+Save as…	Αποθήκευση ως…
+Read DTCs	Ανάγνωση DTC
+Parked only	Μόνο σε στάθμευση
+Edit layout	Επεξεργασία διάταξης
++ Add gauge	+ Προσθήκη οργάνου
+Tap a gauge to change its value, units, limits or peaks.	Πατήστε ένα όργανο για να αλλάξετε τιμή, μονάδες, όρια ή κορυφές.
+Add a gauge	Προσθήκη οργάνου
+Save layout as	Αποθήκευση διάταξης ως
+e.g. Track, Warm-up	π.χ. Πίστα, Προθέρμανση
+Stored trouble codes (mode 03)	Αποθηκευμένοι κωδικοί σφαλμάτων (λειτουργία 03)
+Gauge settings	Ρυθμίσεις οργάνου
+Logger CSV	Καταγραφή CSV
+Logger	Καταγραφή
+Timestamped CSV, one row per poll cycle. Keeps running with the screen off.	CSV με χρονοσήμανση, μία γραμμή ανά κύκλο ανάγνωσης. Συνεχίζει και με σβηστή οθόνη.
+Ready to record	Έτοιμο για καταγραφή
+Rows	Γραμμές
+Values	Τιμές
+Values to record	Τιμές προς καταγραφή
+All	Όλες
+None	Καμία
+Saved logs	Αποθηκευμένες καταγραφές
+Recorded automatically with the engine	Αποθηκεύτηκε αυτόματα με τον κινητήρα
+Share to Drive, e-mail, Files …	Κοινοποίηση σε Drive, email, Αρχεία …
+No logs yet	Δεν υπάρχουν ακόμη καταγραφές
+Start a recording and it will appear here.	Ξεκινήστε μια καταγραφή και θα εμφανιστεί εδώ.
+%1$s · %2$s KB	%1$s · %2$s kB
+Upload	Μεταφόρτωση
+Share	Κοινοποίηση
+Reconnecting in %1$s s	Επανασύνδεση σε %1$s δ
+Initializing · %1$s	Αρχικοποίηση · %1$s
+Adapter OK · ECU not answering	Προσαρμογέας OK · ο εγκέφαλος δεν απαντά
+REC log	REC καταγραφή
+REC decode	REC αποκωδικοποίηση
+Scan %1$s %	Σάρωση %1$s %
+Turbo cooled ✓	Turbo κρύο ✓
+Turbo cool-down 0:%02d	Ψύξη turbo 0:%02d
+☾ Auto	☾ Αυτόμ.
+☀ Auto	☀ Αυτόμ.
+☾ Night	☾ Νύχτα
+☀ Day	☀ Μέρα
+Reading trouble codes…	Ανάγνωση κωδικών σφαλμάτων…
+Reading emission readiness…	Ανάγνωση ετοιμότητας…
+Reading freeze frame…	Ανάγνωση freeze frame…
+Could not read – is the ignition on?	Η ανάγνωση απέτυχε – είναι ανοιχτή η μίζα;
+Diagnosis	Διάγνωση
+Trouble codes in plain language, emission readiness and freeze frame. Read-only: nothing is changed or cleared.	Κωδικοί σφαλμάτων σε απλή γλώσσα, ετοιμότητα για έλεγχο εκπομπών και freeze frame. Μόνο ανάγνωση: τίποτα δεν αλλάζει ούτε διαγράφεται.
+Read now	Ανάγνωση τώρα
+Connect to the car first (ignition on).	Συνδεθείτε πρώτα στο αυτοκίνητο (μίζα ανοιχτή).
+No stored trouble codes ✓	Δεν υπάρχουν αποθηκευμένοι κωδικοί σφαλμάτων ✓
+DashWise cannot clear codes (read-only on purpose). A code that stays after repair is cleared by a workshop or comes back if the fault is still there.	Το DashWise δεν μπορεί να διαγράψει κωδικούς (σκόπιμα μόνο ανάγνωση). Έναν κωδικό που παραμένει μετά την επισκευή τον διαγράφει το συνεργείο, ή επανέρχεται αν η βλάβη παραμένει.
+Emission readiness	Ετοιμότητα εκπομπών
+The engine's own self-tests. An emission test that uses OBD wants them all complete and no warning light.	Οι αυτοδιαγνωστικοί έλεγχοι του κινητήρα. Ένας έλεγχος εκπομπών μέσω OBD απαιτεί να έχουν ολοκληρωθεί όλοι και η λυχνία κινητήρα να είναι σβηστή.
+The engine does not report readiness.	Ο κινητήρας δεν αναφέρει ετοιμότητα.
+Warning light is on – not ready	Η λυχνία κινητήρα είναι αναμμένη – όχι έτοιμο
+Ready – all %1$s self-tests complete ✓	Έτοιμο – και οι %1$s αυτοδιαγνωστικοί έλεγχοι ολοκληρώθηκαν ✓
+Not ready yet – %1$s of %2$s self-tests still running	Όχι ακόμη έτοιμο – %1$s από %2$s αυτοδιαγνωστικούς ελέγχους σε εξέλιξη
+not yet	όχι ακόμη
+Self-tests finish during normal driving: a cold start, then 15–20 minutes of mixed town and steady motorway driving, sometimes spread over a few days. 	Οι έλεγχοι ολοκληρώνονται με κανονική οδήγηση: κρύα εκκίνηση και μετά 15–20 λεπτά μικτής οδήγησης στην πόλη και σταθερής στον αυτοκινητόδρομο, μερικές φορές σε διάστημα αρκετών ημερών. 
+They start again after the battery was disconnected or codes were cleared.	Ξεκινούν από την αρχή μετά από αποσύνδεση της μπαταρίας ή διαγραφή κωδικών.
+%1$s engine · %2$s stored code(s) reported	Κινητήρας %1$s · αναφέρθηκαν %2$s αποθηκευμένοι κωδικοί
+Freeze frame	Freeze frame
+The engine values saved at the moment a trouble code was stored – speed, temperature, load …	Τιμές κινητήρα που καταγράφηκαν τη στιγμή που εμφανίστηκε ένας κωδικός σφάλματος – ταχύτητα, θερμοκρασία, φορτίο …
+Not available yet: reading freeze frames (OBD mode 02) is not on the app's safety whitelist.	Δεν είναι ακόμη διαθέσιμο: η ανάγνωση freeze frame (λειτουργία OBD 02) δεν είναι στη λίστα ασφαλείας της εφαρμογής.
+No freeze frame stored ✓	Δεν υπάρχει αποθηκευμένο freeze frame ✓
+Stored by %1$s – %2$s	Καταγράφηκε για %1$s – %2$s
+Serious – have it checked now	Σοβαρό – ελέγξτε το αμέσως
+Have it checked soon	Ελέγξτε το σύντομα
+Check when convenient	Ελέγξτε το όταν σας βολεύει
+ · manufacturer-specific	 · ειδικό του κατασκευαστή
+ · reported by 	 · αναφέρθηκε από: 
+the engine (7E8)	κινητήρας (7E8)
+the transmission (7E9)	κιβώτιο (7E9)
+Could not send – try again later.	Η αποστολή απέτυχε – δοκιμάστε αργότερα.
+Feedback & ideas	Σχόλια και ιδέες
+Missing a value, a gauge, a feature? Found a bug? Every message is read and helps make DashWise better.	Λείπει μια τιμή, ένα όργανο ή μια λειτουργία; Βρήκατε σφάλμα; Κάθε μήνυμα διαβάζεται και βοηθά να γίνει καλύτερο το DashWise.
+This build has no feedback server set up.	Αυτή η έκδοση δεν έχει διακομιστή σχολίων.
+What is it about?	Περί τίνος πρόκειται;
+Your idea – what should DashWise do?	Η ιδέα σας – τι θα έπρεπε να κάνει το DashWise;
+What happened, and what did you expect?	Τι συνέβη και τι περιμένατε;
+Your question	Η ερώτησή σας
+Your message	Το μήνυμά σας
+Your e-mail (optional – only if you'd like a reply)	Το email σας (προαιρετικά – μόνο αν θέλετε απάντηση)
+Attach the debug log (helps with problems). Bluetooth addresses, nearby device names, the phone model and your VIN are removed first.	Επισύναψη αρχείου καταγραφής (βοηθά σε προβλήματα). Οι διευθύνσεις Bluetooth, τα ονόματα κοντινών συσκευών, το μοντέλο τηλεφώνου και το VIN αφαιρούνται πρώτα.
+Thank you! Your message arrived (#%1$s).	Ευχαριστούμε! Το μήνυμά σας παραλήφθηκε (#%1$s).
+Sent anonymously: not linked to your account, no location. Sent along: your message, the type, the app and 	Αποστέλλεται ανώνυμα: δεν συνδέεται με τον λογαριασμό σας, χωρίς τοποθεσία. Περιλαμβάνει: το μήνυμά σας, τον τύπο, την έκδοση εφαρμογής και 
+Android version, your e-mail only if you fill it in, and the debug log only if ticked. See Settings → Privacy.	Android, το email σας μόνο αν το συμπληρώσετε, και το αρχείο καταγραφής μόνο αν είναι επιλεγμένο. Δείτε Ρυθμίσεις → Απόρρητο.
+%,.0f km	%,.0f km
+Cars	Αυτοκίνητα
+Each car keeps its own trips, fuel settings, odometer and maintenance. When a car connects, DashWise recognises it by its VIN and switches to it.	Κάθε αυτοκίνητο έχει δικές του διαδρομές, ρυθμίσεις καυσίμου, χιλιομετρητή και συντήρηση. Όταν ένα αυτοκίνητο συνδέεται, το DashWise το αναγνωρίζει από το VIN και αλλάζει σε αυτό.
+  ·  in use	  ·  σε χρήση
+VIN not read yet	Το VIN δεν έχει διαβαστεί ακόμη
+Rename	Μετονομασία
+Name of another car	Όνομα δεύτερου αυτοκινήτου
+Add	Προσθήκη
+Tap a car to use it. A car that connects with a VIN DashWise hasn't seen yet gets its own profile automatically. The VIN stays on this phone.	Πατήστε ένα αυτοκίνητο για να το χρησιμοποιήσετε. Ένα αυτοκίνητο που συνδέεται με VIN άγνωστο στο DashWise παίρνει αυτόματα δικό του προφίλ. Το VIN μένει σε αυτό το τηλέφωνο.
+Rename car	Μετονομασία αυτοκινήτου
+Delete %1$s?	Διαγραφή του %1$s;
+Its odometer, maintenance reminders and service history are removed from this phone. Trips stay in the trip list files.	Ο χιλιομετρητής, οι υπενθυμίσεις συντήρησης και το ιστορικό σέρβις του θα αφαιρεθούν από αυτό το τηλέφωνο. Οι διαδρομές παραμένουν στα αρχεία διαδρομών.
+Odometer · %1$s	Χιλιομετρητής · %1$s
+Enter the reading once; DashWise then adds the distance of every trip.	Εισαγάγετε την ένδειξη μία φορά· μετά το DashWise προσθέτει την απόσταση κάθε διαδρομής.
+Read from the car itself.	Διαβάστηκε απευθείας από το αυτοκίνητο.
+Your reading plus the distance DashWise measured since. Correct it now and then.	Η ένδειξη που δώσατε συν την απόσταση που μέτρησε το DashWise από τότε. Διορθώνετέ την πού και πού.
+Not set	Δεν έχει οριστεί
+Measured by DashWise for this car: %1$s	Μετρήθηκε από το DashWise για αυτό το αυτοκίνητο: %1$s
+Odometer now (km)	Χιλιομετρητής τώρα (km)
+Set	Ορισμός
+Reminders	Υπενθυμίσεις
+Common intervals to start with – check your service book and adjust them. You get a notification when something is due.	Συνήθη διαστήματα για αρχή – ελέγξτε το βιβλίο σέρβις και προσαρμόστε τα. Θα ειδοποιηθείτε όταν κάτι λήγει.
+No reminders. Add one below.	Δεν υπάρχουν υπενθυμίσεις. Προσθέστε μία παρακάτω.
+not recorded yet – log a service to start	δεν καταγράφηκε ακόμη – καταγράψτε ένα σέρβις για να ξεκινήσετε
+Add reminder	Προσθήκη υπενθύμισης
+Restore common ones	Επαναφορά συνήθων
+Log a service	Καταγραφή σέρβις
+Service history	Ιστορικό σέρβις
+Nothing logged yet.	Δεν έχει καταγραφεί τίποτα ακόμη.
+Total spent: 	Σύνολο δαπανών: 
+every %,d km	κάθε %,d km
+no interval	χωρίς διάστημα
+New reminder	Νέα υπενθύμιση
+Edit reminder	Επεξεργασία υπενθύμισης
+What	Τι
+Every … km (empty = no distance limit)	Κάθε … km (κενό = χωρίς όριο απόστασης)
+Every … months (empty = no time limit)	Κάθε … μήνες (κενό = χωρίς χρονικό όριο)
+Give it a name and at least one interval.	Δώστε ένα όνομα και τουλάχιστον ένα διάστημα.
+Delete this reminder	Διαγραφή αυτής της υπενθύμισης
+Date: 	Ημερομηνία: 
+Odometer at the service (km) – optional	Χιλιομετρητής στο σέρβις (km) – προαιρετικά
+Odometer at the service (km)	Χιλιομετρητής στο σέρβις (km)
+What was done	Τι έγινε
+Cost (%1$s) – optional	Κόστος (%1$s) – προαιρετικά
+Note – optional	Σημείωση – προαιρετικά
+No odometer is set for this car yet, so this reading is also used as today's odometer.	Δεν έχει οριστεί ακόμη χιλιομετρητής για αυτό το αυτοκίνητο, οπότε αυτή η ένδειξη χρησιμοποιείται και ως σημερινή.
+Maintenance · %1$s	Συντήρηση · %1$s
+Open ›	Άνοιγμα ›
+Log your last service to get oil-change and service reminders.	Καταγράψτε το τελευταίο σας σέρβις για να λαμβάνετε υπενθυμίσεις αλλαγής λαδιού και σέρβις.
+All good.	Όλα καλά.
+ Next: %1$s 	 Επόμενο: %1$s 
+Performance	Επιδόσεις
+Only on a closed track or where it is legal and safe. Results appear after the run – keep your eyes on the road.	Μόνο σε κλειστή πίστα ή όπου είναι νόμιμο και ασφαλές. Τα αποτελέσματα εμφανίζονται μετά τη δοκιμή – κοιτάτε τον δρόμο.
+While this page is open only speed and rpm are read, as fast as possible, for accurate times. Other values pause.	Όσο αυτή η σελίδα είναι ανοιχτή, διαβάζονται μόνο η ταχύτητα και οι στροφές όσο το δυνατόν γρηγορότερα για ακριβείς χρόνους. Οι άλλες τιμές είναι σε παύση.
+Connect to the car to use the timers.	Συνδεθείτε στο αυτοκίνητο για να χρησιμοποιήσετε τη χρονομέτρηση.
+Timers	Χρονομέτρηση
+Ready – accelerate through 80 km/h	Έτοιμο – επιταχύνετε πάνω από 80 km/h
+Slow down below 75 km/h to arm	Επιβραδύνετε κάτω από 75 km/h για όπλιση
+Ready – starts when you pull away	Έτοιμο – ξεκινά μόλις κινηθείτε
+Stop the car to arm	Σταματήστε το αυτοκίνητο για όπλιση
+no run yet	καμία δοκιμή ακόμη
+Timed from the car's own speed (several samples a second, interpolated): about ±0.2 s.	Χρονομετρημένο από την ίδια την ταχύτητα του αυτοκινήτου (αρκετές μετρήσεις ανά δευτερόλεπτο, με παρεμβολή): περίπου ±0,2 δ.
+Clear all results	Διαγραφή όλων των αποτελεσμάτων
+G-force	Δύναμη G
+From the phone's motion sensors. Mount the phone firmly; any angle works.	Από τους αισθητήρες κίνησης του τηλεφώνου. Στερεώστε καλά το τηλέφωνο· οποιαδήποτε γωνία είναι εντάξει.
+This phone has no suitable motion sensors.	Αυτό το τηλέφωνο δεν έχει κατάλληλους αισθητήρες κίνησης.
+Accel	Επιτάχ.
+Brake	Φρένο
+Left	Αριστερά
+Right	Δεξιά
+Pull away or brake firmly once: DashWise then learns which way is forward and shows cornering forces too.	Επιταχύνετε ή φρενάρετε δυνατά μία φορά: έτσι το DashWise μαθαίνει πού είναι μπροστά και δείχνει και τις πλευρικές δυνάμεις.
+Reset peaks	Επαναφορά κορυφών
+Adapter, scanning, auto-connect, simulator	Προσαρμογέας, αναζήτηση, αυτόματη σύνδεση, προσομοιωτής
+Google sign-in, uploading, download or delete your data	Σύνδεση Google, μεταφόρτωση, λήψη ή διαγραφή δεδομένων
+Automatic trips, cool-down timer, warm-up guide, lock while driving	Αυτόματες διαδρομές, χρονόμετρο ψύξης, οδηγός προθέρμανσης, κλείδωμα κατά την οδήγηση
+The six cards on the car screen	Έξι κάρτες στην οθόνη του αυτοκινήτου
+Night mode, dimming, metric or imperial	Νυχτερινή λειτουργία, χαμήλωμα, μετρικό ή αγγλοσαξονικό
+Several cars, each with its own trips and settings, recognised by VIN	Πολλά αυτοκίνητα, το καθένα με δικές του διαδρομές και ρυθμίσεις, αναγνωρίζονται από το VIN
+Oil change and service reminders, odometer, service history	Υπενθυμίσεις αλλαγής λαδιού και σέρβις, χιλιομετρητής, ιστορικό σέρβις
+Which values your engine supports	Ποιες τιμές υποστηρίζει ο κινητήρας σας
+Trouble codes explained, emission readiness, freeze frame	Επεξηγημένοι κωδικοί σφαλμάτων, ετοιμότητα εκπομπών, freeze frame
+0–100, 80–120 and 1/4 mile timers, G-force meter	Χρονομέτρηση 0–100, 80–120 και 1/4 μιλίου, μετρητής δύναμης G
+What is stored, what is uploaded	Τι αποθηκεύεται, τι μεταφορτώνεται
+Scanner, Decode, adapter traffic, debug log	Σαρωτής, Αποκωδικοποίηση, κίνηση προσαρμογέα, αρχείο καταγραφής
+Send an idea, a problem or a question to the developer	Στείλτε στον προγραμματιστή μια ιδέα, ένα πρόβλημα ή μια ερώτηση
+Version, what you need, safety, legal	Έκδοση, τι χρειάζεστε, ασφάλεια, νομικά
+Mode 22 DID scanner	Σαρωτής DID λειτουργίας 22
+Find what manufacturer values and engine data bytes mean	Μάθετε τι σημαίνουν οι τιμές του κατασκευαστή και τα byte δεδομένων του κινητήρα
+Settings	Ρυθμίσεις
+‹ Settings	‹ Ρυθμίσεις
+Tools	Εργαλεία
+For finding values the standard OBD list doesn't have. Kept out of the way here because most people never need them.	Για την εύρεση τιμών που δεν υπάρχουν στην τυπική λίστα OBD. Εδώ στην άκρη, γιατί οι περισσότεροι δεν τα χρειάζονται ποτέ.
+Scanner (mode 22)	Σαρωτής (λειτουργία 22)
+Sweeps manufacturer DIDs on one control unit. Many engines refuse mode 22 – Suzuki engines too, so on those it finds nothing	Δοκιμάζει τα DID του κατασκευαστή σε έναν εγκέφαλο. Πολλοί κινητήρες απορρίπτουν τη λειτουργία 22 – και οι κινητήρες Suzuki, όπου δεν βρίσκει τίποτα
+Works out what a value means: DIDs the scanner found, or the bytes of the engine data block 21 00 (appears by itself on Suzuki engines). Suggestions stay guesses until you confirm	Μάθετε τι σημαίνει μια τιμή: DID που βρήκε ο σαρωτής ή byte του μπλοκ δεδομένων κινητήρα 21 00 (εμφανίζονται μόνα τους στους κινητήρες Suzuki). Οι προτάσεις είναι εικασίες μέχρι να τις επιβεβαιώσετε
+Service 21 test (test build)	Δοκιμή υπηρεσίας 21 (έκδοση ανάπτυξης)
+Sends the read-only engine request 21 00 every 2 s for 15 minutes 	Στέλνει το αίτημα μόνο ανάγνωσης 21 00 στον κινητήρα κάθε 2 δ για 15 λεπτά 
+and logs the raw answers next to coolant, intake air, MAF, rpm and battery. Start it parked, then drive. 	και καταγράφει τις ακατέργαστες απαντήσεις μαζί με ψυκτικό, αέρα εισαγωγής, MAF, στροφές και μπαταρία. Ξεκινήστε σταθμευμένοι, μετά οδηγήστε. 
+Nothing else in the app uses this.	Τίποτε άλλο στην εφαρμογή δεν το χρησιμοποιεί.
+Start test	Έναρξη δοκιμής
+Sample %1$s / %2$s · %3$s min left	Δείγμα %1$s / %2$s · απομένουν %3$s λεπτά
+Connect to the car first	Συνδεθείτε πρώτα στο αυτοκίνητο
+Done – %1$s samples logged	Ολοκληρώθηκε – καταγράφηκαν %1$s δείγματα
+Not run yet	Δεν έχει εκτελεστεί ακόμη
+Privacy	Απόρρητο
+On this phone	Σε αυτό το τηλέφωνο
+Logs, trips and recordings stay on the phone unless you switch on uploading (Settings → Cloud backup). 	Τα αρχεία καταγραφής, οι διαδρομές και οι εγγραφές μένουν στο τηλέφωνο, εκτός αν ενεργοποιήσετε τη μεταφόρτωση (Ρυθμίσεις → Αντίγραφο ασφαλείας στο cloud). 
+The app does not use GPS or your location.	Η εφαρμογή δεν χρησιμοποιεί GPS ή την τοποθεσία σας.
+When uploading	Κατά τη μεταφόρτωση
+The server stores your e-mail address, your Google account id and the files you upload. Only you can see them. 	Ο διακομιστής αποθηκεύει τη διεύθυνση email σας, το αναγνωριστικό του λογαριασμού Google και τα αρχεία που μεταφορτώνετε. Μόνο εσείς τα βλέπετε. 
+Before upload the app removes Bluetooth addresses, names of nearby devices, the phone model and your VIN.	Πριν από τη μεταφόρτωση, η εφαρμογή αφαιρεί τις διευθύνσεις Bluetooth, τα ονόματα κοντινών συσκευών, το μοντέλο τηλεφώνου και το VIN.
+Feedback	Σχόλια
+Feedback (Settings → Feedback & ideas) is sent anonymously: your message, its type, the app and Android version, 	Τα σχόλια (Ρυθμίσεις → Σχόλια και ιδέες) αποστέλλονται ανώνυμα: το μήνυμά σας, ο τύπος του, η έκδοση εφαρμογής και Android, 
+your e-mail only if you fill it in, and a scrubbed debug log only if you tick it.	το email σας μόνο αν το συμπληρώσετε, και ένα καθαρισμένο αρχείο καταγραφής μόνο αν είναι επιλεγμένο.
+Your rights	Τα δικαιώματά σας
+Download or delete everything at any time in Settings → Cloud backup, or on the account web page.	Κατεβάστε ή διαγράψτε τα πάντα οποτεδήποτε στις Ρυθμίσεις → Αντίγραφο ασφαλείας στο cloud ή στην ιστοσελίδα του λογαριασμού.
+Account page	Σελίδα λογαριασμού
+DashWise	DashWise
+Live engine data, trip logging and car health for Android and Android Auto	Ζωντανά δεδομένα κινητήρα, καταγραφή διαδρομών και κατάσταση αυτοκινήτου για Android και Android Auto
+%1$s (build %2$s)	%1$s (έκδοση %2$s)
+ · test build	 · έκδοση ανάπτυξης
+Not reachable right now	Μη διαθέσιμο αυτή τη στιγμή
+What you need	Τι χρειάζεστε
+An ELM327-compatible OBD2 adapter with Bluetooth LE or classic Bluetooth. Tested with the Vgate iCar Pro BLE.	Ένας προσαρμογέας OBD2 συμβατός με ELM327, με Bluetooth LE ή κλασικό Bluetooth. Δοκιμάστηκε με το Vgate iCar Pro BLE.
+Any car whose OBD2 port uses CAN 11-bit at 500 kbit/s – that is most petrol and diesel cars from about 2008 on.	Ένα αυτοκίνητο του οποίου η υποδοχή OBD2 χρησιμοποιεί CAN 11 bit στα 500 kbit/s – τα περισσότερα βενζινοκίνητα και πετρελαιοκίνητα από το 2008 περίπου.
+Android 8.0 or newer. Android Auto is optional.	Android 8.0 ή νεότερο. Το Android Auto είναι προαιρετικό.
+Safe by design	Ασφαλές εκ σχεδιασμού
+DashWise only reads. It can send nothing but the standard read requests (OBD services 01, 03, 09 and 22) 	Το DashWise μόνο διαβάζει. Μπορεί να στέλνει μόνο τυπικά αιτήματα ανάγνωσης (υπηρεσίες OBD 01, 03, 09 και 22) 
+and one Suzuki read request for the engine data block (21 00). 	και ένα αίτημα ανάγνωσης Suzuki για το μπλοκ δεδομένων του κινητήρα (21 00). 
+Writing settings, clearing trouble codes, actuator tests and resets are blocked in the code, so the app cannot change anything in your car.	Η εγγραφή ρυθμίσεων, η διαγραφή κωδικών σφαλμάτων, οι δοκιμές ενεργοποιητών και οι επαναφορές αποκλείονται στον κώδικα, οπότε η εφαρμογή δεν μπορεί να αλλάξει τίποτα στο αυτοκίνητό σας.
+Keep your eyes on the road. Values are for information only and are not a replacement for a workshop diagnosis.	Κοιτάτε τον δρόμο. Οι τιμές είναι μόνο ενημερωτικές και δεν αντικαθιστούν τη διάγνωση συνεργείου.
+Legal	Νομικά
+DashWise is an independent app. It is not made by, affiliated with or endorsed by any car maker, Vgate or Google. 	Το DashWise είναι ανεξάρτητη εφαρμογή. Δεν έχει δημιουργηθεί, δεν συνδέεται ούτε έχει εγκριθεί από κάποιον κατασκευαστή αυτοκινήτων, τη Vgate ή την Google. 
+Product names are used only to describe compatibility. Android and Android Auto are trademarks of Google LLC.	Τα ονόματα προϊόντων χρησιμοποιούνται μόνο για την περιγραφή της συμβατότητας. Τα Android και Android Auto είναι εμπορικά σήματα της Google LLC.
+Manage your data	Διαχείριση των δεδομένων σας
+Engine speed	Στροφές κινητήρα
+Long-term fuel trim	Μακροπρόθεσμη διόρθωση μείγματος
+Short-term fuel trim	Βραχυπρόθεσμη διόρθωση μείγματος
+Intake air	Αέρας εισαγωγής
+Oil temperature	Θερμοκρασία λαδιού
+Unknown value	Άγνωστη τιμή
+Max boost 	Πίεση υπερπλήρωσης μέγ. 
+Avg speed 	Μέση ταχύτητα 
+Calculated · warming up	Υπολογισμένο · ζεσταίνεται
+Calculated by the engine	Υπολογίζεται από τον κινητήρα
+Cold – keep revs low	Κρύος – χαμηλές στροφές
+Warming up	Προθέρμανση
+Not supported	Δεν υποστηρίζεται
+Charging OK	Φόρτιση OK
+Starts with the engine	Ξεκινά με τον κινητήρα
+Engine off	Κινητήρας σβηστός
+Runs at engine start	Εκτελείται στην εκκίνηση
+Attention · tap	Προσοχή · πατήστε
+All good	Όλα καλά
+Tap to open the dashboard	Πατήστε για άνοιγμα του ταμπλό
+Tap the screen, then Connect	Πατήστε την οθόνη και μετά Σύνδεση
+Switch the ignition on – DashWise keeps trying	Ανοίξτε τη μίζα – το DashWise συνεχίζει να προσπαθεί
+Looking for the OBD adapter	Αναζήτηση προσαρμογέα OBD
+Dashboard unavailable – reopen DashWise to retry	Το ταμπλό δεν είναι διαθέσιμο – ανοίξτε ξανά το DashWise
+Big numbers	Μεγάλοι αριθμοί
+Top 112 km/h	Κορυφή 112 km/h
+Avg speed 54 km/h	Μέσος όρος 54 km/h
+Max boost 0.58	Υπερπλήρωση μέγ. 0,58
+Min–max +4.6 / +7.9	Ελάχ.–μέγ. +4,6 / +7,9
+Min–max −3.1 / +4.7	Ελάχ.–μέγ. −3,1 / +4,7
+Cranking 10.4 V · rest 12.6 V	Εκκίνηση 10,4 V · ηρεμία 12,6 V
+Avg 41 km/h · max 112	Μ.Ο. 41 km/h · μέγ. 112
+Rest 12.6 V · crank 10.4 V	Ηρεμία 12,6 V · εκκίνηση 10,4 V
+Pick your adapter in DashWise on the phone first	Επιλέξτε πρώτα προσαρμογέα στο DashWise του τηλεφώνου
+Allow Bluetooth in DashWise on the phone first	Επιτρέψτε πρώτα το Bluetooth στο DashWise του τηλεφώνου
+Open DashWise on the phone once and connect to the adapter.	Ανοίξτε μία φορά το DashWise στο τηλέφωνο και συνδεθείτε στον προσαρμογέα.
+Switch the ignition on. The app keeps trying.	Ανοίξτε τη μίζα. Η εφαρμογή συνεχίζει να προσπαθεί.
+Looking for the OBD adapter.	Αναζήτηση προσαρμογέα OBD.
+DashWise · %1$s	DashWise · %1$s
+Codes	Κωδικοί
+Trip	Διαδρομή
+OK to switch off	Μπορείτε να σβήσετε
+\nYou drove hard just now. Let the engine idle before switching off.	\nΜόλις οδηγήσατε δυναμικά. Αφήστε τον κινητήρα στο ρελαντί πριν τον σβήσετε.
+Clearing codes	Διαγραφή κωδικών
+Not possible: the app only reads (safety whitelist).	Δεν είναι δυνατό: η εφαρμογή μόνο διαβάζει (λίστα ασφαλείας).
+This trip	Αυτή η διαδρομή
+ · max %.0f km/h	 · μέγ. %.0f km/h
+Last trip	Τελευταία διαδρομή
+Car check: OK	Έλεγχος: OK
+Measured at engine start.	Μετρήθηκε στην εκκίνηση.
+No trip yet	Καμία διαδρομή ακόμη
+Start the engine with the adapter connected.	Βάλτε μπροστά τον κινητήρα με τον προσαρμογέα συνδεδεμένο.
+My car	Το αυτοκίνητό μου
+Car %1$s	Αυτοκίνητο %1$s
+Recognised %1$s	Αναγνωρίστηκε: %1$s
+New car: %1$s. Rename it in Settings → Cars.	Νέο αυτοκίνητο: %1$s. Μετονομάστε το στις Ρυθμίσεις → Αυτοκίνητα.
+Maintenance due	Το σέρβις έχει λήξει
+Maintenance soon	Σέρβις σύντομα
+%,.0f km overdue	καθυστέρηση %,.0f km
+in %,.0f km	σε %,.0f km
+%1$s days overdue	καθυστέρηση %1$s ημερών
+in %1$s days	σε %1$s ημέρες
+in %1$s months	σε %1$s μήνες
+not recorded yet	δεν καταγράφηκε ακόμη
+RPM	Στροφές
+Speed	Ταχύτητα
+Throttle	Πεταλούδα γκαζιού
+Coolant	Ψυκτικό
+Oil temp	Θερμ. λαδιού
+MAF	Ροή αέρα
+MAP	Πίεση πολλαπλής
+Baro	Ατμοσφαιρική πίεση
+Boost	Υπερπλήρωση
+Fuel rail	Ράγα καυσίμου
+Timing adv	Αβάνς ανάφλεξης
+Battery	Μπαταρία
+Fuel use	Κατανάλωση καυσίμου
+Engine load	Φορτίο κινητήρα
+Fuel pressure	Πίεση καυσίμου
+Run time since start	Χρόνος λειτουργίας από την εκκίνηση
+Distance with MIL on	Απόσταση με αναμμένη λυχνία
+Fuel rail (rel. vacuum)	Ράγα καυσίμου (σχετ. κενό)
+O2 B1S1 lambda	O2 B1S1 λάμδα
+Commanded EGR	Ζητούμενο EGR
+EGR error	Σφάλμα EGR
+Commanded evap purge	Ζητούμενος καθαρισμός
+Fuel level	Στάθμη καυσίμου
+Warm-ups since codes cleared	Προθερμάνσεις από τη διαγραφή
+Distance since codes cleared	Απόσταση από τη διαγραφή
+Evap vapour pressure	Πίεση ατμών ρεζερβουάρ
+O2 B1S1 lambda (wide-band)	O2 B1S1 λάμδα (ευρείας ζώνης)
+Catalyst temp B1S1	Θερμ. καταλύτη B1S1
+Catalyst temp B2S1	Θερμ. καταλύτη B2S1
+Catalyst temp B1S2	Θερμ. καταλύτη B1S2
+Catalyst temp B2S2	Θερμ. καταλύτη B2S2
+ECU voltage	Τάση εγκεφάλου
+Absolute load	Απόλυτο φορτίο
+Commanded lambda	Ζητούμενο λάμδα
+Relative throttle	Σχετική πεταλούδα
+Ambient air	Εξωτερικός αέρας
+Throttle position B	Πεταλούδα B
+Throttle position C	Πεταλούδα C
+Accelerator pedal D	Πεντάλ γκαζιού D
+Accelerator pedal E	Πεντάλ γκαζιού E
+Accelerator pedal F	Πεντάλ γκαζιού F
+Commanded throttle	Ζητούμενη πεταλούδα
+Time with MIL on	Χρόνος με αναμμένη λυχνία
+Time since codes cleared	Χρόνος από τη διαγραφή
+Ethanol	Αιθανόλη
+Relative pedal	Σχετικό πεντάλ
+Injection timing	Χρονισμός ψεκασμού
+Fuel rate	Ροή καυσίμου
+Driver demand torque	Ζητούμενη ροπή
+Actual torque	Πραγματική ροπή
+Reference torque	Ροπή αναφοράς
+Odometer	Χιλιομετρητής
+Car	Αυτοκίνητο
+Live	Live
+0–100 km/h	0–100 km/h
+80–120 km/h	80–120 km/h
+1/4 mile	1/4 μιλίου
+Petrol (E5)	Βενζίνη (E5)
+Petrol E10	Βενζίνη E10
+Diesel	Ντίζελ
+LPG	Υγραέριο (LPG)
+last %1$s trips	τελευταίες %1$s διαδρομές
+Version	Έκδοση
+Connected	Συνδέθηκε
+Checking…	Έλεγχος…
+Phone	Τηλέφωνο
+App updates	Ενημερώσεις εφαρμογής
+No update server in this build.	Αυτή η έκδοση δεν έχει διακομιστή ενημερώσεων.
+Last checked: %1$s	Τελευταίος έλεγχος: %1$s
+Checking for updates…	Αναζήτηση ενημερώσεων…
+DashWise is up to date	Το DashWise είναι ενημερωμένο
+Update %1$s is available	Η ενημέρωση %1$s είναι διαθέσιμη
+Downloading update %1$s… %2$s	Λήψη ενημέρωσης %1$s… %2$s
+Update %1$s is ready to install	Η ενημέρωση %1$s είναι έτοιμη για εγκατάσταση
+What’s new	Τι νέο υπάρχει
+Install	Εγκατάσταση
+Download	Λήψη
+Check now	Έλεγχος τώρα
+Download updates automatically	Αυτόματη λήψη ενημερώσεων
+Only download on Wi-Fi	Λήψη μόνο μέσω Wi-Fi
+Updates come from your own server. Android shows its own install screen – nothing is installed without your OK.	Οι ενημερώσεις έρχονται από τον δικό σας διακομιστή. Το Android δείχνει τη δική του οθόνη εγκατάστασης – τίποτα δεν εγκαθίσταται χωρίς τη συγκατάθεσή σας.
+After an update installed this way, Android Auto may treat DashWise as sideloaded. If it disappears from the car screen, install it once more over USB with adb install -i com.android.vending, or turn on Unknown sources in Android Auto’s developer settings.	Μετά από μια ενημέρωση που εγκαταστάθηκε έτσι, το Android Auto μπορεί να θεωρήσει το DashWise εγκατεστημένο εκτός Play. Αν εξαφανιστεί από την οθόνη του αυτοκινήτου, εγκαταστήστε το ξανά μία φορά μέσω USB με adb install -i com.android.vending ή ενεργοποιήστε τις «Άγνωστες πηγές» στις ρυθμίσεις προγραμματιστή του Android Auto.
+Update check failed: %1$s	Ο έλεγχος ενημερώσεων απέτυχε: %1$s
+The update is signed with a different key and can’t be installed.	Η ενημέρωση είναι υπογεγραμμένη με άλλο κλειδί και δεν μπορεί να εγκατασταθεί.
+Download failed: %1$s	Η λήψη απέτυχε: %1$s
+interrupted	διακόπηκε
+The download was damaged. It will be tried again.	Το αρχείο που λήφθηκε ήταν κατεστραμμένο. Θα γίνει νέα προσπάθεια.
+This file is not a DashWise update.	Αυτό το αρχείο δεν είναι ενημέρωση του DashWise.
+Allow DashWise to install apps, then tap Install again.	Επιτρέψτε στο DashWise να εγκαθιστά εφαρμογές και πατήστε ξανά Εγκατάσταση.
+Tap to install version %1$s	Πατήστε για εγκατάσταση της έκδοσης %1$s
+Tap to download version %1$s	Πατήστε για λήψη της έκδοσης %1$s
+DashWise update ready	Η ενημέρωση του DashWise είναι έτοιμη
+DashWise update available	Διαθέσιμη ενημέρωση του DashWise
+Starting simulator	Εκκίνηση προσομοιωτή
+Connecting (classic Bluetooth)	Σύνδεση (κλασικό Bluetooth)
+Connecting	Σύνδεση
+Requesting MTU	Αίτηση MTU
+Discovering services	Αναζήτηση υπηρεσιών
+Enabling notifications	Ενεργοποίηση ειδοποιήσεων
+OBD connection	Σύνδεση OBD
+Off	Ανενεργό
+Reconnecting (attempt %1$s)	Επανασύνδεση (προσπάθεια %1$s)
+Adapter connected, ECU not answering	Ο προσαρμογέας συνδέθηκε, η μονάδα ελέγχου δεν απαντά
+logging %1$s rows	καταγραφή: %1$s γραμμές
+decode recording	εγγραφή για αποκωδικοποίηση
+scan %1$s	σάρωση %1$s
+Connection	Σύνδεση
+Maintenance	Συντήρηση
+Advanced	Για προχωρημένους
+About	Σχετικά
+Scanner	Σαρωτής
+Decode	Αποκωδικοποίηση

@@ -101,11 +101,19 @@ class GaugeData(
 }
 
 private fun rangeOf(d: GaugeData): Pair<Double, Double> {
-    if (!d.autoRange || d.history.size < 2) return d.min to d.max
+    if (!d.autoRange || d.history.size < 2) return sane(d.min, d.max)
     val lo = d.history.min().toDouble()
     val hi = d.history.max().toDouble()
     val pad = ((hi - lo) * 0.1).coerceAtLeast(1.0)
-    return (lo - pad) to (hi + pad)
+    return sane(lo - pad, hi + pad)
+}
+
+/** A usable scale even from odd settings (min ≥ max, not a number): never divide by zero. */
+private fun sane(lo: Double, hi: Double): Pair<Double, Double> = when {
+    !lo.isFinite() || !hi.isFinite() -> 0.0 to 100.0
+    hi > lo -> lo to hi
+    hi < lo -> hi to lo
+    else -> (lo - 1.0) to (hi + 1.0)
 }
 
 @Composable

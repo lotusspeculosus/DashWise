@@ -1,0 +1,712 @@
+# DashWise mt – generated, 711/723 strings. Native review welcome.
+No stored trouble codes.	M’hemm l-ebda kodiċi tal-iżbalji maħżun.
+Could not read codes: %1$s	Il-qari tal-kodiċijiet falla: %1$s
+Your car	Il-karozza tiegħek
+Health, last drive and connection at a glance	Stat, l-aħħar vjaġġ u konnessjoni f’daqqa t’għajn
+Stored trouble codes	Kodiċijiet tal-iżbalji maħżuna
+Clearing codes (mode 04) is blocked by the safety whitelist.	It-tħassir tal-kodiċijiet (mod 04) huwa mblukkat mil-lista tas-sigurtà.
+Close	Agħlaq
+your adapter	l-adapter tiegħek
+Live data from the engine via %1$s	Data tal-magna live permezz ta’ %1$s
+Not connected	Mhux konness
+Plug in %1$s and switch the ignition on	Qabbad %1$s u ixgħel l-ignition
+No adapter set up yet	L-ebda adapter għadu mhu ssettjat
+Engine not answering	Il-magna mhix qed twieġeb
+Switch the ignition on – the app keeps trying	Ixgħel l-ignition – l-app qed tibqa’ tipprova
+Looking for %1$s	Qed tfittex: %1$s
+Next try in %1$s s	Tentattiv ieħor f’%1$s s
+Talking to %1$s	Konness: %1$s
+Allow Bluetooth	Ippermetti l-Bluetooth
+Open Live	Iftaħ Live
+Disconnect	Skonnettja
+Connect to %1$s	Qabbad: %1$s
+Find your adapter	Sib l-adapter
+Stop	Waqqaf
+Car health	Saħħa tal-karozza
+From this engine start	Minn dan l-istartjar
+From your last drive	Mill-aħħar vjaġġ
+Measured every time the engine starts	Imkejjel f’kull startjar
+%.1f V now	issa %.1f V
+rest %.1f V	mistrieħ %.1f V
+cranking %.1f V	startjar %.1f V
+Weak – have it tested	Dgħajfa – ħalliha tiġi ttestjata
+Trouble codes	Kodiċijiet tal-iżbalji
+Read at engine start	Moqrija fl-istartjar
+None stored	L-ebda wieħed maħżun
+ · warning light on	 · id-dawl tal-magna mixgħul
+Fuel trim (long-term)	Korrezzjoni tat-taħlita (fit-tul)
+last trip	l-aħħar vjaġġ
+After the first warm drive	Wara l-ewwel vjaġġ bil-magna sħuna
+Slightly high	Kemmxejn għolja
+Read trouble codes now	Aqra l-kodiċijiet issa
+Diagnosis ›	Dijanjożi ›
+Driving now	Fit-triq
+Last drive	L-aħħar vjaġġ
+Tap for details	Agħfas għad-dettalji
+Distance	Distanza
+%.1f km	%.1f km
+Time	Ħin
+Top speed	Veloċità massima
+%.0f km/h	%.0f km/h
+No drives yet. They are recorded automatically while the adapter is connected and the engine runs.	Għad m’hemmx vjaġġi. Jiġu ssejvjati awtomatikament meta l-adapter ikun konness u l-magna tkun qed taħdem.
+Average	Medja
+Max coolant	Coolant mass.
+Max oil	Żejt mass.
+Max boost	Boost mass.
+%.2f bar	%.2f bar
+Economy	Konsum
+%.1f L/100 km	%.1f L/100 km
+Fuel	Fjuwil
+Cost	Spiża
+No drive uploaded yet	L-ebda vjaġġ għadu ma ttella’
+Last drive: upload failed	L-aħħar vjaġġ: it-tlugħ falla
+Last drive: waiting to upload	L-aħħar vjaġġ: qed jistenna t-tlugħ
+Last drive uploaded ✓	L-aħħar vjaġġ ittella’ ✓
+Cloud backup	Backup fil-cloud
+What your car supports	X’tappoġġja l-karozza tiegħek
+%1$s standard values reported	%1$s valuri standard irrappurtati
+Read the first time you connect	Jinqara fl-ewwel konnessjoni
+Contacting the server…	Qed jgħaqqad mas-server…
+Signing in…	Qed tidħol…
+Sign-in returned an unexpected credential.	Id-dħul ta lura kredenzjali mhux mistennija.
+Google sign-in failed: %1$s	Id-dħul b’Google falla: %1$s
+The server refused the sign-in: %1$s	Is-server irrifjuta d-dħul: %1$s
+Signing out…	Qed toħroġ…
+Deleting your account…	Qed jitħassar il-kont…
+Your account and all your data on the server have been deleted. Files on this phone are untouched.	Il-kont tiegħek u d-data kollha fuq is-server tħassru. Il-fajls fuq dan it-telefon ma ntmissux.
+Could not delete: %1$s	It-tħassir falla: %1$s
+Downloading your data…	Qed titniżżel id-data tiegħek…
+My DashWise data	Id-data tiegħi ta’ DashWise
+Could not download: %1$s	It-tniżżil falla: %1$s
+Signed in	Dħalt
+Old access code	Kodiċi tal-aċċess antik
+Not signed in	Mhux dieħel
+Keep your drives on the server and look back at your car's history	Żomm il-vjaġġi tiegħek fuq is-server u ara l-istorja tal-karozza
+This build has no server built in (dashwise.serverUrl in local.properties).	Din il-verżjoni m’għandhiex server inkorporat (dashwise.serverUrl f’local.properties).
+Sign-in is not available yet (the server could not be reached, or it still runs the old version).	Id-dħul għadu mhux disponibbli (is-server mhux aċċessibbli jew verżjoni antika).
+Sign-in is not set up on the server yet.	Id-dħul għadu mhux issettjat fuq is-server.
+Try again	Erġa’ pprova
+Sign in with your Google account to back up your drives. Only you can see your data. 	Idħol bil-kont Google tiegħek biex tagħmel backup tal-vjaġġi tiegħek. Int biss tara d-data tiegħek. 
+The server stores your e-mail address and the files you choose to upload – nothing else. 	Is-server jaħżen l-indirizz tal-email tiegħek u l-fajls li ttella’ – xejn iktar. 
+Bluetooth addresses, nearby devices, your phone model and your VIN are removed before upload.	L-indirizzi Bluetooth, l-apparati fil-qrib, il-mudell tat-telefon u l-VIN jitneħħew qabel it-tlugħ.
+Sign in with Google	Idħol b’Google
+Privacy policy	Politika tal-privatezza
+This phone still uses the old shared access code. Sign in with Google to switch to your own account.	Dan it-telefon għadu juża l-kodiċi tal-aċċess komuni antik. Idħol b’Google biex taqleb għal kont tiegħek.
+Signed in as %1$s	Dħalt bħala %1$s
+ of %1$s used	 minn %1$s użat
+ · files are kept %1$s days	 · il-fajls jinżammu għal %1$s jum
+Uploading is off	It-tlugħ huwa mitfi
+Last drive: upload failed – 	L-aħħar vjaġġ: it-tlugħ falla – 
+Last drive: uploading…	L-aħħar vjaġġ: qed jitla’…
+Last drive: waiting for Wi-Fi	L-aħħar vjaġġ: qed jistenna l-Wi-Fi
+Last drive: waiting for internet	L-aħħar vjaġġ: qed jistenna l-internet
+Upload my drives automatically	Tella’ l-vjaġġi tiegħi awtomatikament
+Only over Wi-Fi	Fuq Wi-Fi biss
+Upload debug log	Tella’ l-log tad-debug
+Retry	Erġa’ pprova
+Your data	Id-data tiegħek
+Download my data	Niżżel id-data tiegħi
+Delete account	Ħassar il-kont
+Sign out	Oħroġ
+Analyses	Analiżi
+Delete your account?	Tħassar il-kont tiegħek?
+This permanently deletes your account and every file and analysis stored on the server. 	Dan iħassar b’mod permanenti l-kont tiegħek u l-fajls u l-analiżi kollha maħżuna fuq is-server. 
+Logs on this phone are not touched. Type your e-mail address to confirm.	Il-logs fuq dan it-telefon ma jintmissux. Ikteb l-indirizz tal-email tiegħek biex tikkonferma.
+Delete everything	Ħassar kollox
+Cancel	Ikkanċella
+No browser found	Ma nstab l-ebda browser
+Uploaded	Ittella’
+Uploading	Qed jitla’
+Waiting	Qed jistenna
+Upload failed	It-tlugħ falla
+Done	Lest
+Failed	Falla
+Working	Qed jiġi pproċessat
+Ask Claude	Staqsi lil Claude
+Question (optional)	Mistoqsija (mhux obbligatorja)
+e.g. Is the warm-up normal? What could DID 1100 be?	eż. Is-sħana tal-magna hija normali? X’jista’ jkun id-DID 1100?
+Runs on your server with your Anthropic key; billed per use (typically a few cents).	Jaħdem fuq is-server tiegħek biċ-ċavetta Anthropic tiegħek; tħallas skont l-użu (normalment ftit ċenteżmi).
+Send	Ibgħat
+Not found.	Ma nstabx.
+Uploading files…	Qed jitilgħu l-fajls…
+Waiting for the server…	Qed nistennew is-server…
+Claude is analysing… %1$s:%2$s	Claude qed janalizza… %1$s:%2$s
+Question: %1$s	Mistoqsija: %1$s
+Note: %1$s	Nota: %1$s
+%1$s in / %2$s out tokens	%1$s tokens dħul / %2$s ħruġ
+Copy	Ikkopja
+Delete	Ħassar
+Connect once with the ignition on to see what the engine ECU offers	Qabbad darba bl-ignition mixgħul biex tara x’joffri l-kompjuter tal-magna
+What the engine ECU reported it supports	X’jirrapporta l-kompjuter tal-magna bħala appoġġjat
+Show list	Uri l-lista
+Not read yet.	Għadu ma nqarax.
+Standard values	Valuri standard
+Asked via	Mistoqsi fuq
+Mode 22	Mod 22
+not scanned	mhux skenjat
+The ECU answers "service not supported" (NRC 11) to every mode 22 request, so manufacturer 	Il-kompjuter iwieġeb kull talba tal-mod 22 b’“servizz mhux appoġġjat” (NRC 11), għalhekk il-valuri tal-manifattur 
+values can't be read this way. Standard values still work, and on Suzuki engines the oil temperature 	ma jistgħux jinqraw b’dan il-mod. Il-valuri standard għadhom jaħdmu, u fil-magni Suzuki t-temperatura taż-żejt 
+comes from the engine data block (21 00) instead.	tiġi minflok mill-blokk tad-data tal-magna (21 00).
+From the 0100/0120/0140 answers of the engine ECU. "+ Live" adds it to the current layout (%1$s).	Mit-tweġibiet 0100/0120/0140 tal-kompjuter tal-magna. “+ Live” iżżidha mat-tqassim attwali (%1$s).
+ · not supported	 · mhux appoġġjat
+on Live	Fil-Live
++ Live	+ Live
+Hide what your car doesn't have	Aħbi dak li m’għandhiex il-karozza tiegħek
+Also show what your car doesn't have (%1$s)	Uri wkoll dak li m’għandhiex il-karozza tiegħek (%1$s)
+%1$s devices, %2$s unnamed; named: 	%1$s apparat, %2$s mingħajr isem; b’isem: 
+Bluetooth permission needed	Meħtieġ permess tal-Bluetooth
+Used to find and talk to the OBD adapter. Location is never used.	Jintuża biex jinstab l-adapter OBD u biex jitkellem miegħu. Il-post qatt ma jintuża.
+Grant permissions	Agħti l-permessi
+Bluetooth is off	Il-Bluetooth huwa mitfi
+Turn Bluetooth on	Ixgħel il-Bluetooth
+Adapters nearby	Adapters fil-qrib
+Plug the adapter in and switch the ignition on	Qabbad l-adapter u ixgħel l-ignition
+Scan	Fittex
+Test build only · a pretend car with moving values · nothing is uploaded or saved as a trip	Verżjoni tad-debug biss · karozza simulata b’valuri li jinbidlu · xejn ma jintbagħat jew jiġi ssejvjat bħala vjaġġ
+No devices yet. Tap Scan.	Għad m’hemmx apparati. Agħfas Fittex.
+OBD adapter	Adapter OBD
+%1$s · signal %2$s dBm · tap to connect	%1$s · sinjal %2$s dBm · agħfas biex tqabbad
+No adapter recognised yet. Plug the adapter into the OBD port and switch the ignition on, then tap Scan again. If yours has an unusual name, look under Other devices.	L-ebda adapter għadu ma ġie rikonoxxut. Daħħal l-adapter fil-port OBD, ixgħel l-ignition u erġa’ agħfas Fittex. Jekk l-adapter tiegħek għandu isem mhux tas-soltu, ħares taħt Apparati oħra.
+Other devices	Apparati oħra
+Hide %1$s unnamed devices	Aħbi %1$s apparat mingħajr isem
+Show %1$s unnamed devices	Uri %1$s apparat mingħajr isem
+Unnamed device	Apparat mingħajr isem
+Paired adapters (classic Bluetooth)	Adapters imqabbdin (Bluetooth klassiku)
+Most cheap ELM327 adapters use classic Bluetooth. Pair them once in Android's Bluetooth settings 	Ħafna adapters ELM327 irħas jużaw Bluetooth klassiku. Qabbadhom darba fis-settings tal-Bluetooth ta’ Android 
+(the PIN is usually 1234 or 0000), then pick them here.	(il-PIN normalment huwa 1234 jew 0000), imbagħad agħżilhom hawn.
+Allow Bluetooth above first.	L-ewwel ippermetti l-Bluetooth hawn fuq.
+No paired classic-Bluetooth devices.	L-ebda apparat Bluetooth klassiku mqabbad.
+Paired device	Apparat imqabbad
+ · looks like an OBD adapter · tap to connect	 · jidher bħal adapter OBD · agħfas biex tqabbad
+ · tap to connect	 · agħfas biex tqabbad
+Open Bluetooth settings to pair	Iftaħ is-settings tal-Bluetooth biex tqabbad
+Known adapters	Adapters magħrufa
+Auto-connect on start	Qabbad awtomatikament mal-ftuħ
+Adapter traffic	Traffiku tal-adapter
+Read-only whitelist (01, 03, 09, 22 + safe AT) · also saved to the debug log (%1$s KB)	Lista għall-qari biss (01, 03, 09, 22 + AT sikuri) · jiġi ssejvjat ukoll fil-log tad-debug (%1$s kB)
+Share log	Aqsam il-log
+The debug log is empty	Il-log tad-debug huwa vojt
+DashWise debug log	Log tad-debug ta’ DashWise
+Clear	Naddaf
+Commands and replies appear here once connected. If something goes wrong, 	Il-kmandi u t-tweġibiet jidhru hawn wara li tqabbad. Jekk xi ħaġa tmur ħażin, 
+tap Share log afterwards: the file keeps everything, including crashes.	imbagħad agħfas Aqsam il-log: il-fajl iżomm kollox, anke l-crashes.
+Clear the debug log?	Tnaddaf il-log tad-debug?
+Deletes the saved log file on this phone. Share it first if you still need it.	Iħassar il-fajl tal-log issejvjat minn dan it-telefon. Aqsmu l-ewwel jekk għadek teħtieġu.
+Pick an adapter below.	Agħżel adapter hawn taħt.
+Attempt %1$s: %2$s. Next try in %3$s s.	Tentattiv %1$s: %2$s. Tentattiv ieħor f’%3$s s.
+%1$s · engine answers as %2$s (asked via %3$s)	%1$s · il-magna twieġeb minn %2$s (mistoqsija fuq %3$s)
+Initializing adapter	Qed jinbeda l-adapter
+ECU not answering	Il-kompjuter mhux qed iwieġeb
+%1$s (attempt %2$s)	%1$s (tentattiv %2$s)
+Waiting for adapter…	Qed nistennew l-adapter…
+Adapter	Adapter
+Re-initialize	Erġa’ ibda
+Connect	Qabbad
+Engine cold – keep below %1$s rpm	Magna kiesħa – żomm taħt %1$s rpm
+Gentle throttle until it warms up (%1$s %2$s).	Bil-mod fuq l-aċċeleratur sakemm tisħon (%1$s %2$s).
+Warming up – keep below %1$s rpm	Qed tisħon – żomm taħt %1$s rpm
+Almost there (%1$s %2$s).	Kważi lesta (%1$s %2$s).
+Engine warm ✓	Il-magna sħuna ✓
+Full power available (%1$s %2$s).	Is-saħħa sħiħa disponibbli (%1$s %2$s).
+OK to switch off ✓	Tista’ titfi ✓
+The turbo has cooled down.	It-turbo kesaħ.
+Turbo cool-down	Tkessiħ tat-turbo
+You drove hard just now. Let the engine idle before switching off.	Għadek kemm sewqt bis-sħiħ. Ħalli l-magna taħdem fl-idle qabel ma titfiha.
+charging %.1f V	ċċarġjar %.1f V
+no trouble codes	l-ebda kodiċi tal-iżbalji
+Car check: OK ✓	Kontroll: OK ✓
+Car check running…	Kontroll għaddej…
+Car check: attention	Kontroll: attenzjoni
+Trip summary	Sommarju tal-vjaġġ
+Avg speed	Veloċità medja
+Max rpm	RPM mass.
+Fuel used	Fjuwil użat
+Calculated from air flow and fuel trims – usually within 5–10 % of the pump.	Ikkalkulat mill-fluss tal-arja u l-korrezzjonijiet tat-taħlita – normalment fi ħdan 5–10 % tal-pompa.
+LTFT (warm)	LTFT (sħun)
+Warm-up	Tisħin
+Car check	Kontroll
+Rest %.1f V	Mistrieħ %.1f V
+Cranking %.1f V	Startjar %.1f V
+Charging %.1f V	Iċċarġjar %.1f V
+No trouble codes	L-ebda kodiċi tal-iżbalji
+Not measured (app connected after the engine started).	Mhux imkejjel (l-app qabbdet wara l-istartjar).
+Warnings	Twissijiet
+Uploaded ✓	Ittella’ ✓
+Upload waiting	It-tlugħ qed jistenna
+Not uploaded	Mhux imtella’
+No trips yet	Għad m’hemmx vjaġġi
+Trips are recorded automatically when the engine runs while the adapter is connected.	Il-vjaġġi jiġu ssejvjati awtomatikament meta l-magna tkun qed taħdem u l-adapter ikun konness.
+%.1f km · 	%.1f km · 
+ · max %.0f °C	 · mass. %.0f °C
+Check	Kontroll
+Driving	Vjaġġ
+Locked while driving	Imsakkar waqt is-sewqan
+Automatic features for long rides	Funzjonijiet awtomatiċi għal vjaġġi twal
+Record trips automatically (engine on → log, off → save & upload)	Issejvja l-vjaġġi awtomatikament (magna taħdem → log, mitfija → issejvja u tella’)
+Turbo cool-down timer after hard driving	Timer tat-tkessiħ tat-turbo wara sewqan iebes
+Warm-up guide (lower rev limit while cold)	Gwida tat-tisħin (limitu tal-RPM aktar baxx meta kiesħa)
+Lock settings and editing while driving	Sakkar is-settings u l-editjar waqt is-sewqan
+For fuel use, economy (L/100 km) and the cost of every trip.	Għall-konsum tal-fjuwil (L/100 km) u l-ispiża ta’ kull vjaġġ.
+Fuel type	Fjuwil
+Diesel engines run lean at a changing mixture, so consumption can only be shown when the engine reports its own fuel rate (PID 5E).	Il-magni diesel jaħdmu b’taħlita dgħajfa u varjabbli, għalhekk il-konsum jista’ jintwera biss jekk il-magna tirrapporta l-fluss tal-fjuwil tagħha stess (PID 5E).
+Price per litre (%1$s) – optional	Prezz kull litru (%1$s) – mhux obbligatorju
+Display	Wiri
+Night mode	Mod tal-lejl
+Auto (light sensor)	Awtomatiku (sensur tad-dawl)
+Dim the screen at night	Iddimja l-iskrin bil-lejl
+Units for all gauges	Unitajiet għall-arloġġi kollha
+Sets every gauge on every layout at once. You can still change single gauges by tapping them.	Jissettja l-arloġġi kollha fit-tqassimiet kollha f’daqqa. Arloġġi individwali xorta jistgħu jinbidlu billi tagħfas fuqhom.
+Metric (°C, bar, km/h)	Metriku (°C, bar, km/h)
+Imperial (°F, psi, mph)	Imperjali (°F, psi, mph)
+Android Auto	Android Auto
+Full-screen dashboard drawn by DashWise, or the classic Android Auto card grid. Changes show up on the car screen straight away.	Dashboard fuq l-iskrin kollu mpinġi minn DashWise, jew il-grilja klassika tal-kards ta’ Android Auto. Il-bidliet jidhru mill-ewwel fuq l-iskrin tal-karozza.
+Open DashWise when Android Auto starts	Iftaħ DashWise meta jibda Android Auto
+Android Auto reopens the last navigation app it showed – usually DashWise. If another app comes up instead, the car screen shows "Tap to open DashWise".	Android Auto jerġa’ jiftaħ l-aħħar app tan-navigazzjoni murija – normalment DashWise. Jekk tidher app oħra minflok, l-iskrin tal-karozza juri “Agħfas biex tiftaħ DashWise”.
+Full-screen dashboard	Dashboard fuq l-iskrin kollu
+Needs Android Auto to trust the app (Play, or UnknownAuto for sideloaded builds). Switch off if the car shows an error.	Android Auto jrid jafda l-app (Play jew UnknownAuto għal installazzjonijiet tiegħek). Itfih jekk il-karozza turi żball.
+Classic grid: six cards in Android Auto's own layout.	Grilja klassika: sitt kards fit-tqassim proprju ta’ Android Auto.
+Design	Dehra
+Eight cards, 4 × 2 – like the phone's Live screen.	Tmien kards, 4 × 2 – bħall-veduta Live tat-telefon.
+Big ring in the middle (value 1 around value 2), three cards left and right.	Ċirku kbir fin-nofs (valur 1 madwar valur 2), tliet kards fuq ix-xellug u l-lemin.
+Six huge numbers on black, no boxes – easiest to read at night. Uses values 1–6.	Sitt numri enormi fuq l-iswed, mingħajr kaxxi – l-eħfef biex jinqraw bil-lejl. Juża l-valuri 1–6.
+Shift-light bar from value 1, big value 1 and 2, four cards below. Uses values 1–6.	Bar tal-ibdil tal-gerijiet mill-valur 1, valuri 1 u 2 kbar, erba’ kards taħt. Juża l-valuri 1–6.
+Live – exactly what the car screen shows	Live – eżattament dak li juri l-iskrin tal-karozza
+Example values – connect to the car to see your own	Valuri ta’ eżempju – qabbad mal-karozza biex tara tiegħek
+Standard	Standard
+Wide	Wiesa’
+Classic grid: Android Auto arranges these cards itself – an approximation.	Grilja klassika: Android Auto jqassam il-kards waħdu – approssimattiv.
+Wide: head units with a long, low screen.	Wiesa’: units b’skrin twil u baxx.
+Standard: most head units (and the test head unit).	Standard: ħafna units (u l-unit tat-test).
+Dashboard values	Valuri tad-dashboard
+Default	Default
+Trip (distance · time)	Vjaġġ (distanza · ħin)
+special card	kard speċjali
+special card · battery + trouble codes at start	kard speċjali · batterija + kodiċijiet fl-istartjar
+Dashboard value %1$s	Valur tad-dashboard %1$s
+Android Auto tiles	Madum ta’ Android Auto
+special tile · opens trip details	madum speċjali · jiftaħ id-dettalji tal-vjaġġ
+special tile · battery + trouble codes at start	madum speċjali · batterija + kodiċijiet fl-istartjar
+Tile %1$s on the car screen	Madum %1$s fuq l-iskrin tal-karozza
+Driving – settings and editing are locked until you stop.	Fit-triq – is-settings u l-editjar huma msakkra sakemm tieqaf.
+your confirmed DID %1$s %2$s	DID ikkonfermat minnek %1$s %2$s
+adapter voltage	vultaġġ tal-adapter
+MAP − baro	MAP − pressjoni atmosferika
+calculated by the engine · Suzuki data block 21 00	ikkalkulat mill-magna · blokk tad-data Suzuki 21 00
+calculated from air flow and fuel trims (or the engine's fuel rate)	ikkalkulat mill-fluss tal-arja u l-korrezzjonijiet tat-taħlita (jew mill-fluss tal-fjuwil tal-magna)
+ · not checked yet (connect first)	 · għadu mhux iċċekkjat (qabbad l-ewwel)
+ · not supported by your car	 · mhux appoġġjat mill-karozza tiegħek
+Search, e.g. oil, load, lambda	Fittex, eż. żejt, tagħbija, lambda
+Nothing your car supports matches.	Xejn minn dak li tappoġġja l-karozza tiegħek ma jaqbel.
+Hide %1$s values your car doesn't have	Aħbi %1$s valur li m’għandhiex il-karozza tiegħek
+Show %1$s values your car doesn't have	Uri %1$s valur li m’għandhiex il-karozza tiegħek
+on screen · swaps	fuq l-iskrin · jibdel
+Gauge range (%1$s) – empty = default	Medda tal-arloġġ (%1$s) – vojt = default
+Your own limits (%1$s) – orange = warning, red = alarm	Limiti tiegħek (%1$s) – oranġjo = twissija, aħmar = allarm
+Warn above	Twissija fuq
+Alarm above	Allarm fuq
+Warn below	Twissija taħt
+Alarm below	Allarm taħt
+Leave all four empty to keep the app's built-in colours.	Ħalli l-erbgħa vojta biex iżżomm il-kuluri tal-app.
+Without limits the gauge stays blue.	Mingħajr limiti l-arloġġ jibqa’ blu.
+Show lowest / highest	Uri min. / mass.
+This trip: lowest %1$s, 	Dan il-vjaġġ: min. %1$s, 
+No values yet this trip.	Għad m’hemmx valuri f’dan il-vjaġġ.
+Reset	Irrisettja
+Save	Issejvja
+Save as…	Issejvja bħala…
+Read DTCs	Aqra DTC
+Parked only	Ipparkjat biss
+Edit layout	Editja t-tqassim
++ Add gauge	+ Żid arloġġ
+Tap a gauge to change its value, units, limits or peaks.	Agħfas fuq arloġġ biex tibdel il-valur, l-unitajiet, il-limiti jew il-quċċati.
+Add a gauge	Żid arloġġ
+Save layout as	Issejvja t-tqassim bħala
+e.g. Track, Warm-up	eż. Track, Tisħin
+Stored trouble codes (mode 03)	Kodiċijiet tal-iżbalji maħżuna (mod 03)
+Gauge settings	Settings tal-arloġġ
+Logger CSV	Log CSV
+Logger	Log
+Timestamped CSV, one row per poll cycle. Keeps running with the screen off.	CSV b’timbru tal-ħin, linja waħda għal kull ċiklu tal-qari. Ikompli anke bl-iskrin mitfi.
+Ready to record	Lest biex jirrekordja
+Rows	Linji
+Values	Valuri
+Values to record	Valuri biex jiġu rrekordjati
+All	Kollha
+None	Xejn
+Saved logs	Logs issejvjati
+Recorded automatically with the engine	Issejvjat awtomatikament mal-magna
+Share to Drive, e-mail, Files …	Aqsam ma’ Drive, email, Files …
+No logs yet	Għad m’hemmx logs
+Start a recording and it will appear here.	Ibda rekording u jidher hawn.
+%1$s · %2$s KB	%1$s · %2$s kB
+Upload	Tella’
+Share	Aqsam
+Reconnecting in %1$s s	Qed jerġa’ jqabbad f’%1$s s
+Initializing · %1$s	Qed jinbeda · %1$s
+Adapter OK · ECU not answering	Adapter OK · il-kompjuter mhux qed iwieġeb
+REC log	REC log
+REC decode	REC dekodifika
+Scan %1$s %	Skenjar %1$s %
+Turbo cooled ✓	Turbo kiesaħ ✓
+Turbo cool-down 0:%02d	Tkessiħ tat-turbo 0:%02d
+☾ Auto	☾ Awto
+☀ Auto	☀ Awto
+☾ Night	☾ Lejl
+☀ Day	☀ Jum
+Reading trouble codes…	Qed jinqraw il-kodiċijiet tal-iżbalji…
+Reading emission readiness…	Qed tinqara t-tħejjija…
+Reading freeze frame…	Qed jinqara l-freeze frame…
+Could not read – is the ignition on?	Il-qari falla – l-ignition mixgħul?
+Diagnosis	Dijanjożi
+Trouble codes in plain language, emission readiness and freeze frame. Read-only: nothing is changed or cleared.	Kodiċijiet tal-iżbalji b’lingwaġġ ċar, tħejjija għat-test tal-emissjonijiet u freeze frame. Qari biss: xejn ma jinbidel jew jitħassar.
+Read now	Aqra issa
+Connect to the car first (ignition on).	L-ewwel qabbad mal-karozza (ignition mixgħul).
+No stored trouble codes ✓	M’hemmx kodiċijiet tal-iżbalji maħżuna ✓
+DashWise cannot clear codes (read-only on purpose). A code that stays after repair is cleared by a workshop or comes back if the fault is still there.	DashWise ma jistax iħassar kodiċijiet (qari biss apposta). Kodiċi li jibqa’ wara t-tiswija jitħassar mill-garaxx, jew jerġa’ jiġi jekk il-ħsara tibqa’.
+Emission readiness	Tħejjija għall-emissjonijiet
+The engine's own self-tests. An emission test that uses OBD wants them all complete and no warning light.	L-awto-testijiet tal-magna stess. Test tal-emissjonijiet ibbażat fuq OBD jeħtieġ li jkunu lesti kollha u li d-dawl tal-magna jkun mitfi.
+The engine does not report readiness.	Il-magna ma tirrapportax it-tħejjija.
+Warning light is on – not ready	Id-dawl tal-magna mixgħul – mhux lest
+Ready – all %1$s self-tests complete ✓	Lest – l-%1$s awto-test kollha lesti ✓
+Not ready yet – %1$s of %2$s self-tests still running	Għadu mhux lest – %1$s minn %2$s awto-test għadhom għaddejjin
+not yet	għadu le
+Self-tests finish during normal driving: a cold start, then 15–20 minutes of mixed town and steady motorway driving, sometimes spread over a few days. 	L-awto-testijiet jitlestew b’sewqan normali: startjar kiesaħ, imbagħad 15–20 minuta ta’ sewqan imħallat fil-belt u kostanti fuq l-awtostrada, xi drabi fuq diversi jiem. 
+They start again after the battery was disconnected or codes were cleared.	Jerġgħu jibdew wara li tiskonnettja l-batterija jew tħassar il-kodiċijiet.
+%1$s engine · %2$s stored code(s) reported	Magna %1$s · %2$s kodiċi maħżuna rrappurtati
+Freeze frame	Freeze frame
+The engine values saved at the moment a trouble code was stored – speed, temperature, load …	Valuri tal-magna rrekordjati fil-mument li deher kodiċi tal-iżbalji – veloċità, temperatura, tagħbija …
+Not available yet: reading freeze frames (OBD mode 02) is not on the app's safety whitelist.	Għadu mhux disponibbli: il-qari tal-freeze frame (mod OBD 02) mhuwiex fil-lista tas-sigurtà tal-app.
+No freeze frame stored ✓	M’hemmx freeze frame maħżun ✓
+Stored by %1$s – %2$s	Irrekordjat għal %1$s – %2$s
+Serious – have it checked now	Serju – iċċekkjah minnufih
+Have it checked soon	Iċċekkjah dalwaqt
+Check when convenient	Iċċekkjah meta jaqblek
+ · manufacturer-specific	 · speċifiku għall-manifattur
+ · reported by 	 · irrappurtat minn: 
+the engine (7E8)	magna (7E8)
+the transmission (7E9)	gearbox (7E9)
+Could not send – try again later.	Il-bgħit falla – erġa’ pprova aktar tard.
+Feedback & ideas	Feedback u ideat
+Missing a value, a gauge, a feature? Found a bug? Every message is read and helps make DashWise better.	Nieqes valur, arloġġ jew funzjoni? Sibt bug? Kull messaġġ jinqara u jgħin biex DashWise isir aħjar.
+This build has no feedback server set up.	Din il-verżjoni m’għandhiex server tal-feedback.
+What is it about?	Dwar xiex inhu?
+Your idea – what should DashWise do?	L-idea tiegħek – x’għandu jagħmel DashWise?
+What happened, and what did you expect?	X’ġara u x’kont qed tistenna?
+Your question	Il-mistoqsija tiegħek
+Your message	Il-messaġġ tiegħek
+Your e-mail (optional – only if you'd like a reply)	L-email tiegħek (mhux obbligatorja – biss jekk trid tweġiba)
+Attach the debug log (helps with problems). Bluetooth addresses, nearby device names, the phone model and your VIN are removed first.	Waħħal il-log tad-debug (jgħin fil-problemi). L-indirizzi Bluetooth, l-ismijiet tal-apparati fil-qrib, il-mudell tat-telefon u l-VIN jitneħħew l-ewwel.
+Thank you! Your message arrived (#%1$s).	Grazzi! Il-messaġġ tiegħek wasal (#%1$s).
+Sent anonymously: not linked to your account, no location. Sent along: your message, the type, the app and 	Mibgħut b’mod anonimu: mhux marbut mal-kont tiegħek, mingħajr post. Jinkludi: il-messaġġ tiegħek, it-tip, il-verżjoni tal-app u 
+Android version, your e-mail only if you fill it in, and the debug log only if ticked. See Settings → Privacy.	ta’ Android, l-email tiegħek biss jekk timlieha, u l-log biss jekk immarkat. Ara Settings → Privatezza.
+%,.0f km	%,.0f km
+Cars	Karozzi
+Each car keeps its own trips, fuel settings, odometer and maintenance. When a car connects, DashWise recognises it by its VIN and switches to it.	Kull karozza għandha l-vjaġġi, is-settings tal-fjuwil, l-odometru u l-manutenzjoni tagħha. Meta karozza tqabbad, DashWise jagħrafha mill-VIN u jaqleb għaliha.
+  ·  in use	  ·  qed tintuża
+VIN not read yet	Il-VIN għadu ma nqarax
+Rename	Ibdel l-isem
+Name of another car	Isem it-tieni karozza
+Add	Żid
+Tap a car to use it. A car that connects with a VIN DashWise hasn't seen yet gets its own profile automatically. The VIN stays on this phone.	Agħfas fuq karozza biex tużaha. Karozza li tqabbad b’VIN li DashWise ma jafx tieħu profil tagħha awtomatikament. Il-VIN jibqa’ fuq dan it-telefon.
+Rename car	Ibdel l-isem tal-karozza
+Delete %1$s?	Tħassar %1$s?
+Its odometer, maintenance reminders and service history are removed from this phone. Trips stay in the trip list files.	L-odometru, it-tfakkiriet tal-manutenzjoni u l-istorja tas-servizz tagħha jitneħħew minn dan it-telefon. Il-vjaġġi jibqgħu fil-fajls tal-vjaġġi.
+Odometer · %1$s	Odometru · %1$s
+Enter the reading once; DashWise then adds the distance of every trip.	Daħħal il-qari darba; imbagħad DashWise iżid id-distanza ta’ kull vjaġġ.
+Read from the car itself.	Moqri direttament mill-karozza.
+Your reading plus the distance DashWise measured since. Correct it now and then.	Il-qari tiegħek flimkien mad-distanza li kejjel DashWise minn dakinhar. Ikkoreġih minn żmien għal żmien.
+Not set	Mhux issettjat
+Measured by DashWise for this car: %1$s	Imkejjel minn DashWise għal din il-karozza: %1$s
+Odometer now (km)	Odometru issa (km)
+Set	Issettja
+Reminders	Tfakkiriet
+Common intervals to start with – check your service book and adjust them. You get a notification when something is due.	Intervalli tas-soltu biex tibda – iċċekkja l-ktieb tas-servizz u aġġustahom. Tirċievi notifika meta xi ħaġa tkun dovuta.
+No reminders. Add one below.	L-ebda tfakkira. Żid waħda hawn taħt.
+not recorded yet – log a service to start	għadu mhux irreġistrat – irreġistra servizz biex tibda
+Add reminder	Żid tfakkira
+Restore common ones	Irrestawra tas-soltu
+Log a service	Irreġistra servizz
+Service history	Storja tas-servizz
+Nothing logged yet.	Għadu xejn irreġistrat.
+Total spent: 	Total minfuq: 
+every %,d km	kull %,d km
+no interval	l-ebda intervall
+New reminder	Tfakkira ġdida
+Edit reminder	Editja t-tfakkira
+What	X’inhu
+Every … km (empty = no distance limit)	Kull … km (vojt = l-ebda limitu tad-distanza)
+Every … months (empty = no time limit)	Kull … xahar (vojt = l-ebda limitu taż-żmien)
+Give it a name and at least one interval.	Daħħal isem u mill-inqas intervall wieħed.
+Delete this reminder	Ħassar din it-tfakkira
+Date: 	Data: 
+Odometer at the service (km) – optional	Odometru fis-servizz (km) – mhux obbligatorju
+Odometer at the service (km)	Odometru fis-servizz (km)
+What was done	X’sar
+Cost (%1$s) – optional	Spiża (%1$s) – mhux obbligatorja
+Note – optional	Nota – mhux obbligatorja
+No odometer is set for this car yet, so this reading is also used as today's odometer.	L-odometru għadu mhux issettjat għal din il-karozza, għalhekk dan il-qari jintuża wkoll bħala l-qari tal-lum.
+Maintenance · %1$s	Manutenzjoni · %1$s
+Open ›	Iftaħ ›
+Log your last service to get oil-change and service reminders.	Irreġistra l-aħħar servizz tiegħek biex tirċievi tfakkiriet għall-bdil taż-żejt u s-servizz.
+All good.	Kollox sew.
+ Next: %1$s 	 Li jmiss: %1$s 
+Performance	Prestazzjoni
+Only on a closed track or where it is legal and safe. Results appear after the run – keep your eyes on the road.	Biss fuq track magħluq jew fejn huwa legali u sikur. Ir-riżultati jidhru wara t-tellieqa – ħares lejn it-triq.
+While this page is open only speed and rpm are read, as fast as possible, for accurate times. Other values pause.	Waqt li din il-paġna hija miftuħa, il-veloċità u l-RPM biss jinqraw malajr kemm jista’ jkun għal ħinijiet preċiżi. Il-valuri l-oħra huma ffriżati.
+Connect to the car to use the timers.	Qabbad mal-karozza biex tuża l-timers.
+Timers	Timers
+Ready – accelerate through 80 km/h	Lest – aċċellera ’l fuq minn 80 km/h
+Slow down below 75 km/h to arm	Naqqas taħt 75 km/h biex tarma
+Ready – starts when you pull away	Lest – jibda hekk kif titlaq
+Stop the car to arm	Waqqaf il-karozza biex tarma
+no run yet	għad m’hemmx tellieqa
+Timed from the car's own speed (several samples a second, interpolated): about ±0.2 s.	Imkejjel mill-veloċità tal-karozza stess (diversi qari kull sekonda, interpolati): madwar ±0,2 s.
+Clear all results	Naddaf ir-riżultati kollha
+G-force	Forza G
+From the phone's motion sensors. Mount the phone firmly; any angle works.	Mis-sensuri tal-moviment tat-telefon. Waħħal it-telefon sew; kull angolu huwa tajjeb.
+This phone has no suitable motion sensors.	Dan it-telefon m’għandux sensuri tal-moviment adatti.
+Accel	Aċċel.
+Brake	Brejk
+Left	Xellug
+Right	Lemin
+Pull away or brake firmly once: DashWise then learns which way is forward and shows cornering forces too.	Aċċellera jew ibbrejkja b’saħħa darba: hekk DashWise jitgħallem fejn hu ’l quddiem u juri wkoll il-forzi tal-ġnub.
+Reset peaks	Irrisettja l-quċċati
+Adapter, scanning, auto-connect, simulator	Adapter, tfittxija, konnessjoni awtomatika, simulatur
+Google sign-in, uploading, download or delete your data	Dħul b’Google, tlugħ, tniżżil jew tħassir tad-data
+Automatic trips, cool-down timer, warm-up guide, lock while driving	Vjaġġi awtomatiċi, timer tat-tkessiħ, gwida tat-tisħin, sakkar waqt is-sewqan
+The six cards on the car screen	Sitt kards fuq l-iskrin tal-karozza
+Night mode, dimming, metric or imperial	Mod tal-lejl, dimming, metriku jew imperjali
+Several cars, each with its own trips and settings, recognised by VIN	Diversi karozzi, kull waħda bil-vjaġġi u s-settings tagħha, rikonoxxuti mill-VIN
+Oil change and service reminders, odometer, service history	Tfakkiriet għall-bdil taż-żejt u s-servizz, odometru, storja tas-servizz
+Which values your engine supports	Liema valuri tappoġġja l-magna tiegħek
+Trouble codes explained, emission readiness, freeze frame	Kodiċijiet tal-iżbalji spjegati, tħejjija għall-emissjonijiet, freeze frame
+0–100, 80–120 and 1/4 mile timers, G-force meter	Timers 0–100, 80–120 u 1/4 mil, miter tal-forza G
+What is stored, what is uploaded	X’jiġi ssejvjat, x’jittella’
+Scanner, Decode, adapter traffic, debug log	Skaner, Dekodifika, traffiku tal-adapter, log tad-debug
+Send an idea, a problem or a question to the developer	Ibgħat lill-iżviluppatur idea, problema jew mistoqsija
+Version, what you need, safety, legal	Verżjoni, x’għandek bżonn, sigurtà, informazzjoni legali
+Mode 22 DID scanner	Skaner tad-DID tal-mod 22
+Find what manufacturer values and engine data bytes mean	Skopri xi jfissru l-valuri tal-manifattur u l-bytes tad-data tal-magna
+Settings	Settings
+‹ Settings	‹ Settings
+Tools	Għodod
+For finding values the standard OBD list doesn't have. Kept out of the way here because most people never need them.	Biex issib valuri li mhumiex fil-lista standard tal-OBD. Hawn fil-ġenb, għax ħafna nies qatt ma jeħtiġuhom.
+Scanner (mode 22)	Skaner (mod 22)
+Sweeps manufacturer DIDs on one control unit. Many engines refuse mode 22 – Suzuki engines too, so on those it finds nothing	Jipprova d-DIDs tal-manifattur fuq kompjuter wieħed. Ħafna magni jirrifjutaw il-mod 22 – inklużi l-magni Suzuki, fejn ma jsib xejn
+Works out what a value means: DIDs the scanner found, or the bytes of the engine data block 21 00 (appears by itself on Suzuki engines). Suggestions stay guesses until you confirm	Skopri xi jfisser valur: DIDs li sab l-iskaner jew bytes tal-blokk tad-data tal-magna 21 00 (jidhru waħedhom fil-magni Suzuki). Is-suġġerimenti huma tbassir sakemm tikkonfermahom
+Service 21 test (test build)	Test tas-servizz 21 (verżjoni tad-debug)
+Sends the read-only engine request 21 00 every 2 s for 15 minutes 	Jibgħat it-talba għall-qari biss 21 00 lill-magna kull 2 s għal 15-il minuta 
+and logs the raw answers next to coolant, intake air, MAF, rpm and battery. Start it parked, then drive. 	u jirreġistra t-tweġibiet mhux ipproċessati flimkien mal-coolant, l-arja tad-dħul, il-MAF, l-RPM u l-batterija. Ibda pparkjat, imbagħad issuq. 
+Nothing else in the app uses this.	Xejn iktar fl-app ma juża dan.
+Start test	Ibda t-test
+Sample %1$s / %2$s · %3$s min left	Kampjun %1$s / %2$s · fadal %3$s min
+Connect to the car first	L-ewwel qabbad mal-karozza
+Done – %1$s samples logged	Lest – %1$s kampjun irreġistrati
+Not run yet	Għadu ma ħadimx
+Privacy	Privatezza
+On this phone	Fuq dan it-telefon
+Logs, trips and recordings stay on the phone unless you switch on uploading (Settings → Cloud backup). 	Il-logs, il-vjaġġi u r-rekordings jibqgħu fuq it-telefon sakemm ma tixgħelx it-tlugħ (Settings → Backup fil-cloud). 
+The app does not use GPS or your location.	L-app ma tużax il-GPS jew il-post tiegħek.
+When uploading	Meta ttella’
+The server stores your e-mail address, your Google account id and the files you upload. Only you can see them. 	Is-server jaħżen l-indirizz tal-email tiegħek, l-ID tal-kont Google u l-fajls li ttella’. Int biss tarahom. 
+Before upload the app removes Bluetooth addresses, names of nearby devices, the phone model and your VIN.	Qabel it-tlugħ, l-app tneħħi l-indirizzi Bluetooth, l-ismijiet tal-apparati fil-qrib, il-mudell tat-telefon u l-VIN.
+Feedback	Feedback
+Feedback (Settings → Feedback & ideas) is sent anonymously: your message, its type, the app and Android version, 	Il-feedback (Settings → Feedback u ideat) jintbagħat b’mod anonimu: il-messaġġ tiegħek, it-tip tiegħu, il-verżjoni tal-app u ta’ Android, 
+your e-mail only if you fill it in, and a scrubbed debug log only if you tick it.	l-email tiegħek biss jekk timlieha, u log imnaddaf biss jekk immarkat.
+Your rights	Id-drittijiet tiegħek
+Download or delete everything at any time in Settings → Cloud backup, or on the account web page.	Niżżel jew ħassar kollox fi kwalunkwe ħin f’Settings → Backup fil-cloud jew fuq il-paġna web tal-kont.
+Account page	Paġna tal-kont
+DashWise	DashWise
+Live engine data, trip logging and car health for Android and Android Auto	Data tal-magna live, reġistrazzjoni tal-vjaġġi u saħħa tal-karozza għal Android u Android Auto
+%1$s (build %2$s)	%1$s (build %2$s)
+ · test build	 · verżjoni tad-debug
+Not reachable right now	Mhux disponibbli bħalissa
+What you need	X’għandek bżonn
+An ELM327-compatible OBD2 adapter with Bluetooth LE or classic Bluetooth. Tested with the Vgate iCar Pro BLE.	Adapter OBD2 kompatibbli mal-ELM327 b’Bluetooth LE jew Bluetooth klassiku. Ittestjat mal-Vgate iCar Pro BLE.
+Any car whose OBD2 port uses CAN 11-bit at 500 kbit/s – that is most petrol and diesel cars from about 2008 on.	Karozza li l-port OBD2 tagħha juża CAN ta’ 11-il bit b’500 kbit/s – ħafna karozzi tal-petrol u diesel minn madwar l-2008 ’il quddiem.
+Android 8.0 or newer. Android Auto is optional.	Android 8.0 jew aktar ġdid. Android Auto mhux obbligatorju.
+Safe by design	Sikur mid-disinn
+DashWise only reads. It can send nothing but the standard read requests (OBD services 01, 03, 09 and 22) 	DashWise jaqra biss. Jista’ jibgħat biss talbiet standard għall-qari (servizzi OBD 01, 03, 09 u 22) 
+and one Suzuki read request for the engine data block (21 00). 	u talba waħda ta’ Suzuki għall-qari tal-blokk tad-data tal-magna (21 00). 
+Writing settings, clearing trouble codes, actuator tests and resets are blocked in the code, so the app cannot change anything in your car.	Il-kitba tas-settings, it-tħassir tal-kodiċijiet tal-iżbalji, it-testijiet tal-attwaturi u r-resets huma mblukkati fil-kodiċi, għalhekk l-app ma tista’ tbiddel xejn fil-karozza tiegħek.
+Keep your eyes on the road. Values are for information only and are not a replacement for a workshop diagnosis.	Ħares lejn it-triq. Il-valuri huma għall-informazzjoni biss u ma jissostitwux dijanjożi ta’ garaxx.
+Legal	Informazzjoni legali
+DashWise is an independent app. It is not made by, affiliated with or endorsed by any car maker, Vgate or Google. 	DashWise hija app indipendenti. Mhix magħmula, affiljata jew approvata minn ebda manifattur tal-karozzi, Vgate jew Google. 
+Product names are used only to describe compatibility. Android and Android Auto are trademarks of Google LLC.	L-ismijiet tal-prodotti jintużaw biss biex tiġi deskritta l-kompatibbiltà. Android u Android Auto huma trademarks ta’ Google LLC.
+Manage your data	Immaniġġja d-data tiegħek
+Engine speed	Veloċità tal-magna
+Long-term fuel trim	Korrezzjoni tat-taħlita fit-tul
+Short-term fuel trim	Korrezzjoni tat-taħlita fil-qosor
+Intake air	Arja tad-dħul
+Oil temperature	Temperatura taż-żejt
+Unknown value	Valur mhux magħruf
+Max boost 	Boost mass. 
+Avg speed 	Veloċità medja 
+Calculated · warming up	Ikkalkulat · qed tisħon
+Calculated by the engine	Ikkalkulat mill-magna
+Cold – keep revs low	Kiesħa – RPM baxx
+Warming up	Qed tisħon
+Not supported	Mhux appoġġjat
+Charging OK	Iċċarġjar OK
+Starts with the engine	Jibda mal-magna
+Engine off	Magna mitfija
+Runs at engine start	Isir fl-istartjar
+Attention · tap	Attenzjoni · agħfas
+All good	Kollox sew
+Tap to open the dashboard	Agħfas biex tiftaħ id-dashboard
+Tap the screen, then Connect	Agħfas l-iskrin, imbagħad Qabbad
+Switch the ignition on – DashWise keeps trying	Ixgħel l-ignition – DashWise qed jibqa’ jipprova
+Looking for the OBD adapter	Qed jitfittex l-adapter OBD
+Dashboard unavailable – reopen DashWise to retry	Dashboard mhux disponibbli – erġa’ iftaħ DashWise
+Big numbers	Numri kbar
+Top 112 km/h	Quċċata 112 km/h
+Avg speed 54 km/h	Medja 54 km/h
+Max boost 0.58	Boost mass. 0.58
+Min–max +4.6 / +7.9	Min–mass +4.6 / +7.9
+Min–max −3.1 / +4.7	Min–mass −3.1 / +4.7
+Cranking 10.4 V · rest 12.6 V	Startjar 10.4 V · mistrieħ 12.6 V
+Avg 41 km/h · max 112	Medja 41 km/h · mass. 112
+Rest 12.6 V · crank 10.4 V	Mistrieħ 12.6 V · startjar 10.4 V
+Pick your adapter in DashWise on the phone first	L-ewwel agħżel adapter f’DashWise fuq it-telefon
+Allow Bluetooth in DashWise on the phone first	L-ewwel ippermetti l-Bluetooth f’DashWise fuq it-telefon
+Open DashWise on the phone once and connect to the adapter.	Iftaħ DashWise darba fuq it-telefon u qabbad mal-adapter.
+Switch the ignition on. The app keeps trying.	Ixgħel l-ignition. L-app qed tibqa’ tipprova.
+Looking for the OBD adapter.	Qed jitfittex l-adapter OBD.
+DashWise · %1$s	DashWise · %1$s
+Codes	Kodiċijiet
+Trip	Vjaġġ
+OK to switch off	Tista’ titfi
+\nYou drove hard just now. Let the engine idle before switching off.	\nGħadek kemm sewqt bis-sħiħ. Ħalli l-magna taħdem fl-idle qabel ma titfiha.
+Clearing codes	Tħassir tal-kodiċijiet
+Not possible: the app only reads (safety whitelist).	Mhux possibbli: l-app taqra biss (lista tas-sigurtà).
+This trip	Dan il-vjaġġ
+ · max %.0f km/h	 · mass. %.0f km/h
+Last trip	L-aħħar vjaġġ
+Car check: OK	Kontroll: OK
+Measured at engine start.	Imkejjel fl-istartjar.
+No trip yet	Għad m’hemmx vjaġġ
+Start the engine with the adapter connected.	Startja l-magna bl-adapter konness.
+My car	Il-karozza tiegħi
+Car %1$s	Karozza %1$s
+Recognised %1$s	Rikonoxxuta: %1$s
+New car: %1$s. Rename it in Settings → Cars.	Karozza ġdida: %1$s. Ibdel isimha f’Settings → Karozzi.
+Maintenance due	Servizz dovut
+Maintenance soon	Servizz dalwaqt
+%,.0f km overdue	%,.0f km tard
+in %,.0f km	f’%,.0f km
+%1$s days overdue	%1$s jum tard
+in %1$s days	f’%1$s jum
+in %1$s months	f’%1$s xahar
+not recorded yet	għadu mhux irreġistrat
+RPM	RPM
+Speed	Veloċità
+Throttle	Throttle
+Coolant	Coolant
+Oil temp	Temp. taż-żejt
+MAF	Fluss tal-arja
+MAP	Pressjoni tal-manifold
+Baro	Pressjoni atmosferika
+Boost	Boost
+Fuel rail	Fuel rail
+Timing adv	Avvanz tal-ignition
+Battery	Batterija
+Fuel use	Konsum tal-fjuwil
+Engine load	Tagħbija tal-magna
+Fuel pressure	Pressjoni tal-fjuwil
+Run time since start	Ħin tal-ħidma mill-istartjar
+Distance with MIL on	Distanza bid-dawl mixgħul
+Fuel rail (rel. vacuum)	Fuel rail (vakwu rel.)
+O2 B1S1 lambda	O2 B1S1 lambda
+Commanded EGR	EGR mitlub
+EGR error	Żball tal-EGR
+Commanded evap purge	Purge mitlub
+Fuel level	Livell tal-fjuwil
+Warm-ups since codes cleared	Tisħinijiet mit-tħassir
+Distance since codes cleared	Distanza mit-tħassir
+Evap vapour pressure	Pressjoni tal-fwar fit-tank
+O2 B1S1 lambda (wide-band)	O2 B1S1 lambda (wideband)
+Catalyst temp B1S1	Temp. tal-katalista B1S1
+Catalyst temp B2S1	Temp. tal-katalista B2S1
+Catalyst temp B1S2	Temp. tal-katalista B1S2
+Catalyst temp B2S2	Temp. tal-katalista B2S2
+ECU voltage	Vultaġġ tal-kompjuter
+Absolute load	Tagħbija assoluta
+Commanded lambda	Lambda mitlub
+Relative throttle	Throttle relattiv
+Ambient air	Arja ta’ barra
+Throttle position B	Throttle B
+Throttle position C	Throttle C
+Accelerator pedal D	Pedala tal-aċċeleratur D
+Accelerator pedal E	Pedala tal-aċċeleratur E
+Accelerator pedal F	Pedala tal-aċċeleratur F
+Commanded throttle	Throttle mitlub
+Time with MIL on	Ħin bid-dawl mixgħul
+Time since codes cleared	Ħin mit-tħassir
+Ethanol	Etanol
+Relative pedal	Pedala relattiva
+Injection timing	Ħin tal-injezzjoni
+Fuel rate	Fluss tal-fjuwil
+Driver demand torque	Torque mitlub
+Actual torque	Torque attwali
+Reference torque	Torque ta’ referenza
+Odometer	Odometru
+Car	Karozza
+Live	Live
+0–100 km/h	0–100 km/h
+80–120 km/h	80–120 km/h
+1/4 mile	1/4 mil
+Petrol (E5)	Petrol (E5)
+Petrol E10	Petrol E10
+Diesel	Diesel
+LPG	Gass (LPG)
+last %1$s trips	l-aħħar %1$s vjaġġi
+Version	Verżjoni
+Connected	Konness
+Checking…	Qed jiċċekkja…
+Phone	Telefon
+App updates	Aġġornamenti tal-app
+No update server in this build.	Din il-verżjoni m’għandhiex server tal-aġġornamenti.
+Last checked: %1$s	L-aħħar iċċekkjar: %1$s
+Checking for updates…	Qed infittxu aġġornamenti…
+DashWise is up to date	DashWise huwa aġġornat
+Update %1$s is available	L-aġġornament %1$s huwa disponibbli
+Downloading update %1$s… %2$s	Qed jitniżżel l-aġġornament %1$s… %2$s
+Update %1$s is ready to install	L-aġġornament %1$s huwa lest biex jiġi installat
+What’s new	X’hemm ġdid
+Install	Installa
+Download	Niżżel
+Check now	Iċċekkja issa
+Download updates automatically	Niżżel l-aġġornamenti awtomatikament
+Only download on Wi-Fi	Niżżel fuq Wi-Fi biss
+Updates come from your own server. Android shows its own install screen – nothing is installed without your OK.	L-aġġornamenti jiġu mis-server tiegħek. Android juri l-iskrin tal-installazzjoni tiegħu stess – xejn ma jiġi installat mingħajr il-kunsens tiegħek.
+After an update installed this way, Android Auto may treat DashWise as sideloaded. If it disappears from the car screen, install it once more over USB with adb install -i com.android.vending, or turn on Unknown sources in Android Auto’s developer settings.	Wara aġġornament installat b’dan il-mod, Android Auto jista’ jqis lil DashWise bħala installat minn barra l-Play. Jekk jisparixxi mill-iskrin tal-karozza, erġa’ installah darba permezz tal-USB b’adb install -i com.android.vending, jew ixgħel “Sorsi mhux magħrufa” fis-settings tal-iżviluppatur ta’ Android Auto.
+Update check failed: %1$s	Iċ-ċekkjar tal-aġġornamenti falla: %1$s
+The update is signed with a different key and can’t be installed.	L-aġġornament huwa ffirmat b’ċavetta oħra u ma jistax jiġi installat.
+Download failed: %1$s	It-tniżżil falla: %1$s
+interrupted	interrott
+The download was damaged. It will be tried again.	Il-fajl imniżżel kien bil-ħsara. Se jerġa’ jiġi ppruvat.
+This file is not a DashWise update.	Dan il-fajl mhuwiex aġġornament ta’ DashWise.
+Allow DashWise to install apps, then tap Install again.	Ippermetti lil DashWise jinstalla apps, imbagħad erġa’ agħfas Installa.
+Tap to install version %1$s	Agħfas biex tinstalla l-verżjoni %1$s
+Tap to download version %1$s	Agħfas biex tniżżel il-verżjoni %1$s
+DashWise update ready	L-aġġornament ta’ DashWise lest
+DashWise update available	Aġġornament ta’ DashWise disponibbli
+Starting simulator	Qed jibda s-simulatur
+Connecting (classic Bluetooth)	Qed jikkonnettja (Bluetooth klassiku)
+Connecting	Qed jikkonnettja
+Requesting MTU	Qed jitlob MTU
+Discovering services	Qed ifittex is-servizzi
+Enabling notifications	Qed jixgħel in-notifiki
+OBD connection	Konnessjoni OBD
+Off	Mitfi
+Reconnecting (attempt %1$s)	Qed jerġa’ jikkonnettja (tentattiv %1$s)
+Adapter connected, ECU not answering	L-adapter konness, l-ECU mhux qed iwieġeb
+logging %1$s rows	qed jirreġistra %1$s ringiela
+decode recording	reġistrazzjoni għad-dekodifika
+scan %1$s	skan %1$s
+Connection	Konnessjoni
+Maintenance	Manutenzjoni
+Advanced	Avvanzat
+About	Dwar
+Scanner	Skaner
+Decode	Dekodifika

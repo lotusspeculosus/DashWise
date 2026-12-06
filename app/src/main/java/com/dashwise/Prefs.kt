@@ -213,6 +213,21 @@ class Prefs(context: Context) {
         }
         set(v) = sp.edit().putString("autoTiles", v.take(AUTO_TILE_COUNT).joinToString(",")).apply()
 
+    /** Performance timer results (JSON, newest first, see [com.dashwise.drive.PerformanceTimer]). */
+    var perfResults: String?
+        get() = sp.getString("perfResults", null)
+        set(v) = sp.edit().putString("perfResults", v).apply()
+
+    /** The fuel in the tank, for the consumption calculation ([com.dashwise.obd.FuelType] name). */
+    var fuelType: String
+        get() = sp.getString("fuelType", "PETROL") ?: "PETROL"
+        set(v) = sp.edit().putString("fuelType", v).apply()
+
+    /** Fuel price per litre (0 = not set: no cost shown). */
+    var fuelPrice: Double
+        get() = sp.getFloat("fuelPrice", 0f).toDouble()
+        set(v) = sp.edit().putFloat("fuelPrice", v.toFloat()).apply()
+
     /** Full-screen dashboard drawn on the car display (needs Android Auto to allow the app, e.g. via UnknownAuto). */
     var autoFullscreen: Boolean
         get() = sp.getBoolean("autoFullscreen", true)
@@ -236,6 +251,44 @@ class Prefs(context: Context) {
             return if (list.size == DASH_TILE_COUNT) list else DEFAULT_DASH_TILES
         }
         set(v) = sp.edit().putString("dashTiles", v.take(DASH_TILE_COUNT).joinToString(",")).apply()
+
+    /** Share confirmed decodes with drivers of the same kind of car (off until switched on). */
+    var communityShare: Boolean
+        get() = sp.getBoolean("communityShare", false)
+        set(v) = sp.edit().putBoolean("communityShare", v).apply()
+
+    /** App updates from your own server: look for them and download them by themselves. */
+    var autoUpdate: Boolean
+        get() = sp.getBoolean("autoUpdate", true)
+        set(v) = sp.edit().putBoolean("autoUpdate", v).apply()
+
+    /** Download updates only on Wi-Fi (an APK is ~20 MB). */
+    var updateWifiOnly: Boolean
+        get() = sp.getBoolean("updateWifiOnly", true)
+        set(v) = sp.edit().putBoolean("updateWifiOnly", v).apply()
+
+    var updateLastCheck: Long
+        get() = sp.getLong("updateLastCheck", 0L)
+        set(v) = sp.edit().putLong("updateLastCheck", v).apply()
+
+    /** Build that failed the checks (other signing key …): not downloaded again automatically. */
+    var updateRejected: Int
+        get() = sp.getInt("updateRejected", 0)
+        set(v) = sp.edit().putInt("updateRejected", v).apply()
+
+    /** Build we already notified about, so the same update does not ring twice. */
+    var updateNotified: Int
+        get() = sp.getInt("updateNotified", 0)
+        set(v) = sp.edit().putInt("updateNotified", v).apply()
+
+    /** Random id of this installation, only so one phone counts once per community decode. */
+    val installId: String
+        get() = sp.getString("installId", null) ?: java.util.UUID.randomUUID().toString().also { sp.edit().putString("installId", it).apply() }
+
+    /** Decodes taken over from the community ("header:did"); never shared back. */
+    var communityAdopted: Set<String>
+        get() = sp.getStringSet("communityAdopted", null) ?: emptySet()
+        set(v) = sp.edit().putStringSet("communityAdopted", v).apply()
 
     /** Mode 01 PIDs the car reported last time (hex, comma separated). */
     var supportedPids: Set<Int>

@@ -1,5 +1,7 @@
 package com.dashwise.auto
 
+import com.dashwise.i18n.t
+
 import android.graphics.Color
 import com.dashwise.AppContainer
 import com.dashwise.GaugeSettings
@@ -25,12 +27,12 @@ object AutoCards {
 
     /** Car-screen names (more readable than the short phone labels). */
     fun carLabel(id: String, fallback: String): String = when (id) {
-        "rpm" -> "Engine speed"
-        "ltft" -> "Long-term fuel trim"
-        "stft" -> "Short-term fuel trim"
-        "iat" -> "Intake air"
+        "rpm" -> t("Engine speed")
+        "ltft" -> t("Long-term fuel trim")
+        "stft" -> t("Short-term fuel trim")
+        "iat" -> t("Intake air")
         "throttle" -> "Throttle"
-        "oil" -> "Oil temperature"
+        "oil" -> t("Oil temperature")
         else -> fallback
     }
 
@@ -48,7 +50,7 @@ object AutoCards {
 
     private fun value(c: AppContainer, id: String): Pair<TileArt.Card, String> {
         val signal = c.live.catalog.value.firstOrNull { it.id == id }
-            ?: return TileArt.Card(TileArt.CardStyle.NUMBER, "Unknown value", "—", "", TileArt.ACCENT) to "Unknown"
+            ?: return TileArt.Card(TileArt.CardStyle.NUMBER, t("Unknown value"), "—", "", TileArt.ACCENT) to "Unknown"
         val item = c.layouts.items().firstOrNull { it.signalId == id }
         val settings = item?.settings ?: GaugeSettings()
         val style = when (item?.style) {
@@ -87,19 +89,19 @@ object AutoCards {
         val health = c.drive.health.value
 
         val topRight = when {
-            id == "boost" && ext != null -> "Max boost " + disp(ext.max)
+            id == "boost" && ext != null -> t("Max boost ") + disp(ext.max)
             id == "speed" && trip?.maxSpeed != null -> "Top " + fmt1(Units.toDisplay(trip.maxSpeed, "km/h", imp), 0) + " " + Units.label("km/h", imp)
             signed && warning -> "Mixture"
             else -> null
         }
         val bottom = when {
             id == "speed" && trip != null && trip.durationS > 60 ->
-                "Avg speed " + fmt1(Units.toDisplay(trip.distanceKm / (trip.durationS / 3600.0), "km/h", imp), 0) + " " + Units.label("km/h", imp)
-            id == "oil" && raw != null && raw < 70 -> "Calculated · warming up"
-            id == "oil" -> "Calculated by the engine"
+                t("Avg speed ") + fmt1(Units.toDisplay(trip.distanceKm / (trip.durationS / 3600.0), "km/h", imp), 0) + " " + Units.label("km/h", imp)
+            id == "oil" && raw != null && raw < 70 -> t("Calculated · warming up")
+            id == "oil" -> t("Calculated by the engine")
             id == "coolant" && style == TileArt.CardStyle.BAR -> when (warm) {
-                WarmUp.Level.COLD -> "Cold – keep revs low"
-                WarmUp.Level.WARMING -> "Warming up"
+                WarmUp.Level.COLD -> t("Cold – keep revs low")
+                WarmUp.Level.WARMING -> t("Warming up")
                 else -> null
             }
             id == "battery" && health != null -> listOfNotNull(
@@ -124,10 +126,10 @@ object AutoCards {
             warning = warning,
         )
         val state = when {
-            raw == null -> if (c.live.isSupported(signal) == false) "Not supported" else "Waiting…"
+            raw == null -> if (c.live.isSupported(signal) == false) t("Not supported") else "Waiting…"
             id == "coolant" && warm == WarmUp.Level.COLD -> "Cold"
-            id == "coolant" && warm == WarmUp.Level.WARMING -> "Warming up"
-            id == "battery" && health?.runV != null && (health.runV in 13.2..15.0) -> "Charging OK"
+            id == "coolant" && warm == WarmUp.Level.WARMING -> t("Warming up")
+            id == "battery" && health?.runV != null && (health.runV in 13.2..15.0) -> t("Charging OK")
             severity == null -> carLabel(id, signal.label)
             severity < 0.34f -> "Normal"
             severity < 0.67f -> "Check"
@@ -146,9 +148,9 @@ object AutoCards {
                 bottom = listOfNotNull(avg?.let { "Avg " + fmt1(it, 0) + " km/h" }, trip.maxSpeed?.let { "max " + fmt1(it, 0) }).joinToString(" · ").ifEmpty { null },
             )
         } else {
-            TileArt.Card(TileArt.CardStyle.NUMBER, "Trip", "—", "", TileArt.ACCENT, bottom = "Starts with the engine")
+            TileArt.Card(TileArt.CardStyle.NUMBER, "Trip", "—", "", TileArt.ACCENT, bottom = t("Starts with the engine"))
         }
-        return card to if (trip != null) "Tap for details" else "Engine off"
+        return card to if (trip != null) t("Tap for details") else t("Engine off")
     }
 
     private fun check(c: AppContainer): Pair<TileArt.Card, String> {
@@ -160,18 +162,18 @@ object AutoCards {
             else -> "…" to TileArt.OK
         }
         val bottom = when {
-            health == null -> "Runs at engine start"
+            health == null -> t("Runs at engine start")
             !health.ok -> health.problems.firstOrNull()
             else -> listOfNotNull(
                 health.restV?.let { "Rest " + fmt1(it, 1) + " V" },
                 health.crankV?.let { "crank " + fmt1(it, 1) + " V" },
-            ).joinToString(" · ").ifEmpty { "No trouble codes" }
+            ).joinToString(" · ").ifEmpty { t("No trouble codes") }
         }
-        val card = TileArt.Card(TileArt.CardStyle.NUMBER, "Car check", value, "", color, bottom = bottom, warning = health != null && !health.ok)
+        val card = TileArt.Card(TileArt.CardStyle.NUMBER, t("Car check"), value, "", color, bottom = bottom, warning = health != null && !health.ok)
         val state = when {
-            health == null -> "Not run yet"
-            !health.ok -> "Attention · tap"
-            health.complete -> "All good"
+            health == null -> t("Not run yet")
+            !health.ok -> t("Attention · tap")
+            health.complete -> t("All good")
             else -> "Checking…"
         }
         return card to state

@@ -1,0 +1,712 @@
+# DashWise et – generated, 711/723 strings. Native review welcome.
+No stored trouble codes.	Salvestatud veakoode pole.
+Could not read codes: %1$s	Koodide lugemine ebaõnnestus: %1$s
+Your car	Sinu auto
+Health, last drive and connection at a glance	Seisukord, viimane sõit ja ühendus ühe pilguga
+Stored trouble codes	Salvestatud veakoodid
+Clearing codes (mode 04) is blocked by the safety whitelist.	Koodide kustutamine (režiim 04) on ohutusloendiga blokeeritud.
+Close	Sulge
+your adapter	sinu adapter
+Live data from the engine via %1$s	Mootori reaalajas andmed – %1$s
+Not connected	Pole ühendatud
+Plug in %1$s and switch the ignition on	Ühenda %1$s ja lülita süüde sisse
+No adapter set up yet	Adapterit pole veel seadistatud
+Engine not answering	Mootor ei vasta
+Switch the ignition on – the app keeps trying	Lülita süüde sisse – rakendus proovib edasi
+Looking for %1$s	Otsimine: %1$s
+Next try in %1$s s	Uus katse %1$s s pärast
+Talking to %1$s	Ühendatud: %1$s
+Allow Bluetooth	Luba Bluetooth
+Open Live	Ava Live
+Disconnect	Katkesta ühendus
+Connect to %1$s	Ühenda: %1$s
+Find your adapter	Leia adapter
+Stop	Peata
+Car health	Auto seisukord
+From this engine start	Sellest käivitusest
+From your last drive	Viimasest sõidust
+Measured every time the engine starts	Mõõdetakse igal käivitusel
+%.1f V now	praegu %.1f V
+rest %.1f V	puhkeolek %.1f V
+cranking %.1f V	käivitus %.1f V
+Weak – have it tested	Nõrk – lase testida
+Trouble codes	Veakoodid
+Read at engine start	Loetud käivitusel
+None stored	Salvestatuid pole
+ · warning light on	 · mootorituli põleb
+Fuel trim (long-term)	Segu korrektsioon (pikaajaline)
+last trip	viimane sõit
+After the first warm drive	Pärast esimest sooja sõitu
+Slightly high	Veidi kõrge
+Read trouble codes now	Loe koodid kohe
+Diagnosis ›	Diagnostika ›
+Driving now	Teel
+Last drive	Viimane sõit
+Tap for details	Puuduta üksikasjade nägemiseks
+Distance	Vahemaa
+%.1f km	%.1f km
+Time	Aeg
+Top speed	Tippkiirus
+%.0f km/h	%.0f km/h
+No drives yet. They are recorded automatically while the adapter is connected and the engine runs.	Sõite veel pole. Need salvestatakse automaatselt, kui adapter on ühendatud ja mootor töötab.
+Average	Keskmine
+Max coolant	Jahutusvedelik maks.
+Max oil	Õli maks.
+Max boost	Ülelaadimisrõhk maks.
+%.2f bar	%.2f bar
+Economy	Kulu
+%.1f L/100 km	%.1f l/100 km
+Fuel	Kütus
+Cost	Hind
+No drive uploaded yet	Ühtegi sõitu pole veel üles laaditud
+Last drive: upload failed	Viimane sõit: üleslaadimine ebaõnnestus
+Last drive: waiting to upload	Viimane sõit: ootab üleslaadimist
+Last drive uploaded ✓	Viimane sõit üles laaditud ✓
+Cloud backup	Pilvevarundus
+What your car supports	Mida sinu auto toetab
+%1$s standard values reported	%1$s standardväärtust teatatud
+Read the first time you connect	Loetakse esimesel ühendamisel
+Contacting the server…	Serveriga ühendamine…
+Signing in…	Sisselogimine…
+Sign-in returned an unexpected credential.	Sisselogimine tagastas ootamatud andmed.
+Google sign-in failed: %1$s	Google’i sisselogimine ebaõnnestus: %1$s
+The server refused the sign-in: %1$s	Server keeldus sisselogimisest: %1$s
+Signing out…	Väljalogimine…
+Deleting your account…	Konto kustutamine…
+Your account and all your data on the server have been deleted. Files on this phone are untouched.	Sinu konto ja kõik andmed serveris on kustutatud. Selle telefoni faile ei puudutatud.
+Could not delete: %1$s	Kustutamine ebaõnnestus: %1$s
+Downloading your data…	Sinu andmete allalaadimine…
+My DashWise data	Minu DashWise’i andmed
+Could not download: %1$s	Allalaadimine ebaõnnestus: %1$s
+Signed in	Sisse logitud
+Old access code	Vana pääsukood
+Not signed in	Pole sisse logitud
+Keep your drives on the server and look back at your car's history	Hoia oma sõite serveris ja vaata auto ajalugu
+This build has no server built in (dashwise.serverUrl in local.properties).	Selles versioonis pole sisseehitatud serverit (dashwise.serverUrl failis local.properties).
+Sign-in is not available yet (the server could not be reached, or it still runs the old version).	Sisselogimine pole veel saadaval (server pole kättesaadav või on vana versioon).
+Sign-in is not set up on the server yet.	Sisselogimine pole serveris veel seadistatud.
+Try again	Proovi uuesti
+Sign in with your Google account to back up your drives. Only you can see your data. 	Logi sisse oma Google’i kontoga, et sõite varundada. Sinu andmeid näed ainult sina. 
+The server stores your e-mail address and the files you choose to upload – nothing else. 	Server salvestab sinu e-posti aadressi ja üleslaaditud failid – mitte midagi muud. 
+Bluetooth addresses, nearby devices, your phone model and your VIN are removed before upload.	Bluetoothi aadressid, lähedalolevad seadmed, telefoni mudel ja VIN eemaldatakse enne üleslaadimist.
+Sign in with Google	Logi sisse Google’iga
+Privacy policy	Privaatsuspoliitika
+This phone still uses the old shared access code. Sign in with Google to switch to your own account.	See telefon kasutab endiselt vana ühist pääsukoodi. Logi sisse Google’iga, et minna üle oma kontole.
+Signed in as %1$s	Sisse logitud kui %1$s
+ of %1$s used	 / %1$s kasutatud
+ · files are kept %1$s days	 · faile hoitakse %1$s päeva
+Uploading is off	Üleslaadimine on välja lülitatud
+Last drive: upload failed – 	Viimane sõit: üleslaadimine ebaõnnestus – 
+Last drive: uploading…	Viimane sõit: laaditakse üles…
+Last drive: waiting for Wi-Fi	Viimane sõit: ootab Wi-Fi-t
+Last drive: waiting for internet	Viimane sõit: ootab internetti
+Upload my drives automatically	Laadi minu sõidud automaatselt üles
+Only over Wi-Fi	Ainult Wi-Fi kaudu
+Upload debug log	Laadi silumislogi üles
+Retry	Proovi uuesti
+Your data	Sinu andmed
+Download my data	Laadi minu andmed alla
+Delete account	Kustuta konto
+Sign out	Logi välja
+Analyses	Analüüsid
+Delete your account?	Kas kustutada sinu konto?
+This permanently deletes your account and every file and analysis stored on the server. 	See kustutab jäädavalt sinu konto ning kõik serveris salvestatud failid ja analüüsid. 
+Logs on this phone are not touched. Type your e-mail address to confirm.	Selle telefoni logisid ei puudutata. Kinnitamiseks sisesta oma e-posti aadress.
+Delete everything	Kustuta kõik
+Cancel	Tühista
+No browser found	Brauserit ei leitud
+Uploaded	Üles laaditud
+Uploading	Üleslaadimine
+Waiting	Ootel
+Upload failed	Üleslaadimine ebaõnnestus
+Done	Valmis
+Failed	Ebaõnnestus
+Working	Töötlemisel
+Ask Claude	Küsi Claude’ilt
+Question (optional)	Küsimus (valikuline)
+e.g. Is the warm-up normal? What could DID 1100 be?	nt Kas soojenemine on normaalne? Mis võiks olla DID 1100?
+Runs on your server with your Anthropic key; billed per use (typically a few cents).	Töötab sinu serveris sinu Anthropicu võtmega; arveldatakse kasutuse järgi (tavaliselt paar senti).
+Send	Saada
+Not found.	Ei leitud.
+Uploading files…	Failide üleslaadimine…
+Waiting for the server…	Serveri ootamine…
+Claude is analysing… %1$s:%2$s	Claude analüüsib… %1$s:%2$s
+Question: %1$s	Küsimus: %1$s
+Note: %1$s	Märkus: %1$s
+%1$s in / %2$s out tokens	%1$s märki sisse / %2$s välja
+Copy	Kopeeri
+Delete	Kustuta
+Connect once with the ignition on to see what the engine ECU offers	Ühenda üks kord sisselülitatud süütega, et näha, mida mootori juhtplokk pakub
+What the engine ECU reported it supports	Mida mootori juhtplokk toetatuna teatab
+Show list	Näita loendit
+Not read yet.	Pole veel loetud.
+Standard values	Standardväärtused
+Asked via	Päring aadressile
+Mode 22	Režiim 22
+not scanned	skannimata
+The ECU answers "service not supported" (NRC 11) to every mode 22 request, so manufacturer 	Juhtplokk vastab igale režiimi 22 päringule „teenust ei toetata“ (NRC 11), seega tootja väärtusi 
+values can't be read this way. Standard values still work, and on Suzuki engines the oil temperature 	ei saa nii lugeda. Standardväärtused töötavad edasi ja Suzuki mootorite puhul tuleb õli temperatuur 
+comes from the engine data block (21 00) instead.	selle asemel mootori andmeplokist (21 00).
+From the 0100/0120/0140 answers of the engine ECU. "+ Live" adds it to the current layout (%1$s).	Mootori juhtploki vastustest 0100/0120/0140. „+ Live“ lisab selle praegusele paigutusele (%1$s).
+ · not supported	 · ei toetata
+on Live	Live’is
++ Live	+ Live
+Hide what your car doesn't have	Peida, mida sinu autol pole
+Also show what your car doesn't have (%1$s)	Näita ka seda, mida sinu autol pole (%1$s)
+%1$s devices, %2$s unnamed; named: 	%1$s seadet, %2$s nimeta; nimega: 
+Bluetooth permission needed	Vaja on Bluetoothi luba
+Used to find and talk to the OBD adapter. Location is never used.	Kasutatakse OBD-adapteri leidmiseks ja sellega suhtlemiseks. Asukohta ei kasutata kunagi.
+Grant permissions	Anna load
+Bluetooth is off	Bluetooth on välja lülitatud
+Turn Bluetooth on	Lülita Bluetooth sisse
+Adapters nearby	Lähedalolevad adapterid
+Plug the adapter in and switch the ignition on	Ühenda adapter ja lülita süüde sisse
+Scan	Otsi
+Test build only · a pretend car with moving values · nothing is uploaded or saved as a trip	Ainult arendusversioon · simuleeritud auto muutuvate väärtustega · midagi ei saadeta ega salvestata sõiduna
+No devices yet. Tap Scan.	Seadmeid veel pole. Puuduta Otsi.
+OBD adapter	OBD-adapter
+%1$s · signal %2$s dBm · tap to connect	%1$s · signaal %2$s dBm · puuduta ühendamiseks
+No adapter recognised yet. Plug the adapter into the OBD port and switch the ignition on, then tap Scan again. If yours has an unusual name, look under Other devices.	Adapterit pole veel tuvastatud. Ühenda adapter OBD-pessa, lülita süüde sisse ja puuduta uuesti Otsi. Kui sinu adapteril on ebatavaline nimi, vaata jaotist Muud seadmed.
+Other devices	Muud seadmed
+Hide %1$s unnamed devices	Peida %1$s nimeta seadet
+Show %1$s unnamed devices	Näita %1$s nimeta seadet
+Unnamed device	Nimeta seade
+Paired adapters (classic Bluetooth)	Seotud adapterid (klassikaline Bluetooth)
+Most cheap ELM327 adapters use classic Bluetooth. Pair them once in Android's Bluetooth settings 	Enamik odavaid ELM327-adaptereid kasutab klassikalist Bluetoothi. Seo need üks kord Androidi Bluetoothi seadetes 
+(the PIN is usually 1234 or 0000), then pick them here.	(PIN on tavaliselt 1234 või 0000) ja vali need siis siit.
+Allow Bluetooth above first.	Luba esmalt Bluetooth ülal.
+No paired classic-Bluetooth devices.	Seotud klassikalise Bluetoothi seadmeid pole.
+Paired device	Seotud seade
+ · looks like an OBD adapter · tap to connect	 · näeb välja nagu OBD-adapter · puuduta ühendamiseks
+ · tap to connect	 · puuduta ühendamiseks
+Open Bluetooth settings to pair	Ava sidumiseks Bluetoothi seaded
+Known adapters	Tuntud adapterid
+Auto-connect on start	Ühenda käivitamisel automaatselt
+Adapter traffic	Adapteri liiklus
+Read-only whitelist (01, 03, 09, 22 + safe AT) · also saved to the debug log (%1$s KB)	Kirjutuskaitstud loend (01, 03, 09, 22 + ohutud AT) · salvestatakse ka silumislogisse (%1$s kB)
+Share log	Jaga logi
+The debug log is empty	Silumislogi on tühi
+DashWise debug log	DashWise’i silumislogi
+Clear	Tühjenda
+Commands and replies appear here once connected. If something goes wrong, 	Käsud ja vastused ilmuvad siia pärast ühendamist. Kui midagi läheb valesti, 
+tap Share log afterwards: the file keeps everything, including crashes.	puuduta seejärel Jaga logi: fail säilitab kõik, ka krahhid.
+Clear the debug log?	Kas tühjendada silumislogi?
+Deletes the saved log file on this phone. Share it first if you still need it.	Kustutab salvestatud logifaili sellest telefonist. Kui seda veel vajad, jaga see esmalt.
+Pick an adapter below.	Vali allpool adapter.
+Attempt %1$s: %2$s. Next try in %3$s s.	Katse %1$s: %2$s. Uus katse %3$s s pärast.
+%1$s · engine answers as %2$s (asked via %3$s)	%1$s · mootor vastab aadressilt %2$s (päring aadressile %3$s)
+Initializing adapter	Adapteri lähtestamine
+ECU not answering	Juhtplokk ei vasta
+%1$s (attempt %2$s)	%1$s (katse %2$s)
+Waiting for adapter…	Adapteri ootamine…
+Adapter	Adapter
+Re-initialize	Lähtesta uuesti
+Connect	Ühenda
+Engine cold – keep below %1$s rpm	Külm mootor – püsi alla %1$s p/min
+Gentle throttle until it warms up (%1$s %2$s).	Õrnalt gaasiga, kuni see soojeneb (%1$s %2$s).
+Warming up – keep below %1$s rpm	Soojeneb – püsi alla %1$s p/min
+Almost there (%1$s %2$s).	Peaaegu valmis (%1$s %2$s).
+Engine warm ✓	Mootor soe ✓
+Full power available (%1$s %2$s).	Täisvõimsus saadaval (%1$s %2$s).
+OK to switch off ✓	Võib välja lülitada ✓
+The turbo has cooled down.	Turbo on jahtunud.
+Turbo cool-down	Turbo jahutus
+You drove hard just now. Let the engine idle before switching off.	Sõitsid just kiiresti. Lase mootoril enne väljalülitamist tühikäigul töötada.
+charging %.1f V	laadimine %.1f V
+no trouble codes	veakoode pole
+Car check: OK ✓	Kontroll: OK ✓
+Car check running…	Kontroll käib…
+Car check: attention	Kontroll: tähelepanu
+Trip summary	Sõidu kokkuvõte
+Avg speed	Keskmine kiirus
+Max rpm	Maks. pöörded
+Fuel used	Kulunud kütus
+Calculated from air flow and fuel trims – usually within 5–10 % of the pump.	Arvutatud õhuvoolust ja segu korrektsioonidest – tavaliselt 5–10 % täpsusega võrreldes tanklaga.
+LTFT (warm)	LTFT (soe)
+Warm-up	Soojenemine
+Car check	Kontroll
+Rest %.1f V	Puhkeolek %.1f V
+Cranking %.1f V	Käivitus %.1f V
+Charging %.1f V	Laadimine %.1f V
+No trouble codes	Veakoode pole
+Not measured (app connected after the engine started).	Mõõtmata (rakendus ühendus pärast käivitust).
+Warnings	Hoiatused
+Uploaded ✓	Üles laaditud ✓
+Upload waiting	Üleslaadimine ootel
+Not uploaded	Pole üles laaditud
+No trips yet	Sõite veel pole
+Trips are recorded automatically when the engine runs while the adapter is connected.	Sõidud salvestatakse automaatselt, kui mootor töötab ja adapter on ühendatud.
+%.1f km · 	%.1f km · 
+ · max %.0f °C	 · maks. %.0f °C
+Check	Kontroll
+Driving	Sõit
+Locked while driving	Sõidu ajal lukus
+Automatic features for long rides	Automaatsed funktsioonid pikkadeks sõitudeks
+Record trips automatically (engine on → log, off → save & upload)	Salvesta sõidud automaatselt (mootor töötab → logi, seiskub → salvesta ja laadi üles)
+Turbo cool-down timer after hard driving	Turbo jahutustaimer pärast kiiret sõitu
+Warm-up guide (lower rev limit while cold)	Soojenemisjuhend (külmana madalam pöörete piir)
+Lock settings and editing while driving	Lukusta seaded ja muutmine sõidu ajaks
+For fuel use, economy (L/100 km) and the cost of every trip.	Kütusekulu (l/100 km) ja iga sõidu hinna jaoks.
+Fuel type	Kütus
+Diesel engines run lean at a changing mixture, so consumption can only be shown when the engine reports its own fuel rate (PID 5E).	Diiselmootorid töötavad lahja, muutuva seguga, seega saab kulu näidata ainult siis, kui mootor teatab oma kütusevoolu (PID 5E).
+Price per litre (%1$s) – optional	Liitri hind (%1$s) – valikuline
+Display	Ekraan
+Night mode	Öörežiim
+Auto (light sensor)	Automaatne (valgusandur)
+Dim the screen at night	Tumenda ekraani öösel
+Units for all gauges	Kõigi mõõdikute ühikud
+Sets every gauge on every layout at once. You can still change single gauges by tapping them.	Seab korraga kõik mõõdikud kõigis paigutustes. Üksikuid mõõdikuid saab endiselt puudutusega muuta.
+Metric (°C, bar, km/h)	Meetriline (°C, bar, km/h)
+Imperial (°F, psi, mph)	Inglise (°F, psi, mph)
+Android Auto	Android Auto
+Full-screen dashboard drawn by DashWise, or the classic Android Auto card grid. Changes show up on the car screen straight away.	DashWise’i joonistatud täisekraani armatuurlaud või Android Auto klassikaline kaartide ruudustik. Muudatused ilmuvad auto ekraanile kohe.
+Open DashWise when Android Auto starts	Ava DashWise, kui Android Auto käivitub
+Android Auto reopens the last navigation app it showed – usually DashWise. If another app comes up instead, the car screen shows "Tap to open DashWise".	Android Auto avab uuesti viimati näidatud navigatsioonirakenduse – tavaliselt DashWise’i. Kui selle asemel ilmub muu rakendus, näitab auto ekraan „Puuduta DashWise’i avamiseks“.
+Full-screen dashboard	Täisekraani armatuurlaud
+Needs Android Auto to trust the app (Play, or UnknownAuto for sideloaded builds). Switch off if the car shows an error.	Android Auto peab rakendust usaldama (Play või UnknownAuto isepaigalduste jaoks). Lülita välja, kui auto näitab viga.
+Classic grid: six cards in Android Auto's own layout.	Klassikaline ruudustik: kuus kaarti Android Auto enda paigutuses.
+Design	Välimus
+Eight cards, 4 × 2 – like the phone's Live screen.	Kaheksa kaarti, 4 × 2 – nagu telefoni Live-vaade.
+Big ring in the middle (value 1 around value 2), three cards left and right.	Suur rõngas keskel (väärtus 1 ümber väärtuse 2), kolm kaarti vasakul ja paremal.
+Six huge numbers on black, no boxes – easiest to read at night. Uses values 1–6.	Kuus hiiglaslikku numbrit mustal, ilma kastideta – öösel kõige paremini loetav. Kasutab väärtusi 1–6.
+Shift-light bar from value 1, big value 1 and 2, four cards below. Uses values 1–6.	Käiguvahetuse riba väärtusest 1, suured väärtused 1 ja 2, neli kaarti all. Kasutab väärtusi 1–6.
+Live – exactly what the car screen shows	Live – täpselt see, mida auto ekraan näitab
+Example values – connect to the car to see your own	Näidisväärtused – ühenda autoga, et näha enda omi
+Standard	Tavaline
+Wide	Lai
+Classic grid: Android Auto arranges these cards itself – an approximation.	Klassikaline ruudustik: Android Auto paigutab kaardid ise – ligikaudne.
+Wide: head units with a long, low screen.	Lai: pika ja madala ekraaniga peaseadmed.
+Standard: most head units (and the test head unit).	Tavaline: enamik peaseadmeid (ja testseade).
+Dashboard values	Armatuurlaua väärtused
+Default	Vaikimisi
+Trip (distance · time)	Sõit (vahemaa · aeg)
+special card	erikaart
+special card · battery + trouble codes at start	erikaart · aku + koodid käivitusel
+Dashboard value %1$s	Armatuurlaua väärtus %1$s
+Android Auto tiles	Android Auto paanid
+special tile · opens trip details	eripaan · avab sõidu üksikasjad
+special tile · battery + trouble codes at start	eripaan · aku + koodid käivitusel
+Tile %1$s on the car screen	Paan %1$s auto ekraanil
+Driving – settings and editing are locked until you stop.	Teel – seaded ja muutmine on lukus, kuni peatud.
+your confirmed DID %1$s %2$s	sinu kinnitatud DID %1$s %2$s
+adapter voltage	adapteri pinge
+MAP − baro	MAP − õhurõhk
+calculated by the engine · Suzuki data block 21 00	mootori arvutatud · Suzuki andmeplokk 21 00
+calculated from air flow and fuel trims (or the engine's fuel rate)	arvutatud õhuvoolust ja segu korrektsioonidest (või mootori kütusevoolust)
+ · not checked yet (connect first)	 · pole veel kontrollitud (ühenda esmalt)
+ · not supported by your car	 · sinu auto ei toeta
+Search, e.g. oil, load, lambda	Otsi, nt õli, koormus, lambda
+Nothing your car supports matches.	Miski, mida sinu auto toetab, ei sobi.
+Hide %1$s values your car doesn't have	Peida %1$s väärtust, mida sinu autol pole
+Show %1$s values your car doesn't have	Näita %1$s väärtust, mida sinu autol pole
+on screen · swaps	ekraanil · vahetab
+Gauge range (%1$s) – empty = default	Mõõdiku vahemik (%1$s) – tühi = vaikimisi
+Your own limits (%1$s) – orange = warning, red = alarm	Omad piirid (%1$s) – oranž = hoiatus, punane = häire
+Warn above	Hoiatus üle
+Alarm above	Häire üle
+Warn below	Hoiatus alla
+Alarm below	Häire alla
+Leave all four empty to keep the app's built-in colours.	Jäta kõik neli tühjaks, et säilitada rakenduse värvid.
+Without limits the gauge stays blue.	Ilma piirideta jääb mõõdik siniseks.
+Show lowest / highest	Näita min. / maks.
+This trip: lowest %1$s, 	See sõit: min. %1$s, 
+No values yet this trip.	Selle sõidu väärtusi veel pole.
+Reset	Lähtesta
+Save	Salvesta
+Save as…	Salvesta kui…
+Read DTCs	Loe DTC
+Parked only	Ainult parkides
+Edit layout	Muuda paigutust
++ Add gauge	+ Lisa mõõdik
+Tap a gauge to change its value, units, limits or peaks.	Puuduta mõõdikut, et muuta väärtust, ühikuid, piire või tippe.
+Add a gauge	Lisa mõõdik
+Save layout as	Salvesta paigutus kui
+e.g. Track, Warm-up	nt Rada, Soojenemine
+Stored trouble codes (mode 03)	Salvestatud veakoodid (režiim 03)
+Gauge settings	Mõõdiku seaded
+Logger CSV	CSV-logi
+Logger	Logi
+Timestamped CSV, one row per poll cycle. Keeps running with the screen off.	Ajatempliga CSV, üks rida lugemistsükli kohta. Jätkub ka väljalülitatud ekraaniga.
+Ready to record	Valmis salvestama
+Rows	Read
+Values	Väärtused
+Values to record	Salvestatavad väärtused
+All	Kõik
+None	Mitte ükski
+Saved logs	Salvestatud logid
+Recorded automatically with the engine	Automaatselt mootoriga salvestatud
+Share to Drive, e-mail, Files …	Jaga Drive’i, e-posti, Failidesse …
+No logs yet	Logisid veel pole
+Start a recording and it will appear here.	Alusta salvestamist ja see ilmub siia.
+%1$s · %2$s KB	%1$s · %2$s kB
+Upload	Laadi üles
+Share	Jaga
+Reconnecting in %1$s s	Uus ühendus %1$s s pärast
+Initializing · %1$s	Lähtestamine · %1$s
+Adapter OK · ECU not answering	Adapter OK · juhtplokk ei vasta
+REC log	REC logi
+REC decode	REC dekodeerimine
+Scan %1$s %	Skannimine %1$s %
+Turbo cooled ✓	Turbo jahtunud ✓
+Turbo cool-down 0:%02d	Turbo jahutus 0:%02d
+☾ Auto	☾ Auto
+☀ Auto	☀ Auto
+☾ Night	☾ Öö
+☀ Day	☀ Päev
+Reading trouble codes…	Veakoodide lugemine…
+Reading emission readiness…	Valmisoleku lugemine…
+Reading freeze frame…	Freeze frame’i lugemine…
+Could not read – is the ignition on?	Lugemine ebaõnnestus – kas süüde on sees?
+Diagnosis	Diagnostika
+Trouble codes in plain language, emission readiness and freeze frame. Read-only: nothing is changed or cleared.	Veakoodid lihtsas keeles, heitgaasitesti valmisolek ja freeze frame. Ainult lugemine: midagi ei muudeta ega kustutata.
+Read now	Loe kohe
+Connect to the car first (ignition on).	Ühenda esmalt autoga (süüde sees).
+No stored trouble codes ✓	Salvestatud veakoode pole ✓
+DashWise cannot clear codes (read-only on purpose). A code that stays after repair is cleared by a workshop or comes back if the fault is still there.	DashWise ei saa koode kustutada (meelega ainult lugemine). Koodi, mis jääb pärast remonti alles, kustutab töökoda, või see tuleb tagasi, kui rike püsib.
+Emission readiness	Heitgaaside valmisolek
+The engine's own self-tests. An emission test that uses OBD wants them all complete and no warning light.	Mootori enesetestid. OBD-põhine heitgaasitest nõuab, et kõik oleksid lõpetatud ja mootorituli ei põleks.
+The engine does not report readiness.	Mootor ei teata valmisolekust.
+Warning light is on – not ready	Mootorituli põleb – pole valmis
+Ready – all %1$s self-tests complete ✓	Valmis – kõik %1$s enesetesti lõpetatud ✓
+Not ready yet – %1$s of %2$s self-tests still running	Pole veel valmis – %1$s / %2$s enesetestist veel käib
+not yet	veel mitte
+Self-tests finish during normal driving: a cold start, then 15–20 minutes of mixed town and steady motorway driving, sometimes spread over a few days. 	Enesetestid lõpevad tavalise sõidu käigus: külmkäivitus, seejärel 15–20 minutit segasõitu linnas ja ühtlast sõitu maanteel, mõnikord mitme päeva jooksul. 
+They start again after the battery was disconnected or codes were cleared.	Need algavad uuesti pärast aku lahtiühendamist või koodide kustutamist.
+%1$s engine · %2$s stored code(s) reported	%1$s mootor · %2$s salvestatud koodi teatatud
+Freeze frame	Freeze frame
+The engine values saved at the moment a trouble code was stored – speed, temperature, load …	Mootori väärtused, mis salvestati veakoodi tekkimise hetkel – kiirus, temperatuur, koormus …
+Not available yet: reading freeze frames (OBD mode 02) is not on the app's safety whitelist.	Pole veel saadaval: freeze frame’i lugemine (OBD režiim 02) pole rakenduse ohutusloendis.
+No freeze frame stored ✓	Salvestatud freeze frame’i pole ✓
+Stored by %1$s – %2$s	Salvestatud koodile %1$s – %2$s
+Serious – have it checked now	Tõsine – lase kohe kontrollida
+Have it checked soon	Lase varsti kontrollida
+Check when convenient	Kontrolli, kui sobib
+ · manufacturer-specific	 · tootjapõhine
+ · reported by 	 · teatas: 
+the engine (7E8)	mootor (7E8)
+the transmission (7E9)	käigukast (7E9)
+Could not send – try again later.	Saatmine ebaõnnestus – proovi hiljem uuesti.
+Feedback & ideas	Tagasiside ja ideed
+Missing a value, a gauge, a feature? Found a bug? Every message is read and helps make DashWise better.	Kas mõni väärtus, mõõdik või funktsioon on puudu? Leidsid vea? Iga sõnum loetakse läbi ja see aitab DashWise’i paremaks teha.
+This build has no feedback server set up.	Selles versioonis pole tagasisideserverit.
+What is it about?	Millest on jutt?
+Your idea – what should DashWise do?	Sinu idee – mida peaks DashWise tegema?
+What happened, and what did you expect?	Mis juhtus ja mida ootasid?
+Your question	Sinu küsimus
+Your message	Sinu sõnum
+Your e-mail (optional – only if you'd like a reply)	Sinu e-post (valikuline – ainult kui soovid vastust)
+Attach the debug log (helps with problems). Bluetooth addresses, nearby device names, the phone model and your VIN are removed first.	Lisa silumislogi (aitab probleemide korral). Bluetoothi aadressid, lähedalolevate seadmete nimed, telefoni mudel ja VIN eemaldatakse esmalt.
+Thank you! Your message arrived (#%1$s).	Aitäh! Sinu sõnum jõudis kohale (#%1$s).
+Sent anonymously: not linked to your account, no location. Sent along: your message, the type, the app and 	Saadetakse anonüümselt: pole seotud sinu kontoga, asukohata. Sisaldab: sinu sõnumit, tüüpi, rakenduse ja 
+Android version, your e-mail only if you fill it in, and the debug log only if ticked. See Settings → Privacy.	Androidi versiooni, sinu e-posti ainult siis, kui selle sisestad, ja logi ainult siis, kui see on märgitud. Vt Seaded → Privaatsus.
+%,.0f km	%,.0f km
+Cars	Autod
+Each car keeps its own trips, fuel settings, odometer and maintenance. When a car connects, DashWise recognises it by its VIN and switches to it.	Igal autol on oma sõidud, kütuseseaded, läbisõit ja hooldus. Kui auto ühendub, tunneb DashWise selle VIN-i järgi ära ja lülitub sellele.
+  ·  in use	  ·  kasutusel
+VIN not read yet	VIN-i pole veel loetud
+Rename	Nimeta ümber
+Name of another car	Teise auto nimi
+Add	Lisa
+Tap a car to use it. A car that connects with a VIN DashWise hasn't seen yet gets its own profile automatically. The VIN stays on this phone.	Puuduta autot, et seda kasutada. Auto, mis ühendub DashWise’ile tundmatu VIN-iga, saab automaatselt oma profiili. VIN jääb sellesse telefoni.
+Rename car	Nimeta auto ümber
+Delete %1$s?	Kas kustutada %1$s?
+Its odometer, maintenance reminders and service history are removed from this phone. Trips stay in the trip list files.	Selle läbisõit, hooldusmeeldetuletused ja hooldusajalugu eemaldatakse sellest telefonist. Sõidud jäävad sõidufailidesse.
+Odometer · %1$s	Läbisõidumõõdik · %1$s
+Enter the reading once; DashWise then adds the distance of every trip.	Sisesta näit üks kord; DashWise lisab siis iga sõidu vahemaa.
+Read from the car itself.	Loetud otse autost.
+Your reading plus the distance DashWise measured since. Correct it now and then.	Sinu sisestatud näit pluss vahemaa, mille DashWise on sellest ajast mõõtnud. Paranda seda aeg-ajalt.
+Not set	Pole määratud
+Measured by DashWise for this car: %1$s	DashWise’i mõõdetud selle auto jaoks: %1$s
+Odometer now (km)	Läbisõit praegu (km)
+Set	Määra
+Reminders	Meeldetuletused
+Common intervals to start with – check your service book and adjust them. You get a notification when something is due.	Alustuseks tavalised intervallid – vaata hooldusraamatut ja kohanda neid. Saad teate, kui midagi on tähtajaline.
+No reminders. Add one below.	Meeldetuletusi pole. Lisa üks allpool.
+not recorded yet – log a service to start	pole veel kirjas – alustamiseks kirjuta hooldus üles
+Add reminder	Lisa meeldetuletus
+Restore common ones	Taasta tavalised
+Log a service	Kirjuta hooldus üles
+Service history	Hooldusajalugu
+Nothing logged yet.	Veel pole midagi kirjas.
+Total spent: 	Kokku kulutatud: 
+every %,d km	iga %,d km järel
+no interval	intervallita
+New reminder	Uus meeldetuletus
+Edit reminder	Muuda meeldetuletust
+What	Mis
+Every … km (empty = no distance limit)	Iga … km järel (tühi = vahemaa piiranguta)
+Every … months (empty = no time limit)	Iga … kuu järel (tühi = ajapiiranguta)
+Give it a name and at least one interval.	Sisesta nimi ja vähemalt üks intervall.
+Delete this reminder	Kustuta see meeldetuletus
+Date: 	Kuupäev: 
+Odometer at the service (km) – optional	Läbisõit hoolduse ajal (km) – valikuline
+Odometer at the service (km)	Läbisõit hoolduse ajal (km)
+What was done	Mida tehti
+Cost (%1$s) – optional	Hind (%1$s) – valikuline
+Note – optional	Märkus – valikuline
+No odometer is set for this car yet, so this reading is also used as today's odometer.	Selle auto läbisõitu pole veel määratud, seega kasutatakse seda näitu ka tänase näiduna.
+Maintenance · %1$s	Hooldus · %1$s
+Open ›	Ava ›
+Log your last service to get oil-change and service reminders.	Kirjuta üles viimane hooldus, et saada õlivahetuse ja hoolduse meeldetuletusi.
+All good.	Kõik korras.
+ Next: %1$s 	 Järgmine: %1$s 
+Performance	Jõudlus
+Only on a closed track or where it is legal and safe. Results appear after the run – keep your eyes on the road.	Ainult suletud rajal või seal, kus see on seaduslik ja ohutu. Tulemused kuvatakse pärast sõitu – vaata teed.
+While this page is open only speed and rpm are read, as fast as possible, for accurate times. Other values pause.	Kui see leht on avatud, loetakse täpsete aegade jaoks võimalikult kiiresti ainult kiirust ja pöördeid. Muud väärtused on peatatud.
+Connect to the car to use the timers.	Ajavõtu kasutamiseks ühenda autoga.
+Timers	Ajavõtt
+Ready – accelerate through 80 km/h	Valmis – kiirenda üle 80 km/h
+Slow down below 75 km/h to arm	Aeglusta alla 75 km/h, et valmistuda
+Ready – starts when you pull away	Valmis – algab, kui liikuma hakkad
+Stop the car to arm	Peata auto, et valmistuda
+no run yet	sõitu veel pole
+Timed from the car's own speed (several samples a second, interpolated): about ±0.2 s.	Mõõdetud auto enda kiirusest (mitu lugemit sekundis, interpoleeritud): umbes ±0,2 s.
+Clear all results	Kustuta kõik tulemused
+G-force	G-jõud
+From the phone's motion sensors. Mount the phone firmly; any angle works.	Telefoni liikumisanduritest. Kinnita telefon kindlalt; iga nurk sobib.
+This phone has no suitable motion sensors.	Sellel telefonil pole sobivaid liikumisandureid.
+Accel	Kiirend.
+Brake	Pidur
+Left	Vasak
+Right	Parem
+Pull away or brake firmly once: DashWise then learns which way is forward and shows cornering forces too.	Kiirenda või pidurda üks kord tugevalt: nii õpib DashWise, kus on ettepoole, ja näitab ka külgjõude.
+Reset peaks	Lähtesta tipud
+Adapter, scanning, auto-connect, simulator	Adapter, otsing, automaatne ühendus, simulaator
+Google sign-in, uploading, download or delete your data	Google’i sisselogimine, üleslaadimine, andmete allalaadimine või kustutamine
+Automatic trips, cool-down timer, warm-up guide, lock while driving	Automaatsed sõidud, jahutustaimer, soojenemisjuhend, lukustus sõidu ajal
+The six cards on the car screen	Kuus kaarti auto ekraanil
+Night mode, dimming, metric or imperial	Öörežiim, tumendamine, meetriline või inglise
+Several cars, each with its own trips and settings, recognised by VIN	Mitu autot, igaühel oma sõidud ja seaded, tuvastatakse VIN-i järgi
+Oil change and service reminders, odometer, service history	Õlivahetuse ja hoolduse meeldetuletused, läbisõit, hooldusajalugu
+Which values your engine supports	Milliseid väärtusi sinu mootor toetab
+Trouble codes explained, emission readiness, freeze frame	Selgitatud veakoodid, heitgaaside valmisolek, freeze frame
+0–100, 80–120 and 1/4 mile timers, G-force meter	0–100, 80–120 ja 1/4 miili ajavõtt, G-jõu mõõdik
+What is stored, what is uploaded	Mida salvestatakse, mida laaditakse üles
+Scanner, Decode, adapter traffic, debug log	Skanner, Dekodeerimine, adapteri liiklus, silumislogi
+Send an idea, a problem or a question to the developer	Saada arendajale idee, probleem või küsimus
+Version, what you need, safety, legal	Versioon, mida vajad, ohutus, õiguslik teave
+Mode 22 DID scanner	Režiimi 22 DID-skanner
+Find what manufacturer values and engine data bytes mean	Uuri välja, mida tootja väärtused ja mootori andmebaidid tähendavad
+Settings	Seaded
+‹ Settings	‹ Seaded
+Tools	Tööriistad
+For finding values the standard OBD list doesn't have. Kept out of the way here because most people never need them.	Väärtuste leidmiseks, mida standardses OBD-loendis pole. Siin kõrval, sest enamik inimesi ei vaja neid kunagi.
+Scanner (mode 22)	Skanner (režiim 22)
+Sweeps manufacturer DIDs on one control unit. Many engines refuse mode 22 – Suzuki engines too, so on those it finds nothing	Käib läbi tootja DID-id ühes juhtplokis. Paljud mootorid keelduvad režiimist 22 – ka Suzuki mootorid, kus see ei leia midagi
+Works out what a value means: DIDs the scanner found, or the bytes of the engine data block 21 00 (appears by itself on Suzuki engines). Suggestions stay guesses until you confirm	Uuri välja, mida väärtus tähendab: skanneri leitud DID-id või mootori andmeploki 21 00 baidid (Suzuki mootoritel ilmuvad iseenesest). Soovitused on oletused, kuni need kinnitad
+Service 21 test (test build)	Teenuse 21 test (arendusversioon)
+Sends the read-only engine request 21 00 every 2 s for 15 minutes 	Saadab mootorile iga 2 s järel 15 minuti jooksul ainult lugemiseks mõeldud päringu 21 00 
+and logs the raw answers next to coolant, intake air, MAF, rpm and battery. Start it parked, then drive. 	ja logib toorvastused koos jahutusvedeliku, sisselaskeõhu, MAF-i, pöörete ja akuga. Alusta pargituna, siis sõida. 
+Nothing else in the app uses this.	Miski muu rakenduses seda ei kasuta.
+Start test	Alusta testi
+Sample %1$s / %2$s · %3$s min left	Näidis %1$s / %2$s · %3$s min jäänud
+Connect to the car first	Ühenda esmalt autoga
+Done – %1$s samples logged	Valmis – %1$s näidist logitud
+Not run yet	Pole veel käivitatud
+Privacy	Privaatsus
+On this phone	Selles telefonis
+Logs, trips and recordings stay on the phone unless you switch on uploading (Settings → Cloud backup). 	Logid, sõidud ja salvestused jäävad telefoni, kui sa üleslaadimist sisse ei lülita (Seaded → Pilvevarundus). 
+The app does not use GPS or your location.	Rakendus ei kasuta GPS-i ega sinu asukohta.
+When uploading	Üleslaadimisel
+The server stores your e-mail address, your Google account id and the files you upload. Only you can see them. 	Server salvestab sinu e-posti aadressi, Google’i konto ID ja üleslaaditud failid. Neid näed ainult sina. 
+Before upload the app removes Bluetooth addresses, names of nearby devices, the phone model and your VIN.	Enne üleslaadimist eemaldab rakendus Bluetoothi aadressid, lähedalolevate seadmete nimed, telefoni mudeli ja VIN-i.
+Feedback	Tagasiside
+Feedback (Settings → Feedback & ideas) is sent anonymously: your message, its type, the app and Android version, 	Tagasiside (Seaded → Tagasiside ja ideed) saadetakse anonüümselt: sinu sõnum, selle tüüp, rakenduse ja Androidi versioon, 
+your e-mail only if you fill it in, and a scrubbed debug log only if you tick it.	sinu e-post ainult siis, kui selle sisestad, ja puhastatud logi ainult siis, kui see on märgitud.
+Your rights	Sinu õigused
+Download or delete everything at any time in Settings → Cloud backup, or on the account web page.	Laadi kõik alla või kustuta igal ajal jaotises Seaded → Pilvevarundus või konto veebilehel.
+Account page	Konto leht
+DashWise	DashWise
+Live engine data, trip logging and car health for Android and Android Auto	Mootori reaalajas andmed, sõitude logimine ja auto seisukord Androidile ja Android Autole
+%1$s (build %2$s)	%1$s (järk %2$s)
+ · test build	 · arendusversioon
+Not reachable right now	Hetkel pole saadaval
+What you need	Mida vajad
+An ELM327-compatible OBD2 adapter with Bluetooth LE or classic Bluetooth. Tested with the Vgate iCar Pro BLE.	ELM327-ga ühilduv OBD2-adapter, millel on Bluetooth LE või tavaline Bluetooth. Testitud Vgate iCar Pro BLE-ga.
+Any car whose OBD2 port uses CAN 11-bit at 500 kbit/s – that is most petrol and diesel cars from about 2008 on.	Autot, mille OBD2-pesa kasutab 11-bitist CAN-i kiirusel 500 kbit/s – enamik bensiini- ja diiselautosid umbes 2008. aastast alates.
+Android 8.0 or newer. Android Auto is optional.	Android 8.0 või uuem. Android Auto on valikuline.
+Safe by design	Ohutu oma olemuselt
+DashWise only reads. It can send nothing but the standard read requests (OBD services 01, 03, 09 and 22) 	DashWise ainult loeb. See saab saata ainult standardseid lugemispäringuid (OBD-teenused 01, 03, 09 ja 22) 
+and one Suzuki read request for the engine data block (21 00). 	ja ühe Suzuki lugemispäringu mootori andmeplokile (21 00). 
+Writing settings, clearing trouble codes, actuator tests and resets are blocked in the code, so the app cannot change anything in your car.	Seadete kirjutamine, veakoodide kustutamine, täiturite testid ja lähtestamised on koodis blokeeritud, seega ei saa rakendus sinu autos midagi muuta.
+Keep your eyes on the road. Values are for information only and are not a replacement for a workshop diagnosis.	Vaata teed. Väärtused on ainult teavitava iseloomuga ega asenda töökoja diagnostikat.
+Legal	Õiguslik teave
+DashWise is an independent app. It is not made by, affiliated with or endorsed by any car maker, Vgate or Google. 	DashWise on sõltumatu rakendus. Seda ei ole teinud, sellega pole seotud ega ole seda heaks kiitnud ükski autotootja, Vgate ega Google. 
+Product names are used only to describe compatibility. Android and Android Auto are trademarks of Google LLC.	Tootenimesid kasutatakse ainult ühilduvuse kirjeldamiseks. Android ja Android Auto on Google LLC kaubamärgid.
+Manage your data	Halda oma andmeid
+Engine speed	Mootori pöörded
+Long-term fuel trim	Pikaajaline segu korrektsioon
+Short-term fuel trim	Lühiajaline segu korrektsioon
+Intake air	Sisselaskeõhk
+Oil temperature	Õli temperatuur
+Unknown value	Tundmatu väärtus
+Max boost 	Ülelaadimisrõhk maks. 
+Avg speed 	Keskmine kiirus 
+Calculated · warming up	Arvutatud · soojeneb
+Calculated by the engine	Mootori arvutatud
+Cold – keep revs low	Külm – madalad pöörded
+Warming up	Soojeneb
+Not supported	Ei toetata
+Charging OK	Laadimine OK
+Starts with the engine	Algab koos mootoriga
+Engine off	Mootor välja lülitatud
+Runs at engine start	Tehakse käivitusel
+Attention · tap	Tähelepanu · puuduta
+All good	Kõik korras
+Tap to open the dashboard	Puuduta armatuurlaua avamiseks
+Tap the screen, then Connect	Puuduta ekraani, siis Ühenda
+Switch the ignition on – DashWise keeps trying	Lülita süüde sisse – DashWise proovib edasi
+Looking for the OBD adapter	OBD-adapteri otsimine
+Dashboard unavailable – reopen DashWise to retry	Armatuurlaud pole saadaval – ava DashWise uuesti
+Big numbers	Suured numbrid
+Top 112 km/h	Tipp 112 km/h
+Avg speed 54 km/h	Keskmine 54 km/h
+Max boost 0.58	Ülelaadimisrõhk maks. 0,58
+Min–max +4.6 / +7.9	Min–maks +4,6 / +7,9
+Min–max −3.1 / +4.7	Min–maks −3,1 / +4,7
+Cranking 10.4 V · rest 12.6 V	Käivitus 10,4 V · puhkeolek 12,6 V
+Avg 41 km/h · max 112	Kesk. 41 km/h · maks. 112
+Rest 12.6 V · crank 10.4 V	Puhkeolek 12,6 V · käivitus 10,4 V
+Pick your adapter in DashWise on the phone first	Vali esmalt adapter telefoni DashWise’is
+Allow Bluetooth in DashWise on the phone first	Luba esmalt Bluetooth telefoni DashWise’is
+Open DashWise on the phone once and connect to the adapter.	Ava DashWise üks kord telefonis ja ühenda adapteriga.
+Switch the ignition on. The app keeps trying.	Lülita süüde sisse. Rakendus proovib edasi.
+Looking for the OBD adapter.	OBD-adapteri otsimine.
+DashWise · %1$s	DashWise · %1$s
+Codes	Koodid
+Trip	Sõit
+OK to switch off	Võib välja lülitada
+\nYou drove hard just now. Let the engine idle before switching off.	\nSõitsid just kiiresti. Lase mootoril enne väljalülitamist tühikäigul töötada.
+Clearing codes	Koodide kustutamine
+Not possible: the app only reads (safety whitelist).	Pole võimalik: rakendus ainult loeb (ohutusloend).
+This trip	See sõit
+ · max %.0f km/h	 · maks. %.0f km/h
+Last trip	Viimane sõit
+Car check: OK	Kontroll: OK
+Measured at engine start.	Mõõdetud käivitusel.
+No trip yet	Sõitu veel pole
+Start the engine with the adapter connected.	Käivita mootor ühendatud adapteriga.
+My car	Minu auto
+Car %1$s	Auto %1$s
+Recognised %1$s	Tuvastatud: %1$s
+New car: %1$s. Rename it in Settings → Cars.	Uus auto: %1$s. Nimeta see ümber jaotises Seaded → Autod.
+Maintenance due	Hooldus on tähtaja ületanud
+Maintenance soon	Hooldus varsti
+%,.0f km overdue	%,.0f km üle tähtaja
+in %,.0f km	%,.0f km pärast
+%1$s days overdue	%1$s päeva üle tähtaja
+in %1$s days	%1$s päeva pärast
+in %1$s months	%1$s kuu pärast
+not recorded yet	pole veel kirjas
+RPM	Pöörded
+Speed	Kiirus
+Throttle	Drossel
+Coolant	Jahutusvedelik
+Oil temp	Õli temp.
+MAF	Õhuvool
+MAP	Kollektori rõhk
+Baro	Õhurõhk
+Boost	Ülelaadimisrõhk
+Fuel rail	Kütuserööp
+Timing adv	Süüte ennetus
+Battery	Aku
+Fuel use	Kütusekulu
+Engine load	Mootori koormus
+Fuel pressure	Kütuse rõhk
+Run time since start	Tööaeg käivitusest
+Distance with MIL on	Vahemaa põleva tulega
+Fuel rail (rel. vacuum)	Kütuserööp (suht. vaakum)
+O2 B1S1 lambda	O2 B1S1 lambda
+Commanded EGR	Nõutud EGR
+EGR error	EGR-i viga
+Commanded evap purge	Nõutud läbipuhe
+Fuel level	Kütuse tase
+Warm-ups since codes cleared	Soojenemisi pärast kustutamist
+Distance since codes cleared	Vahemaa pärast kustutamist
+Evap vapour pressure	Paagi aururõhk
+O2 B1S1 lambda (wide-band)	O2 B1S1 lambda (lairiba)
+Catalyst temp B1S1	Katalüsaatori temp. B1S1
+Catalyst temp B2S1	Katalüsaatori temp. B2S1
+Catalyst temp B1S2	Katalüsaatori temp. B1S2
+Catalyst temp B2S2	Katalüsaatori temp. B2S2
+ECU voltage	Juhtploki pinge
+Absolute load	Absoluutne koormus
+Commanded lambda	Nõutud lambda
+Relative throttle	Suhteline drossel
+Ambient air	Välisõhk
+Throttle position B	Drossel B
+Throttle position C	Drossel C
+Accelerator pedal D	Gaasipedaal D
+Accelerator pedal E	Gaasipedaal E
+Accelerator pedal F	Gaasipedaal F
+Commanded throttle	Nõutud drossel
+Time with MIL on	Aeg põleva tulega
+Time since codes cleared	Aeg pärast kustutamist
+Ethanol	Etanool
+Relative pedal	Suhteline pedaal
+Injection timing	Sissepritse ajastus
+Fuel rate	Kütusevool
+Driver demand torque	Nõutud pöördemoment
+Actual torque	Tegelik pöördemoment
+Reference torque	Võrdluspöördemoment
+Odometer	Läbisõidumõõdik
+Car	Auto
+Live	Live
+0–100 km/h	0–100 km/h
+80–120 km/h	80–120 km/h
+1/4 mile	1/4 miili
+Petrol (E5)	Bensiin (E5)
+Petrol E10	Bensiin E10
+Diesel	Diisel
+LPG	Autogaas (LPG)
+last %1$s trips	viimased %1$s sõitu
+Version	Versioon
+Connected	Ühendatud
+Checking…	Kontrollimine…
+Phone	Telefon
+App updates	Rakenduse uuendused
+No update server in this build.	Selles versioonis pole uuendusserverit.
+Last checked: %1$s	Viimati kontrollitud: %1$s
+Checking for updates…	Uuenduste otsimine…
+DashWise is up to date	DashWise on ajakohane
+Update %1$s is available	Uuendus %1$s on saadaval
+Downloading update %1$s… %2$s	Uuenduse %1$s allalaadimine… %2$s
+Update %1$s is ready to install	Uuendus %1$s on paigaldamiseks valmis
+What’s new	Mis on uut
+Install	Paigalda
+Download	Laadi alla
+Check now	Kontrolli kohe
+Download updates automatically	Laadi uuendused automaatselt alla
+Only download on Wi-Fi	Laadi alla ainult Wi-Fi kaudu
+Updates come from your own server. Android shows its own install screen – nothing is installed without your OK.	Uuendused tulevad sinu enda serverist. Android näitab oma paigaldusekraani – ilma sinu nõusolekuta ei paigaldata midagi.
+After an update installed this way, Android Auto may treat DashWise as sideloaded. If it disappears from the car screen, install it once more over USB with adb install -i com.android.vending, or turn on Unknown sources in Android Auto’s developer settings.	Pärast nii paigaldatud uuendust võib Android Auto pidada DashWise’i külglaadituks. Kui see kaob auto ekraanilt, paigalda see veel kord USB kaudu käsuga adb install -i com.android.vending või lülita Android Auto arendajaseadetes sisse „Tundmatud allikad“.
+Update check failed: %1$s	Uuenduste kontroll ebaõnnestus: %1$s
+The update is signed with a different key and can’t be installed.	Uuendus on allkirjastatud teise võtmega ja seda ei saa paigaldada.
+Download failed: %1$s	Allalaadimine ebaõnnestus: %1$s
+interrupted	katkes
+The download was damaged. It will be tried again.	Allalaaditud fail oli vigane. Proovitakse uuesti.
+This file is not a DashWise update.	See fail pole DashWise’i uuendus.
+Allow DashWise to install apps, then tap Install again.	Luba DashWise’il rakendusi paigaldada ja puuduta siis uuesti Paigalda.
+Tap to install version %1$s	Puuduta versiooni %1$s paigaldamiseks
+Tap to download version %1$s	Puuduta versiooni %1$s allalaadimiseks
+DashWise update ready	DashWise’i uuendus on valmis
+DashWise update available	DashWise’i uuendus on saadaval
+Starting simulator	Simulaatori käivitamine
+Connecting (classic Bluetooth)	Ühendamine (tavaline Bluetooth)
+Connecting	Ühendamine
+Requesting MTU	MTU taotlemine
+Discovering services	Teenuste otsimine
+Enabling notifications	Teavituste sisselülitamine
+OBD connection	OBD-ühendus
+Off	Väljas
+Reconnecting (attempt %1$s)	Uuesti ühendamine (katse %1$s)
+Adapter connected, ECU not answering	Adapter ühendatud, juhtplokk ei vasta
+logging %1$s rows	logimine: %1$s rida
+decode recording	dekodeerimise salvestus
+scan %1$s	skannimine %1$s
+Connection	Ühendus
+Maintenance	Hooldus
+Advanced	Täpsemad
+About	Teave
+Scanner	Skanner
+Decode	Dekodeerimine

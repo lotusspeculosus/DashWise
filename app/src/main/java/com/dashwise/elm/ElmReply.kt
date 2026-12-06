@@ -17,6 +17,12 @@ fun hex4(v: Int): String = String.format(Locale.ROOT, "%04X", v and 0xFFFF)
 enum class ReplyStatus { OK, NO_DATA, ERROR }
 
 /**
+ * How replies look on the car's bus: 11-bit CAN (3-digit IDs, ISO-TP), 29-bit CAN (8-digit IDs,
+ * ISO-TP) or the older K-line / J1850 protocols (headers off, one line per reply).
+ */
+enum class BusMode { CAN11, CAN29, LEGACY }
+
+/**
  * A parsed reply to an OBD request, sent with headers on (ATH1) and spaces off (ATS0).
  * [frames] maps the responding CAN ID (e.g. "7E8") to the reassembled ISO-TP payload,
  * which starts with the service byte (0x41, 0x62, 0x7F …).
@@ -85,18 +91,24 @@ object ElmParser {
     /** Text replies (AT commands) on one line, for logs and banners. */
     fun oneLine(raw: String): String = lines(raw).joinToString(" ")
 
-    fun parse(command: String, raw: String): ElmReply {
+    fun parse(command: String, raw: String, bus: BusMode = BusMode.CAN11): ElmReply {
         val assembler = IsoTpAssembler()
+        val legacy = LinkedHashMap<String, ByteArray>()
         var error: String? = null
         for (line in lines(raw)) {
             val compact = line.replace(" ", "").uppercase(Locale.ROOT)
-            if (isFrameLine(compact)) {
-                assembler.feed(compact.substring(0, 3), hexToBytes(compact.substring(3)))
-            } else if (ERROR_MARKERS.any { line.contains(it) }) {
-                error = line
+            when {
+                bus == BusMode.CAN11 && isFrameLine(compact) ->
+                    assembler.feed(compact.substring(0, 3), hexToBytes(compact.substring(3)))
+                bus == BusMode.CAN29 && isFrame29(compact) ->
+                    assembler.feed(compact.substring(0, 8), hexToBytes(compact.substring(8)))
+                bus == BusMode.LEGACY && isLegacyLine(compact) ->
+                    // K-line / J1850 with headers off: every line is one complete reply (no ISO-TP).
+                    legacy[if (legacy.isEmpty()) LEGACY_ECU else "$LEGACY_ECU${legacy.size + 1}"] = hexToBytes(compact)
+                ERROR_MARKERS.any { line.contains(it) } -> error = line
             }
         }
-        val frames = assembler.result()
+        val frames: Map<String, ByteArray> = if (bus == BusMode.LEGACY) legacy else assembler.result()
         val status = when {
             frames.isNotEmpty() -> ReplyStatus.OK
             error == null || error.contains("NO DATA") -> ReplyStatus.NO_DATA
@@ -108,6 +120,17 @@ object ElmParser {
     /** "7E8064100BE3EB811": 3 hex digits of 11-bit CAN ID, then whole data bytes. */
     private fun isFrameLine(s: String): Boolean =
         s.length >= 5 && (s.length - 3) % 2 == 0 && s.all { it in '0'..'9' || it in 'A'..'F' }
+
+    /** "18DAF110064100BE3EB811": 8 hex digits of 29-bit CAN ID, then whole data bytes. */
+    private fun isFrame29(s: String): Boolean =
+        s.length >= 10 && s.length % 2 == 0 && s.all { it in '0'..'9' || it in 'A'..'F' }
+
+    /** "4100BE3EB811": a whole reply as hex (K-line / J1850, headers off). */
+    private fun isLegacyLine(s: String): Boolean =
+        s.length >= 4 && s.length % 2 == 0 && s.all { it in '0'..'9' || it in 'A'..'F' }
+
+    /** Name used for the (only) answering ECU on K-line / J1850 buses, where headers are off. */
+    const val LEGACY_ECU = "ECU"
 
     fun hexToBytes(s: String): ByteArray =
         ByteArray(s.length / 2) { s.substring(it * 2, it * 2 + 2).toInt(16).toByte() }

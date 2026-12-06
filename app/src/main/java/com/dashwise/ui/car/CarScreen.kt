@@ -1,5 +1,7 @@
 package com.dashwise.ui.car
 
+import com.dashwise.i18n.t
+
 import android.app.Application
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -73,7 +75,7 @@ class CarHomeViewModel(app: Application) : AndroidViewModel(app) {
     val readings = c.live.readings
     val supported = c.live.supported
     val health = c.drive.health
-    val trips = c.drive.trips
+    val trips = c.activeTrips
     val trip = c.drive.trip
     val cloudItems = c.cloud.items
     val cloudEmail = c.cloud.email
@@ -97,9 +99,9 @@ class CarHomeViewModel(app: Application) : AndroidViewModel(app) {
             _dtcs.value = try {
                 val result = c.session.readDtcs()
                 val codes = result.values.flatten().distinct()
-                if (codes.isEmpty()) "No stored trouble codes." else codes.joinToString(", ")
+                if (codes.isEmpty()) t("No stored trouble codes.") else codes.joinToString(", ")
             } catch (e: ObdException) {
-                "Could not read codes: ${e.message}"
+                t("Could not read codes: %1\$s", e.message)
             }
         }
     }
@@ -124,13 +126,14 @@ fun CarScreen(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = Dimens.ScreenPadding, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(Dimens.Gap),
     ) {
-        ScreenTitle("Your car", "Health, last drive and connection at a glance")
+        ScreenTitle(t("Your car"), t("Health, last drive and connection at a glance"))
         LockedNotice()
         if (wide) {
             Row(horizontalArrangement = Arrangement.spacedBy(Dimens.Gap)) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Dimens.Gap)) {
                     ConnectionCard(vm, onOpenLive, onOpenSettings)
-                    HealthCard(vm)
+                    HealthCard(vm, onOpenSettings)
+                    com.dashwise.ui.settings.MaintenanceSummary({ onOpenSettings(SettingsPage.MAINTENANCE) })
                 }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Dimens.Gap)) {
                     LastTripCard(vm)
@@ -139,7 +142,8 @@ fun CarScreen(
             }
         } else {
             ConnectionCard(vm, onOpenLive, onOpenSettings)
-            HealthCard(vm)
+            HealthCard(vm, onOpenSettings)
+            com.dashwise.ui.settings.MaintenanceSummary({ onOpenSettings(SettingsPage.MAINTENANCE) })
             LastTripCard(vm)
             QuickLinks(vm, onOpenSettings)
         }
@@ -150,15 +154,15 @@ fun CarScreen(
     dtcs?.let { text ->
         AlertDialog(
             onDismissRequest = vm::closeDtcs,
-            title = { Text("Stored trouble codes") },
+            title = { Text(t("Stored trouble codes")) },
             text = {
                 Column {
                     Text(text, style = MaterialTheme.typography.bodyLarge)
                     Spacer(Modifier.height(12.dp))
-                    Text("Clearing codes (mode 04) is blocked by the safety whitelist.", style = MaterialTheme.typography.bodySmall, color = Palette.TextDim)
+                    Text(t("Clearing codes (mode 04) is blocked by the safety whitelist."), style = MaterialTheme.typography.bodySmall, color = Palette.TextDim)
                 }
             },
-            confirmButton = { SmallTextButton("Close", vm::closeDtcs) },
+            confirmButton = { SmallTextButton(t("Close"), vm::closeDtcs) },
             containerColor = Palette.CardHigh,
         )
     }
@@ -182,14 +186,14 @@ private fun ConnectionCard(vm: CarHomeViewModel, onOpenLive: () -> Unit, onOpenS
     val session by vm.session.collectAsStateWithLifecycle()
     val locked = LocalDriving.current
     val ready = link is BleTransport.LinkState.Ready && session is ObdSession.State.Ready
-    val adapterName = com.dashwise.ble.AdapterNames.display(vm.lastName) ?: "your adapter"
+    val adapterName = com.dashwise.ble.AdapterNames.display(vm.lastName) ?: t("your adapter")
 
     val (headline, detail, color) = when {
-        ready -> Triple("Connected", "Live data from the engine via ${vm.obdHeader}", Palette.Ok)
-        link is BleTransport.LinkState.Idle -> Triple("Not connected", if (vm.lastAddress != null) "Plug in $adapterName and switch the ignition on" else "No adapter set up yet", Palette.TextDim)
-        link is BleTransport.LinkState.Ready && session is ObdSession.State.InitFailed -> Triple("Engine not answering", "Switch the ignition on – the app keeps trying", Palette.Warn)
-        link is BleTransport.LinkState.Waiting -> Triple("Looking for $adapterName", "Next try in ${(link as BleTransport.LinkState.Waiting).retryInMs / 1000} s", Palette.Warn)
-        else -> Triple("Connecting…", "Talking to $adapterName", Palette.Warn)
+        ready -> Triple("Connected", t("Live data from the engine via %1\$s", vm.obdHeader), Palette.Ok)
+        link is BleTransport.LinkState.Idle -> Triple(t("Not connected"), if (vm.lastAddress != null) t("Plug in %1\$s and switch the ignition on", adapterName) else t("No adapter set up yet"), Palette.TextDim)
+        link is BleTransport.LinkState.Ready && session is ObdSession.State.InitFailed -> Triple(t("Engine not answering"), t("Switch the ignition on – the app keeps trying"), Palette.Warn)
+        link is BleTransport.LinkState.Waiting -> Triple(t("Looking for %1\$s", adapterName), t("Next try in %1\$s s", (link as BleTransport.LinkState.Waiting).retryInMs / 1000), Palette.Warn)
+        else -> Triple("Connecting…", t("Talking to %1\$s", adapterName), Palette.Warn)
     }
 
     SectionCard {
@@ -204,16 +208,16 @@ private fun ConnectionCard(vm: CarHomeViewModel, onOpenLive: () -> Unit, onOpenS
         Spacer(Modifier.height(16.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
             when {
-                !permitted -> BigButton("Allow Bluetooth", { permissionLauncher.launch(com.dashwise.ui.connect.requiredPermissions()) })
+                !permitted -> BigButton(t("Allow Bluetooth"), { permissionLauncher.launch(com.dashwise.ui.connect.requiredPermissions()) })
                 ready -> {
-                    BigButton("Open Live", onOpenLive)
-                    GhostButton("Disconnect", vm::disconnect, color = Palette.Alarm, enabled = !locked)
+                    BigButton(t("Open Live"), onOpenLive)
+                    GhostButton(t("Disconnect"), vm::disconnect, color = Palette.Alarm, enabled = !locked)
                 }
                 link is BleTransport.LinkState.Idle && vm.lastAddress != null ->
-                    BigButton("Connect to $adapterName", vm::connect, enabled = !locked)
+                    BigButton(t("Connect to %1\$s", adapterName), vm::connect, enabled = !locked)
                 link is BleTransport.LinkState.Idle ->
-                    BigButton("Find your adapter", { onOpenSettings(SettingsPage.CONNECTION) }, enabled = !locked)
-                else -> GhostButton("Stop", vm::disconnect, color = Palette.Alarm, enabled = !locked)
+                    BigButton(t("Find your adapter"), { onOpenSettings(SettingsPage.CONNECTION) }, enabled = !locked)
+                else -> GhostButton(t("Stop"), vm::disconnect, color = Palette.Alarm, enabled = !locked)
             }
         }
     }
@@ -222,7 +226,7 @@ private fun ConnectionCard(vm: CarHomeViewModel, onOpenLive: () -> Unit, onOpenS
 // ---- health ------------------------------------------------------------------------------------
 
 @Composable
-private fun HealthCard(vm: CarHomeViewModel) {
+private fun HealthCard(vm: CarHomeViewModel, onOpenSettings: (SettingsPage) -> Unit) {
     val readings by vm.readings.collectAsStateWithLifecycle()
     val liveHealth by vm.health.collectAsStateWithLifecycle()
     val trips by vm.trips.collectAsStateWithLifecycle()
@@ -234,15 +238,15 @@ private fun HealthCard(vm: CarHomeViewModel) {
     val health: Health? = liveHealth ?: trips.firstOrNull()?.health
     val now = System.currentTimeMillis()
 
-    SectionCard(title = "Car health", subtitle = if (liveHealth != null) "From this engine start" else if (health != null) "From your last drive" else "Measured every time the engine starts") {
+    SectionCard(title = t("Car health"), subtitle = if (liveHealth != null) t("From this engine start") else if (health != null) t("From your last drive") else t("Measured every time the engine starts")) {
         // Battery: from this start, else from the most recent drive that measured it.
         val liveV = readings["battery"]?.takeIf { now - it.updatedAt < 20_000 }?.value
         val measured = trips.firstOrNull { it.health.restV != null || it.health.crankV != null }
         val bat: Health? = liveHealth?.takeIf { it.restV != null || it.crankV != null } ?: measured?.health
         val batteryText = buildList {
-            liveV?.let { add(String.format(Locale.ROOT, "%.1f V now", it)) }
-            bat?.restV?.let { add(String.format(Locale.ROOT, "rest %.1f V", it)) }
-            bat?.crankV?.let { add(String.format(Locale.ROOT, "cranking %.1f V", it)) }
+            liveV?.let { add(String.format(Locale.ROOT, t("%.1f V now"), it)) }
+            bat?.restV?.let { add(String.format(Locale.ROOT, t("rest %.1f V"), it)) }
+            bat?.crankV?.let { add(String.format(Locale.ROOT, t("cranking %.1f V"), it)) }
         }.joinToString(" · ").ifEmpty { "—" } +
             if (bat != null && bat !== liveHealth && measured != null) " · " + DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(measured.start)) else ""
         val batteryWeak = (bat?.restV?.let { it < 12.2 } == true) || (bat?.crankV?.let { it < 9.6 } == true)
@@ -250,7 +254,7 @@ private fun HealthCard(vm: CarHomeViewModel) {
             "Battery", batteryText,
             when {
                 bat == null && liveV == null -> null // nothing measured: no verdict
-                batteryWeak -> "Weak – have it tested" to Palette.Warn
+                batteryWeak -> t("Weak – have it tested") to Palette.Warn
                 else -> "OK" to Palette.Ok
             },
         )
@@ -258,10 +262,10 @@ private fun HealthCard(vm: CarHomeViewModel) {
         // Trouble codes
         val codes = health?.dtcs
         HealthRow(
-            "Trouble codes",
+            t("Trouble codes"),
             when {
-                codes == null -> "Read at engine start"
-                codes.isEmpty() -> "None stored" + if (health.mil == true) " · warning light on" else ""
+                codes == null -> t("Read at engine start")
+                codes.isEmpty() -> t("None stored") + if (health.mil == true) t(" · warning light on") else ""
                 else -> codes.joinToString(", ")
             },
             when {
@@ -275,12 +279,12 @@ private fun HealthCard(vm: CarHomeViewModel) {
         val ltft = trips.mapNotNull { it.avgLtftWarm }.take(5)
         val avg = if (ltft.isNotEmpty()) ltft.average() else null
         HealthRow(
-            "Fuel trim (long-term)",
-            avg?.let { String.format(Locale.ROOT, "%+.1f %% · last %d trip%s", it, ltft.size, if (ltft.size == 1) "" else "s") } ?: "After the first warm drive",
+            t("Fuel trim (long-term)"),
+            avg?.let { String.format(Locale.ROOT, "%+.1f %%", it) + " · " + if (ltft.size == 1) t("last trip") else t("last %1\$s trips", ltft.size) } ?: t("After the first warm drive"),
             when {
                 avg == null -> null
                 abs(avg) > 10 -> "High" to Palette.Alarm
-                abs(avg) > 5 -> "Slightly high" to Palette.Warn
+                abs(avg) > 5 -> t("Slightly high") to Palette.Warn
                 else -> "OK" to Palette.Ok
             },
         )
@@ -291,7 +295,10 @@ private fun HealthCard(vm: CarHomeViewModel) {
         }
         if (ready) {
             Spacer(Modifier.height(6.dp))
-            SmallTextButton("Read trouble codes now", vm::readDtcs, enabled = !locked)
+            Row {
+                SmallTextButton(t("Read trouble codes now"), vm::readDtcs, enabled = !locked)
+                SmallTextButton(t("Diagnosis ›"), { onOpenSettings(SettingsPage.DIAGNOSIS) })
+            }
         }
     }
 }
@@ -324,30 +331,38 @@ private fun LastTripCard(vm: CarHomeViewModel) {
     var open by remember { mutableStateOf<TripSummary?>(null) }
     val last = trips.firstOrNull()
 
-    SectionCard(title = if (live != null) "Driving now" else "Last drive", subtitle = if (live == null && last != null) "Tap for details" else null) {
+    SectionCard(title = if (live != null) t("Driving now") else t("Last drive"), subtitle = if (live == null && last != null) t("Tap for details") else null) {
         when {
             live != null -> {
                 val t = live!!
                 Row(horizontalArrangement = Arrangement.spacedBy(28.dp)) {
-                    Stat("Distance", String.format(Locale.ROOT, "%.1f km", t.distanceKm))
-                    Stat("Time", clock(t.durationS))
-                    t.maxSpeed?.let { Stat("Top speed", String.format(Locale.ROOT, "%.0f km/h", it)) }
+                    Stat(t("Distance"), String.format(Locale.ROOT, t("%.1f km"), t.distanceKm))
+                    Stat(t("Time"), clock(t.durationS))
+                    t.maxSpeed?.let { Stat(t("Top speed"), String.format(Locale.ROOT, t("%.0f km/h"), it)) }
                 }
             }
-            last == null -> Text("No drives yet. They are recorded automatically while the adapter is connected and the engine runs.", color = Palette.TextDim)
+            last == null -> Text(t("No drives yet. They are recorded automatically while the adapter is connected and the engine runs."), color = Palette.TextDim)
             else -> Column(Modifier.fillMaxWidth().clickable { open = last }) {
                 Text(DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(last.start)), style = MaterialTheme.typography.bodyMedium, color = Palette.TextDim)
                 Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(28.dp)) {
-                    Stat("Distance", String.format(Locale.ROOT, "%.1f km", last.distanceKm))
-                    Stat("Time", clock(last.durationS))
-                    last.avgSpeed?.let { Stat("Average", String.format(Locale.ROOT, "%.0f km/h", it)) }
+                    Stat(t("Distance"), String.format(Locale.ROOT, t("%.1f km"), last.distanceKm))
+                    Stat(t("Time"), clock(last.durationS))
+                    last.avgSpeed?.let { Stat(t("Average"), String.format(Locale.ROOT, t("%.0f km/h"), it)) }
                 }
                 Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(28.dp)) {
-                    last.maxCoolant?.let { Stat("Max coolant", String.format(Locale.ROOT, "%.0f °C", it)) }
-                    last.maxOil?.let { Stat("Max oil", String.format(Locale.ROOT, "%.0f °C", it)) }
-                    last.maxBoost?.let { Stat("Max boost", String.format(Locale.ROOT, "%.2f bar", it)) }
+                    last.maxCoolant?.let { Stat(t("Max coolant"), String.format(Locale.ROOT, "%.0f °C", it)) }
+                    last.maxOil?.let { Stat(t("Max oil"), String.format(Locale.ROOT, "%.0f °C", it)) }
+                    last.maxBoost?.let { Stat(t("Max boost"), String.format(Locale.ROOT, t("%.2f bar"), it)) }
+                }
+                if (last.fuelUsedL != null) {
+                    Spacer(Modifier.height(10.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(28.dp)) {
+                        last.avgL100?.let { Stat(t("Economy"), String.format(Locale.ROOT, t("%.1f L/100 km"), it)) }
+                        Stat(t("Fuel"), String.format(Locale.ROOT, "%.2f L", last.fuelUsedL))
+                        last.fuelCost?.let { Stat(t("Cost"), com.dashwise.ui.components.money(it)) }
+                    }
                 }
                 if (last.warnings.isNotEmpty()) {
                     Spacer(Modifier.height(8.dp))
@@ -372,16 +387,16 @@ private fun QuickLinks(vm: CarHomeViewModel, onOpenSettings: (SettingsPage) -> U
     val supported by vm.supported.collectAsStateWithLifecycle()
     val last = lastSession(items.values)
     val (cloudText, cloudColor) = when {
-        last == null -> "No drive uploaded yet" to Palette.TextDim
-        last.any { it.status == CloudSync.Status.ERROR } -> "Last drive: upload failed" to Palette.Alarm
-        last.any { it.status == CloudSync.Status.PENDING || it.status == CloudSync.Status.UPLOADING } -> "Last drive: waiting to upload" to Palette.Warn
-        else -> "Last drive uploaded ✓" to Palette.Ok
+        last == null -> t("No drive uploaded yet") to Palette.TextDim
+        last.any { it.status == CloudSync.Status.ERROR } -> t("Last drive: upload failed") to Palette.Alarm
+        last.any { it.status == CloudSync.Status.PENDING || it.status == CloudSync.Status.UPLOADING } -> t("Last drive: waiting to upload") to Palette.Warn
+        else -> t("Last drive uploaded ✓") to Palette.Ok
     }
     SectionCard {
-        LinkRow("Cloud backup", cloudText + if (email.isNotEmpty()) " · $email" else "", cloudColor) { onOpenSettings(SettingsPage.CLOUD) }
+        LinkRow(t("Cloud backup"), cloudText + if (email.isNotEmpty()) " · $email" else "", cloudColor) { onOpenSettings(SettingsPage.CLOUD) }
         LinkRow(
-            "What your car supports",
-            supported?.let { "${it.size} standard values reported" } ?: "Read the first time you connect",
+            t("What your car supports"),
+            supported?.let { t("%1\$s standard values reported", it.size) } ?: t("Read the first time you connect"),
             Palette.TextDim,
         ) { onOpenSettings(SettingsPage.YOUR_CAR) }
     }

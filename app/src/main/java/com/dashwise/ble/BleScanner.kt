@@ -24,6 +24,19 @@ class BleScanner(private val context: Context) {
 
     val isBluetoothOn: Boolean get() = manager?.adapter?.isEnabled == true
 
+    /**
+     * Classic-Bluetooth devices already paired with the phone (classic ELM327 adapters don't show
+     * up in a BLE scan; they have to be paired once in Android's Bluetooth settings).
+     */
+    fun pairedClassic(): List<FoundDevice> = try {
+        manager?.adapter?.bondedDevices.orEmpty()
+            .filter { it.type == android.bluetooth.BluetoothDevice.DEVICE_TYPE_CLASSIC }
+            .map { d -> FoundDevice(d.address, d.name, 0, looksLikeObd(d.name)) }
+            .sortedWith(compareByDescending<FoundDevice> { it.likelyObd }.thenBy { it.name ?: "" })
+    } catch (e: SecurityException) {
+        emptyList()
+    }
+
     /** Unfiltered low-latency scan; the iCar Pro does not always advertise its service UUID. */
     fun scan(): Flow<FoundDevice> = callbackFlow {
         val scanner = manager?.adapter?.bluetoothLeScanner
@@ -57,10 +70,13 @@ class BleScanner(private val context: Context) {
     private fun ScanResult.toFound(): FoundDevice {
         val name = scanRecord?.deviceName ?: device.name
         val uuids = scanRecord?.serviceUuids?.map { it.uuid }.orEmpty()
-        val upper = name?.uppercase().orEmpty()
-        val compact = upper.replace("-", "").replace(" ", "").replace("_", "")
-        val likely = listOf("VLINK", "OBD", "ELM", "VGATE", "ICAR").any { compact.contains(it) } ||
+        val likely = looksLikeObd(name) ||
             uuids.any { it == BleTransport.VLINK_SERVICE || it == BleTransport.FFF0 || it == BleTransport.FFE0 }
         return FoundDevice(device.address, name, rssi, likely)
+    }
+
+    private fun looksLikeObd(name: String?): Boolean {
+        val compact = name?.uppercase().orEmpty().replace("-", "").replace(" ", "").replace("_", "")
+        return listOf("VLINK", "OBD", "ELM", "VGATE", "ICAR", "KONNWEI", "VEEPEAK", "CARISTA", "SCAN").any { compact.contains(it) }
     }
 }

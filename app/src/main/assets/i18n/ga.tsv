@@ -1,0 +1,712 @@
+# DashWise ga – generated, 711/723 strings. Native review welcome.
+No stored trouble codes.	Níl aon chóid earráide stóráilte.
+Could not read codes: %1$s	Theip ar léamh na gcód: %1$s
+Your car	Do charr
+Health, last drive and connection at a glance	Staid, an turas deireanach agus nasc i bhfaiteadh na súl
+Stored trouble codes	Cóid earráide stóráilte
+Clearing codes (mode 04) is blocked by the safety whitelist.	Tá glanadh cód (mód 04) bactha ag an liosta sábháilteachta.
+Close	Dún
+your adapter	d’oiriúnóir
+Live data from the engine via %1$s	Sonraí beo an innill trí %1$s
+Not connected	Gan nasc
+Plug in %1$s and switch the ignition on	Plugáil isteach %1$s agus cas an t-adhaint air
+No adapter set up yet	Níl aon oiriúnóir socraithe fós
+Engine not answering	Níl an t-inneall ag freagairt
+Switch the ignition on – the app keeps trying	Cas an t-adhaint air – tá an aip fós ag iarraidh
+Looking for %1$s	Ag cuardach: %1$s
+Next try in %1$s s	Iarracht eile i gceann %1$s s
+Talking to %1$s	Nasctha: %1$s
+Allow Bluetooth	Ceadaigh Bluetooth
+Open Live	Oscail Live
+Disconnect	Dínasc
+Connect to %1$s	Nasc: %1$s
+Find your adapter	Aimsigh oiriúnóir
+Stop	Stop
+Car health	Sláinte an chairr
+From this engine start	Ón tosú seo
+From your last drive	Ón turas deireanach
+Measured every time the engine starts	Tomhaiste ag gach tosú
+%.1f V now	anois %.1f V
+rest %.1f V	scíth %.1f V
+cranking %.1f V	tosú %.1f V
+Weak – have it tested	Lag – faigh tástáil air
+Trouble codes	Cóid earráide
+Read at engine start	Léite ag an tosú
+None stored	Níl aon cheann stóráilte
+ · warning light on	 · solas an innill ar lasadh
+Fuel trim (long-term)	Ceartú meascáin (fadtéarmach)
+last trip	an turas deireanach
+After the first warm drive	Tar éis an chéad turais te
+Slightly high	Beagán ard
+Read trouble codes now	Léigh na cóid anois
+Diagnosis ›	Diagnóis ›
+Driving now	Ar an mbóthar
+Last drive	An turas deireanach
+Tap for details	Tapáil le haghaidh sonraí
+Distance	Fad
+%.1f km	%.1f km
+Time	Am
+Top speed	Luas is airde
+%.0f km/h	%.0f km/h
+No drives yet. They are recorded automatically while the adapter is connected and the engine runs.	Níl aon turas ann fós. Sábháiltear iad go huathoibríoch nuair atá an t-oiriúnóir nasctha agus an t-inneall ag rith.
+Average	Meán
+Max coolant	Cuisneán uas.
+Max oil	Ola uas.
+Max boost	Borradh uas.
+%.2f bar	%.2f bar
+Economy	Ídiú
+%.1f L/100 km	%.1f L/100 km
+Fuel	Breosla
+Cost	Costas
+No drive uploaded yet	Níor uaslódáladh aon turas fós
+Last drive: upload failed	An turas deireanach: theip ar an uaslódáil
+Last drive: waiting to upload	An turas deireanach: ag fanacht le huaslódáil
+Last drive uploaded ✓	An turas deireanach uaslódáilte ✓
+Cloud backup	Cúltaca scamall
+What your car supports	Cad a thacaíonn do charr leis
+%1$s standard values reported	Tuairiscíodh %1$s luach caighdeánach
+Read the first time you connect	Léitear ag an gcéad nasc
+Contacting the server…	Ag nascadh leis an bhfreastalaí…
+Signing in…	Ag síniú isteach…
+Sign-in returned an unexpected credential.	Thug an síniú isteach dintiúir gan choinne ar ais.
+Google sign-in failed: %1$s	Theip ar shíniú isteach Google: %1$s
+The server refused the sign-in: %1$s	Dhiúltaigh an freastalaí don síniú isteach: %1$s
+Signing out…	Ag síniú amach…
+Deleting your account…	Ag scriosadh an chuntais…
+Your account and all your data on the server have been deleted. Files on this phone are untouched.	Scriosadh do chuntas agus na sonraí go léir ar an bhfreastalaí. Níor baineadh leis na comhaid ar an bhfón seo.
+Could not delete: %1$s	Theip ar an scriosadh: %1$s
+Downloading your data…	Ag íoslódáil do shonraí…
+My DashWise data	Mo shonraí DashWise
+Could not download: %1$s	Theip ar an íoslódáil: %1$s
+Signed in	Sínithe isteach
+Old access code	Seanchód rochtana
+Not signed in	Gan síniú isteach
+Keep your drives on the server and look back at your car's history	Coinnigh do thurais ar an bhfreastalaí agus féach ar stair an chairr
+This build has no server built in (dashwise.serverUrl in local.properties).	Níl freastalaí ionsuite sa leagan seo (dashwise.serverUrl in local.properties).
+Sign-in is not available yet (the server could not be reached, or it still runs the old version).	Níl síniú isteach ar fáil fós (freastalaí as raon nó seanleagan).
+Sign-in is not set up on the server yet.	Níl síniú isteach socraithe ar an bhfreastalaí fós.
+Try again	Bain triail eile as
+Sign in with your Google account to back up your drives. Only you can see your data. 	Sínigh isteach le do chuntas Google chun cúltaca a dhéanamh de do thurais. Is tusa amháin a fheiceann do shonraí. 
+The server stores your e-mail address and the files you choose to upload – nothing else. 	Stórálann an freastalaí do sheoladh ríomhphoist agus na comhaid a uaslódálann tú – rud ar bith eile. 
+Bluetooth addresses, nearby devices, your phone model and your VIN are removed before upload.	Baintear seoltaí Bluetooth, gléasanna in aice láimhe, samhail an fhóin agus an VIN roimh uaslódáil.
+Sign in with Google	Sínigh isteach le Google
+Privacy policy	Polasaí príobháideachais
+This phone still uses the old shared access code. Sign in with Google to switch to your own account.	Tá an fón seo fós ag úsáid an tseanchóid rochtana roinnte. Sínigh isteach le Google chun aistriú go dtí do chuntas féin.
+Signed in as %1$s	Sínithe isteach mar %1$s
+ of %1$s used	 de %1$s in úsáid
+ · files are kept %1$s days	 · coinnítear comhaid ar feadh %1$s lá
+Uploading is off	Tá an uaslódáil múchta
+Last drive: upload failed – 	An turas deireanach: theip ar an uaslódáil – 
+Last drive: uploading…	An turas deireanach: ag uaslódáil…
+Last drive: waiting for Wi-Fi	An turas deireanach: ag fanacht le Wi-Fi
+Last drive: waiting for internet	An turas deireanach: ag fanacht leis an idirlíon
+Upload my drives automatically	Uaslódáil mo thurais go huathoibríoch
+Only over Wi-Fi	Ar Wi-Fi amháin
+Upload debug log	Uaslódáil an loga dífhabhtaithe
+Retry	Bain triail eile as
+Your data	Do shonraí
+Download my data	Íoslódáil mo shonraí
+Delete account	Scrios an cuntas
+Sign out	Sínigh amach
+Analyses	Anailísí
+Delete your account?	Do chuntas a scriosadh?
+This permanently deletes your account and every file and analysis stored on the server. 	Scriosann sé seo go buan do chuntas agus na comhaid agus na hanailísí go léir atá stóráilte ar an bhfreastalaí. 
+Logs on this phone are not touched. Type your e-mail address to confirm.	Ní bhaintear leis na logaí ar an bhfón seo. Clóscríobh do sheoladh ríomhphoist chun é a dhearbhú.
+Delete everything	Scrios gach rud
+Cancel	Cealaigh
+No browser found	Níor aimsíodh brabhsálaí
+Uploaded	Uaslódáilte
+Uploading	Ag uaslódáil
+Waiting	Ag fanacht
+Upload failed	Theip ar an uaslódáil
+Done	Déanta
+Failed	Theip air
+Working	Á phróiseáil
+Ask Claude	Fiafraigh de Claude
+Question (optional)	Ceist (roghnach)
+e.g. Is the warm-up normal? What could DID 1100 be?	m.sh. An bhfuil an téamh normálta? Cad a d’fhéadfadh DID 1100 a bheith?
+Runs on your server with your Anthropic key; billed per use (typically a few cents).	Ritheann sé ar d’fhreastalaí le d’eochair Anthropic; billeáiltear de réir úsáide (cúpla cent de ghnáth).
+Send	Seol
+Not found.	Gan aimsiú.
+Uploading files…	Ag uaslódáil comhad…
+Waiting for the server…	Ag fanacht leis an bhfreastalaí…
+Claude is analysing… %1$s:%2$s	Tá Claude ag déanamh anailíse… %1$s:%2$s
+Question: %1$s	Ceist: %1$s
+Note: %1$s	Nóta: %1$s
+%1$s in / %2$s out tokens	%1$s comhartha isteach / %2$s amach
+Copy	Cóipeáil
+Delete	Scrios
+Connect once with the ignition on to see what the engine ECU offers	Nasc uair amháin leis an adhaint air chun a fheiceáil cad a thairgeann ríomhaire an innill
+What the engine ECU reported it supports	Cad a thuairiscíonn ríomhaire an innill mar thacaithe
+Show list	Taispeáin an liosta
+Not read yet.	Níor léadh fós.
+Standard values	Luachanna caighdeánacha
+Asked via	Fiosraithe ag
+Mode 22	Mód 22
+not scanned	gan scanadh
+The ECU answers "service not supported" (NRC 11) to every mode 22 request, so manufacturer 	Freagraíonn an ríomhaire gach iarratas mód 22 le “seirbhís gan tacaíocht” (NRC 11), mar sin ní féidir luachanna an mhonaróra 
+values can't be read this way. Standard values still work, and on Suzuki engines the oil temperature 	a léamh ar an mbealach seo. Oibríonn na luachanna caighdeánacha fós, agus in innill Suzuki tagann teocht na hola 
+comes from the engine data block (21 00) instead.	ón mbloc sonraí innill (21 00) ina ionad.
+From the 0100/0120/0140 answers of the engine ECU. "+ Live" adds it to the current layout (%1$s).	Ó fhreagraí 0100/0120/0140 ríomhaire an innill. Cuireann “+ Live” leis an leagan amach reatha é (%1$s).
+ · not supported	 · gan tacaíocht
+on Live	In Live
++ Live	+ Live
+Hide what your car doesn't have	Folaigh an rud nach bhfuil ag do charr
+Also show what your car doesn't have (%1$s)	Taispeáin freisin an rud nach bhfuil ag do charr (%1$s)
+%1$s devices, %2$s unnamed; named: 	%1$s gléas, %2$s gan ainm; ainmnithe: 
+Bluetooth permission needed	Tá cead Bluetooth ag teastáil
+Used to find and talk to the OBD adapter. Location is never used.	Úsáidtear é chun an t-oiriúnóir OBD a aimsiú agus labhairt leis. Ní úsáidtear suíomh riamh.
+Grant permissions	Tabhair ceadanna
+Bluetooth is off	Tá Bluetooth múchta
+Turn Bluetooth on	Cas Bluetooth air
+Adapters nearby	Oiriúnóirí in aice láimhe
+Plug the adapter in and switch the ignition on	Plugáil isteach an t-oiriúnóir agus cas an t-adhaint air
+Scan	Cuardaigh
+Test build only · a pretend car with moving values · nothing is uploaded or saved as a trip	Leagan dífhabhtaithe amháin · carr insamhalta le luachanna athraitheacha · ní sheoltar ná ní shábháiltear aon rud mar thuras
+No devices yet. Tap Scan.	Níl aon ghléas ann fós. Tapáil Cuardaigh.
+OBD adapter	Oiriúnóir OBD
+%1$s · signal %2$s dBm · tap to connect	%1$s · comhartha %2$s dBm · tapáil chun nascadh
+No adapter recognised yet. Plug the adapter into the OBD port and switch the ignition on, then tap Scan again. If yours has an unusual name, look under Other devices.	Níor aithníodh aon oiriúnóir fós. Plugáil an t-oiriúnóir isteach sa soicéad OBD, cas an t-adhaint air agus tapáil Cuardaigh arís. Má tá ainm neamhghnách ar d’oiriúnóir, féach faoi Gléasanna eile.
+Other devices	Gléasanna eile
+Hide %1$s unnamed devices	Folaigh %1$s gléas gan ainm
+Show %1$s unnamed devices	Taispeáin %1$s gléas gan ainm
+Unnamed device	Gléas gan ainm
+Paired adapters (classic Bluetooth)	Oiriúnóirí péireáilte (Bluetooth clasaiceach)
+Most cheap ELM327 adapters use classic Bluetooth. Pair them once in Android's Bluetooth settings 	Úsáideann formhór na n-oiriúnóirí saora ELM327 Bluetooth clasaiceach. Péireáil iad uair amháin i socruithe Bluetooth Android 
+(the PIN is usually 1234 or 0000), then pick them here.	(1234 nó 0000 an PIN de ghnáth), ansin roghnaigh anseo iad.
+Allow Bluetooth above first.	Ceadaigh Bluetooth thuas ar dtús.
+No paired classic-Bluetooth devices.	Níl aon ghléas Bluetooth clasaiceach péireáilte.
+Paired device	Gléas péireáilte
+ · looks like an OBD adapter · tap to connect	 · cosúil le hoiriúnóir OBD · tapáil chun nascadh
+ · tap to connect	 · tapáil chun nascadh
+Open Bluetooth settings to pair	Oscail socruithe Bluetooth chun péireáil
+Known adapters	Oiriúnóirí aitheanta
+Auto-connect on start	Nasc go huathoibríoch ag an tosú
+Adapter traffic	Trácht an oiriúnóra
+Read-only whitelist (01, 03, 09, 22 + safe AT) · also saved to the debug log (%1$s KB)	Liosta inléite amháin (01, 03, 09, 22 + AT sábháilte) · sábháilte sa loga dífhabhtaithe freisin (%1$s kB)
+Share log	Roinn an loga
+The debug log is empty	Tá an loga dífhabhtaithe folamh
+DashWise debug log	Loga dífhabhtaithe DashWise
+Clear	Glan
+Commands and replies appear here once connected. If something goes wrong, 	Taispeántar orduithe agus freagraí anseo tar éis nascadh. Má théann rud éigin mícheart, 
+tap Share log afterwards: the file keeps everything, including crashes.	tapáil Roinn an loga ina dhiaidh sin: coinníonn an comhad gach rud, tuairteanna san áireamh.
+Clear the debug log?	An loga dífhabhtaithe a ghlanadh?
+Deletes the saved log file on this phone. Share it first if you still need it.	Scriosann sé an comhad loga sábháilte ón bhfón seo. Roinn é ar dtús má tá sé fós ag teastáil uait.
+Pick an adapter below.	Roghnaigh oiriúnóir thíos.
+Attempt %1$s: %2$s. Next try in %3$s s.	Iarracht %1$s: %2$s. Iarracht eile i gceann %3$s s.
+%1$s · engine answers as %2$s (asked via %3$s)	%1$s · freagraíonn an t-inneall ó %2$s (fiosraithe ag %3$s)
+Initializing adapter	Ag tosú an oiriúnóra
+ECU not answering	Níl an ríomhaire ag freagairt
+%1$s (attempt %2$s)	%1$s (iarracht %2$s)
+Waiting for adapter…	Ag fanacht leis an oiriúnóir…
+Adapter	Oiriúnóir
+Re-initialize	Tosaigh arís
+Connect	Nasc
+Engine cold – keep below %1$s rpm	Inneall fuar – fan faoi %1$s rpm
+Gentle throttle until it warms up (%1$s %2$s).	Go réidh ar an luasaire go dtí go dtéann sé te (%1$s %2$s).
+Warming up – keep below %1$s rpm	Ag téamh – fan faoi %1$s rpm
+Almost there (%1$s %2$s).	Beagnach réidh (%1$s %2$s).
+Engine warm ✓	Inneall te ✓
+Full power available (%1$s %2$s).	Lánchumhacht ar fáil (%1$s %2$s).
+OK to switch off ✓	Is féidir é a mhúchadh ✓
+The turbo has cooled down.	Tá an turbo fuaraithe.
+Turbo cool-down	Fuarú turbo
+You drove hard just now. Let the engine idle before switching off.	Thiomáin tú go crua díreach anois. Lig don inneall dul ar díomhaoin sula múchann tú é.
+charging %.1f V	luchtú %.1f V
+no trouble codes	gan chóid earráide
+Car check: OK ✓	Seiceáil: OK ✓
+Car check running…	Seiceáil ar siúl…
+Car check: attention	Seiceáil: aire
+Trip summary	Achoimre turais
+Avg speed	Meánluas
+Max rpm	RPM uas.
+Fuel used	Breosla a úsáideadh
+Calculated from air flow and fuel trims – usually within 5–10 % of the pump.	Ríomhtha ó shreabhadh aeir agus ó cheartuithe meascáin – laistigh de 5–10 % den chaidéal de ghnáth.
+LTFT (warm)	LTFT (te)
+Warm-up	Téamh
+Car check	Seiceáil
+Rest %.1f V	Scíth %.1f V
+Cranking %.1f V	Tosú %.1f V
+Charging %.1f V	Luchtú %.1f V
+No trouble codes	Gan chóid earráide
+Not measured (app connected after the engine started).	Gan tomhas (nascadh an aip tar éis an tosaithe).
+Warnings	Rabhaidh
+Uploaded ✓	Uaslódáilte ✓
+Upload waiting	Uaslódáil ag fanacht
+Not uploaded	Gan uaslódáil
+No trips yet	Níl aon turas ann fós
+Trips are recorded automatically when the engine runs while the adapter is connected.	Sábháiltear turais go huathoibríoch nuair atá an t-inneall ag rith agus an t-oiriúnóir nasctha.
+%.1f km · 	%.1f km · 
+ · max %.0f °C	 · uas. %.0f °C
+Check	Seiceáil
+Driving	Turas
+Locked while driving	Faoi ghlas le linn tiomána
+Automatic features for long rides	Feidhmeanna uathoibríocha do thurais fhada
+Record trips automatically (engine on → log, off → save & upload)	Sábháil turais go huathoibríoch (inneall ag rith → loga, múchta → sábháil agus uaslódáil)
+Turbo cool-down timer after hard driving	Lasc ama fuaraithe turbo tar éis tiomána crua
+Warm-up guide (lower rev limit while cold)	Treoir téimh (teorainn RPM níos ísle nuair atá sé fuar)
+Lock settings and editing while driving	Cuir socruithe agus eagarthóireacht faoi ghlas le linn tiomána
+For fuel use, economy (L/100 km) and the cost of every trip.	Le haghaidh ídiú breosla (L/100 km) agus costas gach turais.
+Fuel type	Breosla
+Diesel engines run lean at a changing mixture, so consumption can only be shown when the engine reports its own fuel rate (PID 5E).	Ritheann innill díosail ar mheascán tanaí athraitheach, mar sin ní féidir ídiú a thaispeáint ach amháin má thuairiscíonn an t-inneall a shreabhadh breosla féin (PID 5E).
+Price per litre (%1$s) – optional	Praghas an lítir (%1$s) – roghnach
+Display	Taispeáint
+Night mode	Mód oíche
+Auto (light sensor)	Uathoibríoch (braiteoir solais)
+Dim the screen at night	Maolaigh an scáileán san oíche
+Units for all gauges	Aonaid do gach méadar
+Sets every gauge on every layout at once. You can still change single gauges by tapping them.	Socraíonn sé gach méadar i ngach leagan amach in éineacht. Is féidir méadair aonair a athrú fós le tapáil.
+Metric (°C, bar, km/h)	Méadrach (°C, bar, km/h)
+Imperial (°F, psi, mph)	Impiriúil (°F, psi, mph)
+Android Auto	Android Auto
+Full-screen dashboard drawn by DashWise, or the classic Android Auto card grid. Changes show up on the car screen straight away.	Painéal lánscáileáin a tharraingíonn DashWise, nó greille clasaiceach cártaí Android Auto. Taispeántar athruithe ar scáileán an chairr láithreach.
+Open DashWise when Android Auto starts	Oscail DashWise nuair a thosaíonn Android Auto
+Android Auto reopens the last navigation app it showed – usually DashWise. If another app comes up instead, the car screen shows "Tap to open DashWise".	Athosclaíonn Android Auto an aip loingseoireachta a taispeánadh go deireanach – DashWise de ghnáth. Má thagann aip eile ina háit, taispeánann scáileán an chairr “Tapáil chun DashWise a oscailt”.
+Full-screen dashboard	Painéal lánscáileáin
+Needs Android Auto to trust the app (Play, or UnknownAuto for sideloaded builds). Switch off if the car shows an error.	Caithfidh muinín a bheith ag Android Auto as an aip (Play nó UnknownAuto do shuiteálacha féin). Múch é má thaispeánann an carr earráid.
+Classic grid: six cards in Android Auto's own layout.	Greille clasaiceach: sé chárta i leagan amach féin Android Auto.
+Design	Cuma
+Eight cards, 4 × 2 – like the phone's Live screen.	Ocht gcárta, 4 × 2 – cosúil le hamharc Live an fhóin.
+Big ring in the middle (value 1 around value 2), three cards left and right.	Fáinne mór sa lár (luach 1 timpeall ar luach 2), trí chárta ar chlé agus ar dheis.
+Six huge numbers on black, no boxes – easiest to read at night. Uses values 1–6.	Sé uimhir ollmhóra ar dhubh, gan bhoscaí – is fusa le léamh san oíche. Úsáideann luachanna 1–6.
+Shift-light bar from value 1, big value 1 and 2, four cards below. Uses values 1–6.	Barra athraithe giar ó luach 1, luachanna 1 agus 2 móra, ceithre chárta thíos. Úsáideann luachanna 1–6.
+Live – exactly what the car screen shows	Live – díreach an rud a thaispeánann scáileán an chairr
+Example values – connect to the car to see your own	Luachanna samplacha – nasc leis an gcarr chun do chuid féin a fheiceáil
+Standard	Caighdeánach
+Wide	Leathan
+Classic grid: Android Auto arranges these cards itself – an approximation.	Greille clasaiceach: socraíonn Android Auto na cártaí é féin – garbh.
+Wide: head units with a long, low screen.	Leathan: aonaid cheann le scáileán fada íseal.
+Standard: most head units (and the test head unit).	Caighdeánach: formhór na n-aonad cheann (agus an t-aonad tástála).
+Dashboard values	Luachanna an phainéil
+Default	Réamhshocrú
+Trip (distance · time)	Turas (fad · am)
+special card	cárta speisialta
+special card · battery + trouble codes at start	cárta speisialta · ceallra + cóid ag an tosú
+Dashboard value %1$s	Luach painéil %1$s
+Android Auto tiles	Tíleanna Android Auto
+special tile · opens trip details	tíl speisialta · osclaíonn sonraí an turais
+special tile · battery + trouble codes at start	tíl speisialta · ceallra + cóid ag an tosú
+Tile %1$s on the car screen	Tíl %1$s ar scáileán an chairr
+Driving – settings and editing are locked until you stop.	Ar an mbóthar – tá socruithe agus eagarthóireacht faoi ghlas go dtí go stopann tú.
+your confirmed DID %1$s %2$s	DID a dhearbhaigh tú %1$s %2$s
+adapter voltage	voltas an oiriúnóra
+MAP − baro	MAP − brú an atmaisféir
+calculated by the engine · Suzuki data block 21 00	ríomhtha ag an inneall · bloc sonraí Suzuki 21 00
+calculated from air flow and fuel trims (or the engine's fuel rate)	ríomhtha ó shreabhadh aeir agus ó cheartuithe meascáin (nó ó shreabhadh breosla an innill)
+ · not checked yet (connect first)	 · gan seiceáil fós (nasc ar dtús)
+ · not supported by your car	 · gan tacaíocht ag do charr
+Search, e.g. oil, load, lambda	Cuardaigh, m.sh. ola, ualach, lambda
+Nothing your car supports matches.	Níl aon rud a dtacaíonn do charr leis ag teacht leis.
+Hide %1$s values your car doesn't have	Folaigh %1$s luach nach bhfuil ag do charr
+Show %1$s values your car doesn't have	Taispeáin %1$s luach nach bhfuil ag do charr
+on screen · swaps	ar an scáileán · malartaíonn
+Gauge range (%1$s) – empty = default	Raon an mhéadair (%1$s) – folamh = réamhshocrú
+Your own limits (%1$s) – orange = warning, red = alarm	Teorainneacha féin (%1$s) – oráiste = rabhadh, dearg = aláram
+Warn above	Rabhadh os cionn
+Alarm above	Aláram os cionn
+Warn below	Rabhadh faoi bhun
+Alarm below	Aláram faoi bhun
+Leave all four empty to keep the app's built-in colours.	Fág na ceithre cinn folamh chun dathanna na haipe a choinneáil.
+Without limits the gauge stays blue.	Gan teorainneacha fanann an méadar gorm.
+Show lowest / highest	Taispeáin íos. / uas.
+This trip: lowest %1$s, 	An turas seo: íos. %1$s, 
+No values yet this trip.	Níl aon luach ar an turas seo fós.
+Reset	Athshocraigh
+Save	Sábháil
+Save as…	Sábháil mar…
+Read DTCs	Léigh DTC
+Parked only	Páirceáilte amháin
+Edit layout	Cuir an leagan amach in eagar
++ Add gauge	+ Cuir méadar leis
+Tap a gauge to change its value, units, limits or peaks.	Tapáil méadar chun an luach, na haonaid, na teorainneacha nó na buaicphointí a athrú.
+Add a gauge	Cuir méadar leis
+Save layout as	Sábháil an leagan amach mar
+e.g. Track, Warm-up	m.sh. Rás-chúrsa, Téamh
+Stored trouble codes (mode 03)	Cóid earráide stóráilte (mód 03)
+Gauge settings	Socruithe an mhéadair
+Logger CSV	Loga CSV
+Logger	Loga
+Timestamped CSV, one row per poll cycle. Keeps running with the screen off.	CSV le stampaí ama, líne amháin in aghaidh gach timthrialla léite. Leanann ar aghaidh leis an scáileán múchta.
+Ready to record	Réidh le taifeadadh
+Rows	Línte
+Values	Luachanna
+Values to record	Luachanna le taifeadadh
+All	Uile
+None	Dada
+Saved logs	Logaí sábháilte
+Recorded automatically with the engine	Sábháilte go huathoibríoch leis an inneall
+Share to Drive, e-mail, Files …	Roinn le Drive, ríomhphost, Comhaid …
+No logs yet	Níl aon logaí fós
+Start a recording and it will appear here.	Tosaigh taifeadadh agus taispeánfar anseo é.
+%1$s · %2$s KB	%1$s · %2$s kB
+Upload	Uaslódáil
+Share	Roinn
+Reconnecting in %1$s s	Ag athnascadh i gceann %1$s s
+Initializing · %1$s	Ag tosú · %1$s
+Adapter OK · ECU not answering	Oiriúnóir OK · níl an ríomhaire ag freagairt
+REC log	REC loga
+REC decode	REC díchódú
+Scan %1$s %	Ag scanadh %1$s %
+Turbo cooled ✓	Turbo fuaraithe ✓
+Turbo cool-down 0:%02d	Fuarú turbo 0:%02d
+☾ Auto	☾ Uath.
+☀ Auto	☀ Uath.
+☾ Night	☾ Oíche
+☀ Day	☀ Lá
+Reading trouble codes…	Ag léamh cód earráide…
+Reading emission readiness…	Ag léamh ullmhachta…
+Reading freeze frame…	Ag léamh freeze frame…
+Could not read – is the ignition on?	Theip ar an léamh – an bhfuil an t-adhaint air?
+Diagnosis	Diagnóis
+Trouble codes in plain language, emission readiness and freeze frame. Read-only: nothing is changed or cleared.	Cóid earráide i dteanga shoiléir, ullmhacht don tástáil astaíochtaí agus freeze frame. Léamh amháin: ní athraítear ná ní scriostar aon rud.
+Read now	Léigh anois
+Connect to the car first (ignition on).	Nasc leis an gcarr ar dtús (adhaint air).
+No stored trouble codes ✓	Níl aon chóid earráide stóráilte ✓
+DashWise cannot clear codes (read-only on purpose). A code that stays after repair is cleared by a workshop or comes back if the fault is still there.	Ní féidir le DashWise cóid a ghlanadh (léamh amháin d’aon ghnó). Glanann an garáiste cód a fhanann tar éis deisiúcháin, nó tagann sé ar ais má leanann an locht.
+Emission readiness	Ullmhacht astaíochtaí
+The engine's own self-tests. An emission test that uses OBD wants them all complete and no warning light.	Féintástálacha an innill féin. Teastaíonn ó thástáil astaíochtaí bunaithe ar OBD go mbeidh siad go léir críochnaithe agus solas an innill múchta.
+The engine does not report readiness.	Ní thuairiscíonn an t-inneall ullmhacht.
+Warning light is on – not ready	Solas an innill ar lasadh – gan a bheith réidh
+Ready – all %1$s self-tests complete ✓	Réidh – na %1$s féintástáil go léir críochnaithe ✓
+Not ready yet – %1$s of %2$s self-tests still running	Gan a bheith réidh fós – %1$s de %2$s féintástáil fós ar siúl
+not yet	ní fós
+Self-tests finish during normal driving: a cold start, then 15–20 minutes of mixed town and steady motorway driving, sometimes spread over a few days. 	Críochnaíonn na féintástálacha le tiomáint ghnáth: tosú fuar, ansin 15–20 nóiméad de thiomáint mheasctha sa chathair agus sheasta ar an mótarbhealach, uaireanta thar roinnt laethanta. 
+They start again after the battery was disconnected or codes were cleared.	Tosaíonn siad arís tar éis an ceallra a dhícheangal nó na cóid a ghlanadh.
+%1$s engine · %2$s stored code(s) reported	Inneall %1$s · %2$s cód stóráilte tuairiscithe
+Freeze frame	Freeze frame
+The engine values saved at the moment a trouble code was stored – speed, temperature, load …	Luachanna innill a taifeadadh nuair a tháinig cód earráide chun cinn – luas, teocht, ualach …
+Not available yet: reading freeze frames (OBD mode 02) is not on the app's safety whitelist.	Níl sé ar fáil fós: níl léamh freeze frame (mód OBD 02) ar liosta sábháilteachta na haipe.
+No freeze frame stored ✓	Níl aon freeze frame stóráilte ✓
+Stored by %1$s – %2$s	Taifeadta do %1$s – %2$s
+Serious – have it checked now	Tromchúiseach – faigh seiceáil air láithreach
+Have it checked soon	Faigh seiceáil air go luath
+Check when convenient	Seiceáil nuair a oireann sé
+ · manufacturer-specific	 · sainiúil don mhonaróir
+ · reported by 	 · tuairiscithe ag: 
+the engine (7E8)	inneall (7E8)
+the transmission (7E9)	giarbhosca (7E9)
+Could not send – try again later.	Theip ar an seoladh – bain triail eile as níos déanaí.
+Feedback & ideas	Aiseolas agus smaointe
+Missing a value, a gauge, a feature? Found a bug? Every message is read and helps make DashWise better.	Luach, méadar nó feidhm in easnamh? Fuair tú fabht? Léitear gach teachtaireacht agus cuidíonn sé le DashWise a fheabhsú.
+This build has no feedback server set up.	Níl freastalaí aiseolais sa leagan seo.
+What is it about?	Cad faoi a bhfuil sé?
+Your idea – what should DashWise do?	Do smaoineamh – cad ba cheart do DashWise a dhéanamh?
+What happened, and what did you expect?	Cad a tharla agus cad a bhí súil agat leis?
+Your question	Do cheist
+Your message	Do theachtaireacht
+Your e-mail (optional – only if you'd like a reply)	Do ríomhphost (roghnach – ach amháin más mian leat freagra)
+Attach the debug log (helps with problems). Bluetooth addresses, nearby device names, the phone model and your VIN are removed first.	Ceangail an loga dífhabhtaithe (cuidíonn le fadhbanna). Baintear seoltaí Bluetooth, ainmneacha gléasanna in aice láimhe, samhail an fhóin agus an VIN ar dtús.
+Thank you! Your message arrived (#%1$s).	Go raibh maith agat! Tháinig do theachtaireacht (#%1$s).
+Sent anonymously: not linked to your account, no location. Sent along: your message, the type, the app and 	Seolta gan ainm: gan cheangal le do chuntas, gan suíomh. San áireamh: do theachtaireacht, an cineál, leagan na haipe agus 
+Android version, your e-mail only if you fill it in, and the debug log only if ticked. See Settings → Privacy.	Android, do ríomhphost ach amháin má líonann tú é, agus an loga ach amháin má tá sé ticeáilte. Féach Socruithe → Príobháideachas.
+%,.0f km	%,.0f km
+Cars	Carranna
+Each car keeps its own trips, fuel settings, odometer and maintenance. When a car connects, DashWise recognises it by its VIN and switches to it.	Tá a thurais, a shocruithe breosla, a odaiméadar agus a chothabháil féin ag gach carr. Nuair a nascann carr, aithníonn DashWise é ón VIN agus aistríonn chuige.
+  ·  in use	  ·  in úsáid
+VIN not read yet	VIN gan léamh fós
+Rename	Athainmnigh
+Name of another car	Ainm an dara carr
+Add	Cuir leis
+Tap a car to use it. A car that connects with a VIN DashWise hasn't seen yet gets its own profile automatically. The VIN stays on this phone.	Tapáil carr chun é a úsáid. Faigheann carr a nascann le VIN nach bhfuil ar eolas ag DashWise a phróifíl féin go huathoibríoch. Fanann an VIN ar an bhfón seo.
+Rename car	Athainmnigh an carr
+Delete %1$s?	%1$s a scriosadh?
+Its odometer, maintenance reminders and service history are removed from this phone. Trips stay in the trip list files.	Bainfear a odaiméadar, a mheabhrúcháin chothabhála agus a stair seirbhíse ón bhfón seo. Fanann turais sna comhaid turais.
+Odometer · %1$s	Odaiméadar · %1$s
+Enter the reading once; DashWise then adds the distance of every trip.	Cuir isteach an léamh uair amháin; ansin cuireann DashWise fad gach turais leis.
+Read from the car itself.	Léite díreach ón gcarr.
+Your reading plus the distance DashWise measured since. Correct it now and then.	An léamh a thug tú móide an fad a thomhais DashWise ó shin. Ceartaigh é ó am go chéile.
+Not set	Gan socrú
+Measured by DashWise for this car: %1$s	Tomhaiste ag DashWise don charr seo: %1$s
+Odometer now (km)	Odaiméadar anois (km)
+Set	Socraigh
+Reminders	Meabhrúcháin
+Common intervals to start with – check your service book and adjust them. You get a notification when something is due.	Eatraimh choitianta le tosú – seiceáil do leabhar seirbhíse agus coigeartaigh iad. Gheobhaidh tú fógra nuair a bheidh rud éigin dlite.
+No reminders. Add one below.	Níl aon mheabhrúchán ann. Cuir ceann leis thíos.
+not recorded yet – log a service to start	gan logáil fós – logáil seirbhís chun tosú
+Add reminder	Cuir meabhrúchán leis
+Restore common ones	Athchóirigh na cinn choitianta
+Log a service	Logáil seirbhís
+Service history	Stair seirbhíse
+Nothing logged yet.	Níor logáladh aon rud fós.
+Total spent: 	Caite san iomlán: 
+every %,d km	gach %,d km
+no interval	gan eatramh
+New reminder	Meabhrúchán nua
+Edit reminder	Cuir an meabhrúchán in eagar
+What	Cad
+Every … km (empty = no distance limit)	Gach … km (folamh = gan teorainn faid)
+Every … months (empty = no time limit)	Gach … mí (folamh = gan teorainn ama)
+Give it a name and at least one interval.	Cuir ainm isteach agus eatramh amháin ar a laghad.
+Delete this reminder	Scrios an meabhrúchán seo
+Date: 	Dáta: 
+Odometer at the service (km) – optional	Odaiméadar ag an tseirbhís (km) – roghnach
+Odometer at the service (km)	Odaiméadar ag an tseirbhís (km)
+What was done	Cad a rinneadh
+Cost (%1$s) – optional	Costas (%1$s) – roghnach
+Note – optional	Nóta – roghnach
+No odometer is set for this car yet, so this reading is also used as today's odometer.	Níl odaiméadar socraithe don charr seo fós, mar sin úsáidtear an léamh seo mar léamh an lae inniu freisin.
+Maintenance · %1$s	Cothabháil · %1$s
+Open ›	Oscail ›
+Log your last service to get oil-change and service reminders.	Logáil do sheirbhís dheireanach chun meabhrúcháin athrú ola agus seirbhíse a fháil.
+All good.	Gach rud go maith.
+ Next: %1$s 	 An chéad cheann eile: %1$s 
+Performance	Feidhmíocht
+Only on a closed track or where it is legal and safe. Results appear after the run – keep your eyes on the road.	Ar rás-chúrsa dúnta amháin nó áit a bhfuil sé dleathach agus sábháilte. Taispeántar torthaí tar éis an rith – coinnigh do shúile ar an mbóthar.
+While this page is open only speed and rpm are read, as fast as possible, for accurate times. Other values pause.	Fad atá an leathanach seo oscailte, ní léitear ach luas agus RPM chomh tapa agus is féidir le haghaidh amanna cruinne. Tá na luachanna eile ar sos.
+Connect to the car to use the timers.	Nasc leis an gcarr chun na lasca ama a úsáid.
+Timers	Lasca ama
+Ready – accelerate through 80 km/h	Réidh – luasghéaraigh os cionn 80 km/h
+Slow down below 75 km/h to arm	Moilligh faoi 75 km/h chun ullmhú
+Ready – starts when you pull away	Réidh – tosaíonn nuair a imíonn tú
+Stop the car to arm	Stop an carr chun ullmhú
+no run yet	gan rith fós
+Timed from the car's own speed (several samples a second, interpolated): about ±0.2 s.	Amáilte ó luas an chairr féin (roinnt léamha sa soicind, idirshuite): thart ar ±0.2 s.
+Clear all results	Glan na torthaí go léir
+G-force	Fórsa G
+From the phone's motion sensors. Mount the phone firmly; any angle works.	Ó bhraiteoirí gluaiseachta an fhóin. Feistigh an fón go daingean; is maith aon uillinn.
+This phone has no suitable motion sensors.	Níl braiteoirí gluaiseachta oiriúnacha ar an bhfón seo.
+Accel	Luasgh.
+Brake	Coscán
+Left	Clé
+Right	Deas
+Pull away or brake firmly once: DashWise then learns which way is forward and shows cornering forces too.	Luasghéaraigh nó coscáil go láidir uair amháin: foghlaimíonn DashWise ansin cá bhfuil chun tosaigh agus taispeánann sé fórsaí cliathánacha freisin.
+Reset peaks	Athshocraigh na buaicphointí
+Adapter, scanning, auto-connect, simulator	Oiriúnóir, cuardach, nascadh uathoibríoch, insamhlóir
+Google sign-in, uploading, download or delete your data	Síniú isteach Google, uaslódáil, íoslódáil nó scriosadh sonraí
+Automatic trips, cool-down timer, warm-up guide, lock while driving	Turais uathoibríocha, lasc ama fuaraithe, treoir téimh, glas le linn tiomána
+The six cards on the car screen	Sé chárta ar scáileán an chairr
+Night mode, dimming, metric or imperial	Mód oíche, maolú, méadrach nó impiriúil
+Several cars, each with its own trips and settings, recognised by VIN	Roinnt carranna, gach ceann lena thurais agus a shocruithe féin, aitheanta ón VIN
+Oil change and service reminders, odometer, service history	Meabhrúcháin athrú ola agus seirbhíse, odaiméadar, stair seirbhíse
+Which values your engine supports	Cé na luachanna a dtacaíonn d’inneall leo
+Trouble codes explained, emission readiness, freeze frame	Cóid earráide mínithe, ullmhacht astaíochtaí, freeze frame
+0–100, 80–120 and 1/4 mile timers, G-force meter	Lasca ama 0–100, 80–120 agus 1/4 míle, méadar fórsa G
+What is stored, what is uploaded	Cad a shábháiltear, cad a uaslódáiltear
+Scanner, Decode, adapter traffic, debug log	Scanóir, Díchódú, trácht an oiriúnóra, loga dífhabhtaithe
+Send an idea, a problem or a question to the developer	Seol smaoineamh, fadhb nó ceist chuig an bhforbróir
+Version, what you need, safety, legal	Leagan, an rud atá uait, sábháilteacht, dlí
+Mode 22 DID scanner	Scanóir DID mód 22
+Find what manufacturer values and engine data bytes mean	Faigh amach cad is brí le luachanna an mhonaróra agus le bearta sonraí an innill
+Settings	Socruithe
+‹ Settings	‹ Socruithe
+Tools	Uirlisí
+For finding values the standard OBD list doesn't have. Kept out of the way here because most people never need them.	Chun luachanna nach bhfuil ar an liosta caighdeánach OBD a aimsiú. Anseo i leataobh, mar ní bhíonn siad ag teastáil ó fhormhór na ndaoine riamh.
+Scanner (mode 22)	Scanóir (mód 22)
+Sweeps manufacturer DIDs on one control unit. Many engines refuse mode 22 – Suzuki engines too, so on those it finds nothing	Téann sé trí DIDanna an mhonaróra ar ríomhaire amháin. Diúltaíonn go leor innill do mhód 22 – innill Suzuki san áireamh, áit nach n-aimsíonn sé rud ar bith
+Works out what a value means: DIDs the scanner found, or the bytes of the engine data block 21 00 (appears by itself on Suzuki engines). Suggestions stay guesses until you confirm	Faigh amach cad is brí le luach: DIDanna a d’aimsigh an scanóir nó bearta bhloc sonraí innill 21 00 (feictear iad iad féin in innill Suzuki). Is buille faoi thuairim iad na moltaí go dtí go ndearbhaíonn tú iad
+Service 21 test (test build)	Tástáil seirbhíse 21 (leagan dífhabhtaithe)
+Sends the read-only engine request 21 00 every 2 s for 15 minutes 	Seolann sé an t-iarratas inléite amháin 21 00 chuig an inneall gach 2 s ar feadh 15 nóiméad 
+and logs the raw answers next to coolant, intake air, MAF, rpm and battery. Start it parked, then drive. 	agus logálann sé na freagraí amha in éineacht le cuisneán, aer iontógála, MAF, RPM agus ceallra. Tosaigh páirceáilte, ansin tiomáin. 
+Nothing else in the app uses this.	Ní úsáideann aon rud eile san aip é seo.
+Start test	Tosaigh an tástáil
+Sample %1$s / %2$s · %3$s min left	Sampla %1$s / %2$s · %3$s nóim. fágtha
+Connect to the car first	Nasc leis an gcarr ar dtús
+Done – %1$s samples logged	Déanta – %1$s sampla logáilte
+Not run yet	Gan rith fós
+Privacy	Príobháideachas
+On this phone	Ar an bhfón seo
+Logs, trips and recordings stay on the phone unless you switch on uploading (Settings → Cloud backup). 	Fanann logaí, turais agus taifeadtaí ar an bhfón mura gcasann tú an uaslódáil air (Socruithe → Cúltaca scamall). 
+The app does not use GPS or your location.	Ní úsáideann an aip GPS ná do shuíomh.
+When uploading	Agus tú ag uaslódáil
+The server stores your e-mail address, your Google account id and the files you upload. Only you can see them. 	Stórálann an freastalaí do sheoladh ríomhphoist, aitheantas do chuntais Google agus na comhaid a uaslódálann tú. Is tusa amháin a fheiceann iad. 
+Before upload the app removes Bluetooth addresses, names of nearby devices, the phone model and your VIN.	Roimh uaslódáil, baineann an aip seoltaí Bluetooth, ainmneacha gléasanna in aice láimhe, samhail an fhóin agus an VIN.
+Feedback	Aiseolas
+Feedback (Settings → Feedback & ideas) is sent anonymously: your message, its type, the app and Android version, 	Seoltar aiseolas (Socruithe → Aiseolas agus smaointe) gan ainm: do theachtaireacht, a cineál, leagan na haipe agus Android, 
+your e-mail only if you fill it in, and a scrubbed debug log only if you tick it.	do ríomhphost ach amháin má líonann tú é, agus loga glanta ach amháin má tá sé ticeáilte.
+Your rights	Do chearta
+Download or delete everything at any time in Settings → Cloud backup, or on the account web page.	Íoslódáil nó scrios gach rud am ar bith i Socruithe → Cúltaca scamall nó ar leathanach gréasáin an chuntais.
+Account page	Leathanach an chuntais
+DashWise	DashWise
+Live engine data, trip logging and car health for Android and Android Auto	Sonraí beo innill, logáil turas agus sláinte an chairr do Android agus Android Auto
+%1$s (build %2$s)	%1$s (tógáil %2$s)
+ · test build	 · leagan dífhabhtaithe
+Not reachable right now	Níl sé ar fáil faoi láthair
+What you need	An rud atá uait
+An ELM327-compatible OBD2 adapter with Bluetooth LE or classic Bluetooth. Tested with the Vgate iCar Pro BLE.	Cuibheoir OBD2 atá comhoiriúnach le ELM327, le Bluetooth LE nó Bluetooth clasaiceach. Tástáilte leis an Vgate iCar Pro BLE.
+Any car whose OBD2 port uses CAN 11-bit at 500 kbit/s – that is most petrol and diesel cars from about 2008 on.	Carr a n-úsáideann a shoicéad OBD2 CAN 11-ghiotán ag 500 kbit/s – formhór na gcarranna peitril agus díosail ó thart ar 2008 ar aghaidh.
+Android 8.0 or newer. Android Auto is optional.	Android 8.0 nó níos nuaí. Tá Android Auto roghnach.
+Safe by design	Sábháilte ó dhearadh
+DashWise only reads. It can send nothing but the standard read requests (OBD services 01, 03, 09 and 22) 	Ní dhéanann DashWise ach léamh. Ní féidir leis ach iarratais chaighdeánacha léite a sheoladh (seirbhísí OBD 01, 03, 09 agus 22) 
+and one Suzuki read request for the engine data block (21 00). 	agus iarratas léite Suzuki amháin don bhloc sonraí innill (21 00). 
+Writing settings, clearing trouble codes, actuator tests and resets are blocked in the code, so the app cannot change anything in your car.	Tá scríobh socruithe, glanadh cód earráide, tástálacha gníomhaithe agus athshocruithe bactha sa chód, mar sin ní féidir leis an aip aon rud a athrú i do charr.
+Keep your eyes on the road. Values are for information only and are not a replacement for a workshop diagnosis.	Coinnigh do shúile ar an mbóthar. Is le haghaidh eolais amháin na luachanna agus ní ionad do dhiagnóis gharáiste iad.
+Legal	Dlí
+DashWise is an independent app. It is not made by, affiliated with or endorsed by any car maker, Vgate or Google. 	Is aip neamhspleách é DashWise. Ní hé aon mhonaróir carranna, Vgate ná Google a rinne é, níl baint acu leis agus níor fhaomh siad é. 
+Product names are used only to describe compatibility. Android and Android Auto are trademarks of Google LLC.	Úsáidtear ainmneacha táirgí chun comhoiriúnacht a chur síos amháin. Is trádmharcanna de chuid Google LLC iad Android agus Android Auto.
+Manage your data	Bainistigh do shonraí
+Engine speed	Luas an innill
+Long-term fuel trim	Ceartú meascáin fadtéarmach
+Short-term fuel trim	Ceartú meascáin gearrthéarmach
+Intake air	Aer iontógála
+Oil temperature	Teocht na hola
+Unknown value	Luach anaithnid
+Max boost 	Borradh uas. 
+Avg speed 	Meánluas 
+Calculated · warming up	Ríomhtha · ag téamh
+Calculated by the engine	Ríomhtha ag an inneall
+Cold – keep revs low	Fuar – RPM íseal
+Warming up	Ag téamh
+Not supported	Gan tacaíocht
+Charging OK	Luchtú OK
+Starts with the engine	Tosaíonn leis an inneall
+Engine off	Inneall múchta
+Runs at engine start	Ritheann ag an tosú
+Attention · tap	Aire · tapáil
+All good	Gach rud go maith
+Tap to open the dashboard	Tapáil chun an painéal a oscailt
+Tap the screen, then Connect	Tapáil an scáileán, ansin Nasc
+Switch the ignition on – DashWise keeps trying	Cas an t-adhaint air – tá DashWise fós ag iarraidh
+Looking for the OBD adapter	Ag cuardach oiriúnóra OBD
+Dashboard unavailable – reopen DashWise to retry	Painéal gan fáil – athoscail DashWise
+Big numbers	Uimhreacha móra
+Top 112 km/h	Buaic 112 km/h
+Avg speed 54 km/h	Meán 54 km/h
+Max boost 0.58	Borradh uas. 0.58
+Min–max +4.6 / +7.9	Íos–uas +4.6 / +7.9
+Min–max −3.1 / +4.7	Íos–uas −3.1 / +4.7
+Cranking 10.4 V · rest 12.6 V	Tosú 10.4 V · scíth 12.6 V
+Avg 41 km/h · max 112	Meán 41 km/h · uas. 112
+Rest 12.6 V · crank 10.4 V	Scíth 12.6 V · tosú 10.4 V
+Pick your adapter in DashWise on the phone first	Roghnaigh oiriúnóir i DashWise ar an bhfón ar dtús
+Allow Bluetooth in DashWise on the phone first	Ceadaigh Bluetooth i DashWise ar an bhfón ar dtús
+Open DashWise on the phone once and connect to the adapter.	Oscail DashWise uair amháin ar an bhfón agus nasc leis an oiriúnóir.
+Switch the ignition on. The app keeps trying.	Cas an t-adhaint air. Tá an aip fós ag iarraidh.
+Looking for the OBD adapter.	Ag cuardach oiriúnóra OBD.
+DashWise · %1$s	DashWise · %1$s
+Codes	Cóid
+Trip	Turas
+OK to switch off	Is féidir é a mhúchadh
+\nYou drove hard just now. Let the engine idle before switching off.	\nThiomáin tú go crua díreach anois. Lig don inneall dul ar díomhaoin sula múchann tú é.
+Clearing codes	Glanadh cód
+Not possible: the app only reads (safety whitelist).	Ní féidir: ní dhéanann an aip ach léamh (liosta sábháilteachta).
+This trip	An turas seo
+ · max %.0f km/h	 · uas. %.0f km/h
+Last trip	An turas deireanach
+Car check: OK	Seiceáil: OK
+Measured at engine start.	Tomhaiste ag an tosú.
+No trip yet	Níl aon turas fós
+Start the engine with the adapter connected.	Tosaigh an t-inneall agus an t-oiriúnóir nasctha.
+My car	Mo charr
+Car %1$s	Carr %1$s
+Recognised %1$s	Aithníodh %1$s
+New car: %1$s. Rename it in Settings → Cars.	Carr nua: %1$s. Athainmnigh é i Socruithe → Carranna.
+Maintenance due	Seirbhís dlite
+Maintenance soon	Seirbhís go luath
+%,.0f km overdue	%,.0f km thar téarma
+in %,.0f km	i gceann %,.0f km
+%1$s days overdue	%1$s lá thar téarma
+in %1$s days	i gceann %1$s lá
+in %1$s months	i gceann %1$s mí
+not recorded yet	gan logáil fós
+RPM	RPM
+Speed	Luas
+Throttle	Scóig
+Coolant	Cuisneán
+Oil temp	Teocht ola
+MAF	Sreabhadh aeir
+MAP	Brú an iomadúil
+Baro	Brú an atmaisféir
+Boost	Borradh
+Fuel rail	Ráille breosla
+Timing adv	Réamhadhaint
+Battery	Ceallra
+Fuel use	Ídiú breosla
+Engine load	Ualach innill
+Fuel pressure	Brú breosla
+Run time since start	Am rite ón tosú
+Distance with MIL on	Fad le solas ar lasadh
+Fuel rail (rel. vacuum)	Ráille breosla (folús coibh.)
+O2 B1S1 lambda	O2 B1S1 lambda
+Commanded EGR	EGR ordaithe
+EGR error	Earráid EGR
+Commanded evap purge	Glanadh ordaithe
+Fuel level	Leibhéal breosla
+Warm-ups since codes cleared	Téamh ón nglanadh
+Distance since codes cleared	Fad ón nglanadh
+Evap vapour pressure	Brú gaile an umair
+O2 B1S1 lambda (wide-band)	O2 B1S1 lambda (leathanbhanda)
+Catalyst temp B1S1	Teocht catalaíoch B1S1
+Catalyst temp B2S1	Teocht catalaíoch B2S1
+Catalyst temp B1S2	Teocht catalaíoch B1S2
+Catalyst temp B2S2	Teocht catalaíoch B2S2
+ECU voltage	Voltas an ríomhaire
+Absolute load	Ualach iomlán
+Commanded lambda	Lambda ordaithe
+Relative throttle	Scóig choibhneasta
+Ambient air	Aer amuigh
+Throttle position B	Scóig B
+Throttle position C	Scóig C
+Accelerator pedal D	Troitheán luasaire D
+Accelerator pedal E	Troitheán luasaire E
+Accelerator pedal F	Troitheán luasaire F
+Commanded throttle	Scóig ordaithe
+Time with MIL on	Am le solas ar lasadh
+Time since codes cleared	Am ón nglanadh
+Ethanol	Eatánól
+Relative pedal	Troitheán coibhneasta
+Injection timing	Uainiú instealladh
+Fuel rate	Sreabhadh breosla
+Driver demand torque	Casmhóimint iarrtha
+Actual torque	Casmhóimint iarbhír
+Reference torque	Casmhóimint tagartha
+Odometer	Odaiméadar
+Car	Carr
+Live	Live
+0–100 km/h	0–100 km/h
+80–120 km/h	80–120 km/h
+1/4 mile	1/4 míle
+Petrol (E5)	Peitreal (E5)
+Petrol E10	Peitreal E10
+Diesel	Díosal
+LPG	LPG
+last %1$s trips	na %1$s turas deireanacha
+Version	Leagan
+Connected	Nasctha
+Checking…	Á sheiceáil…
+Phone	Fón
+App updates	Nuashonruithe aipe
+No update server in this build.	Níl freastalaí nuashonruithe sa leagan seo.
+Last checked: %1$s	Seiceáilte go deireanach: %1$s
+Checking for updates…	Ag lorg nuashonruithe…
+DashWise is up to date	Tá DashWise cothrom le dáta
+Update %1$s is available	Tá nuashonrú %1$s ar fáil
+Downloading update %1$s… %2$s	Nuashonrú %1$s á íoslódáil… %2$s
+Update %1$s is ready to install	Tá nuashonrú %1$s réidh le suiteáil
+What’s new	Cad atá nua
+Install	Suiteáil
+Download	Íoslódáil
+Check now	Seiceáil anois
+Download updates automatically	Íoslódáil nuashonruithe go huathoibríoch
+Only download on Wi-Fi	Íoslódáil ar Wi-Fi amháin
+Updates come from your own server. Android shows its own install screen – nothing is installed without your OK.	Tagann nuashonruithe ó d’fhreastalaí féin. Taispeánann Android a scáileán suiteála féin – ní shuiteáiltear rud ar bith gan do chead.
+After an update installed this way, Android Auto may treat DashWise as sideloaded. If it disappears from the car screen, install it once more over USB with adb install -i com.android.vending, or turn on Unknown sources in Android Auto’s developer settings.	Tar éis nuashonraithe a suiteáladh mar seo, d’fhéadfadh Android Auto DashWise a mheas mar aip a suiteáladh lasmuigh de Play. Má imíonn sé ó scáileán an chairr, suiteáil arís é uair amháin thar USB le adb install -i com.android.vending, nó cas “Foinsí anaithnide” air i socruithe forbróra Android Auto.
+Update check failed: %1$s	Theip ar sheiceáil nuashonruithe: %1$s
+The update is signed with a different key and can’t be installed.	Tá an nuashonrú sínithe le heochair eile agus ní féidir é a shuiteáil.
+Download failed: %1$s	Theip ar an íoslódáil: %1$s
+interrupted	briste
+The download was damaged. It will be tried again.	Bhí an comhad íoslódáilte damáistithe. Bainfear triail eile as.
+This file is not a DashWise update.	Ní nuashonrú DashWise é an comhad seo.
+Allow DashWise to install apps, then tap Install again.	Ceadaigh do DashWise aipeanna a shuiteáil, ansin tapáil Suiteáil arís.
+Tap to install version %1$s	Tapáil chun leagan %1$s a shuiteáil
+Tap to download version %1$s	Tapáil chun leagan %1$s a íoslódáil
+DashWise update ready	Nuashonrú DashWise réidh
+DashWise update available	Nuashonrú DashWise ar fáil
+Starting simulator	An insamhlóir á thosú
+Connecting (classic Bluetooth)	Ag nascadh (Bluetooth clasaiceach)
+Connecting	Ag nascadh
+Requesting MTU	MTU á iarraidh
+Discovering services	Seirbhísí á lorg
+Enabling notifications	Fógraí á gcasadh air
+OBD connection	Nasc OBD
+Off	As
+Reconnecting (attempt %1$s)	Ag athnascadh (iarracht %1$s)
+Adapter connected, ECU not answering	Cuibheoir nasctha, níl an t-aonad rialaithe ag freagairt
+logging %1$s rows	ag logáil %1$s líne
+decode recording	taifeadadh díchódaithe
+scan %1$s	scanadh %1$s
+Connection	Nasc
+Maintenance	Cothabháil
+Advanced	Ardleibhéal
+About	Faoi
+Scanner	Scanóir
+Decode	Díchódú

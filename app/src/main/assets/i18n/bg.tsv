@@ -1,0 +1,712 @@
+# DashWise bg – generated, 711/723 strings. Native review welcome.
+No stored trouble codes.	Няма запаметени кодове за грешки.
+Could not read codes: %1$s	Неуспешно четене на кодовете: %1$s
+Your car	Вашата кола
+Health, last drive and connection at a glance	Състояние, последно пътуване и връзка с един поглед
+Stored trouble codes	Запаметени кодове за грешки
+Clearing codes (mode 04) is blocked by the safety whitelist.	Изтриването на кодове (режим 04) е блокирано от списъка за безопасност.
+Close	Затвори
+your adapter	вашия адаптер
+Live data from the engine via %1$s	Данни от двигателя на живо чрез %1$s
+Not connected	Няма връзка
+Plug in %1$s and switch the ignition on	Включете %1$s и завъртете контактния ключ
+No adapter set up yet	Все още няма настроен адаптер
+Engine not answering	Двигателят не отговаря
+Switch the ignition on – the app keeps trying	Завъртете контактния ключ – приложението продължава да опитва
+Looking for %1$s	Търсене: %1$s
+Next try in %1$s s	Нов опит след %1$s с
+Talking to %1$s	Свързано: %1$s
+Allow Bluetooth	Разреши Bluetooth
+Open Live	Отвори Live
+Disconnect	Прекъсни връзката
+Connect to %1$s	Свържи: %1$s
+Find your adapter	Намери адаптер
+Stop	Спри
+Car health	Състояние на колата
+From this engine start	От това запалване
+From your last drive	От последното пътуване
+Measured every time the engine starts	Измерва се при всяко запалване
+%.1f V now	сега %.1f V
+rest %.1f V	покой %.1f V
+cranking %.1f V	запалване %.1f V
+Weak – have it tested	Слаб – проверете го
+Trouble codes	Кодове за грешки
+Read at engine start	Прочетени при запалване
+None stored	Няма запаметени
+ · warning light on	 · лампата за двигателя свети
+Fuel trim (long-term)	Корекция на сместа (дългосрочна)
+last trip	последно пътуване
+After the first warm drive	След първото пътуване със загрят двигател
+Slightly high	Леко висока
+Read trouble codes now	Прочети кодовете сега
+Diagnosis ›	Диагностика ›
+Driving now	В движение
+Last drive	Последно пътуване
+Tap for details	Докоснете за подробности
+Distance	Разстояние
+%.1f km	%.1f км
+Time	Време
+Top speed	Максимална скорост
+%.0f km/h	%.0f км/ч
+No drives yet. They are recorded automatically while the adapter is connected and the engine runs.	Все още няма пътувания. Записват се автоматично, когато адаптерът е свързан и двигателят работи.
+Average	Средно
+Max coolant	Охл. течност макс.
+Max oil	Масло макс.
+Max boost	Налягане на турбото макс.
+%.2f bar	%.2f bar
+Economy	Разход
+%.1f L/100 km	%.1f л/100 км
+Fuel	Гориво
+Cost	Цена
+No drive uploaded yet	Все още няма качено пътуване
+Last drive: upload failed	Последно пътуване: качването не бе успешно
+Last drive: waiting to upload	Последно пътуване: чака качване
+Last drive uploaded ✓	Последното пътуване е качено ✓
+Cloud backup	Резервно копие в облака
+What your car supports	Какво поддържа вашата кола
+%1$s standard values reported	Отчетени са %1$s стандартни стойности
+Read the first time you connect	Прочита се при първото свързване
+Contacting the server…	Свързване със сървъра…
+Signing in…	Влизане…
+Sign-in returned an unexpected credential.	Влизането върна неочаквани данни.
+Google sign-in failed: %1$s	Влизането с Google не бе успешно: %1$s
+The server refused the sign-in: %1$s	Сървърът отказа влизането: %1$s
+Signing out…	Излизане…
+Deleting your account…	Изтриване на профила…
+Your account and all your data on the server have been deleted. Files on this phone are untouched.	Профилът ви и всички данни на сървъра са изтрити. Файловете на този телефон не са засегнати.
+Could not delete: %1$s	Изтриването не бе успешно: %1$s
+Downloading your data…	Изтегляне на данните ви…
+My DashWise data	Моите данни в DashWise
+Could not download: %1$s	Изтеглянето не бе успешно: %1$s
+Signed in	Влезли сте
+Old access code	Стар код за достъп
+Not signed in	Не сте влезли
+Keep your drives on the server and look back at your car's history	Пазете пътуванията си на сървъра и вижте историята на колата
+This build has no server built in (dashwise.serverUrl in local.properties).	Тази версия няма вграден сървър (dashwise.serverUrl в local.properties).
+Sign-in is not available yet (the server could not be reached, or it still runs the old version).	Влизането все още не е достъпно (сървърът е недостъпен или е стара версия).
+Sign-in is not set up on the server yet.	Влизането все още не е настроено на сървъра.
+Try again	Опитай отново
+Sign in with your Google account to back up your drives. Only you can see your data. 	Влезте с профила си в Google, за да архивирате пътуванията си. Само вие виждате данните си. 
+The server stores your e-mail address and the files you choose to upload – nothing else. 	Сървърът пази имейл адреса ви и качените от вас файлове – нищо друго. 
+Bluetooth addresses, nearby devices, your phone model and your VIN are removed before upload.	Bluetooth адресите, устройствата наблизо, моделът на телефона и VIN се премахват преди качване.
+Sign in with Google	Вход с Google
+Privacy policy	Политика за поверителност
+This phone still uses the old shared access code. Sign in with Google to switch to your own account.	Този телефон все още използва стария общ код за достъп. Влезте с Google, за да преминете към собствен профил.
+Signed in as %1$s	Влезли сте като %1$s
+ of %1$s used	 от %1$s използвани
+ · files are kept %1$s days	 · файловете се пазят %1$s дни
+Uploading is off	Качването е изключено
+Last drive: upload failed – 	Последно пътуване: качването не бе успешно – 
+Last drive: uploading…	Последно пътуване: качване…
+Last drive: waiting for Wi-Fi	Последно пътуване: чака Wi-Fi
+Last drive: waiting for internet	Последно пътуване: чака интернет
+Upload my drives automatically	Автоматично качвай пътуванията ми
+Only over Wi-Fi	Само през Wi-Fi
+Upload debug log	Качи дневника за отстраняване на грешки
+Retry	Опитай отново
+Your data	Вашите данни
+Download my data	Изтегли данните ми
+Delete account	Изтрий профила
+Sign out	Изход
+Analyses	Анализи
+Delete your account?	Да се изтрие ли профилът ви?
+This permanently deletes your account and every file and analysis stored on the server. 	Това окончателно изтрива профила ви и всички файлове и анализи, съхранени на сървъра. 
+Logs on this phone are not touched. Type your e-mail address to confirm.	Дневниците на този телефон не се засягат. Въведете имейл адреса си за потвърждение.
+Delete everything	Изтрий всичко
+Cancel	Отказ
+No browser found	Не е намерен браузър
+Uploaded	Качено
+Uploading	Качване
+Waiting	Изчакване
+Upload failed	Качването не бе успешно
+Done	Готово
+Failed	Неуспешно
+Working	Обработва се
+Ask Claude	Попитай Claude
+Question (optional)	Въпрос (по избор)
+e.g. Is the warm-up normal? What could DID 1100 be?	напр. Нормално ли е загряването? Какво може да е DID 1100?
+Runs on your server with your Anthropic key; billed per use (typically a few cents).	Работи на вашия сървър с вашия ключ за Anthropic; таксува се според употребата (обикновено няколко цента).
+Send	Изпрати
+Not found.	Не е намерено.
+Uploading files…	Качване на файлове…
+Waiting for the server…	Изчакване на сървъра…
+Claude is analysing… %1$s:%2$s	Claude анализира… %1$s:%2$s
+Question: %1$s	Въпрос: %1$s
+Note: %1$s	Бележка: %1$s
+%1$s in / %2$s out tokens	%1$s токена вход / %2$s изход
+Copy	Копирай
+Delete	Изтрий
+Connect once with the ignition on to see what the engine ECU offers	Свържете се веднъж със завъртян ключ, за да видите какво предлага компютърът на двигателя
+What the engine ECU reported it supports	Какво компютърът на двигателя отчита като поддържано
+Show list	Покажи списъка
+Not read yet.	Все още не е прочетено.
+Standard values	Стандартни стойности
+Asked via	Запитване към
+Mode 22	Режим 22
+not scanned	не е сканирано
+The ECU answers "service not supported" (NRC 11) to every mode 22 request, so manufacturer 	Компютърът отговаря на всяка заявка в режим 22 с „услугата не се поддържа“ (NRC 11), така че стойностите на производителя 
+values can't be read this way. Standard values still work, and on Suzuki engines the oil temperature 	не могат да се четат по този начин. Стандартните стойности продължават да работят, а при двигателите на Suzuki температурата на маслото 
+comes from the engine data block (21 00) instead.	идва вместо това от блока с данни на двигателя (21 00).
+From the 0100/0120/0140 answers of the engine ECU. "+ Live" adds it to the current layout (%1$s).	От отговорите 0100/0120/0140 на компютъра на двигателя. „+ Live“ я добавя към текущата подредба (%1$s).
+ · not supported	 · не се поддържа
+on Live	В Live
++ Live	+ Live
+Hide what your car doesn't have	Скрий това, което колата ви няма
+Also show what your car doesn't have (%1$s)	Покажи и това, което колата ви няма (%1$s)
+%1$s devices, %2$s unnamed; named: 	%1$s устройства, %2$s без име; с име: 
+Bluetooth permission needed	Необходимо е разрешение за Bluetooth
+Used to find and talk to the OBD adapter. Location is never used.	Използва се за намиране на OBD адаптера и комуникация с него. Местоположението никога не се използва.
+Grant permissions	Дай разрешения
+Bluetooth is off	Bluetooth е изключен
+Turn Bluetooth on	Включи Bluetooth
+Adapters nearby	Адаптери наблизо
+Plug the adapter in and switch the ignition on	Включете адаптера и завъртете контактния ключ
+Scan	Търси
+Test build only · a pretend car with moving values · nothing is uploaded or saved as a trip	Само версия за разработка · симулирана кола с променящи се стойности · нищо не се изпраща и не се записва като пътуване
+No devices yet. Tap Scan.	Все още няма устройства. Докоснете Търси.
+OBD adapter	OBD адаптер
+%1$s · signal %2$s dBm · tap to connect	%1$s · сигнал %2$s dBm · докоснете за свързване
+No adapter recognised yet. Plug the adapter into the OBD port and switch the ignition on, then tap Scan again. If yours has an unusual name, look under Other devices.	Все още не е разпознат адаптер. Включете адаптера в OBD гнездото, завъртете ключа и отново докоснете Търси. Ако адаптерът ви има необичайно име, вижте в Други устройства.
+Other devices	Други устройства
+Hide %1$s unnamed devices	Скрий %1$s устройства без име
+Show %1$s unnamed devices	Покажи %1$s устройства без име
+Unnamed device	Устройство без име
+Paired adapters (classic Bluetooth)	Сдвоени адаптери (класически Bluetooth)
+Most cheap ELM327 adapters use classic Bluetooth. Pair them once in Android's Bluetooth settings 	Повечето евтини ELM327 адаптери използват класически Bluetooth. Сдвоете ги веднъж в настройките за Bluetooth на Android 
+(the PIN is usually 1234 or 0000), then pick them here.	(ПИН кодът обикновено е 1234 или 0000), след което ги изберете тук.
+Allow Bluetooth above first.	Първо разрешете Bluetooth по-горе.
+No paired classic-Bluetooth devices.	Няма сдвоени устройства с класически Bluetooth.
+Paired device	Сдвоено устройство
+ · looks like an OBD adapter · tap to connect	 · прилича на OBD адаптер · докоснете за свързване
+ · tap to connect	 · докоснете за свързване
+Open Bluetooth settings to pair	Отвори настройките за Bluetooth за сдвояване
+Known adapters	Известни адаптери
+Auto-connect on start	Автоматично свързване при стартиране
+Adapter traffic	Трафик на адаптера
+Read-only whitelist (01, 03, 09, 22 + safe AT) · also saved to the debug log (%1$s KB)	Списък само за четене (01, 03, 09, 22 + безопасни AT) · записва се и в дневника (%1$s kB)
+Share log	Сподели дневника
+The debug log is empty	Дневникът е празен
+DashWise debug log	Дневник на DashWise
+Clear	Изчисти
+Commands and replies appear here once connected. If something goes wrong, 	Командите и отговорите се показват тук след свързване. Ако нещо се обърка, 
+tap Share log afterwards: the file keeps everything, including crashes.	след това докоснете Сподели дневника: файлът пази всичко, включително сривовете.
+Clear the debug log?	Да се изчисти ли дневникът?
+Deletes the saved log file on this phone. Share it first if you still need it.	Изтрива записания файл на дневника от този телефон. Ако още ви трябва, първо го споделете.
+Pick an adapter below.	Изберете адаптер по-долу.
+Attempt %1$s: %2$s. Next try in %3$s s.	Опит %1$s: %2$s. Нов опит след %3$s с.
+%1$s · engine answers as %2$s (asked via %3$s)	%1$s · двигателят отговаря от %2$s (запитване към %3$s)
+Initializing adapter	Инициализиране на адаптера
+ECU not answering	Компютърът не отговаря
+%1$s (attempt %2$s)	%1$s (опит %2$s)
+Waiting for adapter…	Изчакване на адаптера…
+Adapter	Адаптер
+Re-initialize	Инициализирай отново
+Connect	Свържи
+Engine cold – keep below %1$s rpm	Студен двигател – стойте под %1$s об/мин
+Gentle throttle until it warms up (%1$s %2$s).	Внимателно с газта, докато загрее (%1$s %2$s).
+Warming up – keep below %1$s rpm	Загрява – стойте под %1$s об/мин
+Almost there (%1$s %2$s).	Почти готов (%1$s %2$s).
+Engine warm ✓	Двигателят е загрял ✓
+Full power available (%1$s %2$s).	Пълната мощност е налична (%1$s %2$s).
+OK to switch off ✓	Може да изгасите ✓
+The turbo has cooled down.	Турбото се охлади.
+Turbo cool-down	Охлаждане на турбото
+You drove hard just now. Let the engine idle before switching off.	Току-що карахте динамично. Оставете двигателя на празен ход, преди да го изгасите.
+charging %.1f V	зареждане %.1f V
+no trouble codes	няма кодове за грешки
+Car check: OK ✓	Проверка: OK ✓
+Car check running…	Проверката тече…
+Car check: attention	Проверка: внимание
+Trip summary	Обобщение на пътуването
+Avg speed	Средна скорост
+Max rpm	Макс. обороти
+Fuel used	Изразходвано гориво
+Calculated from air flow and fuel trims – usually within 5–10 % of the pump.	Изчислено от дебита на въздуха и корекциите на сместа – обикновено с точност 5–10 % спрямо колонката.
+LTFT (warm)	LTFT (загрят)
+Warm-up	Загряване
+Car check	Проверка
+Rest %.1f V	Покой %.1f V
+Cranking %.1f V	Запалване %.1f V
+Charging %.1f V	Зареждане %.1f V
+No trouble codes	Няма кодове за грешки
+Not measured (app connected after the engine started).	Не е измерено (приложението се свърза след запалването).
+Warnings	Предупреждения
+Uploaded ✓	Качено ✓
+Upload waiting	Качването чака
+Not uploaded	Не е качено
+No trips yet	Все още няма пътувания
+Trips are recorded automatically when the engine runs while the adapter is connected.	Пътуванията се записват автоматично, когато двигателят работи и адаптерът е свързан.
+%.1f km · 	%.1f км · 
+ · max %.0f °C	 · макс. %.0f °C
+Check	Проверка
+Driving	Пътуване
+Locked while driving	Заключено по време на шофиране
+Automatic features for long rides	Автоматични функции за дълги пътувания
+Record trips automatically (engine on → log, off → save & upload)	Записвай пътуванията автоматично (двигателят работи → запис, изгасен → запази и качи)
+Turbo cool-down timer after hard driving	Таймер за охлаждане на турбото след динамично каране
+Warm-up guide (lower rev limit while cold)	Помощник за загряване (по-нисък лимит на оборотите при студен двигател)
+Lock settings and editing while driving	Заключвай настройките и редактирането по време на шофиране
+For fuel use, economy (L/100 km) and the cost of every trip.	За разхода на гориво (л/100 км) и цената на всяко пътуване.
+Fuel type	Гориво
+Diesel engines run lean at a changing mixture, so consumption can only be shown when the engine reports its own fuel rate (PID 5E).	Дизеловите двигатели работят с бедна, променлива смес, така че разходът може да се покаже само ако двигателят отчита собствения си дебит на гориво (PID 5E).
+Price per litre (%1$s) – optional	Цена на литър (%1$s) – по избор
+Display	Дисплей
+Night mode	Нощен режим
+Auto (light sensor)	Автоматично (светлинен сензор)
+Dim the screen at night	Намали яркостта на екрана през нощта
+Units for all gauges	Мерни единици за всички уреди
+Sets every gauge on every layout at once. You can still change single gauges by tapping them.	Задава всички уреди във всички подредби наведнъж. Отделните уреди все още може да се променят с докосване.
+Metric (°C, bar, km/h)	Метрични (°C, bar, км/ч)
+Imperial (°F, psi, mph)	Имперски (°F, psi, mph)
+Android Auto	Android Auto
+Full-screen dashboard drawn by DashWise, or the classic Android Auto card grid. Changes show up on the car screen straight away.	Табло на цял екран, рисувано от DashWise, или класическата мрежа от карти на Android Auto. Промените се показват веднага на екрана на колата.
+Open DashWise when Android Auto starts	Отваряй DashWise при стартиране на Android Auto
+Android Auto reopens the last navigation app it showed – usually DashWise. If another app comes up instead, the car screen shows "Tap to open DashWise".	Android Auto отваря отново последното показано навигационно приложение – обикновено DashWise. Ако вместо него се появи друго приложение, екранът на колата показва „Докоснете, за да отворите DashWise“.
+Full-screen dashboard	Табло на цял екран
+Needs Android Auto to trust the app (Play, or UnknownAuto for sideloaded builds). Switch off if the car shows an error.	Android Auto трябва да има доверие на приложението (Play или UnknownAuto за собствени инсталации). Изключете, ако колата показва грешка.
+Classic grid: six cards in Android Auto's own layout.	Класическа мрежа: шест карти в собствената подредба на Android Auto.
+Design	Изглед
+Eight cards, 4 × 2 – like the phone's Live screen.	Осем карти, 4 × 2 – като изгледа Live на телефона.
+Big ring in the middle (value 1 around value 2), three cards left and right.	Голям пръстен в центъра (стойност 1 около стойност 2), три карти отляво и отдясно.
+Six huge numbers on black, no boxes – easiest to read at night. Uses values 1–6.	Шест огромни числа на черно, без рамки – най-лесни за четене нощем. Използва стойности 1–6.
+Shift-light bar from value 1, big value 1 and 2, four cards below. Uses values 1–6.	Лента за превключване от стойност 1, големи стойности 1 и 2, четири карти отдолу. Използва стойности 1–6.
+Live – exactly what the car screen shows	Live – точно това, което показва екранът на колата
+Example values – connect to the car to see your own	Примерни стойности – свържете се с колата, за да видите своите
+Standard	Стандартен
+Wide	Широк
+Classic grid: Android Auto arranges these cards itself – an approximation.	Класическа мрежа: Android Auto сам подрежда картите – приблизително.
+Wide: head units with a long, low screen.	Широк: мултимедии с дълъг, нисък екран.
+Standard: most head units (and the test head unit).	Стандартен: повечето мултимедии (и тестовото устройство).
+Dashboard values	Стойности на таблото
+Default	По подразбиране
+Trip (distance · time)	Пътуване (разстояние · време)
+special card	специална карта
+special card · battery + trouble codes at start	специална карта · акумулатор + кодове при запалване
+Dashboard value %1$s	Стойност на таблото %1$s
+Android Auto tiles	Плочки на Android Auto
+special tile · opens trip details	специална плочка · отваря подробностите за пътуването
+special tile · battery + trouble codes at start	специална плочка · акумулатор + кодове при запалване
+Tile %1$s on the car screen	Плочка %1$s на екрана на колата
+Driving – settings and editing are locked until you stop.	В движение – настройките и редактирането са заключени, докато не спрете.
+your confirmed DID %1$s %2$s	потвърден от вас DID %1$s %2$s
+adapter voltage	напрежение на адаптера
+MAP − baro	MAP − атмосферно налягане
+calculated by the engine · Suzuki data block 21 00	изчислено от двигателя · блок с данни на Suzuki 21 00
+calculated from air flow and fuel trims (or the engine's fuel rate)	изчислено от дебита на въздуха и корекциите на сместа (или от дебита на гориво на двигателя)
+ · not checked yet (connect first)	 · все още не е проверено (първо се свържете)
+ · not supported by your car	 · не се поддържа от колата ви
+Search, e.g. oil, load, lambda	Търсене, напр. масло, натоварване, ламбда
+Nothing your car supports matches.	Нищо от поддържаното от колата ви не съвпада.
+Hide %1$s values your car doesn't have	Скрий %1$s стойности, които колата ви няма
+Show %1$s values your car doesn't have	Покажи %1$s стойности, които колата ви няма
+on screen · swaps	на екрана · заменя
+Gauge range (%1$s) – empty = default	Обхват на уреда (%1$s) – празно = по подразбиране
+Your own limits (%1$s) – orange = warning, red = alarm	Собствени граници (%1$s) – оранжево = предупреждение, червено = аларма
+Warn above	Предупреждение над
+Alarm above	Аларма над
+Warn below	Предупреждение под
+Alarm below	Аларма под
+Leave all four empty to keep the app's built-in colours.	Оставете и четирите празни, за да запазите цветовете на приложението.
+Without limits the gauge stays blue.	Без граници уредът остава син.
+Show lowest / highest	Покажи мин. / макс.
+This trip: lowest %1$s, 	Това пътуване: мин. %1$s, 
+No values yet this trip.	Все още няма стойности за това пътуване.
+Reset	Нулирай
+Save	Запази
+Save as…	Запази като…
+Read DTCs	Прочети DTC
+Parked only	Само при паркиране
+Edit layout	Редактирай подредбата
++ Add gauge	+ Добави уред
+Tap a gauge to change its value, units, limits or peaks.	Докоснете уред, за да промените стойността, единиците, границите или пиковете.
+Add a gauge	Добави уред
+Save layout as	Запази подредбата като
+e.g. Track, Warm-up	напр. Писта, Загряване
+Stored trouble codes (mode 03)	Запаметени кодове за грешки (режим 03)
+Gauge settings	Настройки на уреда
+Logger CSV	CSV запис
+Logger	Запис
+Timestamped CSV, one row per poll cycle. Keeps running with the screen off.	CSV с времеви отпечатъци, един ред на цикъл на четене. Продължава и при изключен екран.
+Ready to record	Готово за запис
+Rows	Редове
+Values	Стойности
+Values to record	Стойности за запис
+All	Всички
+None	Нито една
+Saved logs	Записани логове
+Recorded automatically with the engine	Записано автоматично с двигателя
+Share to Drive, e-mail, Files …	Сподели в Drive, имейл, Файлове …
+No logs yet	Все още няма записи
+Start a recording and it will appear here.	Започнете запис и той ще се появи тук.
+%1$s · %2$s KB	%1$s · %2$s kB
+Upload	Качи
+Share	Сподели
+Reconnecting in %1$s s	Ново свързване след %1$s с
+Initializing · %1$s	Инициализиране · %1$s
+Adapter OK · ECU not answering	Адаптер OK · компютърът не отговаря
+REC log	REC запис
+REC decode	REC декодиране
+Scan %1$s %	Сканиране %1$s %
+Turbo cooled ✓	Турбото е охладено ✓
+Turbo cool-down 0:%02d	Охлаждане на турбото 0:%02d
+☾ Auto	☾ Авто
+☀ Auto	☀ Авто
+☾ Night	☾ Нощ
+☀ Day	☀ Ден
+Reading trouble codes…	Четене на кодове за грешки…
+Reading emission readiness…	Четене на готовността…
+Reading freeze frame…	Четене на freeze frame…
+Could not read – is the ignition on?	Четенето не бе успешно – завъртян ли е ключът?
+Diagnosis	Диагностика
+Trouble codes in plain language, emission readiness and freeze frame. Read-only: nothing is changed or cleared.	Кодове за грешки на разбираем език, готовност за тест за емисии и freeze frame. Само четене: нищо не се променя и не се изтрива.
+Read now	Прочети сега
+Connect to the car first (ignition on).	Първо се свържете с колата (ключът е завъртян).
+No stored trouble codes ✓	Няма запаметени кодове за грешки ✓
+DashWise cannot clear codes (read-only on purpose). A code that stays after repair is cleared by a workshop or comes back if the fault is still there.	DashWise не може да изтрива кодове (умишлено само четене). Код, който остане след ремонт, се изтрива от сервиза, или се връща, ако повредата продължава.
+Emission readiness	Готовност за емисии
+The engine's own self-tests. An emission test that uses OBD wants them all complete and no warning light.	Собствените самотестове на двигателя. Тест за емисии чрез OBD изисква всички да са завършени и лампата за двигателя да не свети.
+The engine does not report readiness.	Двигателят не отчита готовност.
+Warning light is on – not ready	Лампата за двигателя свети – не е готово
+Ready – all %1$s self-tests complete ✓	Готово – всички %1$s самотеста са завършени ✓
+Not ready yet – %1$s of %2$s self-tests still running	Още не е готово – %1$s от %2$s самотеста все още текат
+not yet	още не
+Self-tests finish during normal driving: a cold start, then 15–20 minutes of mixed town and steady motorway driving, sometimes spread over a few days. 	Самотестовете завършват при нормално шофиране: студен старт, след това 15–20 минути смесено градско и равномерно магистрално каране, понякога в продължение на няколко дни. 
+They start again after the battery was disconnected or codes were cleared.	Започват отначало след откачване на акумулатора или изтриване на кодовете.
+%1$s engine · %2$s stored code(s) reported	Двигател %1$s · отчетени %2$s запаметени кода
+Freeze frame	Freeze frame
+The engine values saved at the moment a trouble code was stored – speed, temperature, load …	Стойности на двигателя, записани в момента на възникване на код за грешка – скорост, температура, натоварване …
+Not available yet: reading freeze frames (OBD mode 02) is not on the app's safety whitelist.	Все още не е налично: четенето на freeze frame (OBD режим 02) не е в списъка за безопасност на приложението.
+No freeze frame stored ✓	Няма запаметен freeze frame ✓
+Stored by %1$s – %2$s	Записано за %1$s – %2$s
+Serious – have it checked now	Сериозно – проверете незабавно
+Have it checked soon	Проверете скоро
+Check when convenient	Проверете, когато ви е удобно
+ · manufacturer-specific	 · специфично за производителя
+ · reported by 	 · отчетено от: 
+the engine (7E8)	двигател (7E8)
+the transmission (7E9)	скоростна кутия (7E9)
+Could not send – try again later.	Изпращането не бе успешно – опитайте по-късно.
+Feedback & ideas	Обратна връзка и идеи
+Missing a value, a gauge, a feature? Found a bug? Every message is read and helps make DashWise better.	Липсва стойност, уред или функция? Открихте грешка? Всяко съобщение се чете и помага DashWise да стане по-добър.
+This build has no feedback server set up.	Тази версия няма сървър за обратна връзка.
+What is it about?	За какво става дума?
+Your idea – what should DashWise do?	Вашата идея – какво трябва да прави DashWise?
+What happened, and what did you expect?	Какво се случи и какво очаквахте?
+Your question	Вашият въпрос
+Your message	Вашето съобщение
+Your e-mail (optional – only if you'd like a reply)	Вашият имейл (по избор – само ако искате отговор)
+Attach the debug log (helps with problems). Bluetooth addresses, nearby device names, the phone model and your VIN are removed first.	Прикачи дневника (помага при проблеми). Bluetooth адресите, имената на устройствата наблизо, моделът на телефона и VIN се премахват предварително.
+Thank you! Your message arrived (#%1$s).	Благодарим! Съобщението ви пристигна (#%1$s).
+Sent anonymously: not linked to your account, no location. Sent along: your message, the type, the app and 	Изпраща се анонимно: не е свързано с профила ви, без местоположение. Включва: съобщението ви, типа, версията на приложението и 
+Android version, your e-mail only if you fill it in, and the debug log only if ticked. See Settings → Privacy.	на Android, имейла ви само ако го попълните, и дневника само ако е отметнат. Вижте Настройки → Поверителност.
+%,.0f km	%,.0f км
+Cars	Коли
+Each car keeps its own trips, fuel settings, odometer and maintenance. When a car connects, DashWise recognises it by its VIN and switches to it.	Всяка кола има свои пътувания, настройки за горивото, километраж и поддръжка. Когато кола се свърже, DashWise я разпознава по VIN и превключва към нея.
+  ·  in use	  ·  в употреба
+VIN not read yet	VIN все още не е прочетен
+Rename	Преименувай
+Name of another car	Име на втората кола
+Add	Добави
+Tap a car to use it. A car that connects with a VIN DashWise hasn't seen yet gets its own profile automatically. The VIN stays on this phone.	Докоснете кола, за да я използвате. Кола, която се свърже с VIN, непознат за DashWise, автоматично получава собствен профил. VIN остава на този телефон.
+Rename car	Преименувай колата
+Delete %1$s?	Да се изтрие ли %1$s?
+Its odometer, maintenance reminders and service history are removed from this phone. Trips stay in the trip list files.	Километражът, напомнянията за поддръжка и сервизната история ще бъдат премахнати от този телефон. Пътуванията остават във файловете с пътувания.
+Odometer · %1$s	Километраж · %1$s
+Enter the reading once; DashWise then adds the distance of every trip.	Въведете показанието веднъж; след това DashWise добавя разстоянието на всяко пътуване.
+Read from the car itself.	Прочетено директно от колата.
+Your reading plus the distance DashWise measured since. Correct it now and then.	Въведеното от вас показание плюс разстоянието, измерено от DashWise оттогава. Коригирайте го от време на време.
+Not set	Не е зададено
+Measured by DashWise for this car: %1$s	Измерено от DashWise за тази кола: %1$s
+Odometer now (km)	Километраж сега (км)
+Set	Задай
+Reminders	Напомняния
+Common intervals to start with – check your service book and adjust them. You get a notification when something is due.	За начало обичайни интервали – проверете сервизната книжка и ги коригирайте. Ще получите известие, когато нещо наближи.
+No reminders. Add one below.	Няма напомняния. Добавете едно по-долу.
+not recorded yet – log a service to start	все още не е записано – запишете обслужване, за да започнете
+Add reminder	Добави напомняне
+Restore common ones	Възстанови обичайните
+Log a service	Запиши обслужване
+Service history	Сервизна история
+Nothing logged yet.	Все още нищо не е записано.
+Total spent: 	Общо изразходвано: 
+every %,d km	на всеки %,d км
+no interval	без интервал
+New reminder	Ново напомняне
+Edit reminder	Редактирай напомнянето
+What	Какво
+Every … km (empty = no distance limit)	На всеки … км (празно = без ограничение по разстояние)
+Every … months (empty = no time limit)	На всеки … месеца (празно = без ограничение по време)
+Give it a name and at least one interval.	Въведете име и поне един интервал.
+Delete this reminder	Изтрий това напомняне
+Date: 	Дата: 
+Odometer at the service (km) – optional	Километраж при обслужването (км) – по избор
+Odometer at the service (km)	Километраж при обслужването (км)
+What was done	Какво е направено
+Cost (%1$s) – optional	Цена (%1$s) – по избор
+Note – optional	Бележка – по избор
+No odometer is set for this car yet, so this reading is also used as today's odometer.	За тази кола все още няма зададен километраж, затова това показание се използва и като днешното.
+Maintenance · %1$s	Поддръжка · %1$s
+Open ›	Отвори ›
+Log your last service to get oil-change and service reminders.	Запишете последното обслужване, за да получавате напомняния за смяна на масло и обслужване.
+All good.	Всичко е наред.
+ Next: %1$s 	 Следващо: %1$s 
+Performance	Производителност
+Only on a closed track or where it is legal and safe. Results appear after the run – keep your eyes on the road.	Само на затворена писта или където е законно и безопасно. Резултатите се показват след карането – гледайте пътя.
+While this page is open only speed and rpm are read, as fast as possible, for accurate times. Other values pause.	Докато тази страница е отворена, се четат само скоростта и оборотите възможно най-бързо за точни времена. Другите стойности са на пауза.
+Connect to the car to use the timers.	Свържете се с колата, за да използвате таймерите.
+Timers	Таймери
+Ready – accelerate through 80 km/h	Готово – ускорете над 80 км/ч
+Slow down below 75 km/h to arm	Намалете под 75 км/ч, за да активирате
+Ready – starts when you pull away	Готово – стартира, когато потеглите
+Stop the car to arm	Спрете колата, за да активирате
+no run yet	все още няма опит
+Timed from the car's own speed (several samples a second, interpolated): about ±0.2 s.	Измерено от собствената скорост на колата (няколко отчитания в секунда, интерполирано): около ±0,2 с.
+Clear all results	Изчисти всички резултати
+G-force	G-сила
+From the phone's motion sensors. Mount the phone firmly; any angle works.	От сензорите за движение на телефона. Закрепете телефона здраво; всеки ъгъл е подходящ.
+This phone has no suitable motion sensors.	Този телефон няма подходящи сензори за движение.
+Accel	Ускор.
+Brake	Спиране
+Left	Ляво
+Right	Дясно
+Pull away or brake firmly once: DashWise then learns which way is forward and shows cornering forces too.	Ускорете или спрете рязко веднъж: така DashWise научава къде е напред и показва и страничните сили.
+Reset peaks	Нулирай пиковете
+Adapter, scanning, auto-connect, simulator	Адаптер, търсене, автоматично свързване, симулатор
+Google sign-in, uploading, download or delete your data	Вход с Google, качване, изтегляне или изтриване на данни
+Automatic trips, cool-down timer, warm-up guide, lock while driving	Автоматични пътувания, таймер за охлаждане, помощник за загряване, заключване по време на шофиране
+The six cards on the car screen	Шест карти на екрана на колата
+Night mode, dimming, metric or imperial	Нощен режим, намаляване на яркостта, метрични или имперски
+Several cars, each with its own trips and settings, recognised by VIN	Няколко коли, всяка със свои пътувания и настройки, разпознати по VIN
+Oil change and service reminders, odometer, service history	Напомняния за смяна на масло и обслужване, километраж, сервизна история
+Which values your engine supports	Какви стойности поддържа двигателят ви
+Trouble codes explained, emission readiness, freeze frame	Обяснени кодове за грешки, готовност за емисии, freeze frame
+0–100, 80–120 and 1/4 mile timers, G-force meter	Таймери 0–100, 80–120 и 1/4 миля, уред за G-сила
+What is stored, what is uploaded	Какво се записва, какво се качва
+Scanner, Decode, adapter traffic, debug log	Скенер, Декодиране, трафик на адаптера, дневник
+Send an idea, a problem or a question to the developer	Изпратете на разработчика идея, проблем или въпрос
+Version, what you need, safety, legal	Версия, какво ви трябва, безопасност, правна информация
+Mode 22 DID scanner	DID скенер за режим 22
+Find what manufacturer values and engine data bytes mean	Разберете какво означават стойностите на производителя и байтовете с данни на двигателя
+Settings	Настройки
+‹ Settings	‹ Настройки
+Tools	Инструменти
+For finding values the standard OBD list doesn't have. Kept out of the way here because most people never need them.	За намиране на стойности, които не са в стандартния OBD списък. Тук настрани, защото повечето хора никога не се нуждаят от тях.
+Scanner (mode 22)	Скенер (режим 22)
+Sweeps manufacturer DIDs on one control unit. Many engines refuse mode 22 – Suzuki engines too, so on those it finds nothing	Обхожда DID-овете на производителя в един компютър. Много двигатели отказват режим 22 – включително двигателите на Suzuki, където не намира нищо
+Works out what a value means: DIDs the scanner found, or the bytes of the engine data block 21 00 (appears by itself on Suzuki engines). Suggestions stay guesses until you confirm	Разберете какво означава дадена стойност: DID-ове, намерени от скенера, или байтове от блока с данни на двигателя 21 00 (появяват се сами при двигателите на Suzuki). Предложенията са предположения, докато не ги потвърдите
+Service 21 test (test build)	Тест на услуга 21 (версия за разработка)
+Sends the read-only engine request 21 00 every 2 s for 15 minutes 	Изпраща заявката само за четене 21 00 към двигателя на всеки 2 с в продължение на 15 минути 
+and logs the raw answers next to coolant, intake air, MAF, rpm and battery. Start it parked, then drive. 	и записва суровите отговори заедно с охлаждащата течност, всмуквания въздух, MAF, оборотите и акумулатора. Започнете паркирани, след това карайте. 
+Nothing else in the app uses this.	Нищо друго в приложението не използва това.
+Start test	Започни теста
+Sample %1$s / %2$s · %3$s min left	Проба %1$s / %2$s · остават %3$s мин
+Connect to the car first	Първо се свържете с колата
+Done – %1$s samples logged	Готово – записани %1$s проби
+Not run yet	Все още не е пускан
+Privacy	Поверителност
+On this phone	На този телефон
+Logs, trips and recordings stay on the phone unless you switch on uploading (Settings → Cloud backup). 	Дневниците, пътуванията и записите остават на телефона, освен ако не включите качването (Настройки → Резервно копие в облака). 
+The app does not use GPS or your location.	Приложението не използва GPS или местоположението ви.
+When uploading	При качване
+The server stores your e-mail address, your Google account id and the files you upload. Only you can see them. 	Сървърът пази имейл адреса ви, ID на профила в Google и качените от вас файлове. Само вие ги виждате. 
+Before upload the app removes Bluetooth addresses, names of nearby devices, the phone model and your VIN.	Преди качване приложението премахва Bluetooth адресите, имената на устройствата наблизо, модела на телефона и VIN.
+Feedback	Обратна връзка
+Feedback (Settings → Feedback & ideas) is sent anonymously: your message, its type, the app and Android version, 	Обратната връзка (Настройки → Обратна връзка и идеи) се изпраща анонимно: съобщението ви, типът му, версията на приложението и на Android, 
+your e-mail only if you fill it in, and a scrubbed debug log only if you tick it.	имейлът ви само ако го попълните, и изчистен дневник само ако е отметнат.
+Your rights	Вашите права
+Download or delete everything at any time in Settings → Cloud backup, or on the account web page.	Изтеглете или изтрийте всичко по всяко време в Настройки → Резервно копие в облака или на уеб страницата на профила.
+Account page	Страница на профила
+DashWise	DashWise
+Live engine data, trip logging and car health for Android and Android Auto	Данни от двигателя на живо, запис на пътувания и състояние на колата за Android и Android Auto
+%1$s (build %2$s)	%1$s (компилация %2$s)
+ · test build	 · версия за разработка
+Not reachable right now	В момента е недостъпно
+What you need	Какво ви трябва
+An ELM327-compatible OBD2 adapter with Bluetooth LE or classic Bluetooth. Tested with the Vgate iCar Pro BLE.	OBD2 адаптер, съвместим с ELM327, с Bluetooth LE или класически Bluetooth. Тестван с Vgate iCar Pro BLE.
+Any car whose OBD2 port uses CAN 11-bit at 500 kbit/s – that is most petrol and diesel cars from about 2008 on.	Кола, чието OBD2 гнездо използва 11-битов CAN при 500 kbit/s – повечето бензинови и дизелови коли от около 2008 г. насам.
+Android 8.0 or newer. Android Auto is optional.	Android 8.0 или по-нов. Android Auto е по избор.
+Safe by design	Безопасно по замисъл
+DashWise only reads. It can send nothing but the standard read requests (OBD services 01, 03, 09 and 22) 	DashWise само чете. Може да изпраща само стандартни заявки за четене (OBD услуги 01, 03, 09 и 22) 
+and one Suzuki read request for the engine data block (21 00). 	и една заявка на Suzuki за четене на блока с данни на двигателя (21 00). 
+Writing settings, clearing trouble codes, actuator tests and resets are blocked in the code, so the app cannot change anything in your car.	Записването на настройки, изтриването на кодове за грешки, тестовете на изпълнителни механизми и нулиранията са блокирани в кода, така че приложението не може да промени нищо в колата ви.
+Keep your eyes on the road. Values are for information only and are not a replacement for a workshop diagnosis.	Гледайте пътя. Стойностите са само информативни и не заместват диагностиката в сервиз.
+Legal	Правна информация
+DashWise is an independent app. It is not made by, affiliated with or endorsed by any car maker, Vgate or Google. 	DashWise е независимо приложение. То не е създадено, свързано или одобрено от производител на автомобили, Vgate или Google. 
+Product names are used only to describe compatibility. Android and Android Auto are trademarks of Google LLC.	Имената на продуктите се използват само за описание на съвместимостта. Android и Android Auto са търговски марки на Google LLC.
+Manage your data	Управлявайте данните си
+Engine speed	Обороти на двигателя
+Long-term fuel trim	Дългосрочна корекция на сместа
+Short-term fuel trim	Краткосрочна корекция на сместа
+Intake air	Всмукван въздух
+Oil temperature	Температура на маслото
+Unknown value	Неизвестна стойност
+Max boost 	Налягане на турбото макс. 
+Avg speed 	Средна скорост 
+Calculated · warming up	Изчислено · загрява
+Calculated by the engine	Изчислено от двигателя
+Cold – keep revs low	Студен – ниски обороти
+Warming up	Загряване
+Not supported	Не се поддържа
+Charging OK	Зареждане OK
+Starts with the engine	Започва с двигателя
+Engine off	Двигателят е изгасен
+Runs at engine start	Изпълнява се при запалване
+Attention · tap	Внимание · докоснете
+All good	Всичко е наред
+Tap to open the dashboard	Докоснете, за да отворите таблото
+Tap the screen, then Connect	Докоснете екрана, после Свържи
+Switch the ignition on – DashWise keeps trying	Завъртете ключа – DashWise продължава да опитва
+Looking for the OBD adapter	Търсене на OBD адаптер
+Dashboard unavailable – reopen DashWise to retry	Таблото е недостъпно – отворете отново DashWise
+Big numbers	Големи числа
+Top 112 km/h	Пик 112 км/ч
+Avg speed 54 km/h	Средно 54 км/ч
+Max boost 0.58	Налягане на турбото макс. 0,58
+Min–max +4.6 / +7.9	Мин–макс +4,6 / +7,9
+Min–max −3.1 / +4.7	Мин–макс −3,1 / +4,7
+Cranking 10.4 V · rest 12.6 V	Запалване 10,4 V · покой 12,6 V
+Avg 41 km/h · max 112	Ср. 41 км/ч · макс. 112
+Rest 12.6 V · crank 10.4 V	Покой 12,6 V · запалване 10,4 V
+Pick your adapter in DashWise on the phone first	Първо изберете адаптер в DashWise на телефона
+Allow Bluetooth in DashWise on the phone first	Първо разрешете Bluetooth в DashWise на телефона
+Open DashWise on the phone once and connect to the adapter.	Отворете веднъж DashWise на телефона и се свържете с адаптера.
+Switch the ignition on. The app keeps trying.	Завъртете ключа. Приложението продължава да опитва.
+Looking for the OBD adapter.	Търсене на OBD адаптер.
+DashWise · %1$s	DashWise · %1$s
+Codes	Кодове
+Trip	Пътуване
+OK to switch off	Може да изгасите
+\nYou drove hard just now. Let the engine idle before switching off.	\nТоку-що карахте динамично. Оставете двигателя на празен ход, преди да го изгасите.
+Clearing codes	Изтриване на кодове
+Not possible: the app only reads (safety whitelist).	Невъзможно: приложението само чете (списък за безопасност).
+This trip	Това пътуване
+ · max %.0f km/h	 · макс. %.0f км/ч
+Last trip	Последно пътуване
+Car check: OK	Проверка: OK
+Measured at engine start.	Измерено при запалване.
+No trip yet	Все още няма пътуване
+Start the engine with the adapter connected.	Запалете двигателя със свързан адаптер.
+My car	Моята кола
+Car %1$s	Кола %1$s
+Recognised %1$s	Разпозната: %1$s
+New car: %1$s. Rename it in Settings → Cars.	Нова кола: %1$s. Преименувайте я в Настройки → Коли.
+Maintenance due	Обслужването е просрочено
+Maintenance soon	Обслужване скоро
+%,.0f km overdue	просрочено с %,.0f км
+in %,.0f km	след %,.0f км
+%1$s days overdue	просрочено с %1$s дни
+in %1$s days	след %1$s дни
+in %1$s months	след %1$s месеца
+not recorded yet	все още не е записано
+RPM	Обороти
+Speed	Скорост
+Throttle	Дроселова клапа
+Coolant	Охлаждаща течност
+Oil temp	Темп. на маслото
+MAF	Дебит на въздуха
+MAP	Налягане в колектора
+Baro	Атмосферно налягане
+Boost	Налягане на турбото
+Fuel rail	Горивна рампа
+Timing adv	Изпреварване на запалването
+Battery	Акумулатор
+Fuel use	Разход на гориво
+Engine load	Натоварване на двигателя
+Fuel pressure	Налягане на горивото
+Run time since start	Време на работа от запалването
+Distance with MIL on	Разстояние със светеща лампа
+Fuel rail (rel. vacuum)	Горивна рампа (отн. вакуум)
+O2 B1S1 lambda	O2 B1S1 ламбда
+Commanded EGR	Зададен EGR
+EGR error	Грешка на EGR
+Commanded evap purge	Зададено продухване
+Fuel level	Ниво на горивото
+Warm-ups since codes cleared	Загрявания след изтриване
+Distance since codes cleared	Разстояние след изтриване
+Evap vapour pressure	Налягане на парите в резервоара
+O2 B1S1 lambda (wide-band)	O2 B1S1 ламбда (широколентова)
+Catalyst temp B1S1	Темп. на катализатора B1S1
+Catalyst temp B2S1	Темп. на катализатора B2S1
+Catalyst temp B1S2	Темп. на катализатора B1S2
+Catalyst temp B2S2	Темп. на катализатора B2S2
+ECU voltage	Напрежение на компютъра
+Absolute load	Абсолютно натоварване
+Commanded lambda	Зададена ламбда
+Relative throttle	Относителна дроселова клапа
+Ambient air	Външен въздух
+Throttle position B	Дроселова клапа B
+Throttle position C	Дроселова клапа C
+Accelerator pedal D	Педал на газта D
+Accelerator pedal E	Педал на газта E
+Accelerator pedal F	Педал на газта F
+Commanded throttle	Зададена дроселова клапа
+Time with MIL on	Време със светеща лампа
+Time since codes cleared	Време след изтриване
+Ethanol	Етанол
+Relative pedal	Относителен педал
+Injection timing	Момент на впръскване
+Fuel rate	Дебит на горивото
+Driver demand torque	Зададен въртящ момент
+Actual torque	Действителен въртящ момент
+Reference torque	Референтен въртящ момент
+Odometer	Километраж
+Car	Кола
+Live	Live
+0–100 km/h	0–100 км/ч
+80–120 km/h	80–120 км/ч
+1/4 mile	1/4 миля
+Petrol (E5)	Бензин (E5)
+Petrol E10	Бензин E10
+Diesel	Дизел
+LPG	Автогаз (LPG)
+last %1$s trips	последните %1$s пътувания
+Version	Версия
+Connected	Свързано
+Checking…	Проверка…
+Phone	Телефон
+App updates	Актуализации на приложението
+No update server in this build.	Тази версия няма сървър за актуализации.
+Last checked: %1$s	Последна проверка: %1$s
+Checking for updates…	Търсене на актуализации…
+DashWise is up to date	DashWise е актуален
+Update %1$s is available	Налична е актуализация %1$s
+Downloading update %1$s… %2$s	Изтегляне на актуализация %1$s… %2$s
+Update %1$s is ready to install	Актуализация %1$s е готова за инсталиране
+What’s new	Какво ново
+Install	Инсталирай
+Download	Изтегли
+Check now	Провери сега
+Download updates automatically	Автоматично изтегляне на актуализации
+Only download on Wi-Fi	Изтегляне само през Wi-Fi
+Updates come from your own server. Android shows its own install screen – nothing is installed without your OK.	Актуализациите идват от вашия собствен сървър. Android показва собствения си екран за инсталиране – нищо не се инсталира без вашето съгласие.
+After an update installed this way, Android Auto may treat DashWise as sideloaded. If it disappears from the car screen, install it once more over USB with adb install -i com.android.vending, or turn on Unknown sources in Android Auto’s developer settings.	След актуализация, инсталирана по този начин, Android Auto може да третира DashWise като инсталирано извън Play. Ако изчезне от екрана на колата, инсталирайте го още веднъж през USB с adb install -i com.android.vending или включете „Неизвестни източници“ в настройките за разработчици на Android Auto.
+Update check failed: %1$s	Проверката за актуализации не бе успешна: %1$s
+The update is signed with a different key and can’t be installed.	Актуализацията е подписана с друг ключ и не може да бъде инсталирана.
+Download failed: %1$s	Изтеглянето не бе успешно: %1$s
+interrupted	прекъснато
+The download was damaged. It will be tried again.	Изтегленият файл беше повреден. Ще бъде опитано отново.
+This file is not a DashWise update.	Този файл не е актуализация на DashWise.
+Allow DashWise to install apps, then tap Install again.	Разрешете на DashWise да инсталира приложения, след което докоснете отново Инсталирай.
+Tap to install version %1$s	Докоснете, за да инсталирате версия %1$s
+Tap to download version %1$s	Докоснете, за да изтеглите версия %1$s
+DashWise update ready	Актуализацията на DashWise е готова
+DashWise update available	Налична е актуализация на DashWise
+Starting simulator	Стартиране на симулатора
+Connecting (classic Bluetooth)	Свързване (класически Bluetooth)
+Connecting	Свързване
+Requesting MTU	Заявка за MTU
+Discovering services	Търсене на услуги
+Enabling notifications	Включване на известията
+OBD connection	OBD връзка
+Off	Изключено
+Reconnecting (attempt %1$s)	Повторно свързване (опит %1$s)
+Adapter connected, ECU not answering	Адаптерът е свързан, блокът не отговаря
+logging %1$s rows	запис: %1$s реда
+decode recording	запис за декодиране
+scan %1$s	сканиране %1$s
+Connection	Връзка
+Maintenance	Обслужване
+Advanced	Разширени
+About	Информация
+Scanner	Скенер
+Decode	Декодиране

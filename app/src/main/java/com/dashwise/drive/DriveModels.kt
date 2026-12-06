@@ -62,7 +62,15 @@ data class TripSummary(
     val logFile: String?,
     /** Highest engine oil temperature (calculated by the ECU, Suzuki 21 00 block); null if not available. */
     val maxOil: Double? = null,
+    /** Fuel used in litres (calculated), its cost with the price set at the time, and that price. */
+    val fuelUsedL: Double? = null,
+    val fuelCost: Double? = null,
+    /** Which car of the garage drove it (null for trips from before there were several cars). */
+    val carId: String? = null,
 ) {
+    /** Average consumption over the trip (L/100 km). */
+    val avgL100: Double? get() = fuelUsedL?.takeIf { distanceKm > 0.5 }?.let { it / distanceKm * 100.0 }
+
     val durationS: Long get() = (end - start) / 1000
 
     fun toJson(): JSONObject = JSONObject()
@@ -75,6 +83,8 @@ data class TripSummary(
         .put("max_rpm", maxRpm.json())
         .put("max_coolant_c", maxCoolant.json())
         .put("max_oil_c", maxOil.json())
+        .put("fuel_used_l", fuelUsedL.json())
+        .put("fuel_cost", fuelCost.json())
         .put("max_iat_c", maxIat.json())
         .put("max_boost_bar", maxBoost.json())
         .put("avg_stft_warm_pct", avgStftWarm.json())
@@ -89,6 +99,7 @@ data class TripSummary(
         .put("warnings", JSONArray(warnings))
         .put("cooldown_cut_short_s", cooldownCutShortS ?: JSONObject.NULL)
         .put("log_file", logFile ?: JSONObject.NULL)
+        .put("car_id", carId ?: JSONObject.NULL)
 
     companion object {
         private fun Double?.json(): Any = this?.let { round(it) } ?: JSONObject.NULL
@@ -104,6 +115,7 @@ data class TripSummary(
                 avgSpeed = d("avg_speed_kmh"), maxSpeed = d("max_speed_kmh"), maxRpm = d("max_rpm"),
                 maxCoolant = d("max_coolant_c"), maxIat = d("max_iat_c"), maxBoost = d("max_boost_bar"),
                 maxOil = d("max_oil_c"),
+                fuelUsedL = d("fuel_used_l"), fuelCost = d("fuel_cost"),
                 avgStftWarm = d("avg_stft_warm_pct"), avgLtftWarm = d("avg_ltft_warm_pct"),
                 warmUpS = if (o.isNull("warmup_s")) null else o.optLong("warmup_s"),
                 health = Health(
@@ -116,6 +128,7 @@ data class TripSummary(
                 warnings = strings("warnings"),
                 cooldownCutShortS = if (o.isNull("cooldown_cut_short_s")) null else o.optInt("cooldown_cut_short_s"),
                 logFile = if (o.isNull("log_file")) null else o.optString("log_file"),
+                carId = if (!o.has("car_id") || o.isNull("car_id")) null else o.optString("car_id"),
             )
         }
     }

@@ -1,5 +1,6 @@
 package com.dashwise.ui.decode
 
+
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -24,6 +25,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -132,10 +134,90 @@ class DecodeViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    // ---- community decodes ----------------------------------------------------------------------
+
+    data class CommunityState(
+        val share: Boolean = false,
+        val busy: Boolean = false,
+        val message: String? = null,
+        val list: List<com.dashwise.community.Community.Decode>? = null,
+    )
+
+    private val _community = MutableStateFlow(CommunityState(share = c.prefs.communityShare))
+    val community: StateFlow<CommunityState> = _community.asStateFlow()
+
+    /** The car family of the car in use (null until its VIN has been read once). */
+    val family: com.dashwise.community.Community.Family? get() = com.dashwise.community.Community.family(c.garage.active.vin)
+    val serverAvailable: Boolean get() = c.cloud.canSendFeedback
+
+    fun setCommunityShare(on: Boolean) {
+        c.prefs.communityShare = on
+        _community.value = _community.value.copy(share = on)
+        if (on) shareNow()
+    }
+
+    fun shareNow(quiet: Boolean = false) {
+        val fam = family ?: run {
+            if (!quiet) _community.value = _community.value.copy(message = "Connect to the car once so DashWise can read its VIN.")
+            return
+        }
+        viewModelScope.launch {
+            val mine = com.dashwise.community.Community.toShare(c.db.userDidDao().all().first(), c.prefs.communityAdopted)
+            if (mine.isEmpty()) {
+                if (!quiet) _community.value = _community.value.copy(message = "Nothing to share yet: confirm a decode first.")
+                return@launch
+            }
+            if (!quiet) _community.value = _community.value.copy(busy = true, message = null)
+            val msg = try {
+                val n = c.cloud.shareDecodes(fam.key, fam.label, c.prefs.installId, mine)
+                "Shared $n decode" + (if (n == 1) "" else "s") + ". Thank you!"
+            } catch (e: Exception) {
+                "Could not share: ${e.message}"
+            }
+            if (!quiet) _community.value = _community.value.copy(busy = false, message = msg)
+            com.dashwise.DebugLog.log("COMMUNITY", msg)
+        }
+    }
+
+    fun fetchCommunity() {
+        val fam = family ?: run {
+            _community.value = _community.value.copy(message = "Connect to the car once so DashWise can read its VIN.")
+            return
+        }
+        _community.value = _community.value.copy(busy = true, message = null)
+        viewModelScope.launch {
+            _community.value = try {
+                val list = c.cloud.communityDecodes(fam.key)
+                _community.value.copy(busy = false, list = list, message = if (list.isEmpty()) "No shared decodes for ${fam.label} yet." else null)
+            } catch (e: Exception) {
+                _community.value.copy(busy = false, message = "Could not load: ${e.message}")
+            }
+        }
+    }
+
+    /** The bytes last seen for a DID or engine-block byte (for the formula preview); empty if never seen. */
+    fun sampleFor(header: String, did: Int): IntArray {
+        if (com.dashwise.obd.EngineBlock.isBlock(header)) {
+            val block = c.live.engineBlock.value?.second ?: results.value.firstOrNull { com.dashwise.obd.EngineBlock.isWholeBlock(it.header, it.did) }
+                ?.dataHex?.chunked(2)?.mapNotNull { it.toIntOrNull(16) }?.toIntArray()
+            return block?.let { com.dashwise.obd.EngineBlock.slice(it, did) } ?: IntArray(0)
+        }
+        live.value[DidKey(header, did)]?.bytes?.takeIf { it.isNotEmpty() }?.let { return it }
+        return results.value.firstOrNull { it.header == header && it.did == did }?.dataHex
+            ?.chunked(2)?.mapNotNull { it.toIntOrNull(16) }?.toIntArray() ?: IntArray(0)
+    }
+
+    /** The user checked a community decode and saves it as their own (never shared back). */
+    fun adopt(d: com.dashwise.community.Community.Decode, name: String, unit: String, formula: String): String? {
+        val err = confirm(DidKey(d.header, d.did), name, unit, formula, share = false)
+        if (err == null) c.prefs.communityAdopted = c.prefs.communityAdopted + com.dashwise.community.Community.key(d.header, d.did)
+        return err
+    }
+
     fun known(key: DidKey): KnownDid? = c.didDatabase.find(key.header, key.did)
 
     /** Saves a confirmed DID. Returns an error message when the formula does not parse. */
-    fun confirm(key: DidKey, name: String, unit: String, formula: String): String? {
+    fun confirm(key: DidKey, name: String, unit: String, formula: String, share: Boolean = true): String? {
         val f = Formula.tryParse(formula) ?: return "Formula does not parse. Use A, B, C … and + - * / ( )."
         if (name.isBlank()) return "Give it a name."
         viewModelScope.launch {
@@ -143,6 +225,11 @@ class DecodeViewModel(app: Application) : AndroidViewModel(app) {
                 UserDidEntity(key.header, key.did, DidStatus.CONFIRMED, name.trim(), unit.trim(), f.text, System.currentTimeMillis()),
             )
             c.layouts.addEverywhere(Signals.didSignalId(key.header, key.did))
+            if (share) {
+                // Confirmed it yourself: it is no longer "taken from the community".
+                c.prefs.communityAdopted = c.prefs.communityAdopted - com.dashwise.community.Community.key(key.header, key.did)
+                if (c.prefs.communityShare) shareNow(quiet = true)
+            }
         }
         return null
     }

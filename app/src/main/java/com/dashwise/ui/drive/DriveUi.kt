@@ -1,5 +1,7 @@
 package com.dashwise.ui.drive
 
+import com.dashwise.i18n.t
+
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
@@ -70,7 +72,11 @@ import com.dashwise.ui.container
 import com.dashwise.ui.theme.NightState
 import com.dashwise.ui.theme.Palette
 import kotlinx.coroutines.delay
+import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.text.DateFormat
@@ -89,7 +95,7 @@ class DriveViewModel(app: Application) : AndroidViewModel(app) {
     val cooldown = drive.cooldown
     val trip = drive.trip
     val health = drive.health
-    val trips = drive.trips
+    val trips = c.activeTrips
     val arrivals = drive.arrivals
     val autoTrips = drive.autoTrips
     val cooldownOn = drive.cooldownOn
@@ -120,6 +126,17 @@ class DriveViewModel(app: Application) : AndroidViewModel(app) {
     fun resetDashTiles() = c.layouts.resetDashTiles()
     fun setDashStyle(name: String) = c.layouts.setDashStyle(name)
     fun setFullscreen(on: Boolean) = c.layouts.setFullscreen(on)
+    // Fuel settings belong to the active car (Settings → Cars).
+    val fuelType: StateFlow<String> = c.garage.activeCar.map { it.fuelType }.stateIn(viewModelScope, SharingStarted.Eagerly, c.prefs.fuelType)
+    val fuelPrice: StateFlow<Double> = c.garage.activeCar.map { it.fuelPrice }.stateIn(viewModelScope, SharingStarted.Eagerly, c.prefs.fuelPrice)
+    fun setFuelType(name: String) {
+        c.prefs.fuelType = name
+        c.garage.setFuel(type = name)
+    }
+    fun setFuelPrice(p: Double) {
+        c.prefs.fuelPrice = p
+        c.garage.setFuel(price = p)
+    }
     private val _autoOpen = MutableStateFlow(c.prefs.autoOpen)
     val autoOpen: StateFlow<Boolean> = _autoOpen.asStateFlow()
     fun setAutoOpen(on: Boolean) {
@@ -276,9 +293,9 @@ private fun WarmUpBanner(w: WarmUp) {
     val temp = w.temperature?.let { String.format(Locale.ROOT, "%.0f °C", it) } ?: "–"
     val what = if (w.source == "oil") "oil" else "coolant"
     when (w.level) {
-        WarmUp.Level.COLD -> Banner(Palette.Alarm, "Engine cold – keep below ${w.rpmLimit} rpm", "Gentle throttle until it warms up ($what $temp).", temp)
-        WarmUp.Level.WARMING -> Banner(Palette.Warn, "Warming up – keep below ${w.rpmLimit} rpm", "Almost there ($what $temp).", temp)
-        WarmUp.Level.WARM -> Banner(Palette.Ok, "Engine warm ✓", "Full power available ($what $temp).", temp)
+        WarmUp.Level.COLD -> Banner(Palette.Alarm, t("Engine cold – keep below %1\$s rpm", w.rpmLimit), t("Gentle throttle until it warms up (%1\$s %2\$s).", what, temp), temp)
+        WarmUp.Level.WARMING -> Banner(Palette.Warn, t("Warming up – keep below %1\$s rpm", w.rpmLimit), t("Almost there (%1\$s %2\$s).", what, temp), temp)
+        WarmUp.Level.WARM -> Banner(Palette.Ok, t("Engine warm ✓"), t("Full power available (%1\$s %2\$s).", what, temp), temp)
         WarmUp.Level.UNKNOWN -> Unit
     }
 }
@@ -286,11 +303,11 @@ private fun WarmUpBanner(w: WarmUp) {
 @Composable
 private fun CooldownBanner(c: Cooldown) {
     if (c.done) {
-        Banner(Palette.Ok, "OK to switch off ✓", "The turbo has cooled down.")
+        Banner(Palette.Ok, t("OK to switch off ✓"), t("The turbo has cooled down."))
     } else {
         Banner(
-            Palette.Warn, "Turbo cool-down",
-            "You drove hard just now. Let the engine idle before switching off.",
+            Palette.Warn, t("Turbo cool-down"),
+            t("You drove hard just now. Let the engine idle before switching off."),
             String.format(Locale.ROOT, "0:%02d", c.remainingS),
         )
     }
@@ -300,14 +317,14 @@ private fun CooldownBanner(c: Cooldown) {
 private fun HealthBanner(h: Health) {
     if (h.ok) {
         val parts = listOfNotNull(
-            h.restV?.let { String.format(Locale.ROOT, "rest %.1f V", it) },
-            h.crankV?.let { String.format(Locale.ROOT, "cranking %.1f V", it) },
-            h.runV?.let { String.format(Locale.ROOT, "charging %.1f V", it) },
-            h.dtcs?.let { if (it.isEmpty()) "no trouble codes" else null },
+            h.restV?.let { String.format(Locale.ROOT, t("rest %.1f V"), it) },
+            h.crankV?.let { String.format(Locale.ROOT, t("cranking %.1f V"), it) },
+            h.runV?.let { String.format(Locale.ROOT, t("charging %.1f V"), it) },
+            h.dtcs?.let { if (it.isEmpty()) t("no trouble codes") else null },
         )
-        Banner(Palette.Ok, if (h.complete) "Car check: OK ✓" else "Car check running…", parts.joinToString(" · ").ifEmpty { null })
+        Banner(Palette.Ok, if (h.complete) t("Car check: OK ✓") else t("Car check running…"), parts.joinToString(" · ").ifEmpty { null })
     } else {
-        Banner(Palette.Alarm, "Car check: attention", h.problems.joinToString("\n"))
+        Banner(Palette.Alarm, t("Car check: attention"), h.problems.joinToString("\n"))
     }
 }
 
@@ -318,55 +335,63 @@ fun TripSummaryDialog(t: TripSummary, uploaded: Boolean?, onDismiss: () -> Unit,
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = Palette.CardHigh,
-        title = { Text("Trip summary") },
+        title = { Text(t("Trip summary")) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text(df.format(Date(t.start)), color = Palette.TextDim)
                 Row(horizontalArrangement = Arrangement.spacedBy(28.dp)) {
-                    Stat("Distance", String.format(Locale.ROOT, "%.1f km", t.distanceKm))
-                    Stat("Time", formatDuration(t.durationS * 1000))
-                    Stat("Avg speed", t.avgSpeed?.let { String.format(Locale.ROOT, "%.0f km/h", it) } ?: "–")
+                    Stat(t("Distance"), String.format(Locale.ROOT, t("%.1f km"), t.distanceKm))
+                    Stat(t("Time"), formatDuration(t.durationS * 1000))
+                    Stat(t("Avg speed"), t.avgSpeed?.let { String.format(Locale.ROOT, t("%.0f km/h"), it) } ?: "–")
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(28.dp)) {
-                    Stat("Max coolant", t.maxCoolant?.let { String.format(Locale.ROOT, "%.0f °C", it) } ?: "–")
-                    t.maxOil?.let { Stat("Max oil", String.format(Locale.ROOT, "%.0f °C", it)) }
-                    Stat("Max boost", t.maxBoost?.let { String.format(Locale.ROOT, "%.2f bar", it) } ?: "–")
-                    Stat("Max rpm", t.maxRpm?.let { String.format(Locale.ROOT, "%.0f", it) } ?: "–")
+                    Stat(t("Max coolant"), t.maxCoolant?.let { String.format(Locale.ROOT, "%.0f °C", it) } ?: "–")
+                    t.maxOil?.let { Stat(t("Max oil"), String.format(Locale.ROOT, "%.0f °C", it)) }
+                    Stat(t("Max boost"), t.maxBoost?.let { String.format(Locale.ROOT, t("%.2f bar"), it) } ?: "–")
+                    Stat(t("Max rpm"), t.maxRpm?.let { String.format(Locale.ROOT, "%.0f", it) } ?: "–")
+                }
+                if (t.fuelUsedL != null) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(28.dp)) {
+                        Stat(t("Fuel used"), String.format(Locale.ROOT, "%.2f L", t.fuelUsedL))
+                        t.avgL100?.let { Stat(t("Average"), String.format(Locale.ROOT, t("%.1f L/100 km"), it)) }
+                        t.fuelCost?.let { Stat(t("Cost"), com.dashwise.ui.components.money(it)) }
+                    }
+                    Text(t("Calculated from air flow and fuel trims – usually within 5–10 % of the pump."), style = MaterialTheme.typography.bodySmall, color = Palette.TextFaint)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(28.dp)) {
-                    Stat("LTFT (warm)", t.avgLtftWarm?.let { String.format(Locale.ROOT, "%+.1f %%", it) } ?: "–")
-                    Stat("Warm-up", t.warmUpS?.let { formatDuration(it * 1000) } ?: "–")
+                    Stat(t("LTFT (warm)"), t.avgLtftWarm?.let { String.format(Locale.ROOT, "%+.1f %%", it) } ?: "–")
+                    Stat(t("Warm-up"), t.warmUpS?.let { formatDuration(it * 1000) } ?: "–")
                 }
-                Text("Car check", style = MaterialTheme.typography.titleSmall)
+                Text(t("Car check"), style = MaterialTheme.typography.titleSmall)
                 if (t.health.ok) {
                     Text(
                         listOfNotNull(
-                            t.health.restV?.let { String.format(Locale.ROOT, "Rest %.1f V", it) },
-                            t.health.crankV?.let { String.format(Locale.ROOT, "Cranking %.1f V", it) },
-                            t.health.runV?.let { String.format(Locale.ROOT, "Charging %.1f V", it) },
-                            t.health.dtcs?.let { if (it.isEmpty()) "No trouble codes" else null },
-                        ).joinToString(" · ").ifEmpty { "Not measured (app connected after the engine started)." },
+                            t.health.restV?.let { String.format(Locale.ROOT, t("Rest %.1f V"), it) },
+                            t.health.crankV?.let { String.format(Locale.ROOT, t("Cranking %.1f V"), it) },
+                            t.health.runV?.let { String.format(Locale.ROOT, t("Charging %.1f V"), it) },
+                            t.health.dtcs?.let { if (it.isEmpty()) t("No trouble codes") else null },
+                        ).joinToString(" · ").ifEmpty { t("Not measured (app connected after the engine started).") },
                         color = Palette.Ok,
                     )
                 } else {
                     t.health.problems.forEach { Text("• $it", color = Palette.Alarm) }
                 }
                 if (t.warnings.isNotEmpty()) {
-                    Text("Warnings", style = MaterialTheme.typography.titleSmall)
+                    Text(t("Warnings"), style = MaterialTheme.typography.titleSmall)
                     t.warnings.forEach { Text("• $it", color = Palette.Warn) }
                 }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     when (uploaded) {
-                        true -> Badge("Uploaded ✓", BadgeKind.CONFIRMED)
-                        false -> Badge("Upload waiting", BadgeKind.NEUTRAL)
-                        null -> Badge("Not uploaded", BadgeKind.NEUTRAL)
+                        true -> Badge(t("Uploaded ✓"), BadgeKind.CONFIRMED)
+                        false -> Badge(t("Upload waiting"), BadgeKind.NEUTRAL)
+                        null -> Badge(t("Not uploaded"), BadgeKind.NEUTRAL)
                     }
                     t.logFile?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Palette.TextFaint) }
                 }
             }
         },
-        confirmButton = { SmallTextButton("Close", onDismiss) },
-        dismissButton = { onDelete?.let { SmallTextButton("Delete", it, color = Palette.Alarm) } },
+        confirmButton = { SmallTextButton(t("Close"), onDismiss) },
+        dismissButton = { onDelete?.let { SmallTextButton(t("Delete"), it, color = Palette.Alarm) } },
     )
 }
 
@@ -377,7 +402,7 @@ fun TripsList(vm: DriveViewModel, locked: Boolean) {
     val items by vm.cloudItems.collectAsStateWithLifecycle()
     var open by remember { mutableStateOf<TripSummary?>(null) }
     if (trips.isEmpty()) {
-        EmptyState("No trips yet", "Trips are recorded automatically when the engine runs while the adapter is connected.")
+        EmptyState(t("No trips yet"), t("Trips are recorded automatically when the engine runs while the adapter is connected."))
     } else {
         val df = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT)
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -395,13 +420,13 @@ fun TripsList(vm: DriveViewModel, locked: Boolean) {
                     Column(Modifier.weight(1f)) {
                         Text(df.format(Date(t.start)), style = MaterialTheme.typography.titleSmall)
                         Text(
-                            String.format(Locale.ROOT, "%.1f km · ", t.distanceKm) + formatDuration(t.durationS * 1000) +
-                                (t.maxCoolant?.let { String.format(Locale.ROOT, " · max %.0f °C", it) } ?: ""),
+                            String.format(Locale.ROOT, t("%.1f km · "), t.distanceKm) + formatDuration(t.durationS * 1000) +
+                                (t.maxCoolant?.let { String.format(Locale.ROOT, t(" · max %.0f °C"), it) } ?: ""),
                             style = MaterialTheme.typography.bodySmall, color = Palette.TextDim,
                         )
                     }
                     when {
-                        !t.health.ok -> Badge("Check", BadgeKind.REJECTED)
+                        !t.health.ok -> Badge(t("Check"), BadgeKind.REJECTED)
                         t.warnings.isNotEmpty() -> Badge("${t.warnings.size} warning" + if (t.warnings.size > 1) "s" else "", BadgeKind.GUESS)
                         else -> Badge("OK", BadgeKind.CONFIRMED)
                     }
@@ -427,11 +452,48 @@ fun DrivingSettingsCard(vm: DriveViewModel) {
     val cooldownOn by vm.cooldownOn.collectAsStateWithLifecycle()
     val warmUpOn by vm.warmUpOn.collectAsStateWithLifecycle()
     val lockOn by vm.lockOn.collectAsStateWithLifecycle()
-    SectionCard(title = "Driving", subtitle = if (locked) "Locked while driving" else "Automatic features for long rides") {
-        Toggle("Record trips automatically (engine on → log, off → save & upload)", autoTrips, !locked, vm.drive::setAutoTrips)
-        Toggle("Turbo cool-down timer after hard driving", cooldownOn, !locked, vm.drive::setCooldownOn)
-        Toggle("Warm-up guide (lower rev limit while cold)", warmUpOn, !locked, vm.drive::setWarmUpOn)
-        Toggle("Lock settings and editing while driving", lockOn, !locked, vm.drive::setLockOn)
+    SectionCard(title = t("Driving"), subtitle = if (locked) t("Locked while driving") else t("Automatic features for long rides")) {
+        Toggle(t("Record trips automatically (engine on → log, off → save & upload)"), autoTrips, !locked, vm.drive::setAutoTrips)
+        Toggle(t("Turbo cool-down timer after hard driving"), cooldownOn, !locked, vm.drive::setCooldownOn)
+        Toggle(t("Warm-up guide (lower rev limit while cold)"), warmUpOn, !locked, vm.drive::setWarmUpOn)
+        Toggle(t("Lock settings and editing while driving"), lockOn, !locked, vm.drive::setLockOn)
+    }
+    FuelSettingsCard(vm, !locked)
+}
+
+/** Fuel type (for the consumption calculation) and price per litre (for trip costs). */
+@Composable
+private fun FuelSettingsCard(vm: DriveViewModel, enabled: Boolean) {
+    val fuel by vm.fuelType.collectAsStateWithLifecycle()
+    val price by vm.fuelPrice.collectAsStateWithLifecycle()
+    var priceText by remember(price) { mutableStateOf(if (price > 0) String.format(Locale.ROOT, "%.3f", price) else "") }
+    SectionCard(title = t("Fuel"), subtitle = t("For fuel use, economy (L/100 km) and the cost of every trip.")) {
+        Text(t("Fuel type"), style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
+        Spacer(Modifier.height(6.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
+            com.dashwise.obd.FuelType.entries.forEach { f ->
+                ChoiceChip(t(f.label), f.name == fuel, enabled = enabled) { vm.setFuelType(f.name) }
+            }
+        }
+        if (fuel == com.dashwise.obd.FuelType.DIESEL.name) {
+            Text(
+                t("Diesel engines run lean at a changing mixture, so consumption can only be shown when the engine reports its own fuel rate (PID 5E)."),
+                style = MaterialTheme.typography.bodySmall, color = Palette.TextDim,
+            )
+        }
+        Spacer(Modifier.height(12.dp))
+        androidx.compose.material3.OutlinedTextField(
+            value = priceText,
+            onValueChange = { v ->
+                priceText = v.filter { it.isDigit() || it == '.' || it == ',' }.take(7)
+                vm.setFuelPrice(priceText.replace(',', '.').toDoubleOrNull()?.takeIf { it.isFinite() && it >= 0 } ?: 0.0)
+            },
+            label = { Text(t("Price per litre (%1\$s) – optional", com.dashwise.ui.components.currencySymbol())) },
+            singleLine = true,
+            enabled = enabled,
+            keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Decimal),
+            modifier = Modifier.fillMaxWidth(),
+        )
     }
 }
 
@@ -441,25 +503,25 @@ fun DisplaySettingsCard(vm: DriveViewModel) {
     val locked = LocalDriving.current
     val nightMode by vm.nightMode.collectAsStateWithLifecycle()
     val nightDim by vm.nightDim.collectAsStateWithLifecycle()
-    SectionCard(title = "Display") {
-        Text("Night mode", style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
+    SectionCard(title = t("Display")) {
+        Text(t("Night mode"), style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
         Spacer(Modifier.height(6.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
-            listOf("AUTO" to "Auto (light sensor)", "DAY" to "Day", "NIGHT" to "Night").forEach { (value, label) ->
+            listOf("AUTO" to t("Auto (light sensor)"), "DAY" to "Day", "NIGHT" to "Night").forEach { (value, label) ->
                 ChoiceChip(label, nightMode == value) { vm.setNightMode(value) }
             }
         }
-        Toggle("Dim the screen at night", nightDim, true, vm::setNightDim)
+        Toggle(t("Dim the screen at night"), nightDim, true, vm::setNightDim)
         Spacer(Modifier.height(10.dp))
-        Text("Units for all gauges", style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
+        Text(t("Units for all gauges"), style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
         Text(
-            "Sets every gauge on every layout at once. You can still change single gauges by tapping them.",
+            t("Sets every gauge on every layout at once. You can still change single gauges by tapping them."),
             style = MaterialTheme.typography.bodySmall, color = Palette.TextFaint,
         )
         Spacer(Modifier.height(6.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            ChoiceChip("Metric (°C, bar, km/h)", false, enabled = !locked) { vm.setImperialEverywhere(false) }
-            ChoiceChip("Imperial (°F, psi, mph)", false, enabled = !locked) { vm.setImperialEverywhere(true) }
+            ChoiceChip(t("Metric (°C, bar, km/h)"), false, enabled = !locked) { vm.setImperialEverywhere(false) }
+            ChoiceChip(t("Imperial (°F, psi, mph)"), false, enabled = !locked) { vm.setImperialEverywhere(true) }
         }
     }
 }
@@ -471,27 +533,27 @@ fun AutoTilesCard(vm: DriveViewModel) {
     val fullscreen by vm.fullscreen.collectAsStateWithLifecycle()
     val styleName by vm.dashStyle.collectAsStateWithLifecycle()
     SectionCard(
-        title = "Android Auto",
-        subtitle = "Full-screen dashboard drawn by DashWise, or the classic Android Auto card grid. Changes show up on the car screen straight away.",
+        title = t("Android Auto"),
+        subtitle = t("Full-screen dashboard drawn by DashWise, or the classic Android Auto card grid. Changes show up on the car screen straight away."),
     ) {
         val autoOpen by vm.autoOpen.collectAsStateWithLifecycle()
-        Toggle("Open DashWise when Android Auto starts", autoOpen, !locked) { vm.setAutoOpen(it) }
+        Toggle(t("Open DashWise when Android Auto starts"), autoOpen, !locked) { vm.setAutoOpen(it) }
         Text(
-            "Android Auto reopens the last navigation app it showed – usually DashWise. If another app comes up instead, the car screen shows \"Tap to open DashWise\".",
+            t("Android Auto reopens the last navigation app it showed – usually DashWise. If another app comes up instead, the car screen shows \"Tap to open DashWise\"."),
             style = MaterialTheme.typography.bodySmall, color = Palette.TextDim,
         )
         Spacer(Modifier.height(8.dp))
-        Toggle("Full-screen dashboard", fullscreen, !locked) { vm.setFullscreen(it) }
+        Toggle(t("Full-screen dashboard"), fullscreen, !locked) { vm.setFullscreen(it) }
         Text(
-            if (fullscreen) "Needs Android Auto to trust the app (Play, or UnknownAuto for sideloaded builds). Switch off if the car shows an error."
-            else "Classic grid: six cards in Android Auto's own layout.",
+            if (fullscreen) t("Needs Android Auto to trust the app (Play, or UnknownAuto for sideloaded builds). Switch off if the car shows an error.")
+            else t("Classic grid: six cards in Android Auto's own layout."),
             style = MaterialTheme.typography.bodySmall, color = Palette.TextDim,
         )
         Spacer(Modifier.height(12.dp))
         AutoPreview(vm, fullscreen, styleName)
         Spacer(Modifier.height(12.dp))
         if (fullscreen) {
-            Text("Design", style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
+            Text(t("Design"), style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
             Spacer(Modifier.height(6.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
                 com.dashwise.auto.DashRenderer.Style.entries.forEach { st ->
@@ -501,10 +563,10 @@ fun AutoTilesCard(vm: DriveViewModel) {
             val style = runCatching { com.dashwise.auto.DashRenderer.Style.valueOf(styleName) }.getOrDefault(com.dashwise.auto.DashRenderer.Style.GRID)
             Text(
                 when (style) {
-                    com.dashwise.auto.DashRenderer.Style.GRID -> "Eight cards, 4 × 2 – like the phone's Live screen."
-                    com.dashwise.auto.DashRenderer.Style.COCKPIT -> "Big ring in the middle (value 1 around value 2), three cards left and right."
-                    com.dashwise.auto.DashRenderer.Style.BIG -> "Six huge numbers on black, no boxes – easiest to read at night. Uses values 1–6."
-                    com.dashwise.auto.DashRenderer.Style.SPORT -> "Shift-light bar from value 1, big value 1 and 2, four cards below. Uses values 1–6."
+                    com.dashwise.auto.DashRenderer.Style.GRID -> t("Eight cards, 4 × 2 – like the phone's Live screen.")
+                    com.dashwise.auto.DashRenderer.Style.COCKPIT -> t("Big ring in the middle (value 1 around value 2), three cards left and right.")
+                    com.dashwise.auto.DashRenderer.Style.BIG -> t("Six huge numbers on black, no boxes – easiest to read at night. Uses values 1–6.")
+                    com.dashwise.auto.DashRenderer.Style.SPORT -> t("Shift-light bar from value 1, big value 1 and 2, four cards below. Uses values 1–6.")
                 },
                 style = MaterialTheme.typography.bodySmall, color = Palette.TextDim,
             )
@@ -540,12 +602,12 @@ private fun AutoPreview(vm: DriveViewModel, fullscreen: Boolean, styleName: Stri
 
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
-            if (live) "Live – exactly what the car screen shows" else "Example values – connect to the car to see your own",
+            if (live) t("Live – exactly what the car screen shows") else t("Example values – connect to the car to see your own"),
             Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = if (live) Palette.Ok else Palette.TextDim,
         )
-        ChoiceChip("Standard", !wide) { wide = false }
+        ChoiceChip(t("Standard"), !wide) { wide = false }
         Spacer(Modifier.width(6.dp))
-        ChoiceChip("Wide", wide) { wide = true }
+        ChoiceChip(t("Wide"), wide) { wide = true }
     }
     Spacer(Modifier.height(8.dp))
     androidx.compose.foundation.Canvas(
@@ -563,9 +625,9 @@ private fun AutoPreview(vm: DriveViewModel, fullscreen: Boolean, styleName: Stri
     }
     Text(
         when {
-            !fullscreen -> "Classic grid: Android Auto arranges these cards itself – an approximation."
-            wide -> "Wide: head units with a long, low screen."
-            else -> "Standard: most head units (and the test head unit)."
+            !fullscreen -> t("Classic grid: Android Auto arranges these cards itself – an approximation.")
+            wide -> t("Wide: head units with a long, low screen.")
+            else -> t("Standard: most head units (and the test head unit).")
         },
         style = MaterialTheme.typography.bodySmall, color = Palette.TextFaint,
     )
@@ -578,10 +640,10 @@ private fun DashTilesSetting(vm: DriveViewModel, enabled: Boolean) {
     val catalog by vm.catalog.collectAsStateWithLifecycle()
     var editing by remember { mutableStateOf<Int?>(null) }
     val labels = catalog.associate { it.id to it.label } +
-        mapOf(com.dashwise.Prefs.TILE_TRIP to "Trip", com.dashwise.Prefs.TILE_CHECK to "Car check")
+        mapOf(com.dashwise.Prefs.TILE_TRIP to "Trip", com.dashwise.Prefs.TILE_CHECK to t("Car check"))
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text("Dashboard values", Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
-        SmallTextButton("Default", vm::resetDashTiles, color = Palette.TextDim, enabled = enabled)
+        Text(t("Dashboard values"), Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
+        SmallTextButton(t("Default"), vm::resetDashTiles, color = Palette.TextDim, enabled = enabled)
     }
     Spacer(Modifier.height(6.dp))
     tiles.chunked(4).forEachIndexed { row, chunk ->
@@ -595,15 +657,15 @@ private fun DashTilesSetting(vm: DriveViewModel, enabled: Boolean) {
     editing?.let { index ->
         val entries = remember(catalog, tiles) {
             listOf(
-                com.dashwise.ui.live.PickEntry(com.dashwise.Prefs.TILE_TRIP, "Trip (distance · time)", "special card", true, com.dashwise.Prefs.TILE_TRIP in tiles),
-                com.dashwise.ui.live.PickEntry(com.dashwise.Prefs.TILE_CHECK, "Car check", "special card · battery + trouble codes at start", true, com.dashwise.Prefs.TILE_CHECK in tiles),
+                com.dashwise.ui.live.PickEntry(com.dashwise.Prefs.TILE_TRIP, t("Trip (distance · time)"), t("special card"), true, com.dashwise.Prefs.TILE_TRIP in tiles),
+                com.dashwise.ui.live.PickEntry(com.dashwise.Prefs.TILE_CHECK, t("Car check"), t("special card · battery + trouble codes at start"), true, com.dashwise.Prefs.TILE_CHECK in tiles),
             ) + com.dashwise.ui.live.pickEntries(catalog, vm::isSupported, tiles.toSet())
         }
         AlertDialog(
             onDismissRequest = { editing = null },
-            title = { Text("Dashboard value ${index + 1}") },
+            title = { Text(t("Dashboard value %1\$s", index + 1)) },
             text = { com.dashwise.ui.live.SignalPicker(entries, tiles[index], { id -> vm.setDashTile(index, id); editing = null }) },
-            confirmButton = { SmallTextButton("Close", { editing = null }) },
+            confirmButton = { SmallTextButton(t("Close"), { editing = null }) },
             containerColor = Palette.CardHigh,
         )
     }
@@ -617,11 +679,11 @@ private fun AutoTilesSetting(vm: DriveViewModel, enabled: Boolean) {
     val supported by vm.supported.collectAsStateWithLifecycle()
     var editing by remember { mutableStateOf<Int?>(null) }
     val labels = catalog.associate { it.id to it.label } +
-        mapOf(com.dashwise.Prefs.TILE_TRIP to "Trip (distance · time)", com.dashwise.Prefs.TILE_CHECK to "Car check")
+        mapOf(com.dashwise.Prefs.TILE_TRIP to t("Trip (distance · time)"), com.dashwise.Prefs.TILE_CHECK to t("Car check"))
 
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text("Android Auto tiles", Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
-        SmallTextButton("Default", vm::resetAutoTiles, color = Palette.TextDim, enabled = enabled)
+        Text(t("Android Auto tiles"), Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
+        SmallTextButton(t("Default"), vm::resetAutoTiles, color = Palette.TextDim, enabled = enabled)
     }
     Spacer(Modifier.height(6.dp))
     tiles.chunked(3).forEachIndexed { row, chunk ->
@@ -636,17 +698,17 @@ private fun AutoTilesSetting(vm: DriveViewModel, enabled: Boolean) {
     editing?.let { index ->
         val entries = remember(catalog, supported, tiles) {
             listOf(
-                com.dashwise.ui.live.PickEntry(com.dashwise.Prefs.TILE_TRIP, "Trip (distance · time)", "special tile · opens trip details", true, com.dashwise.Prefs.TILE_TRIP in tiles),
-                com.dashwise.ui.live.PickEntry(com.dashwise.Prefs.TILE_CHECK, "Car check", "special tile · battery + trouble codes at start", true, com.dashwise.Prefs.TILE_CHECK in tiles),
+                com.dashwise.ui.live.PickEntry(com.dashwise.Prefs.TILE_TRIP, t("Trip (distance · time)"), t("special tile · opens trip details"), true, com.dashwise.Prefs.TILE_TRIP in tiles),
+                com.dashwise.ui.live.PickEntry(com.dashwise.Prefs.TILE_CHECK, t("Car check"), t("special tile · battery + trouble codes at start"), true, com.dashwise.Prefs.TILE_CHECK in tiles),
             ) + com.dashwise.ui.live.pickEntries(catalog, vm::isSupported, tiles.toSet())
         }
         AlertDialog(
             onDismissRequest = { editing = null },
-            title = { Text("Tile ${index + 1} on the car screen") },
+            title = { Text(t("Tile %1\$s on the car screen", index + 1)) },
             text = {
                 com.dashwise.ui.live.SignalPicker(entries, tiles[index], { id -> vm.setAutoTile(index, id); editing = null })
             },
-            confirmButton = { SmallTextButton("Close", { editing = null }) },
+            confirmButton = { SmallTextButton(t("Close"), { editing = null }) },
             containerColor = Palette.CardHigh,
         )
     }
@@ -677,7 +739,7 @@ fun LockedNotice() {
                 .background(Palette.Warn.copy(alpha = 0.12f))
                 .padding(horizontal = 16.dp, vertical = 10.dp),
         ) {
-            Text("Driving – settings and editing are locked until you stop.", color = Palette.Warn, style = MaterialTheme.typography.bodyMedium)
+            Text(t("Driving – settings and editing are locked until you stop."), color = Palette.Warn, style = MaterialTheme.typography.bodyMedium)
         }
     }
 }

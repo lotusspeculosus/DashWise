@@ -1,0 +1,712 @@
+# DashWise lv – generated, 711/723 strings. Native review welcome.
+No stored trouble codes.	Nav saglabātu kļūdu kodu.
+Could not read codes: %1$s	Kodu nolasīšana neizdevās: %1$s
+Your car	Jūsu auto
+Health, last drive and connection at a glance	Stāvoklis, pēdējais brauciens un savienojums vienā skatienā
+Stored trouble codes	Saglabātie kļūdu kodi
+Clearing codes (mode 04) is blocked by the safety whitelist.	Kodu dzēšanu (režīms 04) bloķē drošības saraksts.
+Close	Aizvērt
+your adapter	jūsu adapteris
+Live data from the engine via %1$s	Dzinēja dati reāllaikā caur %1$s
+Not connected	Nav savienots
+Plug in %1$s and switch the ignition on	Pievienojiet %1$s un ieslēdziet aizdedzi
+No adapter set up yet	Adapteris vēl nav iestatīts
+Engine not answering	Dzinējs neatbild
+Switch the ignition on – the app keeps trying	Ieslēdziet aizdedzi – lietotne turpina mēģināt
+Looking for %1$s	Meklē: %1$s
+Next try in %1$s s	Atkārtots mēģinājums pēc %1$s s
+Talking to %1$s	Savienots: %1$s
+Allow Bluetooth	Atļaut Bluetooth
+Open Live	Atvērt Live
+Disconnect	Atvienot
+Connect to %1$s	Savienot: %1$s
+Find your adapter	Atrast adapteri
+Stop	Apturēt
+Car health	Auto stāvoklis
+From this engine start	No šīs iedarbināšanas
+From your last drive	No pēdējā brauciena
+Measured every time the engine starts	Mēra katrā iedarbināšanā
+%.1f V now	tagad %.1f V
+rest %.1f V	miera stāvoklī %.1f V
+cranking %.1f V	iedarbināšana %.1f V
+Weak – have it tested	Vājš – pārbaudiet
+Trouble codes	Kļūdu kodi
+Read at engine start	Nolasīti iedarbinot
+None stored	Nav saglabātu
+ · warning light on	 · dzinēja lampiņa deg
+Fuel trim (long-term)	Maisījuma korekcija (ilgtermiņa)
+last trip	pēdējais brauciens
+After the first warm drive	Pēc pirmā brauciena ar siltu dzinēju
+Slightly high	Nedaudz augsta
+Read trouble codes now	Nolasīt kodus tagad
+Diagnosis ›	Diagnostika ›
+Driving now	Ceļā
+Last drive	Pēdējais brauciens
+Tap for details	Pieskarieties, lai skatītu detaļas
+Distance	Attālums
+%.1f km	%.1f km
+Time	Laiks
+Top speed	Maksimālais ātrums
+%.0f km/h	%.0f km/h
+No drives yet. They are recorded automatically while the adapter is connected and the engine runs.	Braucienu vēl nav. Tie tiek saglabāti automātiski, kad adapteris ir pievienots un dzinējs darbojas.
+Average	Vidēji
+Max coolant	Dzesēšanas šķidrums maks.
+Max oil	Eļļa maks.
+Max boost	Turbo spiediens maks.
+%.2f bar	%.2f bar
+Economy	Patēriņš
+%.1f L/100 km	%.1f l/100 km
+Fuel	Degviela
+Cost	Izmaksas
+No drive uploaded yet	Neviens brauciens vēl nav augšupielādēts
+Last drive: upload failed	Pēdējais brauciens: augšupielāde neizdevās
+Last drive: waiting to upload	Pēdējais brauciens: gaida augšupielādi
+Last drive uploaded ✓	Pēdējais brauciens augšupielādēts ✓
+Cloud backup	Mākoņa dublējums
+What your car supports	Ko jūsu auto atbalsta
+%1$s standard values reported	Ziņotas %1$s standarta vērtības
+Read the first time you connect	Nolasa pirmajā savienojumā
+Contacting the server…	Savienojas ar serveri…
+Signing in…	Pierakstās…
+Sign-in returned an unexpected credential.	Pierakstīšanās atgrieza negaidītus datus.
+Google sign-in failed: %1$s	Google pierakstīšanās neizdevās: %1$s
+The server refused the sign-in: %1$s	Serveris noraidīja pierakstīšanos: %1$s
+Signing out…	Izrakstās…
+Deleting your account…	Dzēš kontu…
+Your account and all your data on the server have been deleted. Files on this phone are untouched.	Jūsu konts un visi dati serverī ir dzēsti. Faili šajā tālrunī netika aizskarti.
+Could not delete: %1$s	Dzēšana neizdevās: %1$s
+Downloading your data…	Lejupielādē jūsu datus…
+My DashWise data	Mani DashWise dati
+Could not download: %1$s	Lejupielāde neizdevās: %1$s
+Signed in	Pierakstījies
+Old access code	Vecais piekļuves kods
+Not signed in	Nav pierakstījies
+Keep your drives on the server and look back at your car's history	Glabājiet braucienus serverī un skatiet auto vēsturi
+This build has no server built in (dashwise.serverUrl in local.properties).	Šai versijai nav iebūvēta servera (dashwise.serverUrl failā local.properties).
+Sign-in is not available yet (the server could not be reached, or it still runs the old version).	Pierakstīšanās vēl nav pieejama (serveris nav sasniedzams vai ir veca versija).
+Sign-in is not set up on the server yet.	Pierakstīšanās serverī vēl nav iestatīta.
+Try again	Mēģināt vēlreiz
+Sign in with your Google account to back up your drives. Only you can see your data. 	Pierakstieties ar Google kontu, lai dublētu braucienus. Jūsu datus redzat tikai jūs. 
+The server stores your e-mail address and the files you choose to upload – nothing else. 	Serveris glabā jūsu e-pasta adresi un augšupielādētos failus – neko citu. 
+Bluetooth addresses, nearby devices, your phone model and your VIN are removed before upload.	Bluetooth adreses, tuvumā esošās ierīces, tālruņa modelis un VIN tiek noņemti pirms augšupielādes.
+Sign in with Google	Pierakstīties ar Google
+Privacy policy	Privātuma politika
+This phone still uses the old shared access code. Sign in with Google to switch to your own account.	Šis tālrunis joprojām izmanto veco kopīgo piekļuves kodu. Pierakstieties ar Google, lai pārietu uz savu kontu.
+Signed in as %1$s	Pierakstījies kā %1$s
+ of %1$s used	 no %1$s izmantots
+ · files are kept %1$s days	 · faili tiek glabāti %1$s dienas
+Uploading is off	Augšupielāde ir izslēgta
+Last drive: upload failed – 	Pēdējais brauciens: augšupielāde neizdevās – 
+Last drive: uploading…	Pēdējais brauciens: augšupielādē…
+Last drive: waiting for Wi-Fi	Pēdējais brauciens: gaida Wi-Fi
+Last drive: waiting for internet	Pēdējais brauciens: gaida internetu
+Upload my drives automatically	Automātiski augšupielādēt manus braucienus
+Only over Wi-Fi	Tikai caur Wi-Fi
+Upload debug log	Augšupielādēt atkļūdošanas žurnālu
+Retry	Mēģināt vēlreiz
+Your data	Jūsu dati
+Download my data	Lejupielādēt manus datus
+Delete account	Dzēst kontu
+Sign out	Izrakstīties
+Analyses	Analīzes
+Delete your account?	Dzēst jūsu kontu?
+This permanently deletes your account and every file and analysis stored on the server. 	Tas neatgriezeniski dzēš jūsu kontu un visus serverī saglabātos failus un analīzes. 
+Logs on this phone are not touched. Type your e-mail address to confirm.	Žurnāli šajā tālrunī netiek aizskarti. Lai apstiprinātu, ievadiet savu e-pasta adresi.
+Delete everything	Dzēst visu
+Cancel	Atcelt
+No browser found	Pārlūks netika atrasts
+Uploaded	Augšupielādēts
+Uploading	Augšupielādē
+Waiting	Gaida
+Upload failed	Augšupielāde neizdevās
+Done	Gatavs
+Failed	Neizdevās
+Working	Apstrādā
+Ask Claude	Jautāt Claude
+Question (optional)	Jautājums (neobligāts)
+e.g. Is the warm-up normal? What could DID 1100 be?	piem. Vai uzsilšana ir normāla? Kas varētu būt DID 1100?
+Runs on your server with your Anthropic key; billed per use (typically a few cents).	Darbojas jūsu serverī ar jūsu Anthropic atslēgu; maksa pēc lietojuma (parasti daži centi).
+Send	Sūtīt
+Not found.	Nav atrasts.
+Uploading files…	Augšupielādē failus…
+Waiting for the server…	Gaida serveri…
+Claude is analysing… %1$s:%2$s	Claude analizē… %1$s:%2$s
+Question: %1$s	Jautājums: %1$s
+Note: %1$s	Piezīme: %1$s
+%1$s in / %2$s out tokens	%1$s marķieri ievade / %2$s izvade
+Copy	Kopēt
+Delete	Dzēst
+Connect once with the ignition on to see what the engine ECU offers	Vienreiz savienojieties ar ieslēgtu aizdedzi, lai redzētu, ko piedāvā dzinēja vadības bloks
+What the engine ECU reported it supports	Ko dzinēja vadības bloks ziņo kā atbalstītu
+Show list	Rādīt sarakstu
+Not read yet.	Vēl nav nolasīts.
+Standard values	Standarta vērtības
+Asked via	Vaicāts
+Mode 22	Režīms 22
+not scanned	nav skenēts
+The ECU answers "service not supported" (NRC 11) to every mode 22 request, so manufacturer 	Vadības bloks uz katru režīma 22 pieprasījumu atbild „pakalpojums netiek atbalstīts“ (NRC 11), tāpēc ražotāja vērtības 
+values can't be read this way. Standard values still work, and on Suzuki engines the oil temperature 	šādi nevar nolasīt. Standarta vērtības joprojām darbojas, un Suzuki dzinējiem eļļas temperatūra 
+comes from the engine data block (21 00) instead.	tā vietā tiek iegūta no dzinēja datu bloka (21 00).
+From the 0100/0120/0140 answers of the engine ECU. "+ Live" adds it to the current layout (%1$s).	No dzinēja vadības bloka 0100/0120/0140 atbildēm. „+ Live“ to pievieno pašreizējam izkārtojumam (%1$s).
+ · not supported	 · netiek atbalstīts
+on Live	Live režīmā
++ Live	+ Live
+Hide what your car doesn't have	Paslēpt to, kā jūsu auto nav
+Also show what your car doesn't have (%1$s)	Rādīt arī to, kā jūsu auto nav (%1$s)
+%1$s devices, %2$s unnamed; named: 	%1$s ierīces, %2$s bez nosaukuma; ar nosaukumu: 
+Bluetooth permission needed	Nepieciešama Bluetooth atļauja
+Used to find and talk to the OBD adapter. Location is never used.	Izmanto, lai atrastu OBD adapteri un sazinātos ar to. Atrašanās vieta nekad netiek izmantota.
+Grant permissions	Piešķirt atļaujas
+Bluetooth is off	Bluetooth ir izslēgts
+Turn Bluetooth on	Ieslēgt Bluetooth
+Adapters nearby	Tuvumā esošie adapteri
+Plug the adapter in and switch the ignition on	Pievienojiet adapteri un ieslēdziet aizdedzi
+Scan	Meklēt
+Test build only · a pretend car with moving values · nothing is uploaded or saved as a trip	Tikai izstrādes versija · simulēts auto ar mainīgām vērtībām · nekas netiek sūtīts vai saglabāts kā brauciens
+No devices yet. Tap Scan.	Ierīču vēl nav. Pieskarieties Meklēt.
+OBD adapter	OBD adapteris
+%1$s · signal %2$s dBm · tap to connect	%1$s · signāls %2$s dBm · pieskarieties, lai savienotu
+No adapter recognised yet. Plug the adapter into the OBD port and switch the ignition on, then tap Scan again. If yours has an unusual name, look under Other devices.	Neviens adapteris vēl nav atpazīts. Pievienojiet adapteri OBD ligzdai, ieslēdziet aizdedzi un vēlreiz pieskarieties Meklēt. Ja jūsu adapterim ir neparasts nosaukums, skatiet sadaļā Citas ierīces.
+Other devices	Citas ierīces
+Hide %1$s unnamed devices	Paslēpt %1$s ierīces bez nosaukuma
+Show %1$s unnamed devices	Rādīt %1$s ierīces bez nosaukuma
+Unnamed device	Ierīce bez nosaukuma
+Paired adapters (classic Bluetooth)	Sapārotie adapteri (klasiskais Bluetooth)
+Most cheap ELM327 adapters use classic Bluetooth. Pair them once in Android's Bluetooth settings 	Lielākā daļa lēto ELM327 adapteru izmanto klasisko Bluetooth. Vienreiz sapārojiet tos Android Bluetooth iestatījumos 
+(the PIN is usually 1234 or 0000), then pick them here.	(PIN parasti ir 1234 vai 0000), pēc tam izvēlieties tos šeit.
+Allow Bluetooth above first.	Vispirms augstāk atļaujiet Bluetooth.
+No paired classic-Bluetooth devices.	Nav sapārotu klasiskā Bluetooth ierīču.
+Paired device	Sapārota ierīce
+ · looks like an OBD adapter · tap to connect	 · izskatās pēc OBD adaptera · pieskarieties, lai savienotu
+ · tap to connect	 · pieskarieties, lai savienotu
+Open Bluetooth settings to pair	Atvērt Bluetooth iestatījumus sapārošanai
+Known adapters	Zināmie adapteri
+Auto-connect on start	Automātiski savienot palaišanas laikā
+Adapter traffic	Adaptera datplūsma
+Read-only whitelist (01, 03, 09, 22 + safe AT) · also saved to the debug log (%1$s KB)	Tikai lasāms saraksts (01, 03, 09, 22 + drošas AT) · tiek saglabāts arī atkļūdošanas žurnālā (%1$s kB)
+Share log	Kopīgot žurnālu
+The debug log is empty	Atkļūdošanas žurnāls ir tukšs
+DashWise debug log	DashWise atkļūdošanas žurnāls
+Clear	Notīrīt
+Commands and replies appear here once connected. If something goes wrong, 	Komandas un atbildes šeit parādās pēc savienošanas. Ja kaut kas noiet greizi, 
+tap Share log afterwards: the file keeps everything, including crashes.	pēc tam pieskarieties Kopīgot žurnālu: fails saglabā visu, arī avārijas.
+Clear the debug log?	Notīrīt atkļūdošanas žurnālu?
+Deletes the saved log file on this phone. Share it first if you still need it.	Dzēš saglabāto žurnāla failu no šī tālruņa. Ja tas vēl vajadzīgs, vispirms to kopīgojiet.
+Pick an adapter below.	Izvēlieties adapteri zemāk.
+Attempt %1$s: %2$s. Next try in %3$s s.	Mēģinājums %1$s: %2$s. Atkārtots mēģinājums pēc %3$s s.
+%1$s · engine answers as %2$s (asked via %3$s)	%1$s · dzinējs atbild no %2$s (vaicāts %3$s)
+Initializing adapter	Adaptera inicializēšana
+ECU not answering	Vadības bloks neatbild
+%1$s (attempt %2$s)	%1$s (mēģinājums %2$s)
+Waiting for adapter…	Gaida adapteri…
+Adapter	Adapteris
+Re-initialize	Inicializēt atkārtoti
+Connect	Savienot
+Engine cold – keep below %1$s rpm	Auksts dzinējs – turieties zem %1$s apgr./min
+Gentle throttle until it warms up (%1$s %2$s).	Viegli ar gāzi, līdz tas uzsilst (%1$s %2$s).
+Warming up – keep below %1$s rpm	Uzsilst – turieties zem %1$s apgr./min
+Almost there (%1$s %2$s).	Gandrīz gatavs (%1$s %2$s).
+Engine warm ✓	Dzinējs silts ✓
+Full power available (%1$s %2$s).	Pieejama pilna jauda (%1$s %2$s).
+OK to switch off ✓	Var izslēgt ✓
+The turbo has cooled down.	Turbo ir atdzisis.
+Turbo cool-down	Turbo dzesēšana
+You drove hard just now. Let the engine idle before switching off.	Jūs tikko braucāt aktīvi. Ļaujiet dzinējam darboties tukšgaitā pirms izslēgšanas.
+charging %.1f V	uzlāde %.1f V
+no trouble codes	nav kļūdu kodu
+Car check: OK ✓	Pārbaude: OK ✓
+Car check running…	Notiek pārbaude…
+Car check: attention	Pārbaude: uzmanību
+Trip summary	Brauciena kopsavilkums
+Avg speed	Vidējais ātrums
+Max rpm	Maks. apgriezieni
+Fuel used	Patērētā degviela
+Calculated from air flow and fuel trims – usually within 5–10 % of the pump.	Aprēķināts no gaisa plūsmas un maisījuma korekcijām – parasti 5–10 % precizitātē salīdzinājumā ar sūkni.
+LTFT (warm)	LTFT (silts)
+Warm-up	Uzsilšana
+Car check	Pārbaude
+Rest %.1f V	Miera stāvoklī %.1f V
+Cranking %.1f V	Iedarbināšana %.1f V
+Charging %.1f V	Uzlāde %.1f V
+No trouble codes	Nav kļūdu kodu
+Not measured (app connected after the engine started).	Nav izmērīts (lietotne savienojās pēc iedarbināšanas).
+Warnings	Brīdinājumi
+Uploaded ✓	Augšupielādēts ✓
+Upload waiting	Augšupielāde gaida
+Not uploaded	Nav augšupielādēts
+No trips yet	Braucienu vēl nav
+Trips are recorded automatically when the engine runs while the adapter is connected.	Braucieni tiek saglabāti automātiski, kad dzinējs darbojas un adapteris ir pievienots.
+%.1f km · 	%.1f km · 
+ · max %.0f °C	 · maks. %.0f °C
+Check	Pārbaude
+Driving	Brauciens
+Locked while driving	Bloķēts braukšanas laikā
+Automatic features for long rides	Automātiskās funkcijas gariem braucieniem
+Record trips automatically (engine on → log, off → save & upload)	Saglabāt braucienus automātiski (dzinējs darbojas → žurnāls, izslēgts → saglabāt un augšupielādēt)
+Turbo cool-down timer after hard driving	Turbo dzesēšanas taimeris pēc aktīvas braukšanas
+Warm-up guide (lower rev limit while cold)	Uzsilšanas ceļvedis (zemāks apgriezienu limits, kad auksts)
+Lock settings and editing while driving	Bloķēt iestatījumus un rediģēšanu braukšanas laikā
+For fuel use, economy (L/100 km) and the cost of every trip.	Degvielas patēriņam (l/100 km) un katra brauciena izmaksām.
+Fuel type	Degviela
+Diesel engines run lean at a changing mixture, so consumption can only be shown when the engine reports its own fuel rate (PID 5E).	Dīzeļdzinēji darbojas ar liesu, mainīgu maisījumu, tāpēc patēriņu var parādīt tikai tad, ja dzinējs ziņo par savu degvielas plūsmu (PID 5E).
+Price per litre (%1$s) – optional	Cena par litru (%1$s) – neobligāti
+Display	Displejs
+Night mode	Nakts režīms
+Auto (light sensor)	Automātiski (gaismas sensors)
+Dim the screen at night	Aptumšot ekrānu naktī
+Units for all gauges	Visu mērinstrumentu mērvienības
+Sets every gauge on every layout at once. You can still change single gauges by tapping them.	Iestata visus mērinstrumentus visos izkārtojumos vienlaikus. Atsevišķus mērinstrumentus joprojām var mainīt ar pieskārienu.
+Metric (°C, bar, km/h)	Metriskās (°C, bar, km/h)
+Imperial (°F, psi, mph)	Britu (°F, psi, mph)
+Android Auto	Android Auto
+Full-screen dashboard drawn by DashWise, or the classic Android Auto card grid. Changes show up on the car screen straight away.	DashWise zīmēts pilnekrāna panelis vai Android Auto klasiskais kartīšu režģis. Izmaiņas auto ekrānā parādās uzreiz.
+Open DashWise when Android Auto starts	Atvērt DashWise, kad startē Android Auto
+Android Auto reopens the last navigation app it showed – usually DashWise. If another app comes up instead, the car screen shows "Tap to open DashWise".	Android Auto atkārtoti atver pēdējo parādīto navigācijas lietotni – parasti DashWise. Ja tās vietā parādās cita lietotne, auto ekrānā redzams „Pieskarieties, lai atvērtu DashWise“.
+Full-screen dashboard	Pilnekrāna panelis
+Needs Android Auto to trust the app (Play, or UnknownAuto for sideloaded builds). Switch off if the car shows an error.	Android Auto jāuzticas lietotnei (Play vai UnknownAuto pašu instalācijām). Izslēdziet, ja auto rāda kļūdu.
+Classic grid: six cards in Android Auto's own layout.	Klasiskais režģis: sešas kartītes Android Auto paša izkārtojumā.
+Design	Izskats
+Eight cards, 4 × 2 – like the phone's Live screen.	Astoņas kartītes, 4 × 2 – kā tālruņa Live skatā.
+Big ring in the middle (value 1 around value 2), three cards left and right.	Liels gredzens centrā (vērtība 1 ap vērtību 2), trīs kartītes pa kreisi un pa labi.
+Six huge numbers on black, no boxes – easiest to read at night. Uses values 1–6.	Seši milzīgi skaitļi uz melna, bez rāmjiem – naktī vislabāk salasāmi. Izmanto vērtības 1–6.
+Shift-light bar from value 1, big value 1 and 2, four cards below. Uses values 1–6.	Pārnesumu pārslēgšanas josla no vērtības 1, lielas vērtības 1 un 2, četras kartītes zemāk. Izmanto vērtības 1–6.
+Live – exactly what the car screen shows	Live – tieši tas, ko rāda auto ekrāns
+Example values – connect to the car to see your own	Paraugvērtības – savienojieties ar auto, lai redzētu savas
+Standard	Standarta
+Wide	Plats
+Classic grid: Android Auto arranges these cards itself – an approximation.	Klasiskais režģis: Android Auto pats izvieto kartītes – aptuveni.
+Wide: head units with a long, low screen.	Plats: galvas ierīces ar garu, zemu ekrānu.
+Standard: most head units (and the test head unit).	Standarta: lielākā daļa galvas ierīču (un testa ierīce).
+Dashboard values	Paneļa vērtības
+Default	Noklusējums
+Trip (distance · time)	Brauciens (attālums · laiks)
+special card	īpaša kartīte
+special card · battery + trouble codes at start	īpaša kartīte · akumulators + kodi iedarbinot
+Dashboard value %1$s	Paneļa vērtība %1$s
+Android Auto tiles	Android Auto flīzes
+special tile · opens trip details	īpaša flīze · atver brauciena detaļas
+special tile · battery + trouble codes at start	īpaša flīze · akumulators + kodi iedarbinot
+Tile %1$s on the car screen	Flīze %1$s auto ekrānā
+Driving – settings and editing are locked until you stop.	Ceļā – iestatījumi un rediģēšana ir bloķēti, līdz apstājaties.
+your confirmed DID %1$s %2$s	jūsu apstiprinātais DID %1$s %2$s
+adapter voltage	adaptera spriegums
+MAP − baro	MAP − atmosfēras spiediens
+calculated by the engine · Suzuki data block 21 00	aprēķina dzinējs · Suzuki datu bloks 21 00
+calculated from air flow and fuel trims (or the engine's fuel rate)	aprēķināts no gaisa plūsmas un maisījuma korekcijām (vai dzinēja degvielas plūsmas)
+ · not checked yet (connect first)	 · vēl nav pārbaudīts (vispirms savienojieties)
+ · not supported by your car	 · jūsu auto neatbalsta
+Search, e.g. oil, load, lambda	Meklēt, piem. eļļa, slodze, lambda
+Nothing your car supports matches.	Nekas no tā, ko atbalsta jūsu auto, neatbilst.
+Hide %1$s values your car doesn't have	Paslēpt %1$s vērtības, kuru jūsu auto nav
+Show %1$s values your car doesn't have	Rādīt %1$s vērtības, kuru jūsu auto nav
+on screen · swaps	ekrānā · aizstāj
+Gauge range (%1$s) – empty = default	Mērinstrumenta diapazons (%1$s) – tukšs = noklusējums
+Your own limits (%1$s) – orange = warning, red = alarm	Savas robežas (%1$s) – oranžs = brīdinājums, sarkans = trauksme
+Warn above	Brīdinājums virs
+Alarm above	Trauksme virs
+Warn below	Brīdinājums zem
+Alarm below	Trauksme zem
+Leave all four empty to keep the app's built-in colours.	Atstājiet visus četrus tukšus, lai saglabātu lietotnes krāsas.
+Without limits the gauge stays blue.	Bez robežām mērinstruments paliek zils.
+Show lowest / highest	Rādīt min. / maks.
+This trip: lowest %1$s, 	Šis brauciens: min. %1$s, 
+No values yet this trip.	Šajā braucienā vēl nav vērtību.
+Reset	Atiestatīt
+Save	Saglabāt
+Save as…	Saglabāt kā…
+Read DTCs	Lasīt DTC
+Parked only	Tikai stāvot
+Edit layout	Rediģēt izkārtojumu
++ Add gauge	+ Pievienot mērinstrumentu
+Tap a gauge to change its value, units, limits or peaks.	Pieskarieties mērinstrumentam, lai mainītu vērtību, mērvienības, robežas vai maksimumus.
+Add a gauge	Pievienot mērinstrumentu
+Save layout as	Saglabāt izkārtojumu kā
+e.g. Track, Warm-up	piem. Trase, Uzsilšana
+Stored trouble codes (mode 03)	Saglabātie kļūdu kodi (režīms 03)
+Gauge settings	Mērinstrumenta iestatījumi
+Logger CSV	CSV žurnāls
+Logger	Žurnāls
+Timestamped CSV, one row per poll cycle. Keeps running with the screen off.	CSV ar laikspiedoliem, viena rinda katram nolasīšanas ciklam. Turpinās arī ar izslēgtu ekrānu.
+Ready to record	Gatavs ierakstīšanai
+Rows	Rindas
+Values	Vērtības
+Values to record	Ierakstāmās vērtības
+All	Visas
+None	Nevienu
+Saved logs	Saglabātie žurnāli
+Recorded automatically with the engine	Automātiski saglabāts kopā ar dzinēju
+Share to Drive, e-mail, Files …	Kopīgot Drive, e-pastā, Failos …
+No logs yet	Žurnālu vēl nav
+Start a recording and it will appear here.	Sāciet ierakstu, un tas parādīsies šeit.
+%1$s · %2$s KB	%1$s · %2$s kB
+Upload	Augšupielādēt
+Share	Kopīgot
+Reconnecting in %1$s s	Atkārtots savienojums pēc %1$s s
+Initializing · %1$s	Inicializē · %1$s
+Adapter OK · ECU not answering	Adapteris OK · vadības bloks neatbild
+REC log	REC žurnāls
+REC decode	REC dekodēšana
+Scan %1$s %	Skenē %1$s %
+Turbo cooled ✓	Turbo atdzisis ✓
+Turbo cool-down 0:%02d	Turbo dzesēšana 0:%02d
+☾ Auto	☾ Auto
+☀ Auto	☀ Auto
+☾ Night	☾ Nakts
+☀ Day	☀ Diena
+Reading trouble codes…	Nolasa kļūdu kodus…
+Reading emission readiness…	Nolasa gatavību…
+Reading freeze frame…	Nolasa freeze frame…
+Could not read – is the ignition on?	Nolasīšana neizdevās – vai aizdedze ir ieslēgta?
+Diagnosis	Diagnostika
+Trouble codes in plain language, emission readiness and freeze frame. Read-only: nothing is changed or cleared.	Kļūdu kodi saprotamā valodā, izmešu testa gatavība un freeze frame. Tikai lasīšana: nekas netiek mainīts vai dzēsts.
+Read now	Nolasīt tagad
+Connect to the car first (ignition on).	Vispirms savienojieties ar auto (aizdedze ieslēgta).
+No stored trouble codes ✓	Nav saglabātu kļūdu kodu ✓
+DashWise cannot clear codes (read-only on purpose). A code that stays after repair is cleared by a workshop or comes back if the fault is still there.	DashWise nevar dzēst kodus (apzināti tikai lasīšana). Kodu, kas paliek pēc remonta, izdzēš serviss, vai tas atgriežas, ja bojājums saglabājas.
+Emission readiness	Izmešu gatavība
+The engine's own self-tests. An emission test that uses OBD wants them all complete and no warning light.	Dzinēja paštesti. OBD izmešu pārbaudei nepieciešams, lai visi būtu pabeigti un dzinēja lampiņa nedegtu.
+The engine does not report readiness.	Dzinējs neziņo par gatavību.
+Warning light is on – not ready	Dzinēja lampiņa deg – nav gatavs
+Ready – all %1$s self-tests complete ✓	Gatavs – visi %1$s paštesti pabeigti ✓
+Not ready yet – %1$s of %2$s self-tests still running	Vēl nav gatavs – %1$s no %2$s paštestiem vēl notiek
+not yet	vēl ne
+Self-tests finish during normal driving: a cold start, then 15–20 minutes of mixed town and steady motorway driving, sometimes spread over a few days. 	Paštesti pabeidzas parastas braukšanas laikā: aukstā iedarbināšana, pēc tam 15–20 minūtes jauktas pilsētas un vienmērīgas šosejas braukšanas, dažreiz vairāku dienu laikā. 
+They start again after the battery was disconnected or codes were cleared.	Tie sākas no jauna pēc akumulatora atvienošanas vai kodu dzēšanas.
+%1$s engine · %2$s stored code(s) reported	Dzinējs %1$s · ziņoti %2$s saglabāti kodi
+Freeze frame	Freeze frame
+The engine values saved at the moment a trouble code was stored – speed, temperature, load …	Dzinēja vērtības, kas ierakstītas brīdī, kad radās kļūdas kods – ātrums, temperatūra, slodze …
+Not available yet: reading freeze frames (OBD mode 02) is not on the app's safety whitelist.	Vēl nav pieejams: freeze frame nolasīšana (OBD režīms 02) nav lietotnes drošības sarakstā.
+No freeze frame stored ✓	Nav saglabāta freeze frame ✓
+Stored by %1$s – %2$s	Ierakstīts kodam %1$s – %2$s
+Serious – have it checked now	Nopietni – pārbaudiet nekavējoties
+Have it checked soon	Drīz pārbaudiet
+Check when convenient	Pārbaudiet, kad ērti
+ · manufacturer-specific	 · ražotājam specifisks
+ · reported by 	 · ziņoja: 
+the engine (7E8)	dzinējs (7E8)
+the transmission (7E9)	pārnesumkārba (7E9)
+Could not send – try again later.	Sūtīšana neizdevās – mēģiniet vēlāk.
+Feedback & ideas	Atsauksmes un idejas
+Missing a value, a gauge, a feature? Found a bug? Every message is read and helps make DashWise better.	Trūkst vērtības, mērinstrumenta vai funkcijas? Atradāt kļūdu? Katrs ziņojums tiek izlasīts un palīdz uzlabot DashWise.
+This build has no feedback server set up.	Šai versijai nav atsauksmju servera.
+What is it about?	Par ko ir runa?
+Your idea – what should DashWise do?	Jūsu ideja – ko DashWise vajadzētu darīt?
+What happened, and what did you expect?	Kas notika un ko jūs gaidījāt?
+Your question	Jūsu jautājums
+Your message	Jūsu ziņojums
+Your e-mail (optional – only if you'd like a reply)	Jūsu e-pasts (neobligāts – tikai ja vēlaties atbildi)
+Attach the debug log (helps with problems). Bluetooth addresses, nearby device names, the phone model and your VIN are removed first.	Pievienot atkļūdošanas žurnālu (palīdz problēmu gadījumā). Bluetooth adreses, tuvumā esošo ierīču nosaukumi, tālruņa modelis un VIN vispirms tiek noņemti.
+Thank you! Your message arrived (#%1$s).	Paldies! Jūsu ziņojums ir saņemts (#%1$s).
+Sent anonymously: not linked to your account, no location. Sent along: your message, the type, the app and 	Sūtīts anonīmi: nav saistīts ar jūsu kontu, bez atrašanās vietas. Ietver: jūsu ziņojumu, veidu, lietotnes un 
+Android version, your e-mail only if you fill it in, and the debug log only if ticked. See Settings → Privacy.	Android versiju, jūsu e-pastu tikai tad, ja to aizpildāt, un žurnālu tikai tad, ja tas atzīmēts. Skatiet Iestatījumi → Privātums.
+%,.0f km	%,.0f km
+Cars	Auto
+Each car keeps its own trips, fuel settings, odometer and maintenance. When a car connects, DashWise recognises it by its VIN and switches to it.	Katram auto ir savi braucieni, degvielas iestatījumi, odometrs un apkope. Kad auto savienojas, DashWise to atpazīst pēc VIN un pārslēdzas uz to.
+  ·  in use	  ·  tiek lietots
+VIN not read yet	VIN vēl nav nolasīts
+Rename	Pārdēvēt
+Name of another car	Otrā auto nosaukums
+Add	Pievienot
+Tap a car to use it. A car that connects with a VIN DashWise hasn't seen yet gets its own profile automatically. The VIN stays on this phone.	Pieskarieties auto, lai to izmantotu. Auto, kas savienojas ar DashWise nezināmu VIN, automātiski saņem savu profilu. VIN paliek šajā tālrunī.
+Rename car	Pārdēvēt auto
+Delete %1$s?	Dzēst %1$s?
+Its odometer, maintenance reminders and service history are removed from this phone. Trips stay in the trip list files.	Tā odometrs, apkopes atgādinājumi un servisa vēsture tiks noņemti no šī tālruņa. Braucieni paliek braucienu failos.
+Odometer · %1$s	Odometrs · %1$s
+Enter the reading once; DashWise then adds the distance of every trip.	Ievadiet rādījumu vienreiz; DashWise pēc tam pieskaita katra brauciena attālumu.
+Read from the car itself.	Nolasīts tieši no auto.
+Your reading plus the distance DashWise measured since. Correct it now and then.	Jūsu ievadītais rādījums plus attālums, ko DashWise kopš tā laika ir izmērījis. Laiku pa laikam to izlabojiet.
+Not set	Nav iestatīts
+Measured by DashWise for this car: %1$s	DashWise izmērīts šim auto: %1$s
+Odometer now (km)	Odometrs tagad (km)
+Set	Iestatīt
+Reminders	Atgādinājumi
+Common intervals to start with – check your service book and adjust them. You get a notification when something is due.	Sākumam ierastie intervāli – pārbaudiet servisa grāmatiņu un pielāgojiet tos. Jūs saņemsiet paziņojumu, kad kaut kas būs jāveic.
+No reminders. Add one below.	Nav atgādinājumu. Pievienojiet vienu zemāk.
+not recorded yet – log a service to start	vēl nav reģistrēts – reģistrējiet servisu, lai sāktu
+Add reminder	Pievienot atgādinājumu
+Restore common ones	Atjaunot ierastos
+Log a service	Reģistrēt servisu
+Service history	Servisa vēsture
+Nothing logged yet.	Vēl nekas nav reģistrēts.
+Total spent: 	Kopā iztērēts: 
+every %,d km	ik pēc %,d km
+no interval	bez intervāla
+New reminder	Jauns atgādinājums
+Edit reminder	Rediģēt atgādinājumu
+What	Kas
+Every … km (empty = no distance limit)	Ik pēc … km (tukšs = bez attāluma ierobežojuma)
+Every … months (empty = no time limit)	Ik pēc … mēnešiem (tukšs = bez laika ierobežojuma)
+Give it a name and at least one interval.	Ievadiet nosaukumu un vismaz vienu intervālu.
+Delete this reminder	Dzēst šo atgādinājumu
+Date: 	Datums: 
+Odometer at the service (km) – optional	Odometrs servisā (km) – neobligāti
+Odometer at the service (km)	Odometrs servisā (km)
+What was done	Kas tika paveikts
+Cost (%1$s) – optional	Izmaksas (%1$s) – neobligāti
+Note – optional	Piezīme – neobligāti
+No odometer is set for this car yet, so this reading is also used as today's odometer.	Šim auto vēl nav iestatīts odometrs, tāpēc šis rādījums tiek izmantots arī kā šodienas rādījums.
+Maintenance · %1$s	Apkope · %1$s
+Open ›	Atvērt ›
+Log your last service to get oil-change and service reminders.	Reģistrējiet pēdējo servisu, lai saņemtu eļļas maiņas un servisa atgādinājumus.
+All good.	Viss kārtībā.
+ Next: %1$s 	 Nākamais: %1$s 
+Performance	Veiktspēja
+Only on a closed track or where it is legal and safe. Results appear after the run – keep your eyes on the road.	Tikai slēgtā trasē vai tur, kur tas ir likumīgi un droši. Rezultāti parādās pēc brauciena – skatieties uz ceļu.
+While this page is open only speed and rpm are read, as fast as possible, for accurate times. Other values pause.	Kamēr šī lapa ir atvērta, precīziem laikiem pēc iespējas ātrāk tiek nolasīts tikai ātrums un apgriezieni. Pārējās vērtības ir apturētas.
+Connect to the car to use the timers.	Savienojieties ar auto, lai izmantotu taimerus.
+Timers	Taimeri
+Ready – accelerate through 80 km/h	Gatavs – paātriniet virs 80 km/h
+Slow down below 75 km/h to arm	Samaziniet ātrumu zem 75 km/h, lai sagatavotu
+Ready – starts when you pull away	Gatavs – sākas, tiklīdz sākat braukt
+Stop the car to arm	Apturiet auto, lai sagatavotu
+no run yet	vēl nav brauciena
+Timed from the car's own speed (several samples a second, interpolated): about ±0.2 s.	Mērīts no paša auto ātruma (vairāki nolasījumi sekundē, interpolēti): aptuveni ±0,2 s.
+Clear all results	Notīrīt visus rezultātus
+G-force	G spēks
+From the phone's motion sensors. Mount the phone firmly; any angle works.	No tālruņa kustības sensoriem. Stingri nostipriniet tālruni; der jebkurš leņķis.
+This phone has no suitable motion sensors.	Šim tālrunim nav piemērotu kustības sensoru.
+Accel	Paātr.
+Brake	Bremze
+Left	Pa kreisi
+Right	Pa labi
+Pull away or brake firmly once: DashWise then learns which way is forward and shows cornering forces too.	Vienreiz strauji paātriniet vai nobremzējiet: tā DashWise uzzina, kur ir uz priekšu, un parāda arī sānu spēkus.
+Reset peaks	Atiestatīt maksimumus
+Adapter, scanning, auto-connect, simulator	Adapteris, meklēšana, automātiska savienošana, simulators
+Google sign-in, uploading, download or delete your data	Google pierakstīšanās, augšupielāde, datu lejupielāde vai dzēšana
+Automatic trips, cool-down timer, warm-up guide, lock while driving	Automātiski braucieni, dzesēšanas taimeris, uzsilšanas ceļvedis, bloķēšana braukšanas laikā
+The six cards on the car screen	Sešas kartītes auto ekrānā
+Night mode, dimming, metric or imperial	Nakts režīms, aptumšošana, metriskās vai britu
+Several cars, each with its own trips and settings, recognised by VIN	Vairāki auto, katram savi braucieni un iestatījumi, atpazīti pēc VIN
+Oil change and service reminders, odometer, service history	Eļļas maiņas un servisa atgādinājumi, odometrs, servisa vēsture
+Which values your engine supports	Kādas vērtības atbalsta jūsu dzinējs
+Trouble codes explained, emission readiness, freeze frame	Izskaidroti kļūdu kodi, izmešu gatavība, freeze frame
+0–100, 80–120 and 1/4 mile timers, G-force meter	0–100, 80–120 un 1/4 jūdzes taimeri, G spēka mērītājs
+What is stored, what is uploaded	Kas tiek saglabāts, kas tiek augšupielādēts
+Scanner, Decode, adapter traffic, debug log	Skeneris, Dekodēšana, adaptera datplūsma, atkļūdošanas žurnāls
+Send an idea, a problem or a question to the developer	Nosūtiet izstrādātājam ideju, problēmu vai jautājumu
+Version, what you need, safety, legal	Versija, kas jums nepieciešams, drošība, juridiskā informācija
+Mode 22 DID scanner	Režīma 22 DID skeneris
+Find what manufacturer values and engine data bytes mean	Noskaidrojiet, ko nozīmē ražotāja vērtības un dzinēja datu baiti
+Settings	Iestatījumi
+‹ Settings	‹ Iestatījumi
+Tools	Rīki
+For finding values the standard OBD list doesn't have. Kept out of the way here because most people never need them.	Vērtību atrašanai, kuru nav standarta OBD sarakstā. Šeit malā, jo lielākajai daļai cilvēku tie nekad nav vajadzīgi.
+Scanner (mode 22)	Skeneris (režīms 22)
+Sweeps manufacturer DIDs on one control unit. Many engines refuse mode 22 – Suzuki engines too, so on those it finds nothing	Izmēģina ražotāja DID vienā vadības blokā. Daudzi dzinēji noraida režīmu 22 – arī Suzuki dzinēji, kur tas neko neatrod
+Works out what a value means: DIDs the scanner found, or the bytes of the engine data block 21 00 (appears by itself on Suzuki engines). Suggestions stay guesses until you confirm	Noskaidrojiet, ko nozīmē vērtība: skenera atrastie DID vai dzinēja datu bloka 21 00 baiti (Suzuki dzinējiem parādās paši). Ieteikumi ir minējumi, līdz tos apstiprināt
+Service 21 test (test build)	Pakalpojuma 21 tests (izstrādes versija)
+Sends the read-only engine request 21 00 every 2 s for 15 minutes 	Sūta dzinējam tikai lasīšanas pieprasījumu 21 00 ik pēc 2 s 15 minūtes 
+and logs the raw answers next to coolant, intake air, MAF, rpm and battery. Start it parked, then drive. 	un reģistrē neapstrādātās atbildes kopā ar dzesēšanas šķidrumu, ieplūdes gaisu, MAF, apgriezieniem un akumulatoru. Sāciet stāvot, tad brauciet. 
+Nothing else in the app uses this.	Nekas cits lietotnē to neizmanto.
+Start test	Sākt testu
+Sample %1$s / %2$s · %3$s min left	Paraugs %1$s / %2$s · atlikušas %3$s min
+Connect to the car first	Vispirms savienojieties ar auto
+Done – %1$s samples logged	Gatavs – reģistrēti %1$s paraugi
+Not run yet	Vēl nav palaists
+Privacy	Privātums
+On this phone	Šajā tālrunī
+Logs, trips and recordings stay on the phone unless you switch on uploading (Settings → Cloud backup). 	Žurnāli, braucieni un ieraksti paliek tālrunī, ja vien neieslēdzat augšupielādi (Iestatījumi → Mākoņa dublējums). 
+The app does not use GPS or your location.	Lietotne neizmanto GPS vai jūsu atrašanās vietu.
+When uploading	Augšupielādējot
+The server stores your e-mail address, your Google account id and the files you upload. Only you can see them. 	Serveris glabā jūsu e-pasta adresi, Google konta ID un augšupielādētos failus. Tos redzat tikai jūs. 
+Before upload the app removes Bluetooth addresses, names of nearby devices, the phone model and your VIN.	Pirms augšupielādes lietotne noņem Bluetooth adreses, tuvumā esošo ierīču nosaukumus, tālruņa modeli un VIN.
+Feedback	Atsauksmes
+Feedback (Settings → Feedback & ideas) is sent anonymously: your message, its type, the app and Android version, 	Atsauksmes (Iestatījumi → Atsauksmes un idejas) tiek sūtītas anonīmi: jūsu ziņojums, tā veids, lietotnes un Android versija, 
+your e-mail only if you fill it in, and a scrubbed debug log only if you tick it.	jūsu e-pasts tikai tad, ja to aizpildāt, un attīrīts žurnāls tikai tad, ja tas atzīmēts.
+Your rights	Jūsu tiesības
+Download or delete everything at any time in Settings → Cloud backup, or on the account web page.	Lejupielādējiet vai dzēsiet visu jebkurā laikā sadaļā Iestatījumi → Mākoņa dublējums vai konta tīmekļa lapā.
+Account page	Konta lapa
+DashWise	DashWise
+Live engine data, trip logging and car health for Android and Android Auto	Dzinēja dati reāllaikā, braucienu reģistrēšana un auto stāvoklis Android un Android Auto
+%1$s (build %2$s)	%1$s (būvējums %2$s)
+ · test build	 · izstrādes versija
+Not reachable right now	Pašlaik nav pieejams
+What you need	Kas jums nepieciešams
+An ELM327-compatible OBD2 adapter with Bluetooth LE or classic Bluetooth. Tested with the Vgate iCar Pro BLE.	Ar ELM327 saderīgs OBD2 adapteris ar Bluetooth LE vai klasisko Bluetooth. Pārbaudīts ar Vgate iCar Pro BLE.
+Any car whose OBD2 port uses CAN 11-bit at 500 kbit/s – that is most petrol and diesel cars from about 2008 on.	Auto, kura OBD2 ligzda izmanto 11 bitu CAN ar 500 kbit/s – lielākā daļa benzīna un dīzeļa auto aptuveni no 2008. gada.
+Android 8.0 or newer. Android Auto is optional.	Android 8.0 vai jaunāka versija. Android Auto nav obligāts.
+Safe by design	Drošs pēc būtības
+DashWise only reads. It can send nothing but the standard read requests (OBD services 01, 03, 09 and 22) 	DashWise tikai lasa. Tas var sūtīt tikai standarta lasīšanas pieprasījumus (OBD pakalpojumi 01, 03, 09 un 22) 
+and one Suzuki read request for the engine data block (21 00). 	un vienu Suzuki lasīšanas pieprasījumu dzinēja datu blokam (21 00). 
+Writing settings, clearing trouble codes, actuator tests and resets are blocked in the code, so the app cannot change anything in your car.	Iestatījumu rakstīšana, kļūdu kodu dzēšana, izpildmehānismu testi un atiestatīšana ir bloķēti kodā, tāpēc lietotne nevar neko mainīt jūsu auto.
+Keep your eyes on the road. Values are for information only and are not a replacement for a workshop diagnosis.	Skatieties uz ceļu. Vērtības ir tikai informatīvas un neaizstāj servisa diagnostiku.
+Legal	Juridiskā informācija
+DashWise is an independent app. It is not made by, affiliated with or endorsed by any car maker, Vgate or Google. 	DashWise ir neatkarīga lietotne. To nav izveidojis, ar to nav saistīts un to nav apstiprinājis neviens auto ražotājs, Vgate vai Google. 
+Product names are used only to describe compatibility. Android and Android Auto are trademarks of Google LLC.	Produktu nosaukumi tiek izmantoti tikai saderības aprakstam. Android un Android Auto ir Google LLC preču zīmes.
+Manage your data	Pārvaldiet savus datus
+Engine speed	Dzinēja apgriezieni
+Long-term fuel trim	Ilgtermiņa maisījuma korekcija
+Short-term fuel trim	Īstermiņa maisījuma korekcija
+Intake air	Ieplūdes gaiss
+Oil temperature	Eļļas temperatūra
+Unknown value	Nezināma vērtība
+Max boost 	Turbo spiediens maks. 
+Avg speed 	Vidējais ātrums 
+Calculated · warming up	Aprēķināts · uzsilst
+Calculated by the engine	Aprēķina dzinējs
+Cold – keep revs low	Auksts – zemi apgriezieni
+Warming up	Uzsilst
+Not supported	Netiek atbalstīts
+Charging OK	Uzlāde OK
+Starts with the engine	Sākas kopā ar dzinēju
+Engine off	Dzinējs izslēgts
+Runs at engine start	Notiek iedarbinot
+Attention · tap	Uzmanību · pieskarieties
+All good	Viss kārtībā
+Tap to open the dashboard	Pieskarieties, lai atvērtu paneli
+Tap the screen, then Connect	Pieskarieties ekrānam, tad Savienot
+Switch the ignition on – DashWise keeps trying	Ieslēdziet aizdedzi – DashWise turpina mēģināt
+Looking for the OBD adapter	Meklē OBD adapteri
+Dashboard unavailable – reopen DashWise to retry	Panelis nav pieejams – atveriet DashWise vēlreiz
+Big numbers	Lieli skaitļi
+Top 112 km/h	Maksimums 112 km/h
+Avg speed 54 km/h	Vidēji 54 km/h
+Max boost 0.58	Turbo spiediens maks. 0,58
+Min–max +4.6 / +7.9	Min–maks +4,6 / +7,9
+Min–max −3.1 / +4.7	Min–maks −3,1 / +4,7
+Cranking 10.4 V · rest 12.6 V	Iedarbināšana 10,4 V · miera stāvoklī 12,6 V
+Avg 41 km/h · max 112	Vid. 41 km/h · maks. 112
+Rest 12.6 V · crank 10.4 V	Miera stāvoklī 12,6 V · iedarbināšana 10,4 V
+Pick your adapter in DashWise on the phone first	Vispirms izvēlieties adapteri DashWise tālrunī
+Allow Bluetooth in DashWise on the phone first	Vispirms atļaujiet Bluetooth DashWise tālrunī
+Open DashWise on the phone once and connect to the adapter.	Vienreiz atveriet DashWise tālrunī un savienojieties ar adapteri.
+Switch the ignition on. The app keeps trying.	Ieslēdziet aizdedzi. Lietotne turpina mēģināt.
+Looking for the OBD adapter.	Meklē OBD adapteri.
+DashWise · %1$s	DashWise · %1$s
+Codes	Kodi
+Trip	Brauciens
+OK to switch off	Var izslēgt
+\nYou drove hard just now. Let the engine idle before switching off.	\nJūs tikko braucāt aktīvi. Ļaujiet dzinējam darboties tukšgaitā pirms izslēgšanas.
+Clearing codes	Kodu dzēšana
+Not possible: the app only reads (safety whitelist).	Nav iespējams: lietotne tikai lasa (drošības saraksts).
+This trip	Šis brauciens
+ · max %.0f km/h	 · maks. %.0f km/h
+Last trip	Pēdējais brauciens
+Car check: OK	Pārbaude: OK
+Measured at engine start.	Izmērīts iedarbinot.
+No trip yet	Brauciena vēl nav
+Start the engine with the adapter connected.	Iedarbiniet dzinēju ar pievienotu adapteri.
+My car	Mans auto
+Car %1$s	Auto %1$s
+Recognised %1$s	Atpazīts: %1$s
+New car: %1$s. Rename it in Settings → Cars.	Jauns auto: %1$s. Pārdēvējiet to sadaļā Iestatījumi → Auto.
+Maintenance due	Serviss nokavēts
+Maintenance soon	Serviss drīzumā
+%,.0f km overdue	nokavēts par %,.0f km
+in %,.0f km	pēc %,.0f km
+%1$s days overdue	nokavēts par %1$s dienām
+in %1$s days	pēc %1$s dienām
+in %1$s months	pēc %1$s mēnešiem
+not recorded yet	vēl nav reģistrēts
+RPM	Apgriezieni
+Speed	Ātrums
+Throttle	Droseļvārsts
+Coolant	Dzesēšanas šķidrums
+Oil temp	Eļļas temp.
+MAF	Gaisa plūsma
+MAP	Kolektora spiediens
+Baro	Atmosfēras spiediens
+Boost	Turbo spiediens
+Fuel rail	Degvielas sliede
+Timing adv	Aizdedzes apsteidze
+Battery	Akumulators
+Fuel use	Degvielas patēriņš
+Engine load	Dzinēja slodze
+Fuel pressure	Degvielas spiediens
+Run time since start	Darbības laiks kopš iedarbināšanas
+Distance with MIL on	Attālums ar degošu lampiņu
+Fuel rail (rel. vacuum)	Degvielas sliede (rel. vakuums)
+O2 B1S1 lambda	O2 B1S1 lambda
+Commanded EGR	Pieprasītais EGR
+EGR error	EGR kļūda
+Commanded evap purge	Pieprasītā izskalošana
+Fuel level	Degvielas līmenis
+Warm-ups since codes cleared	Uzsilšanas kopš dzēšanas
+Distance since codes cleared	Attālums kopš dzēšanas
+Evap vapour pressure	Tvertnes tvaiku spiediens
+O2 B1S1 lambda (wide-band)	O2 B1S1 lambda (platjoslas)
+Catalyst temp B1S1	Katalizatora temp. B1S1
+Catalyst temp B2S1	Katalizatora temp. B2S1
+Catalyst temp B1S2	Katalizatora temp. B1S2
+Catalyst temp B2S2	Katalizatora temp. B2S2
+ECU voltage	Vadības bloka spriegums
+Absolute load	Absolūtā slodze
+Commanded lambda	Pieprasītā lambda
+Relative throttle	Relatīvais droseļvārsts
+Ambient air	Āra gaiss
+Throttle position B	Droseļvārsts B
+Throttle position C	Droseļvārsts C
+Accelerator pedal D	Gāzes pedālis D
+Accelerator pedal E	Gāzes pedālis E
+Accelerator pedal F	Gāzes pedālis F
+Commanded throttle	Pieprasītais droseļvārsts
+Time with MIL on	Laiks ar degošu lampiņu
+Time since codes cleared	Laiks kopš dzēšanas
+Ethanol	Etanols
+Relative pedal	Relatīvais pedālis
+Injection timing	Iesmidzināšanas laiks
+Fuel rate	Degvielas plūsma
+Driver demand torque	Pieprasītais griezes moments
+Actual torque	Faktiskais griezes moments
+Reference torque	Atsauces griezes moments
+Odometer	Odometrs
+Car	Auto
+Live	Live
+0–100 km/h	0–100 km/h
+80–120 km/h	80–120 km/h
+1/4 mile	1/4 jūdze
+Petrol (E5)	Benzīns (E5)
+Petrol E10	Benzīns E10
+Diesel	Dīzelis
+LPG	Autogāze (LPG)
+last %1$s trips	pēdējie %1$s braucieni
+Version	Versija
+Connected	Savienots
+Checking…	Pārbauda…
+Phone	Tālrunis
+App updates	Lietotnes atjauninājumi
+No update server in this build.	Šai versijai nav atjauninājumu servera.
+Last checked: %1$s	Pēdējoreiz pārbaudīts: %1$s
+Checking for updates…	Meklē atjauninājumus…
+DashWise is up to date	DashWise ir atjaunināts
+Update %1$s is available	Pieejams atjauninājums %1$s
+Downloading update %1$s… %2$s	Lejupielādē atjauninājumu %1$s… %2$s
+Update %1$s is ready to install	Atjauninājums %1$s ir gatavs instalēšanai
+What’s new	Jaunumi
+Install	Instalēt
+Download	Lejupielādēt
+Check now	Pārbaudīt tagad
+Download updates automatically	Automātiski lejupielādēt atjauninājumus
+Only download on Wi-Fi	Lejupielādēt tikai caur Wi-Fi
+Updates come from your own server. Android shows its own install screen – nothing is installed without your OK.	Atjauninājumi nāk no jūsu servera. Android rāda savu instalēšanas ekrānu – bez jūsu piekrišanas nekas netiek instalēts.
+After an update installed this way, Android Auto may treat DashWise as sideloaded. If it disappears from the car screen, install it once more over USB with adb install -i com.android.vending, or turn on Unknown sources in Android Auto’s developer settings.	Pēc šādi instalēta atjauninājuma Android Auto var uzskatīt DashWise par instalētu ārpus Play. Ja tā pazūd no auto ekrāna, instalējiet to vēlreiz caur USB ar komandu adb install -i com.android.vending vai ieslēdziet „Nezināmi avoti“ Android Auto izstrādātāja iestatījumos.
+Update check failed: %1$s	Atjauninājumu pārbaude neizdevās: %1$s
+The update is signed with a different key and can’t be installed.	Atjauninājums ir parakstīts ar citu atslēgu, un to nevar instalēt.
+Download failed: %1$s	Lejupielāde neizdevās: %1$s
+interrupted	pārtraukta
+The download was damaged. It will be tried again.	Lejupielādētais fails bija bojāts. Tiks mēģināts vēlreiz.
+This file is not a DashWise update.	Šis fails nav DashWise atjauninājums.
+Allow DashWise to install apps, then tap Install again.	Atļaujiet DashWise instalēt lietotnes, tad vēlreiz pieskarieties Instalēt.
+Tap to install version %1$s	Pieskarieties, lai instalētu versiju %1$s
+Tap to download version %1$s	Pieskarieties, lai lejupielādētu versiju %1$s
+DashWise update ready	DashWise atjauninājums gatavs
+DashWise update available	Pieejams DashWise atjauninājums
+Starting simulator	Startē simulatoru
+Connecting (classic Bluetooth)	Savienojas (klasiskais Bluetooth)
+Connecting	Savienojas
+Requesting MTU	Pieprasa MTU
+Discovering services	Meklē pakalpojumus
+Enabling notifications	Ieslēdz paziņojumus
+OBD connection	OBD savienojums
+Off	Izslēgts
+Reconnecting (attempt %1$s)	Atkārtota savienošana (mēģinājums %1$s)
+Adapter connected, ECU not answering	Adapteris savienots, vadības bloks neatbild
+logging %1$s rows	reģistrē %1$s rindas
+decode recording	ieraksts atšifrēšanai
+scan %1$s	skenēšana %1$s
+Connection	Savienojums
+Maintenance	Apkope
+Advanced	Papildu
+About	Par lietotni
+Scanner	Skeneris
+Decode	Atšifrēšana

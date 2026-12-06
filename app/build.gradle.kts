@@ -7,7 +7,9 @@ val localProps = Properties().apply {
     val f = rootProject.file("local.properties")
     if (f.exists()) f.inputStream().use { load(it) }
 }
-val serverUrl: String = localProps.getProperty("dashwise.serverUrl", "")
+// A test build can point somewhere else with -Pdashwise.serverUrl=… (e.g. a local PHP server).
+val serverUrl: String = (findProperty("dashwise.serverUrl") as String?) ?: localProps.getProperty("dashwise.serverUrl", "")
+val buildNumber: Int = ((System.currentTimeMillis() / 60_000L) - 29_453_760L).toInt().coerceAtLeast(2)
 
 plugins {
     alias(libs.plugins.android.application)
@@ -23,8 +25,10 @@ android {
         applicationId = "com.dashwise"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        // Every build gets a higher number (minutes since 2026-01-01 UTC), so the in-app updater
+        // always sees a newly uploaded build as newer. Fits an Int until the year 6000.
+        versionCode = buildNumber
+        versionName = "1.1"
         buildConfigField("String", "SERVER_URL", "\"" + serverUrl + "\"")
     }
 

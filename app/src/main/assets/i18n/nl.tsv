@@ -1,0 +1,712 @@
+# DashWise nl – generated, 711/723 strings. Native review welcome.
+No stored trouble codes.	Geen opgeslagen foutcodes.
+Could not read codes: %1$s	Kon codes niet lezen: %1$s
+Your car	Je auto
+Health, last drive and connection at a glance	Conditie, laatste rit en verbinding in één oogopslag
+Stored trouble codes	Opgeslagen foutcodes
+Clearing codes (mode 04) is blocked by the safety whitelist.	Codes wissen (mode 04) is geblokkeerd door de veiligheids-whitelist.
+Close	Sluiten
+your adapter	je adapter
+Live data from the engine via %1$s	Live motordata via %1$s
+Not connected	Niet verbonden
+Plug in %1$s and switch the ignition on	Steek %1$s in en zet het contact aan
+No adapter set up yet	Nog geen adapter ingesteld
+Engine not answering	Motor reageert niet
+Switch the ignition on – the app keeps trying	Zet het contact aan – de app blijft het proberen
+Looking for %1$s	Zoeken naar %1$s
+Next try in %1$s s	Volgende poging over %1$s s
+Talking to %1$s	Verbinden met %1$s
+Allow Bluetooth	Bluetooth toestaan
+Open Live	Live openen
+Disconnect	Verbreken
+Connect to %1$s	Verbinden met %1$s
+Find your adapter	Je adapter zoeken
+Stop	Stoppen
+Car health	Autoconditie
+From this engine start	Van deze motorstart
+From your last drive	Van je laatste rit
+Measured every time the engine starts	Gemeten bij elke motorstart
+%.1f V now	%.1f V nu
+rest %.1f V	rust %.1f V
+cranking %.1f V	starten %.1f V
+Weak – have it tested	Zwak – laten testen
+Trouble codes	Foutcodes
+Read at engine start	Gelezen bij motorstart
+None stored	Geen opgeslagen
+ · warning light on	 · waarschuwingslampje aan
+Fuel trim (long-term)	Mengselcorrectie (lange termijn)
+last trip	laatste rit
+After the first warm drive	Na de eerste warme rit
+Slightly high	Iets hoog
+Read trouble codes now	Foutcodes nu lezen
+Diagnosis ›	Diagnose ›
+Driving now	Onderweg
+Last drive	Laatste rit
+Tap for details	Tik voor details
+Distance	Afstand
+%.1f km	%.1f km
+Time	Tijd
+Top speed	Topsnelheid
+%.0f km/h	%.0f km/h
+No drives yet. They are recorded automatically while the adapter is connected and the engine runs.	Nog geen ritten. Ze worden automatisch opgenomen zolang de adapter verbonden is en de motor draait.
+Average	Gemiddeld
+Max coolant	Max. koelvloeistof
+Max oil	Max. olie
+Max boost	Max. turbodruk
+%.2f bar	%.2f bar
+Economy	Verbruik
+%.1f L/100 km	%.1f L/100 km
+Fuel	Brandstof
+Cost	Kosten
+No drive uploaded yet	Nog geen rit geüpload
+Last drive: upload failed	Laatste rit: uploaden mislukt
+Last drive: waiting to upload	Laatste rit: wacht op upload
+Last drive uploaded ✓	Laatste rit geüpload ✓
+Cloud backup	Cloudback-up
+What your car supports	Wat je auto ondersteunt
+%1$s standard values reported	%1$s standaardwaarden gemeld
+Read the first time you connect	Gelezen bij de eerste verbinding
+Contacting the server…	Contact maken met de server…
+Signing in…	Inloggen…
+Sign-in returned an unexpected credential.	Inloggen gaf onverwachte inloggegevens terug.
+Google sign-in failed: %1$s	Inloggen met Google mislukt: %1$s
+The server refused the sign-in: %1$s	De server weigerde het inloggen: %1$s
+Signing out…	Uitloggen…
+Deleting your account…	Account verwijderen…
+Your account and all your data on the server have been deleted. Files on this phone are untouched.	Je account en al je gegevens op de server zijn verwijderd. Bestanden op deze telefoon blijven ongemoeid.
+Could not delete: %1$s	Kon niet verwijderen: %1$s
+Downloading your data…	Je gegevens downloaden…
+My DashWise data	Mijn DashWise-gegevens
+Could not download: %1$s	Kon niet downloaden: %1$s
+Signed in	Ingelogd
+Old access code	Oude toegangscode
+Not signed in	Niet ingelogd
+Keep your drives on the server and look back at your car's history	Bewaar je ritten op de server en bekijk de geschiedenis van je auto
+This build has no server built in (dashwise.serverUrl in local.properties).	Deze build heeft geen ingebouwde server (dashwise.serverUrl in local.properties).
+Sign-in is not available yet (the server could not be reached, or it still runs the old version).	Inloggen is nog niet beschikbaar (server onbereikbaar of nog de oude versie).
+Sign-in is not set up on the server yet.	Inloggen is nog niet ingesteld op de server.
+Try again	Opnieuw proberen
+Sign in with your Google account to back up your drives. Only you can see your data. 	Log in met je Google-account om je ritten te back-uppen. Alleen jij ziet je gegevens. 
+The server stores your e-mail address and the files you choose to upload – nothing else. 	De server bewaart je e-mailadres en de bestanden die je uploadt – verder niets. 
+Bluetooth addresses, nearby devices, your phone model and your VIN are removed before upload.	Bluetooth-adressen, apparaten in de buurt, je telefoonmodel en je VIN worden vóór het uploaden verwijderd.
+Sign in with Google	Inloggen met Google
+Privacy policy	Privacybeleid
+This phone still uses the old shared access code. Sign in with Google to switch to your own account.	Deze telefoon gebruikt nog de oude gedeelde toegangscode. Log in met Google om over te stappen op je eigen account.
+Signed in as %1$s	Ingelogd als %1$s
+ of %1$s used	 van %1$s gebruikt
+ · files are kept %1$s days	 · bestanden worden %1$s dagen bewaard
+Uploading is off	Uploaden staat uit
+Last drive: upload failed – 	Laatste rit: uploaden mislukt – 
+Last drive: uploading…	Laatste rit: uploaden…
+Last drive: waiting for Wi-Fi	Laatste rit: wacht op wifi
+Last drive: waiting for internet	Laatste rit: wacht op internet
+Upload my drives automatically	Mijn ritten automatisch uploaden
+Only over Wi-Fi	Alleen via wifi
+Upload debug log	Debuglog uploaden
+Retry	Opnieuw
+Your data	Je gegevens
+Download my data	Mijn gegevens downloaden
+Delete account	Account verwijderen
+Sign out	Uitloggen
+Analyses	Analyses
+Delete your account?	Je account verwijderen?
+This permanently deletes your account and every file and analysis stored on the server. 	Dit verwijdert je account en alle bestanden en analyses op de server definitief. 
+Logs on this phone are not touched. Type your e-mail address to confirm.	Logs op deze telefoon blijven ongemoeid. Typ je e-mailadres om te bevestigen.
+Delete everything	Alles verwijderen
+Cancel	Annuleren
+No browser found	Geen browser gevonden
+Uploaded	Geüpload
+Uploading	Uploaden
+Waiting	Wachten
+Upload failed	Uploaden mislukt
+Done	Klaar
+Failed	Mislukt
+Working	Bezig
+Ask Claude	Vraag het Claude
+Question (optional)	Vraag (optioneel)
+e.g. Is the warm-up normal? What could DID 1100 be?	bijv. Is het opwarmen normaal? Wat zou DID 1100 kunnen zijn?
+Runs on your server with your Anthropic key; billed per use (typically a few cents).	Draait op je server met je Anthropic-sleutel; per gebruik betaald (meestal een paar cent).
+Send	Versturen
+Not found.	Niet gevonden.
+Uploading files…	Bestanden uploaden…
+Waiting for the server…	Wachten op de server…
+Claude is analysing… %1$s:%2$s	Claude analyseert… %1$s:%2$s
+Question: %1$s	Vraag: %1$s
+Note: %1$s	Opmerking: %1$s
+%1$s in / %2$s out tokens	%1$s tokens in / %2$s uit
+Copy	Kopiëren
+Delete	Verwijderen
+Connect once with the ignition on to see what the engine ECU offers	Maak één keer verbinding met het contact aan om te zien wat de motorcomputer biedt
+What the engine ECU reported it supports	Wat de motorcomputer zegt te ondersteunen
+Show list	Lijst tonen
+Not read yet.	Nog niet gelezen.
+Standard values	Standaardwaarden
+Asked via	Opgevraagd via
+Mode 22	Mode 22
+not scanned	niet gescand
+The ECU answers "service not supported" (NRC 11) to every mode 22 request, so manufacturer 	De motorcomputer antwoordt „dienst niet ondersteund” (NRC 11) op elk mode 22-verzoek, dus fabrikant- 
+values can't be read this way. Standard values still work, and on Suzuki engines the oil temperature 	waarden kunnen zo niet worden gelezen. Standaardwaarden werken nog steeds, en bij Suzuki-motoren komt de olietemperatuur 
+comes from the engine data block (21 00) instead.	in plaats daarvan uit het motordatablok (21 00).
+From the 0100/0120/0140 answers of the engine ECU. "+ Live" adds it to the current layout (%1$s).	Uit de 0100/0120/0140-antwoorden van de motorcomputer. „+ Live” voegt het toe aan de huidige indeling (%1$s).
+ · not supported	 · niet ondersteund
+on Live	op Live
++ Live	+ Live
+Hide what your car doesn't have	Verbergen wat je auto niet heeft
+Also show what your car doesn't have (%1$s)	Ook tonen wat je auto niet heeft (%1$s)
+%1$s devices, %2$s unnamed; named: 	%1$s apparaten, %2$s zonder naam; met naam: 
+Bluetooth permission needed	Bluetooth-toestemming nodig
+Used to find and talk to the OBD adapter. Location is never used.	Wordt gebruikt om de OBD-adapter te vinden en ermee te praten. Je locatie wordt nooit gebruikt.
+Grant permissions	Toestemming geven
+Bluetooth is off	Bluetooth staat uit
+Turn Bluetooth on	Bluetooth aanzetten
+Adapters nearby	Adapters in de buurt
+Plug the adapter in and switch the ignition on	Steek de adapter in en zet het contact aan
+Scan	Zoeken
+Test build only · a pretend car with moving values · nothing is uploaded or saved as a trip	Alleen testbuild · een nagebootste auto met veranderende waarden · niets wordt geüpload of als rit opgeslagen
+No devices yet. Tap Scan.	Nog geen apparaten. Tik op Zoeken.
+OBD adapter	OBD-adapter
+%1$s · signal %2$s dBm · tap to connect	%1$s · signaal %2$s dBm · tik om te verbinden
+No adapter recognised yet. Plug the adapter into the OBD port and switch the ignition on, then tap Scan again. If yours has an unusual name, look under Other devices.	Nog geen adapter herkend. Steek de adapter in de OBD-aansluiting, zet het contact aan en tik opnieuw op Zoeken. Heeft de jouwe een ongewone naam, kijk dan bij Andere apparaten.
+Other devices	Andere apparaten
+Hide %1$s unnamed devices	%1$s apparaten zonder naam verbergen
+Show %1$s unnamed devices	%1$s apparaten zonder naam tonen
+Unnamed device	Apparaat zonder naam
+Paired adapters (classic Bluetooth)	Gekoppelde adapters (klassieke Bluetooth)
+Most cheap ELM327 adapters use classic Bluetooth. Pair them once in Android's Bluetooth settings 	De meeste goedkope ELM327-adapters gebruiken klassieke Bluetooth. Koppel ze één keer in de Bluetooth-instellingen van Android 
+(the PIN is usually 1234 or 0000), then pick them here.	(de pincode is meestal 1234 of 0000) en kies ze dan hier.
+Allow Bluetooth above first.	Sta eerst hierboven Bluetooth toe.
+No paired classic-Bluetooth devices.	Geen gekoppelde klassieke Bluetooth-apparaten.
+Paired device	Gekoppeld apparaat
+ · looks like an OBD adapter · tap to connect	 · lijkt op een OBD-adapter · tik om te verbinden
+ · tap to connect	 · tik om te verbinden
+Open Bluetooth settings to pair	Bluetooth-instellingen openen om te koppelen
+Known adapters	Bekende adapters
+Auto-connect on start	Automatisch verbinden bij start
+Adapter traffic	Adapterverkeer
+Read-only whitelist (01, 03, 09, 22 + safe AT) · also saved to the debug log (%1$s KB)	Alleen-lezen-whitelist (01, 03, 09, 22 + veilige AT) · ook opgeslagen in het debuglog (%1$s KB)
+Share log	Log delen
+The debug log is empty	Het debuglog is leeg
+DashWise debug log	DashWise-debuglog
+Clear	Wissen
+Commands and replies appear here once connected. If something goes wrong, 	Commando's en antwoorden verschijnen hier na het verbinden. Als er iets misgaat, 
+tap Share log afterwards: the file keeps everything, including crashes.	tik dan daarna op Log delen: het bestand bewaart alles, ook crashes.
+Clear the debug log?	Debuglog wissen?
+Deletes the saved log file on this phone. Share it first if you still need it.	Verwijdert het opgeslagen logbestand op deze telefoon. Deel het eerst als je het nog nodig hebt.
+Pick an adapter below.	Kies hieronder een adapter.
+Attempt %1$s: %2$s. Next try in %3$s s.	Poging %1$s: %2$s. Volgende poging over %3$s s.
+%1$s · engine answers as %2$s (asked via %3$s)	%1$s · motor antwoordt als %2$s (opgevraagd via %3$s)
+Initializing adapter	Adapter initialiseren
+ECU not answering	Motorcomputer reageert niet
+%1$s (attempt %2$s)	%1$s (poging %2$s)
+Waiting for adapter…	Wachten op adapter…
+Adapter	Adapter
+Re-initialize	Opnieuw initialiseren
+Connect	Verbinden
+Engine cold – keep below %1$s rpm	Motor koud – blijf onder %1$s tpm
+Gentle throttle until it warms up (%1$s %2$s).	Rustig gas geven tot hij warm is (%1$s %2$s).
+Warming up – keep below %1$s rpm	Warmt op – blijf onder %1$s tpm
+Almost there (%1$s %2$s).	Bijna zover (%1$s %2$s).
+Engine warm ✓	Motor warm ✓
+Full power available (%1$s %2$s).	Vol vermogen beschikbaar (%1$s %2$s).
+OK to switch off ✓	Uitzetten mag ✓
+The turbo has cooled down.	De turbo is afgekoeld.
+Turbo cool-down	Turbo afkoelen
+You drove hard just now. Let the engine idle before switching off.	Je reed net stevig door. Laat de motor stationair draaien voordat je hem uitzet.
+charging %.1f V	laden %.1f V
+no trouble codes	geen foutcodes
+Car check: OK ✓	Autocheck: OK ✓
+Car check running…	Autocheck loopt…
+Car check: attention	Autocheck: let op
+Trip summary	Ritoverzicht
+Avg speed	Gem. snelheid
+Max rpm	Max. toerental
+Fuel used	Brandstof verbruikt
+Calculated from air flow and fuel trims – usually within 5–10 % of the pump.	Berekend uit luchtstroom en mengselcorrectie – meestal binnen 5–10 % van de pomp.
+LTFT (warm)	LTFT (warm)
+Warm-up	Opwarmen
+Car check	Autocheck
+Rest %.1f V	Rust %.1f V
+Cranking %.1f V	Starten %.1f V
+Charging %.1f V	Laden %.1f V
+No trouble codes	Geen foutcodes
+Not measured (app connected after the engine started).	Niet gemeten (app verbond na de motorstart).
+Warnings	Waarschuwingen
+Uploaded ✓	Geüpload ✓
+Upload waiting	Upload wacht
+Not uploaded	Niet geüpload
+No trips yet	Nog geen ritten
+Trips are recorded automatically when the engine runs while the adapter is connected.	Ritten worden automatisch opgenomen als de motor draait terwijl de adapter verbonden is.
+%.1f km · 	%.1f km · 
+ · max %.0f °C	 · max. %.0f °C
+Check	Check
+Driving	Rijden
+Locked while driving	Vergrendeld tijdens het rijden
+Automatic features for long rides	Automatische functies voor lange ritten
+Record trips automatically (engine on → log, off → save & upload)	Ritten automatisch opnemen (motor aan → loggen, uit → opslaan & uploaden)
+Turbo cool-down timer after hard driving	Turbo-afkoeltimer na stevig rijden
+Warm-up guide (lower rev limit while cold)	Opwarmhulp (lagere toerentalgrens als hij koud is)
+Lock settings and editing while driving	Instellingen en bewerken vergrendelen tijdens het rijden
+For fuel use, economy (L/100 km) and the cost of every trip.	Voor brandstofgebruik, verbruik (L/100 km) en de kosten van elke rit.
+Fuel type	Brandstofsoort
+Diesel engines run lean at a changing mixture, so consumption can only be shown when the engine reports its own fuel rate (PID 5E).	Dieselmotoren draaien arm met een wisselend mengsel, dus het verbruik kan alleen worden getoond als de motor zijn eigen brandstofdebiet meldt (PID 5E).
+Price per litre (%1$s) – optional	Prijs per liter (%1$s) – optioneel
+Display	Weergave
+Night mode	Nachtmodus
+Auto (light sensor)	Automatisch (lichtsensor)
+Dim the screen at night	Scherm 's nachts dimmen
+Units for all gauges	Eenheden voor alle meters
+Sets every gauge on every layout at once. You can still change single gauges by tapping them.	Stelt elke meter in elke indeling tegelijk in. Losse meters kun je nog steeds wijzigen door erop te tikken.
+Metric (°C, bar, km/h)	Metrisch (°C, bar, km/h)
+Imperial (°F, psi, mph)	Imperiaal (°F, psi, mph)
+Android Auto	Android Auto
+Full-screen dashboard drawn by DashWise, or the classic Android Auto card grid. Changes show up on the car screen straight away.	Volledig dashboard getekend door DashWise, of het klassieke kaartenraster van Android Auto. Wijzigingen verschijnen meteen op het autoscherm.
+Open DashWise when Android Auto starts	DashWise openen als Android Auto start
+Android Auto reopens the last navigation app it showed – usually DashWise. If another app comes up instead, the car screen shows "Tap to open DashWise".	Android Auto opent de laatst getoonde navigatie-app opnieuw – meestal DashWise. Komt er een andere app, dan toont het autoscherm „Tik om DashWise te openen”.
+Full-screen dashboard	Volledig dashboard
+Needs Android Auto to trust the app (Play, or UnknownAuto for sideloaded builds). Switch off if the car shows an error.	Android Auto moet de app vertrouwen (Play, of UnknownAuto voor zelf geïnstalleerde builds). Zet uit als de auto een fout toont.
+Classic grid: six cards in Android Auto's own layout.	Klassiek raster: zes kaarten in de eigen indeling van Android Auto.
+Design	Ontwerp
+Eight cards, 4 × 2 – like the phone's Live screen.	Acht kaarten, 4 × 2 – zoals het Live-scherm van de telefoon.
+Big ring in the middle (value 1 around value 2), three cards left and right.	Grote ring in het midden (waarde 1 rond waarde 2), drie kaarten links en rechts.
+Six huge numbers on black, no boxes – easiest to read at night. Uses values 1–6.	Zes enorme cijfers op zwart, zonder kaders – 's nachts het best leesbaar. Gebruikt waarden 1–6.
+Shift-light bar from value 1, big value 1 and 2, four cards below. Uses values 1–6.	Schakellampbalk van waarde 1, grote waarden 1 en 2, vier kaarten eronder. Gebruikt waarden 1–6.
+Live – exactly what the car screen shows	Live – precies wat het autoscherm toont
+Example values – connect to the car to see your own	Voorbeeldwaarden – verbind met de auto om je eigen te zien
+Standard	Standaard
+Wide	Breed
+Classic grid: Android Auto arranges these cards itself – an approximation.	Klassiek raster: Android Auto deelt deze kaarten zelf in – een benadering.
+Wide: head units with a long, low screen.	Breed: head-units met een lang, laag scherm.
+Standard: most head units (and the test head unit).	Standaard: de meeste head-units (en de test-head-unit).
+Dashboard values	Dashboardwaarden
+Default	Standaard
+Trip (distance · time)	Rit (afstand · tijd)
+special card	speciale kaart
+special card · battery + trouble codes at start	speciale kaart · accu + foutcodes bij start
+Dashboard value %1$s	Dashboardwaarde %1$s
+Android Auto tiles	Android Auto-tegels
+special tile · opens trip details	speciale tegel · opent ritdetails
+special tile · battery + trouble codes at start	speciale tegel · accu + foutcodes bij start
+Tile %1$s on the car screen	Tegel %1$s op het autoscherm
+Driving – settings and editing are locked until you stop.	Onderweg – instellingen en bewerken zijn vergrendeld tot je stopt.
+your confirmed DID %1$s %2$s	je bevestigde DID %1$s %2$s
+adapter voltage	adapterspanning
+MAP − baro	MAP − luchtdruk
+calculated by the engine · Suzuki data block 21 00	berekend door de motor · Suzuki-datablok 21 00
+calculated from air flow and fuel trims (or the engine's fuel rate)	berekend uit luchtstroom en mengselcorrectie (of het brandstofdebiet van de motor)
+ · not checked yet (connect first)	 · nog niet gecontroleerd (eerst verbinden)
+ · not supported by your car	 · niet ondersteund door je auto
+Search, e.g. oil, load, lambda	Zoeken, bijv. olie, belasting, lambda
+Nothing your car supports matches.	Niets wat je auto ondersteunt komt overeen.
+Hide %1$s values your car doesn't have	%1$s waarden verbergen die je auto niet heeft
+Show %1$s values your car doesn't have	%1$s waarden tonen die je auto niet heeft
+on screen · swaps	op scherm · wisselt
+Gauge range (%1$s) – empty = default	Meterbereik (%1$s) – leeg = standaard
+Your own limits (%1$s) – orange = warning, red = alarm	Je eigen grenzen (%1$s) – oranje = waarschuwing, rood = alarm
+Warn above	Waarschuwen boven
+Alarm above	Alarm boven
+Warn below	Waarschuwen onder
+Alarm below	Alarm onder
+Leave all four empty to keep the app's built-in colours.	Laat alle vier leeg om de ingebouwde kleuren van de app te houden.
+Without limits the gauge stays blue.	Zonder grenzen blijft de meter blauw.
+Show lowest / highest	Laagste / hoogste tonen
+This trip: lowest %1$s, 	Deze rit: laagste %1$s, 
+No values yet this trip.	Nog geen waarden deze rit.
+Reset	Resetten
+Save	Opslaan
+Save as…	Opslaan als…
+Read DTCs	DTC's lezen
+Parked only	Alleen stilstaand
+Edit layout	Indeling bewerken
++ Add gauge	+ Meter toevoegen
+Tap a gauge to change its value, units, limits or peaks.	Tik op een meter om de waarde, eenheden, grenzen of pieken te wijzigen.
+Add a gauge	Een meter toevoegen
+Save layout as	Indeling opslaan als
+e.g. Track, Warm-up	bijv. Circuit, Opwarmen
+Stored trouble codes (mode 03)	Opgeslagen foutcodes (mode 03)
+Gauge settings	Meterinstellingen
+Logger CSV	Logger-CSV
+Logger	Logger
+Timestamped CSV, one row per poll cycle. Keeps running with the screen off.	CSV met tijdstempel, één regel per meetcyclus. Blijft lopen met het scherm uit.
+Ready to record	Klaar om op te nemen
+Rows	Regels
+Values	Waarden
+Values to record	Op te nemen waarden
+All	Alle
+None	Geen
+Saved logs	Opgeslagen logs
+Recorded automatically with the engine	Automatisch opgenomen met de motor
+Share to Drive, e-mail, Files …	Delen naar Drive, e-mail, Bestanden …
+No logs yet	Nog geen logs
+Start a recording and it will appear here.	Start een opname en die verschijnt hier.
+%1$s · %2$s KB	%1$s · %2$s KB
+Upload	Uploaden
+Share	Delen
+Reconnecting in %1$s s	Opnieuw verbinden over %1$s s
+Initializing · %1$s	Initialiseren · %1$s
+Adapter OK · ECU not answering	Adapter OK · motorcomputer reageert niet
+REC log	REC log
+REC decode	REC decode
+Scan %1$s %	Scan %1$s %
+Turbo cooled ✓	Turbo afgekoeld ✓
+Turbo cool-down 0:%02d	Turbo afkoelen 0:%02d
+☾ Auto	☾ Auto
+☀ Auto	☀ Auto
+☾ Night	☾ Nacht
+☀ Day	☀ Dag
+Reading trouble codes…	Foutcodes lezen…
+Reading emission readiness…	Emissiegereedheid lezen…
+Reading freeze frame…	Freeze frame lezen…
+Could not read – is the ignition on?	Kon niet lezen – staat het contact aan?
+Diagnosis	Diagnose
+Trouble codes in plain language, emission readiness and freeze frame. Read-only: nothing is changed or cleared.	Foutcodes in gewone taal, emissiegereedheid en freeze frame. Alleen lezen: er wordt niets gewijzigd of gewist.
+Read now	Nu lezen
+Connect to the car first (ignition on).	Verbind eerst met de auto (contact aan).
+No stored trouble codes ✓	Geen opgeslagen foutcodes ✓
+DashWise cannot clear codes (read-only on purpose). A code that stays after repair is cleared by a workshop or comes back if the fault is still there.	DashWise kan geen codes wissen (bewust alleen lezen). Een code die na reparatie blijft, wordt door een garage gewist of komt terug als de fout er nog is.
+Emission readiness	Emissiegereedheid
+The engine's own self-tests. An emission test that uses OBD wants them all complete and no warning light.	De eigen zelftests van de motor. Een emissietest via OBD wil dat ze allemaal klaar zijn en dat er geen waarschuwingslampje brandt.
+The engine does not report readiness.	De motor meldt geen gereedheid.
+Warning light is on – not ready	Waarschuwingslampje aan – niet gereed
+Ready – all %1$s self-tests complete ✓	Gereed – alle %1$s zelftests klaar ✓
+Not ready yet – %1$s of %2$s self-tests still running	Nog niet gereed – %1$s van %2$s zelftests lopen nog
+not yet	nog niet
+Self-tests finish during normal driving: a cold start, then 15–20 minutes of mixed town and steady motorway driving, sometimes spread over a few days. 	Zelftests worden afgerond tijdens normaal rijden: een koude start, dan 15–20 minuten gemengd stads- en rustig snelwegverkeer, soms verspreid over een paar dagen. 
+They start again after the battery was disconnected or codes were cleared.	Ze beginnen opnieuw nadat de accu is losgekoppeld of codes zijn gewist.
+%1$s engine · %2$s stored code(s) reported	%1$s-motor · %2$s opgeslagen code(s) gemeld
+Freeze frame	Freeze frame
+The engine values saved at the moment a trouble code was stored – speed, temperature, load …	De motorwaarden op het moment dat een foutcode werd opgeslagen – snelheid, temperatuur, belasting …
+Not available yet: reading freeze frames (OBD mode 02) is not on the app's safety whitelist.	Nog niet beschikbaar: freeze frames lezen (OBD mode 02) staat niet op de veiligheids-whitelist van de app.
+No freeze frame stored ✓	Geen freeze frame opgeslagen ✓
+Stored by %1$s – %2$s	Opgeslagen door %1$s – %2$s
+Serious – have it checked now	Ernstig – laat het nu nakijken
+Have it checked soon	Laat het binnenkort nakijken
+Check when convenient	Controleer wanneer het uitkomt
+ · manufacturer-specific	 · fabrikantspecifiek
+ · reported by 	 · gemeld door 
+the engine (7E8)	de motor (7E8)
+the transmission (7E9)	de transmissie (7E9)
+Could not send – try again later.	Versturen mislukt – probeer het later opnieuw.
+Feedback & ideas	Feedback & ideeën
+Missing a value, a gauge, a feature? Found a bug? Every message is read and helps make DashWise better.	Mis je een waarde, een meter, een functie? Een bug gevonden? Elk bericht wordt gelezen en helpt DashWise beter te maken.
+This build has no feedback server set up.	Deze build heeft geen feedbackserver.
+What is it about?	Waar gaat het over?
+Your idea – what should DashWise do?	Je idee – wat moet DashWise doen?
+What happened, and what did you expect?	Wat gebeurde er, en wat verwachtte je?
+Your question	Je vraag
+Your message	Je bericht
+Your e-mail (optional – only if you'd like a reply)	Je e-mail (optioneel – alleen als je een antwoord wilt)
+Attach the debug log (helps with problems). Bluetooth addresses, nearby device names, the phone model and your VIN are removed first.	Debuglog bijvoegen (helpt bij problemen). Bluetooth-adressen, namen van apparaten in de buurt, het telefoonmodel en je VIN worden eerst verwijderd.
+Thank you! Your message arrived (#%1$s).	Bedankt! Je bericht is aangekomen (#%1$s).
+Sent anonymously: not linked to your account, no location. Sent along: your message, the type, the app and 	Anoniem verstuurd: niet gekoppeld aan je account, geen locatie. Meegestuurd: je bericht, het type, de app- en 
+Android version, your e-mail only if you fill it in, and the debug log only if ticked. See Settings → Privacy.	Android-versie, je e-mail alleen als je die invult, en het debuglog alleen als aangevinkt. Zie Instellingen → Privacy.
+%,.0f km	%,.0f km
+Cars	Auto's
+Each car keeps its own trips, fuel settings, odometer and maintenance. When a car connects, DashWise recognises it by its VIN and switches to it.	Elke auto heeft eigen ritten, brandstofinstellingen, kilometerstand en onderhoud. Als een auto verbindt, herkent DashWise hem aan zijn VIN en schakelt over.
+  ·  in use	  ·  in gebruik
+VIN not read yet	VIN nog niet gelezen
+Rename	Hernoemen
+Name of another car	Naam van een andere auto
+Add	Toevoegen
+Tap a car to use it. A car that connects with a VIN DashWise hasn't seen yet gets its own profile automatically. The VIN stays on this phone.	Tik op een auto om hem te gebruiken. Een auto die verbindt met een VIN die DashWise nog niet kent, krijgt automatisch een eigen profiel. De VIN blijft op deze telefoon.
+Rename car	Auto hernoemen
+Delete %1$s?	%1$s verwijderen?
+Its odometer, maintenance reminders and service history are removed from this phone. Trips stay in the trip list files.	Kilometerstand, onderhoudsherinneringen en onderhoudshistorie worden van deze telefoon verwijderd. Ritten blijven in de ritbestanden.
+Odometer · %1$s	Kilometerstand · %1$s
+Enter the reading once; DashWise then adds the distance of every trip.	Voer de stand één keer in; DashWise telt daarna de afstand van elke rit erbij op.
+Read from the car itself.	Rechtstreeks uit de auto gelezen.
+Your reading plus the distance DashWise measured since. Correct it now and then.	Jouw stand plus de afstand die DashWise sindsdien heeft gemeten. Corrigeer hem af en toe.
+Not set	Niet ingesteld
+Measured by DashWise for this car: %1$s	Door DashWise gemeten voor deze auto: %1$s
+Odometer now (km)	Kilometerstand nu (km)
+Set	Instellen
+Reminders	Herinneringen
+Common intervals to start with – check your service book and adjust them. You get a notification when something is due.	Gangbare intervallen om mee te beginnen – controleer je onderhoudsboekje en pas ze aan. Je krijgt een melding als iets moet gebeuren.
+No reminders. Add one below.	Geen herinneringen. Voeg er hieronder een toe.
+not recorded yet – log a service to start	nog niet vastgelegd – noteer een onderhoudsbeurt om te beginnen
+Add reminder	Herinnering toevoegen
+Restore common ones	Gangbare herstellen
+Log a service	Onderhoud noteren
+Service history	Onderhoudshistorie
+Nothing logged yet.	Nog niets genoteerd.
+Total spent: 	Totaal uitgegeven: 
+every %,d km	elke %,d km
+no interval	geen interval
+New reminder	Nieuwe herinnering
+Edit reminder	Herinnering bewerken
+What	Wat
+Every … km (empty = no distance limit)	Elke … km (leeg = geen afstandsgrens)
+Every … months (empty = no time limit)	Elke … maanden (leeg = geen tijdsgrens)
+Give it a name and at least one interval.	Geef een naam en ten minste één interval.
+Delete this reminder	Deze herinnering verwijderen
+Date: 	Datum: 
+Odometer at the service (km) – optional	Kilometerstand bij onderhoud (km) – optioneel
+Odometer at the service (km)	Kilometerstand bij onderhoud (km)
+What was done	Wat er is gedaan
+Cost (%1$s) – optional	Kosten (%1$s) – optioneel
+Note – optional	Notitie – optioneel
+No odometer is set for this car yet, so this reading is also used as today's odometer.	Voor deze auto is nog geen kilometerstand ingesteld, dus deze stand geldt ook als de stand van vandaag.
+Maintenance · %1$s	Onderhoud · %1$s
+Open ›	Openen ›
+Log your last service to get oil-change and service reminders.	Noteer je laatste onderhoud om herinneringen voor olieverversing en onderhoud te krijgen.
+All good.	Alles in orde.
+ Next: %1$s 	 Volgende: %1$s 
+Performance	Prestaties
+Only on a closed track or where it is legal and safe. Results appear after the run – keep your eyes on the road.	Alleen op een afgesloten circuit of waar het legaal en veilig is. Resultaten verschijnen na de run – houd je ogen op de weg.
+While this page is open only speed and rpm are read, as fast as possible, for accurate times. Other values pause.	Zolang deze pagina open is worden alleen snelheid en toerental gelezen, zo snel mogelijk, voor nauwkeurige tijden. Andere waarden pauzeren.
+Connect to the car to use the timers.	Verbind met de auto om de timers te gebruiken.
+Timers	Timers
+Ready – accelerate through 80 km/h	Klaar – accelereer door 80 km/h
+Slow down below 75 km/h to arm	Vertraag tot onder 75 km/h om te activeren
+Ready – starts when you pull away	Klaar – start zodra je wegrijdt
+Stop the car to arm	Stop de auto om te activeren
+no run yet	nog geen run
+Timed from the car's own speed (several samples a second, interpolated): about ±0.2 s.	Getimed op de eigen snelheid van de auto (meerdere metingen per seconde, geïnterpoleerd): ongeveer ±0,2 s.
+Clear all results	Alle resultaten wissen
+G-force	G-kracht
+From the phone's motion sensors. Mount the phone firmly; any angle works.	Via de bewegingssensoren van de telefoon. Monteer de telefoon stevig; elke hoek werkt.
+This phone has no suitable motion sensors.	Deze telefoon heeft geen geschikte bewegingssensoren.
+Accel	Accel.
+Brake	Rem
+Left	Links
+Right	Rechts
+Pull away or brake firmly once: DashWise then learns which way is forward and shows cornering forces too.	Trek één keer stevig op of rem stevig: DashWise leert dan waar voor is en toont ook bochtkrachten.
+Reset peaks	Pieken resetten
+Adapter, scanning, auto-connect, simulator	Adapter, zoeken, automatisch verbinden, simulator
+Google sign-in, uploading, download or delete your data	Inloggen met Google, uploaden, je gegevens downloaden of verwijderen
+Automatic trips, cool-down timer, warm-up guide, lock while driving	Automatische ritten, afkoeltimer, opwarmhulp, vergrendeling tijdens het rijden
+The six cards on the car screen	De zes kaarten op het autoscherm
+Night mode, dimming, metric or imperial	Nachtmodus, dimmen, metrisch of imperiaal
+Several cars, each with its own trips and settings, recognised by VIN	Meerdere auto's, elk met eigen ritten en instellingen, herkend aan de VIN
+Oil change and service reminders, odometer, service history	Herinneringen voor olieverversing en onderhoud, kilometerstand, onderhoudshistorie
+Which values your engine supports	Welke waarden je motor ondersteunt
+Trouble codes explained, emission readiness, freeze frame	Foutcodes uitgelegd, emissiegereedheid, freeze frame
+0–100, 80–120 and 1/4 mile timers, G-force meter	Timers voor 0–100, 80–120 en 1/4 mijl, G-krachtmeter
+What is stored, what is uploaded	Wat wordt opgeslagen, wat wordt geüpload
+Scanner, Decode, adapter traffic, debug log	Scanner, Decode, adapterverkeer, debuglog
+Send an idea, a problem or a question to the developer	Stuur de ontwikkelaar een idee, probleem of vraag
+Version, what you need, safety, legal	Versie, wat je nodig hebt, veiligheid, juridisch
+Mode 22 DID scanner	Mode 22-DID-scanner
+Find what manufacturer values and engine data bytes mean	Ontdek wat fabrikantwaarden en motordatabytes betekenen
+Settings	Instellingen
+‹ Settings	‹ Instellingen
+Tools	Hulpmiddelen
+For finding values the standard OBD list doesn't have. Kept out of the way here because most people never need them.	Om waarden te vinden die niet in de standaard-OBD-lijst staan. Hier weggezet omdat de meeste mensen ze nooit nodig hebben.
+Scanner (mode 22)	Scanner (mode 22)
+Sweeps manufacturer DIDs on one control unit. Many engines refuse mode 22 – Suzuki engines too, so on those it finds nothing	Doorzoekt fabrikant-DID's op één regeleenheid. Veel motoren weigeren mode 22 – Suzuki-motoren ook, dus daar vindt hij niets
+Works out what a value means: DIDs the scanner found, or the bytes of the engine data block 21 00 (appears by itself on Suzuki engines). Suggestions stay guesses until you confirm	Zoekt uit wat een waarde betekent: DID's die de scanner vond, of de bytes van het motordatablok 21 00 (verschijnt vanzelf bij Suzuki-motoren). Suggesties blijven gissingen tot je ze bevestigt
+Service 21 test (test build)	Service 21-test (testbuild)
+Sends the read-only engine request 21 00 every 2 s for 15 minutes 	Stuurt 15 minuten lang elke 2 s het alleen-lezen-motorverzoek 21 00 
+and logs the raw answers next to coolant, intake air, MAF, rpm and battery. Start it parked, then drive. 	en logt de ruwe antwoorden naast koelvloeistof, inlaatlucht, MAF, toerental en accu. Start stilstaand en rijd dan. 
+Nothing else in the app uses this.	Niets anders in de app gebruikt dit.
+Start test	Test starten
+Sample %1$s / %2$s · %3$s min left	Meting %1$s / %2$s · nog %3$s min
+Connect to the car first	Verbind eerst met de auto
+Done – %1$s samples logged	Klaar – %1$s metingen gelogd
+Not run yet	Nog niet uitgevoerd
+Privacy	Privacy
+On this phone	Op deze telefoon
+Logs, trips and recordings stay on the phone unless you switch on uploading (Settings → Cloud backup). 	Logs, ritten en opnames blijven op de telefoon, tenzij je uploaden aanzet (Instellingen → Cloudback-up). 
+The app does not use GPS or your location.	De app gebruikt geen gps en niet je locatie.
+When uploading	Bij het uploaden
+The server stores your e-mail address, your Google account id and the files you upload. Only you can see them. 	De server bewaart je e-mailadres, je Google-account-ID en de bestanden die je uploadt. Alleen jij kunt ze zien. 
+Before upload the app removes Bluetooth addresses, names of nearby devices, the phone model and your VIN.	Vóór het uploaden verwijdert de app Bluetooth-adressen, namen van apparaten in de buurt, het telefoonmodel en je VIN.
+Feedback	Feedback
+Feedback (Settings → Feedback & ideas) is sent anonymously: your message, its type, the app and Android version, 	Feedback (Instellingen → Feedback & ideeën) wordt anoniem verstuurd: je bericht, het type, de app- en Android-versie, 
+your e-mail only if you fill it in, and a scrubbed debug log only if you tick it.	je e-mail alleen als je die invult, en een opgeschoond debuglog alleen als aangevinkt.
+Your rights	Je rechten
+Download or delete everything at any time in Settings → Cloud backup, or on the account web page.	Download of verwijder alles op elk moment via Instellingen → Cloudback-up, of op de accountwebpagina.
+Account page	Accountpagina
+DashWise	DashWise
+Live engine data, trip logging and car health for Android and Android Auto	Live motordata, ritregistratie en autoconditie voor Android en Android Auto
+%1$s (build %2$s)	%1$s (build %2$s)
+ · test build	 · testbuild
+Not reachable right now	Momenteel niet bereikbaar
+What you need	Wat je nodig hebt
+An ELM327-compatible OBD2 adapter with Bluetooth LE or classic Bluetooth. Tested with the Vgate iCar Pro BLE.	Een ELM327-compatibele OBD2-adapter met Bluetooth LE of klassieke Bluetooth. Getest met de Vgate iCar Pro BLE.
+Any car whose OBD2 port uses CAN 11-bit at 500 kbit/s – that is most petrol and diesel cars from about 2008 on.	Een auto waarvan de OBD2-aansluiting CAN 11-bit op 500 kbit/s gebruikt – dat zijn de meeste benzine- en dieselauto's vanaf ongeveer 2008.
+Android 8.0 or newer. Android Auto is optional.	Android 8.0 of nieuwer. Android Auto is optioneel.
+Safe by design	Veilig door ontwerp
+DashWise only reads. It can send nothing but the standard read requests (OBD services 01, 03, 09 and 22) 	DashWise leest alleen. Het kan niets anders sturen dan de standaard leesverzoeken (OBD-diensten 01, 03, 09 en 22) 
+and one Suzuki read request for the engine data block (21 00). 	en één Suzuki-leesverzoek voor het motordatablok (21 00). 
+Writing settings, clearing trouble codes, actuator tests and resets are blocked in the code, so the app cannot change anything in your car.	Instellingen schrijven, foutcodes wissen, actuatortests en resets zijn in de code geblokkeerd, dus de app kan niets aan je auto veranderen.
+Keep your eyes on the road. Values are for information only and are not a replacement for a workshop diagnosis.	Houd je ogen op de weg. Waarden zijn alleen ter informatie en vervangen geen diagnose in een garage.
+Legal	Juridisch
+DashWise is an independent app. It is not made by, affiliated with or endorsed by any car maker, Vgate or Google. 	DashWise is een onafhankelijke app. Hij is niet gemaakt door, verbonden aan of goedgekeurd door een autofabrikant, Vgate of Google. 
+Product names are used only to describe compatibility. Android and Android Auto are trademarks of Google LLC.	Productnamen worden alleen gebruikt om compatibiliteit te beschrijven. Android en Android Auto zijn handelsmerken van Google LLC.
+Manage your data	Je gegevens beheren
+Engine speed	Motortoerental
+Long-term fuel trim	Mengselcorrectie lange termijn
+Short-term fuel trim	Mengselcorrectie korte termijn
+Intake air	Inlaatlucht
+Oil temperature	Olietemperatuur
+Unknown value	Onbekende waarde
+Max boost 	Max. turbodruk 
+Avg speed 	Gem. snelheid 
+Calculated · warming up	Berekend · warmt op
+Calculated by the engine	Berekend door de motor
+Cold – keep revs low	Koud – laag toerental
+Warming up	Warmt op
+Not supported	Niet ondersteund
+Charging OK	Laden OK
+Starts with the engine	Start met de motor
+Engine off	Motor uit
+Runs at engine start	Loopt bij motorstart
+Attention · tap	Let op · tik
+All good	Alles in orde
+Tap to open the dashboard	Tik om het dashboard te openen
+Tap the screen, then Connect	Tik op het scherm, dan op Verbinden
+Switch the ignition on – DashWise keeps trying	Zet het contact aan – DashWise blijft het proberen
+Looking for the OBD adapter	Zoeken naar de OBD-adapter
+Dashboard unavailable – reopen DashWise to retry	Dashboard niet beschikbaar – open DashWise opnieuw
+Big numbers	Grote cijfers
+Top 112 km/h	Top 112 km/h
+Avg speed 54 km/h	Gem. snelheid 54 km/h
+Max boost 0.58	Max. turbodruk 0,58
+Min–max +4.6 / +7.9	Min–max +4,6 / +7,9
+Min–max −3.1 / +4.7	Min–max −3,1 / +4,7
+Cranking 10.4 V · rest 12.6 V	Starten 10,4 V · rust 12,6 V
+Avg 41 km/h · max 112	Gem. 41 km/h · max. 112
+Rest 12.6 V · crank 10.4 V	Rust 12,6 V · starten 10,4 V
+Pick your adapter in DashWise on the phone first	Kies eerst je adapter in DashWise op de telefoon
+Allow Bluetooth in DashWise on the phone first	Sta eerst Bluetooth toe in DashWise op de telefoon
+Open DashWise on the phone once and connect to the adapter.	Open DashWise één keer op de telefoon en verbind met de adapter.
+Switch the ignition on. The app keeps trying.	Zet het contact aan. De app blijft het proberen.
+Looking for the OBD adapter.	Zoeken naar de OBD-adapter.
+DashWise · %1$s	DashWise · %1$s
+Codes	Codes
+Trip	Rit
+OK to switch off	Uitzetten mag
+\nYou drove hard just now. Let the engine idle before switching off.	\nJe reed net stevig door. Laat de motor stationair draaien voordat je hem uitzet.
+Clearing codes	Codes wissen
+Not possible: the app only reads (safety whitelist).	Niet mogelijk: de app leest alleen (veiligheids-whitelist).
+This trip	Deze rit
+ · max %.0f km/h	 · max. %.0f km/h
+Last trip	Laatste rit
+Car check: OK	Autocheck: OK
+Measured at engine start.	Gemeten bij de motorstart.
+No trip yet	Nog geen rit
+Start the engine with the adapter connected.	Start de motor met de adapter verbonden.
+My car	Mijn auto
+Car %1$s	Auto %1$s
+Recognised %1$s	%1$s herkend
+New car: %1$s. Rename it in Settings → Cars.	Nieuwe auto: %1$s. Hernoem hem in Instellingen → Auto's.
+Maintenance due	Onderhoud nodig
+Maintenance soon	Onderhoud binnenkort
+%,.0f km overdue	%,.0f km te laat
+in %,.0f km	over %,.0f km
+%1$s days overdue	%1$s dagen te laat
+in %1$s days	over %1$s dagen
+in %1$s months	over %1$s maanden
+not recorded yet	nog niet vastgelegd
+RPM	Toerental
+Speed	Snelheid
+Throttle	Gaspedaal
+Coolant	Koelvloeistof
+Oil temp	Olietemp.
+MAF	Luchtmassa
+MAP	Inlaatdruk
+Baro	Luchtdruk
+Boost	Turbodruk
+Fuel rail	Brandstofrail
+Timing adv	Ontstekingsvervroeging
+Battery	Accu
+Fuel use	Verbruik
+Engine load	Motorbelasting
+Fuel pressure	Brandstofdruk
+Run time since start	Looptijd sinds start
+Distance with MIL on	Afstand met MIL aan
+Fuel rail (rel. vacuum)	Brandstofrail (rel. vacuüm)
+O2 B1S1 lambda	O2 B1S1 lambda
+Commanded EGR	Gevraagde EGR
+EGR error	EGR-fout
+Commanded evap purge	Gevraagde tankontluchting
+Fuel level	Brandstofniveau
+Warm-ups since codes cleared	Opwarmingen sinds wissen
+Distance since codes cleared	Afstand sinds wissen
+Evap vapour pressure	Tankdampdruk
+O2 B1S1 lambda (wide-band)	O2 B1S1 lambda (breedband)
+Catalyst temp B1S1	Katalysatortemp. B1S1
+Catalyst temp B2S1	Katalysatortemp. B2S1
+Catalyst temp B1S2	Katalysatortemp. B1S2
+Catalyst temp B2S2	Katalysatortemp. B2S2
+ECU voltage	Spanning motorcomputer
+Absolute load	Absolute belasting
+Commanded lambda	Gevraagde lambda
+Relative throttle	Relatieve gasklep
+Ambient air	Buitenlucht
+Throttle position B	Gasklepstand B
+Throttle position C	Gasklepstand C
+Accelerator pedal D	Gaspedaal D
+Accelerator pedal E	Gaspedaal E
+Accelerator pedal F	Gaspedaal F
+Commanded throttle	Gevraagde gasklep
+Time with MIL on	Tijd met MIL aan
+Time since codes cleared	Tijd sinds wissen
+Ethanol	Ethanol
+Relative pedal	Relatief pedaal
+Injection timing	Inspuittijdstip
+Fuel rate	Brandstofdebiet
+Driver demand torque	Gevraagd koppel
+Actual torque	Werkelijk koppel
+Reference torque	Referentiekoppel
+Odometer	Kilometerstand
+Car	Auto
+Live	Live
+0–100 km/h	0–100 km/h
+80–120 km/h	80–120 km/h
+1/4 mile	1/4 mijl
+Petrol (E5)	Benzine (E5)
+Petrol E10	Benzine E10
+Diesel	Diesel
+LPG	LPG
+last %1$s trips	laatste %1$s ritten
+Version	Versie
+Connected	Verbonden
+Checking…	Controleren…
+Phone	Telefoon
+App updates	App-updates
+No update server in this build.	Deze versie heeft geen updateserver.
+Last checked: %1$s	Laatst gecontroleerd: %1$s
+Checking for updates…	Zoeken naar updates…
+DashWise is up to date	DashWise is up-to-date
+Update %1$s is available	Update %1$s is beschikbaar
+Downloading update %1$s… %2$s	Update %1$s downloaden… %2$s
+Update %1$s is ready to install	Update %1$s staat klaar om te installeren
+What’s new	Wat is er nieuw
+Install	Installeren
+Download	Downloaden
+Check now	Nu controleren
+Download updates automatically	Updates automatisch downloaden
+Only download on Wi-Fi	Alleen downloaden via wifi
+Updates come from your own server. Android shows its own install screen – nothing is installed without your OK.	Updates komen van je eigen server. Android toont zijn eigen installatiescherm – er wordt niets geïnstalleerd zonder jouw OK.
+After an update installed this way, Android Auto may treat DashWise as sideloaded. If it disappears from the car screen, install it once more over USB with adb install -i com.android.vending, or turn on Unknown sources in Android Auto’s developer settings.	Na een update die zo is geïnstalleerd, kan Android Auto DashWise als zelf geïnstalleerd zien. Verdwijnt de app van het autoscherm, installeer hem dan nog één keer via USB met adb install -i com.android.vending, of zet ‘Onbekende bronnen’ aan in de ontwikkelaarsinstellingen van Android Auto.
+Update check failed: %1$s	Controleren op updates mislukt: %1$s
+The update is signed with a different key and can’t be installed.	De update is ondertekend met een andere sleutel en kan niet worden geïnstalleerd.
+Download failed: %1$s	Downloaden mislukt: %1$s
+interrupted	onderbroken
+The download was damaged. It will be tried again.	De download was beschadigd. Hij wordt opnieuw geprobeerd.
+This file is not a DashWise update.	Dit bestand is geen DashWise-update.
+Allow DashWise to install apps, then tap Install again.	Sta DashWise toe apps te installeren en tik daarna opnieuw op Installeren.
+Tap to install version %1$s	Tik om versie %1$s te installeren
+Tap to download version %1$s	Tik om versie %1$s te downloaden
+DashWise update ready	DashWise-update klaar
+DashWise update available	DashWise-update beschikbaar
+Starting simulator	Simulator starten
+Connecting (classic Bluetooth)	Verbinden (klassieke Bluetooth)
+Connecting	Verbinden
+Requesting MTU	MTU aanvragen
+Discovering services	Services zoeken
+Enabling notifications	Meldingen inschakelen
+OBD connection	OBD-verbinding
+Off	Uit
+Reconnecting (attempt %1$s)	Opnieuw verbinden (poging %1$s)
+Adapter connected, ECU not answering	Adapter verbonden, ECU antwoordt niet
+logging %1$s rows	loggen: %1$s regels
+decode recording	decode-opname
+scan %1$s	scan %1$s
+Connection	Verbinding
+Maintenance	Onderhoud
+Advanced	Geavanceerd
+About	Over
+Scanner	Scanner
+Decode	Ontcijferen

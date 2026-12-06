@@ -9,9 +9,9 @@ class PrivacyScrubberTest {
 
     @Test
     fun bluetoothAddressesBecomeStableAliases() {
-        val a = PrivacyScrubber.scrubLine("LINK    Connecting(address=A4:C1:38:5E:91:07, step=Connecting)")
-        val b = PrivacyScrubber.scrubLine("LINK    Ready(address=a4:c1:38:5e:91:07, name=IOS-Vlink, mtu=247)")
-        assertFalse(a.contains("A4:C1"))
+        val a = PrivacyScrubber.scrubLine("LINK    Connecting(address=02:1A:2B:3C:4D:5E, step=Connecting)")
+        val b = PrivacyScrubber.scrubLine("LINK    Ready(address=02:1a:2b:3c:4d:5e, name=IOS-Vlink, mtu=247)")
+        assertFalse(a.contains("02:1A"))
         val alias = Regex("BT-[0-9a-f]{6}").find(a)!!.value
         assertTrue("same adapter keeps the same alias", b.contains(alias))
     }

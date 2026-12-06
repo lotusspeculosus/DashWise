@@ -1,0 +1,712 @@
+# DashWise de – generated, 711/723 strings. Native review welcome.
+No stored trouble codes.	Keine gespeicherten Fehlercodes.
+Could not read codes: %1$s	Codes konnten nicht gelesen werden: %1$s
+Your car	Dein Auto
+Health, last drive and connection at a glance	Zustand, letzte Fahrt und Verbindung auf einen Blick
+Stored trouble codes	Gespeicherte Fehlercodes
+Clearing codes (mode 04) is blocked by the safety whitelist.	Das Löschen von Codes (Mode 04) ist durch die Sicherheits-Whitelist gesperrt.
+Close	Schließen
+your adapter	deinen Adapter
+Live data from the engine via %1$s	Live-Daten vom Motor über %1$s
+Not connected	Nicht verbunden
+Plug in %1$s and switch the ignition on	Stecke %1$s ein und schalte die Zündung ein
+No adapter set up yet	Noch kein Adapter eingerichtet
+Engine not answering	Motor antwortet nicht
+Switch the ignition on – the app keeps trying	Zündung einschalten – die App versucht es weiter
+Looking for %1$s	Suche %1$s
+Next try in %1$s s	Nächster Versuch in %1$s s
+Talking to %1$s	Verbinde mit %1$s
+Allow Bluetooth	Bluetooth erlauben
+Open Live	Live öffnen
+Disconnect	Trennen
+Connect to %1$s	Mit %1$s verbinden
+Find your adapter	Adapter suchen
+Stop	Stopp
+Car health	Fahrzeugzustand
+From this engine start	Von diesem Motorstart
+From your last drive	Von deiner letzten Fahrt
+Measured every time the engine starts	Wird bei jedem Motorstart gemessen
+%.1f V now	%.1f V jetzt
+rest %.1f V	Ruhe %.1f V
+cranking %.1f V	Start %.1f V
+Weak – have it tested	Schwach – testen lassen
+Trouble codes	Fehlercodes
+Read at engine start	Beim Motorstart gelesen
+None stored	Keine gespeichert
+ · warning light on	 · Warnleuchte an
+Fuel trim (long-term)	Gemischkorrektur (langfristig)
+last trip	letzte Fahrt
+After the first warm drive	Nach der ersten warmen Fahrt
+Slightly high	Etwas hoch
+Read trouble codes now	Fehlercodes jetzt lesen
+Diagnosis ›	Diagnose ›
+Driving now	Fahrt läuft
+Last drive	Letzte Fahrt
+Tap for details	Tippen für Details
+Distance	Strecke
+%.1f km	%.1f km
+Time	Zeit
+Top speed	Höchstgeschwindigkeit
+%.0f km/h	%.0f km/h
+No drives yet. They are recorded automatically while the adapter is connected and the engine runs.	Noch keine Fahrten. Sie werden automatisch aufgezeichnet, solange der Adapter verbunden ist und der Motor läuft.
+Average	Durchschnitt
+Max coolant	Max. Kühlmittel
+Max oil	Max. Öl
+Max boost	Max. Ladedruck
+%.2f bar	%.2f bar
+Economy	Verbrauch
+%.1f L/100 km	%.1f L/100 km
+Fuel	Kraftstoff
+Cost	Kosten
+No drive uploaded yet	Noch keine Fahrt hochgeladen
+Last drive: upload failed	Letzte Fahrt: Hochladen fehlgeschlagen
+Last drive: waiting to upload	Letzte Fahrt: wartet auf Upload
+Last drive uploaded ✓	Letzte Fahrt hochgeladen ✓
+Cloud backup	Cloud-Sicherung
+What your car supports	Was dein Auto unterstützt
+%1$s standard values reported	%1$s Standardwerte gemeldet
+Read the first time you connect	Wird beim ersten Verbinden gelesen
+Contacting the server…	Verbinde mit dem Server…
+Signing in…	Anmeldung…
+Sign-in returned an unexpected credential.	Die Anmeldung lieferte unerwartete Anmeldedaten.
+Google sign-in failed: %1$s	Google-Anmeldung fehlgeschlagen: %1$s
+The server refused the sign-in: %1$s	Der Server hat die Anmeldung abgelehnt: %1$s
+Signing out…	Abmeldung…
+Deleting your account…	Konto wird gelöscht…
+Your account and all your data on the server have been deleted. Files on this phone are untouched.	Dein Konto und alle deine Daten auf dem Server wurden gelöscht. Dateien auf diesem Telefon bleiben unberührt.
+Could not delete: %1$s	Löschen fehlgeschlagen: %1$s
+Downloading your data…	Deine Daten werden heruntergeladen…
+My DashWise data	Meine DashWise-Daten
+Could not download: %1$s	Herunterladen fehlgeschlagen: %1$s
+Signed in	Angemeldet
+Old access code	Alter Zugangscode
+Not signed in	Nicht angemeldet
+Keep your drives on the server and look back at your car's history	Bewahre deine Fahrten auf dem Server auf und sieh dir die Geschichte deines Autos an
+This build has no server built in (dashwise.serverUrl in local.properties).	Dieser Build hat keinen eingebauten Server (dashwise.serverUrl in local.properties).
+Sign-in is not available yet (the server could not be reached, or it still runs the old version).	Anmeldung noch nicht verfügbar (Server nicht erreichbar oder noch alte Version).
+Sign-in is not set up on the server yet.	Die Anmeldung ist auf dem Server noch nicht eingerichtet.
+Try again	Erneut versuchen
+Sign in with your Google account to back up your drives. Only you can see your data. 	Melde dich mit deinem Google-Konto an, um deine Fahrten zu sichern. Nur du siehst deine Daten. 
+The server stores your e-mail address and the files you choose to upload – nothing else. 	Der Server speichert deine E-Mail-Adresse und die Dateien, die du hochlädst – sonst nichts. 
+Bluetooth addresses, nearby devices, your phone model and your VIN are removed before upload.	Bluetooth-Adressen, Geräte in der Nähe, dein Telefonmodell und deine FIN werden vor dem Hochladen entfernt.
+Sign in with Google	Mit Google anmelden
+Privacy policy	Datenschutzerklärung
+This phone still uses the old shared access code. Sign in with Google to switch to your own account.	Dieses Telefon nutzt noch den alten gemeinsamen Zugangscode. Melde dich mit Google an, um zu deinem eigenen Konto zu wechseln.
+Signed in as %1$s	Angemeldet als %1$s
+ of %1$s used	 von %1$s belegt
+ · files are kept %1$s days	 · Dateien werden %1$s Tage aufbewahrt
+Uploading is off	Hochladen ist aus
+Last drive: upload failed – 	Letzte Fahrt: Hochladen fehlgeschlagen – 
+Last drive: uploading…	Letzte Fahrt: wird hochgeladen…
+Last drive: waiting for Wi-Fi	Letzte Fahrt: wartet auf WLAN
+Last drive: waiting for internet	Letzte Fahrt: wartet auf Internet
+Upload my drives automatically	Meine Fahrten automatisch hochladen
+Only over Wi-Fi	Nur über WLAN
+Upload debug log	Debug-Log hochladen
+Retry	Wiederholen
+Your data	Deine Daten
+Download my data	Meine Daten herunterladen
+Delete account	Konto löschen
+Sign out	Abmelden
+Analyses	Analysen
+Delete your account?	Konto löschen?
+This permanently deletes your account and every file and analysis stored on the server. 	Damit werden dein Konto und alle auf dem Server gespeicherten Dateien und Analysen endgültig gelöscht. 
+Logs on this phone are not touched. Type your e-mail address to confirm.	Logs auf diesem Telefon bleiben erhalten. Gib zur Bestätigung deine E-Mail-Adresse ein.
+Delete everything	Alles löschen
+Cancel	Abbrechen
+No browser found	Kein Browser gefunden
+Uploaded	Hochgeladen
+Uploading	Wird hochgeladen
+Waiting	Wartet
+Upload failed	Hochladen fehlgeschlagen
+Done	Fertig
+Failed	Fehlgeschlagen
+Working	In Arbeit
+Ask Claude	Claude fragen
+Question (optional)	Frage (optional)
+e.g. Is the warm-up normal? What could DID 1100 be?	z. B. Ist das Warmlaufen normal? Was könnte DID 1100 sein?
+Runs on your server with your Anthropic key; billed per use (typically a few cents).	Läuft auf deinem Server mit deinem Anthropic-Schlüssel; wird pro Nutzung abgerechnet (meist ein paar Cent).
+Send	Senden
+Not found.	Nicht gefunden.
+Uploading files…	Dateien werden hochgeladen…
+Waiting for the server…	Warte auf den Server…
+Claude is analysing… %1$s:%2$s	Claude analysiert… %1$s:%2$s
+Question: %1$s	Frage: %1$s
+Note: %1$s	Hinweis: %1$s
+%1$s in / %2$s out tokens	%1$s rein / %2$s raus Tokens
+Copy	Kopieren
+Delete	Löschen
+Connect once with the ignition on to see what the engine ECU offers	Einmal bei eingeschalteter Zündung verbinden, um zu sehen, was das Motorsteuergerät anbietet
+What the engine ECU reported it supports	Was das Motorsteuergerät als unterstützt meldet
+Show list	Liste zeigen
+Not read yet.	Noch nicht gelesen.
+Standard values	Standardwerte
+Asked via	Abgefragt über
+Mode 22	Mode 22
+not scanned	nicht gescannt
+The ECU answers "service not supported" (NRC 11) to every mode 22 request, so manufacturer 	Das Steuergerät antwortet auf jede Mode-22-Anfrage mit „Dienst nicht unterstützt“ (NRC 11), daher können Hersteller- 
+values can't be read this way. Standard values still work, and on Suzuki engines the oil temperature 	werte so nicht gelesen werden. Standardwerte funktionieren weiterhin, und bei Suzuki-Motoren kommt die Öltemperatur 
+comes from the engine data block (21 00) instead.	stattdessen aus dem Motordatenblock (21 00).
+From the 0100/0120/0140 answers of the engine ECU. "+ Live" adds it to the current layout (%1$s).	Aus den 0100/0120/0140-Antworten des Motorsteuergeräts. „+ Live“ fügt den Wert zum aktuellen Layout hinzu (%1$s).
+ · not supported	 · nicht unterstützt
+on Live	auf Live
++ Live	+ Live
+Hide what your car doesn't have	Ausblenden, was dein Auto nicht hat
+Also show what your car doesn't have (%1$s)	Auch zeigen, was dein Auto nicht hat (%1$s)
+%1$s devices, %2$s unnamed; named: 	%1$s Geräte, %2$s ohne Namen; mit Namen: 
+Bluetooth permission needed	Bluetooth-Berechtigung nötig
+Used to find and talk to the OBD adapter. Location is never used.	Wird genutzt, um den OBD-Adapter zu finden und mit ihm zu sprechen. Der Standort wird nie verwendet.
+Grant permissions	Berechtigungen erteilen
+Bluetooth is off	Bluetooth ist aus
+Turn Bluetooth on	Bluetooth einschalten
+Adapters nearby	Adapter in der Nähe
+Plug the adapter in and switch the ignition on	Adapter einstecken und Zündung einschalten
+Scan	Suchen
+Test build only · a pretend car with moving values · nothing is uploaded or saved as a trip	Nur Test-Build · ein simuliertes Auto mit wechselnden Werten · nichts wird hochgeladen oder als Fahrt gespeichert
+No devices yet. Tap Scan.	Noch keine Geräte. Tippe auf Suchen.
+OBD adapter	OBD-Adapter
+%1$s · signal %2$s dBm · tap to connect	%1$s · Signal %2$s dBm · tippen zum Verbinden
+No adapter recognised yet. Plug the adapter into the OBD port and switch the ignition on, then tap Scan again. If yours has an unusual name, look under Other devices.	Noch kein Adapter erkannt. Stecke den Adapter in die OBD-Buchse, schalte die Zündung ein und tippe erneut auf Suchen. Hat deiner einen ungewöhnlichen Namen, sieh unter Andere Geräte nach.
+Other devices	Andere Geräte
+Hide %1$s unnamed devices	%1$s Geräte ohne Namen ausblenden
+Show %1$s unnamed devices	%1$s Geräte ohne Namen zeigen
+Unnamed device	Gerät ohne Namen
+Paired adapters (classic Bluetooth)	Gekoppelte Adapter (klassisches Bluetooth)
+Most cheap ELM327 adapters use classic Bluetooth. Pair them once in Android's Bluetooth settings 	Die meisten günstigen ELM327-Adapter nutzen klassisches Bluetooth. Kopple sie einmal in den Bluetooth-Einstellungen von Android 
+(the PIN is usually 1234 or 0000), then pick them here.	(die PIN ist meist 1234 oder 0000) und wähle sie dann hier aus.
+Allow Bluetooth above first.	Erlaube zuerst oben Bluetooth.
+No paired classic-Bluetooth devices.	Keine gekoppelten klassischen Bluetooth-Geräte.
+Paired device	Gekoppeltes Gerät
+ · looks like an OBD adapter · tap to connect	 · sieht aus wie ein OBD-Adapter · tippen zum Verbinden
+ · tap to connect	 · tippen zum Verbinden
+Open Bluetooth settings to pair	Bluetooth-Einstellungen zum Koppeln öffnen
+Known adapters	Bekannte Adapter
+Auto-connect on start	Beim Start automatisch verbinden
+Adapter traffic	Adapter-Verkehr
+Read-only whitelist (01, 03, 09, 22 + safe AT) · also saved to the debug log (%1$s KB)	Nur-Lesen-Whitelist (01, 03, 09, 22 + sichere AT) · auch im Debug-Log gespeichert (%1$s KB)
+Share log	Log teilen
+The debug log is empty	Das Debug-Log ist leer
+DashWise debug log	DashWise-Debug-Log
+Clear	Leeren
+Commands and replies appear here once connected. If something goes wrong, 	Befehle und Antworten erscheinen hier nach dem Verbinden. Wenn etwas schiefgeht, 
+tap Share log afterwards: the file keeps everything, including crashes.	tippe danach auf Log teilen: Die Datei enthält alles, auch Abstürze.
+Clear the debug log?	Debug-Log leeren?
+Deletes the saved log file on this phone. Share it first if you still need it.	Löscht die gespeicherte Log-Datei auf diesem Telefon. Teile sie vorher, falls du sie noch brauchst.
+Pick an adapter below.	Wähle unten einen Adapter.
+Attempt %1$s: %2$s. Next try in %3$s s.	Versuch %1$s: %2$s. Nächster Versuch in %3$s s.
+%1$s · engine answers as %2$s (asked via %3$s)	%1$s · Motor antwortet als %2$s (abgefragt über %3$s)
+Initializing adapter	Adapter wird initialisiert
+ECU not answering	Steuergerät antwortet nicht
+%1$s (attempt %2$s)	%1$s (Versuch %2$s)
+Waiting for adapter…	Warte auf Adapter…
+Adapter	Adapter
+Re-initialize	Neu initialisieren
+Connect	Verbinden
+Engine cold – keep below %1$s rpm	Motor kalt – unter %1$s U/min bleiben
+Gentle throttle until it warms up (%1$s %2$s).	Sanft Gas geben, bis er warm ist (%1$s %2$s).
+Warming up – keep below %1$s rpm	Wärmt auf – unter %1$s U/min bleiben
+Almost there (%1$s %2$s).	Fast geschafft (%1$s %2$s).
+Engine warm ✓	Motor warm ✓
+Full power available (%1$s %2$s).	Volle Leistung verfügbar (%1$s %2$s).
+OK to switch off ✓	Abstellen OK ✓
+The turbo has cooled down.	Der Turbo ist abgekühlt.
+Turbo cool-down	Turbo-Abkühlung
+You drove hard just now. Let the engine idle before switching off.	Du bist gerade sportlich gefahren. Lass den Motor vor dem Abstellen im Leerlauf laufen.
+charging %.1f V	Ladung %.1f V
+no trouble codes	keine Fehlercodes
+Car check: OK ✓	Fahrzeugcheck: OK ✓
+Car check running…	Fahrzeugcheck läuft…
+Car check: attention	Fahrzeugcheck: Achtung
+Trip summary	Fahrtzusammenfassung
+Avg speed	Ø Geschwindigkeit
+Max rpm	Max. Drehzahl
+Fuel used	Kraftstoff verbraucht
+Calculated from air flow and fuel trims – usually within 5–10 % of the pump.	Aus Luftmasse und Gemischkorrektur berechnet – meist auf 5–10 % genau im Vergleich zur Zapfsäule.
+LTFT (warm)	LTFT (warm)
+Warm-up	Warmlaufen
+Car check	Fahrzeugcheck
+Rest %.1f V	Ruhe %.1f V
+Cranking %.1f V	Start %.1f V
+Charging %.1f V	Ladung %.1f V
+No trouble codes	Keine Fehlercodes
+Not measured (app connected after the engine started).	Nicht gemessen (App hat sich nach dem Motorstart verbunden).
+Warnings	Warnungen
+Uploaded ✓	Hochgeladen ✓
+Upload waiting	Upload wartet
+Not uploaded	Nicht hochgeladen
+No trips yet	Noch keine Fahrten
+Trips are recorded automatically when the engine runs while the adapter is connected.	Fahrten werden automatisch aufgezeichnet, wenn der Motor läuft und der Adapter verbunden ist.
+%.1f km · 	%.1f km · 
+ · max %.0f °C	 · max. %.0f °C
+Check	Check
+Driving	Fahren
+Locked while driving	Während der Fahrt gesperrt
+Automatic features for long rides	Automatische Funktionen für lange Fahrten
+Record trips automatically (engine on → log, off → save & upload)	Fahrten automatisch aufzeichnen (Motor an → loggen, aus → speichern & hochladen)
+Turbo cool-down timer after hard driving	Turbo-Abkühltimer nach sportlicher Fahrt
+Warm-up guide (lower rev limit while cold)	Warmlauf-Hilfe (niedrigere Drehzahlgrenze im kalten Zustand)
+Lock settings and editing while driving	Einstellungen und Bearbeiten während der Fahrt sperren
+For fuel use, economy (L/100 km) and the cost of every trip.	Für Kraftstoffverbrauch, Verbrauch (L/100 km) und die Kosten jeder Fahrt.
+Fuel type	Kraftstoffart
+Diesel engines run lean at a changing mixture, so consumption can only be shown when the engine reports its own fuel rate (PID 5E).	Dieselmotoren laufen mager mit wechselndem Gemisch, daher kann der Verbrauch nur angezeigt werden, wenn der Motor seine eigene Kraftstoffrate meldet (PID 5E).
+Price per litre (%1$s) – optional	Preis pro Liter (%1$s) – optional
+Display	Anzeige
+Night mode	Nachtmodus
+Auto (light sensor)	Automatisch (Lichtsensor)
+Dim the screen at night	Bildschirm nachts dimmen
+Units for all gauges	Einheiten für alle Anzeigen
+Sets every gauge on every layout at once. You can still change single gauges by tapping them.	Stellt jede Anzeige in jedem Layout auf einmal um. Einzelne Anzeigen kannst du weiterhin per Tippen ändern.
+Metric (°C, bar, km/h)	Metrisch (°C, bar, km/h)
+Imperial (°F, psi, mph)	Imperial (°F, psi, mph)
+Android Auto	Android Auto
+Full-screen dashboard drawn by DashWise, or the classic Android Auto card grid. Changes show up on the car screen straight away.	Vollbild-Dashboard von DashWise oder das klassische Android-Auto-Kartenraster. Änderungen erscheinen sofort auf dem Autobildschirm.
+Open DashWise when Android Auto starts	DashWise öffnen, wenn Android Auto startet
+Android Auto reopens the last navigation app it showed – usually DashWise. If another app comes up instead, the car screen shows "Tap to open DashWise".	Android Auto öffnet die zuletzt gezeigte Navigations-App – meist DashWise. Erscheint stattdessen eine andere App, zeigt der Autobildschirm „Tippen, um DashWise zu öffnen“.
+Full-screen dashboard	Vollbild-Dashboard
+Needs Android Auto to trust the app (Play, or UnknownAuto for sideloaded builds). Switch off if the car shows an error.	Android Auto muss der App vertrauen (Play oder UnknownAuto für selbst installierte Builds). Ausschalten, wenn das Auto einen Fehler zeigt.
+Classic grid: six cards in Android Auto's own layout.	Klassisches Raster: sechs Karten im eigenen Layout von Android Auto.
+Design	Design
+Eight cards, 4 × 2 – like the phone's Live screen.	Acht Karten, 4 × 2 – wie der Live-Bildschirm des Telefons.
+Big ring in the middle (value 1 around value 2), three cards left and right.	Großer Ring in der Mitte (Wert 1 um Wert 2), drei Karten links und rechts.
+Six huge numbers on black, no boxes – easiest to read at night. Uses values 1–6.	Sechs riesige Zahlen auf Schwarz, ohne Kästen – nachts am besten lesbar. Nutzt die Werte 1–6.
+Shift-light bar from value 1, big value 1 and 2, four cards below. Uses values 1–6.	Schaltblitz-Leiste aus Wert 1, große Werte 1 und 2, vier Karten darunter. Nutzt die Werte 1–6.
+Live – exactly what the car screen shows	Live – genau das, was der Autobildschirm zeigt
+Example values – connect to the car to see your own	Beispielwerte – verbinde dich mit dem Auto, um deine eigenen zu sehen
+Standard	Standard
+Wide	Breit
+Classic grid: Android Auto arranges these cards itself – an approximation.	Klassisches Raster: Android Auto ordnet diese Karten selbst an – eine Annäherung.
+Wide: head units with a long, low screen.	Breit: Headunits mit langem, flachem Bildschirm.
+Standard: most head units (and the test head unit).	Standard: die meisten Headunits (und die Test-Headunit).
+Dashboard values	Dashboard-Werte
+Default	Standard
+Trip (distance · time)	Fahrt (Strecke · Zeit)
+special card	Sonderkarte
+special card · battery + trouble codes at start	Sonderkarte · Batterie + Fehlercodes beim Start
+Dashboard value %1$s	Dashboard-Wert %1$s
+Android Auto tiles	Android-Auto-Kacheln
+special tile · opens trip details	Sonderkachel · öffnet Fahrtdetails
+special tile · battery + trouble codes at start	Sonderkachel · Batterie + Fehlercodes beim Start
+Tile %1$s on the car screen	Kachel %1$s auf dem Autobildschirm
+Driving – settings and editing are locked until you stop.	Fahrt läuft – Einstellungen und Bearbeiten sind gesperrt, bis du anhältst.
+your confirmed DID %1$s %2$s	deine bestätigte DID %1$s %2$s
+adapter voltage	Adapterspannung
+MAP − baro	MAP − Luftdruck
+calculated by the engine · Suzuki data block 21 00	vom Motor berechnet · Suzuki-Datenblock 21 00
+calculated from air flow and fuel trims (or the engine's fuel rate)	aus Luftmasse und Gemischkorrektur berechnet (oder der Kraftstoffrate des Motors)
+ · not checked yet (connect first)	 · noch nicht geprüft (zuerst verbinden)
+ · not supported by your car	 · von deinem Auto nicht unterstützt
+Search, e.g. oil, load, lambda	Suche, z. B. Öl, Last, Lambda
+Nothing your car supports matches.	Nichts, was dein Auto unterstützt, passt.
+Hide %1$s values your car doesn't have	%1$s Werte ausblenden, die dein Auto nicht hat
+Show %1$s values your car doesn't have	%1$s Werte zeigen, die dein Auto nicht hat
+on screen · swaps	auf dem Bildschirm · tauscht
+Gauge range (%1$s) – empty = default	Anzeigebereich (%1$s) – leer = Standard
+Your own limits (%1$s) – orange = warning, red = alarm	Eigene Grenzen (%1$s) – orange = Warnung, rot = Alarm
+Warn above	Warnung über
+Alarm above	Alarm über
+Warn below	Warnung unter
+Alarm below	Alarm unter
+Leave all four empty to keep the app's built-in colours.	Alle vier leer lassen, um die eingebauten Farben der App zu behalten.
+Without limits the gauge stays blue.	Ohne Grenzen bleibt die Anzeige blau.
+Show lowest / highest	Tiefst- / Höchstwert zeigen
+This trip: lowest %1$s, 	Diese Fahrt: niedrigster %1$s, 
+No values yet this trip.	Noch keine Werte auf dieser Fahrt.
+Reset	Zurücksetzen
+Save	Speichern
+Save as…	Speichern unter…
+Read DTCs	DTCs lesen
+Parked only	Nur im Stand
+Edit layout	Layout bearbeiten
++ Add gauge	+ Anzeige hinzufügen
+Tap a gauge to change its value, units, limits or peaks.	Tippe auf eine Anzeige, um Wert, Einheiten, Grenzen oder Spitzenwerte zu ändern.
+Add a gauge	Anzeige hinzufügen
+Save layout as	Layout speichern als
+e.g. Track, Warm-up	z. B. Rennstrecke, Warmlaufen
+Stored trouble codes (mode 03)	Gespeicherte Fehlercodes (Mode 03)
+Gauge settings	Anzeige-Einstellungen
+Logger CSV	Logger-CSV
+Logger	Logger
+Timestamped CSV, one row per poll cycle. Keeps running with the screen off.	CSV mit Zeitstempel, eine Zeile pro Abfragezyklus. Läuft auch bei ausgeschaltetem Bildschirm weiter.
+Ready to record	Bereit zur Aufnahme
+Rows	Zeilen
+Values	Werte
+Values to record	Aufzuzeichnende Werte
+All	Alle
+None	Keine
+Saved logs	Gespeicherte Logs
+Recorded automatically with the engine	Automatisch mit dem Motor aufgezeichnet
+Share to Drive, e-mail, Files …	Teilen mit Drive, E-Mail, Dateien …
+No logs yet	Noch keine Logs
+Start a recording and it will appear here.	Starte eine Aufnahme, dann erscheint sie hier.
+%1$s · %2$s KB	%1$s · %2$s KB
+Upload	Hochladen
+Share	Teilen
+Reconnecting in %1$s s	Neue Verbindung in %1$s s
+Initializing · %1$s	Initialisiere · %1$s
+Adapter OK · ECU not answering	Adapter OK · Steuergerät antwortet nicht
+REC log	REC Log
+REC decode	REC Decode
+Scan %1$s %	Scan %1$s %
+Turbo cooled ✓	Turbo abgekühlt ✓
+Turbo cool-down 0:%02d	Turbo-Abkühlung 0:%02d
+☾ Auto	☾ Auto
+☀ Auto	☀ Auto
+☾ Night	☾ Nacht
+☀ Day	☀ Tag
+Reading trouble codes…	Lese Fehlercodes…
+Reading emission readiness…	Lese Abgasbereitschaft…
+Reading freeze frame…	Lese Freeze Frame…
+Could not read – is the ignition on?	Lesen fehlgeschlagen – ist die Zündung an?
+Diagnosis	Diagnose
+Trouble codes in plain language, emission readiness and freeze frame. Read-only: nothing is changed or cleared.	Fehlercodes in Klartext, Abgasbereitschaft und Freeze Frame. Nur Lesen: nichts wird geändert oder gelöscht.
+Read now	Jetzt lesen
+Connect to the car first (ignition on).	Zuerst mit dem Auto verbinden (Zündung an).
+No stored trouble codes ✓	Keine gespeicherten Fehlercodes ✓
+DashWise cannot clear codes (read-only on purpose). A code that stays after repair is cleared by a workshop or comes back if the fault is still there.	DashWise kann keine Codes löschen (absichtlich nur Lesen). Ein Code, der nach der Reparatur bleibt, wird von einer Werkstatt gelöscht oder kommt wieder, wenn der Fehler noch besteht.
+Emission readiness	Abgasbereitschaft
+The engine's own self-tests. An emission test that uses OBD wants them all complete and no warning light.	Die eigenen Selbsttests des Motors. Eine Abgasuntersuchung per OBD verlangt, dass alle abgeschlossen sind und keine Warnleuchte leuchtet.
+The engine does not report readiness.	Der Motor meldet keine Bereitschaft.
+Warning light is on – not ready	Warnleuchte an – nicht bereit
+Ready – all %1$s self-tests complete ✓	Bereit – alle %1$s Selbsttests abgeschlossen ✓
+Not ready yet – %1$s of %2$s self-tests still running	Noch nicht bereit – %1$s von %2$s Selbsttests laufen noch
+not yet	noch nicht
+Self-tests finish during normal driving: a cold start, then 15–20 minutes of mixed town and steady motorway driving, sometimes spread over a few days. 	Selbsttests laufen beim normalen Fahren ab: ein Kaltstart, dann 15–20 Minuten gemischte Stadt- und gleichmäßige Autobahnfahrt, manchmal über einige Tage verteilt. 
+They start again after the battery was disconnected or codes were cleared.	Sie beginnen neu, wenn die Batterie abgeklemmt oder Codes gelöscht wurden.
+%1$s engine · %2$s stored code(s) reported	%1$s-Motor · %2$s gespeicherte(r) Code(s) gemeldet
+Freeze frame	Freeze Frame
+The engine values saved at the moment a trouble code was stored – speed, temperature, load …	Die Motorwerte im Moment, als ein Fehlercode gespeichert wurde – Geschwindigkeit, Temperatur, Last …
+Not available yet: reading freeze frames (OBD mode 02) is not on the app's safety whitelist.	Noch nicht verfügbar: Das Lesen von Freeze Frames (OBD Mode 02) steht nicht auf der Sicherheits-Whitelist der App.
+No freeze frame stored ✓	Kein Freeze Frame gespeichert ✓
+Stored by %1$s – %2$s	Gespeichert durch %1$s – %2$s
+Serious – have it checked now	Ernst – jetzt prüfen lassen
+Have it checked soon	Bald prüfen lassen
+Check when convenient	Bei Gelegenheit prüfen
+ · manufacturer-specific	 · herstellerspezifisch
+ · reported by 	 · gemeldet von 
+the engine (7E8)	dem Motor (7E8)
+the transmission (7E9)	dem Getriebe (7E9)
+Could not send – try again later.	Senden fehlgeschlagen – später erneut versuchen.
+Feedback & ideas	Feedback & Ideen
+Missing a value, a gauge, a feature? Found a bug? Every message is read and helps make DashWise better.	Fehlt dir ein Wert, eine Anzeige, eine Funktion? Einen Fehler gefunden? Jede Nachricht wird gelesen und hilft, DashWise besser zu machen.
+This build has no feedback server set up.	Dieser Build hat keinen Feedback-Server.
+What is it about?	Worum geht es?
+Your idea – what should DashWise do?	Deine Idee – was soll DashWise können?
+What happened, and what did you expect?	Was ist passiert, und was hast du erwartet?
+Your question	Deine Frage
+Your message	Deine Nachricht
+Your e-mail (optional – only if you'd like a reply)	Deine E-Mail (optional – nur wenn du eine Antwort möchtest)
+Attach the debug log (helps with problems). Bluetooth addresses, nearby device names, the phone model and your VIN are removed first.	Debug-Log anhängen (hilft bei Problemen). Bluetooth-Adressen, Namen von Geräten in der Nähe, das Telefonmodell und deine FIN werden vorher entfernt.
+Thank you! Your message arrived (#%1$s).	Danke! Deine Nachricht ist angekommen (#%1$s).
+Sent anonymously: not linked to your account, no location. Sent along: your message, the type, the app and 	Anonym gesendet: nicht mit deinem Konto verknüpft, kein Standort. Mitgesendet werden: deine Nachricht, die Art, die App- und 
+Android version, your e-mail only if you fill it in, and the debug log only if ticked. See Settings → Privacy.	Android-Version, deine E-Mail nur wenn ausgefüllt, und das Debug-Log nur wenn angehakt. Siehe Einstellungen → Datenschutz.
+%,.0f km	%,.0f km
+Cars	Autos
+Each car keeps its own trips, fuel settings, odometer and maintenance. When a car connects, DashWise recognises it by its VIN and switches to it.	Jedes Auto hat eigene Fahrten, Kraftstoffeinstellungen, Kilometerstand und Wartung. Wenn sich ein Auto verbindet, erkennt DashWise es an seiner FIN und wechselt dorthin.
+  ·  in use	  ·  in Benutzung
+VIN not read yet	FIN noch nicht gelesen
+Rename	Umbenennen
+Name of another car	Name eines weiteren Autos
+Add	Hinzufügen
+Tap a car to use it. A car that connects with a VIN DashWise hasn't seen yet gets its own profile automatically. The VIN stays on this phone.	Tippe auf ein Auto, um es zu nutzen. Ein Auto, das sich mit einer FIN verbindet, die DashWise noch nicht kennt, bekommt automatisch ein eigenes Profil. Die FIN bleibt auf diesem Telefon.
+Rename car	Auto umbenennen
+Delete %1$s?	%1$s löschen?
+Its odometer, maintenance reminders and service history are removed from this phone. Trips stay in the trip list files.	Kilometerstand, Wartungserinnerungen und Servicehistorie werden von diesem Telefon entfernt. Fahrten bleiben in den Fahrtdateien.
+Odometer · %1$s	Kilometerstand · %1$s
+Enter the reading once; DashWise then adds the distance of every trip.	Gib den Stand einmal ein; DashWise addiert dann die Strecke jeder Fahrt.
+Read from the car itself.	Direkt vom Auto gelesen.
+Your reading plus the distance DashWise measured since. Correct it now and then.	Dein Eintrag plus die seitdem von DashWise gemessene Strecke. Ab und zu korrigieren.
+Not set	Nicht gesetzt
+Measured by DashWise for this car: %1$s	Von DashWise für dieses Auto gemessen: %1$s
+Odometer now (km)	Kilometerstand jetzt (km)
+Set	Setzen
+Reminders	Erinnerungen
+Common intervals to start with – check your service book and adjust them. You get a notification when something is due.	Übliche Intervalle als Start – prüfe dein Serviceheft und passe sie an. Du bekommst eine Benachrichtigung, wenn etwas fällig ist.
+No reminders. Add one below.	Keine Erinnerungen. Füge unten eine hinzu.
+not recorded yet – log a service to start	noch nicht erfasst – trage einen Service ein, um zu starten
+Add reminder	Erinnerung hinzufügen
+Restore common ones	Übliche wiederherstellen
+Log a service	Service eintragen
+Service history	Servicehistorie
+Nothing logged yet.	Noch nichts eingetragen.
+Total spent: 	Ausgaben gesamt: 
+every %,d km	alle %,d km
+no interval	kein Intervall
+New reminder	Neue Erinnerung
+Edit reminder	Erinnerung bearbeiten
+What	Was
+Every … km (empty = no distance limit)	Alle … km (leer = keine Streckengrenze)
+Every … months (empty = no time limit)	Alle … Monate (leer = keine Zeitgrenze)
+Give it a name and at least one interval.	Gib einen Namen und mindestens ein Intervall an.
+Delete this reminder	Diese Erinnerung löschen
+Date: 	Datum: 
+Odometer at the service (km) – optional	Kilometerstand beim Service (km) – optional
+Odometer at the service (km)	Kilometerstand beim Service (km)
+What was done	Was wurde gemacht
+Cost (%1$s) – optional	Kosten (%1$s) – optional
+Note – optional	Notiz – optional
+No odometer is set for this car yet, so this reading is also used as today's odometer.	Für dieses Auto ist noch kein Kilometerstand gesetzt, daher wird dieser Wert auch als heutiger Stand verwendet.
+Maintenance · %1$s	Wartung · %1$s
+Open ›	Öffnen ›
+Log your last service to get oil-change and service reminders.	Trage deinen letzten Service ein, um Ölwechsel- und Service-Erinnerungen zu bekommen.
+All good.	Alles gut.
+ Next: %1$s 	 Als Nächstes: %1$s 
+Performance	Leistung
+Only on a closed track or where it is legal and safe. Results appear after the run – keep your eyes on the road.	Nur auf abgesperrter Strecke oder wo es legal und sicher ist. Ergebnisse erscheinen nach dem Lauf – Augen auf die Straße.
+While this page is open only speed and rpm are read, as fast as possible, for accurate times. Other values pause.	Solange diese Seite offen ist, werden nur Geschwindigkeit und Drehzahl gelesen, so schnell wie möglich, für genaue Zeiten. Andere Werte pausieren.
+Connect to the car to use the timers.	Verbinde dich mit dem Auto, um die Timer zu nutzen.
+Timers	Timer
+Ready – accelerate through 80 km/h	Bereit – beschleunige durch 80 km/h
+Slow down below 75 km/h to arm	Unter 75 km/h verlangsamen zum Scharfschalten
+Ready – starts when you pull away	Bereit – startet beim Anfahren
+Stop the car to arm	Anhalten zum Scharfschalten
+no run yet	noch kein Lauf
+Timed from the car's own speed (several samples a second, interpolated): about ±0.2 s.	Gemessen an der Geschwindigkeit des Autos (mehrere Messungen pro Sekunde, interpoliert): etwa ±0,2 s.
+Clear all results	Alle Ergebnisse löschen
+G-force	G-Kraft
+From the phone's motion sensors. Mount the phone firmly; any angle works.	Von den Bewegungssensoren des Telefons. Telefon fest montieren; jeder Winkel funktioniert.
+This phone has no suitable motion sensors.	Dieses Telefon hat keine geeigneten Bewegungssensoren.
+Accel	Beschl.
+Brake	Bremse
+Left	Links
+Right	Rechts
+Pull away or brake firmly once: DashWise then learns which way is forward and shows cornering forces too.	Einmal kräftig anfahren oder bremsen: DashWise lernt dann, wo vorne ist, und zeigt auch Kurvenkräfte.
+Reset peaks	Spitzen zurücksetzen
+Adapter, scanning, auto-connect, simulator	Adapter, Suche, automatisch verbinden, Simulator
+Google sign-in, uploading, download or delete your data	Google-Anmeldung, Hochladen, Daten herunterladen oder löschen
+Automatic trips, cool-down timer, warm-up guide, lock while driving	Automatische Fahrten, Abkühltimer, Warmlauf-Hilfe, Sperre während der Fahrt
+The six cards on the car screen	Die sechs Karten auf dem Autobildschirm
+Night mode, dimming, metric or imperial	Nachtmodus, Dimmen, metrisch oder imperial
+Several cars, each with its own trips and settings, recognised by VIN	Mehrere Autos, jedes mit eigenen Fahrten und Einstellungen, per FIN erkannt
+Oil change and service reminders, odometer, service history	Ölwechsel- und Service-Erinnerungen, Kilometerstand, Servicehistorie
+Which values your engine supports	Welche Werte dein Motor unterstützt
+Trouble codes explained, emission readiness, freeze frame	Fehlercodes erklärt, Abgasbereitschaft, Freeze Frame
+0–100, 80–120 and 1/4 mile timers, G-force meter	0–100-, 80–120- und 1/4-Meilen-Timer, G-Kraft-Messer
+What is stored, what is uploaded	Was gespeichert und was hochgeladen wird
+Scanner, Decode, adapter traffic, debug log	Scanner, Decode, Adapter-Verkehr, Debug-Log
+Send an idea, a problem or a question to the developer	Schicke dem Entwickler eine Idee, ein Problem oder eine Frage
+Version, what you need, safety, legal	Version, Voraussetzungen, Sicherheit, Rechtliches
+Mode 22 DID scanner	Mode-22-DID-Scanner
+Find what manufacturer values and engine data bytes mean	Herausfinden, was Herstellerwerte und Motordaten-Bytes bedeuten
+Settings	Einstellungen
+‹ Settings	‹ Einstellungen
+Tools	Werkzeuge
+For finding values the standard OBD list doesn't have. Kept out of the way here because most people never need them.	Zum Finden von Werten, die die Standard-OBD-Liste nicht hat. Hier abgelegt, weil die meisten sie nie brauchen.
+Scanner (mode 22)	Scanner (Mode 22)
+Sweeps manufacturer DIDs on one control unit. Many engines refuse mode 22 – Suzuki engines too, so on those it finds nothing	Durchsucht Hersteller-DIDs an einem Steuergerät. Viele Motoren lehnen Mode 22 ab – auch Suzuki-Motoren, dort findet er also nichts
+Works out what a value means: DIDs the scanner found, or the bytes of the engine data block 21 00 (appears by itself on Suzuki engines). Suggestions stay guesses until you confirm	Findet heraus, was ein Wert bedeutet: DIDs, die der Scanner gefunden hat, oder die Bytes des Motordatenblocks 21 00 (erscheint bei Suzuki-Motoren von selbst). Vorschläge bleiben Vermutungen, bis du sie bestätigst
+Service 21 test (test build)	Service-21-Test (Test-Build)
+Sends the read-only engine request 21 00 every 2 s for 15 minutes 	Sendet 15 Minuten lang alle 2 s die Nur-Lesen-Motoranfrage 21 00 
+and logs the raw answers next to coolant, intake air, MAF, rpm and battery. Start it parked, then drive. 	und speichert die Rohantworten neben Kühlmittel, Ansaugluft, MAF, Drehzahl und Batterie. Im Stand starten, dann fahren. 
+Nothing else in the app uses this.	Nichts sonst in der App nutzt das.
+Start test	Test starten
+Sample %1$s / %2$s · %3$s min left	Messung %1$s / %2$s · noch %3$s min
+Connect to the car first	Zuerst mit dem Auto verbinden
+Done – %1$s samples logged	Fertig – %1$s Messungen gespeichert
+Not run yet	Noch nicht gelaufen
+Privacy	Datenschutz
+On this phone	Auf diesem Telefon
+Logs, trips and recordings stay on the phone unless you switch on uploading (Settings → Cloud backup). 	Logs, Fahrten und Aufnahmen bleiben auf dem Telefon, außer du schaltest das Hochladen ein (Einstellungen → Cloud-Sicherung). 
+The app does not use GPS or your location.	Die App nutzt weder GPS noch deinen Standort.
+When uploading	Beim Hochladen
+The server stores your e-mail address, your Google account id and the files you upload. Only you can see them. 	Der Server speichert deine E-Mail-Adresse, deine Google-Konto-ID und die hochgeladenen Dateien. Nur du kannst sie sehen. 
+Before upload the app removes Bluetooth addresses, names of nearby devices, the phone model and your VIN.	Vor dem Hochladen entfernt die App Bluetooth-Adressen, Namen von Geräten in der Nähe, das Telefonmodell und deine FIN.
+Feedback	Feedback
+Feedback (Settings → Feedback & ideas) is sent anonymously: your message, its type, the app and Android version, 	Feedback (Einstellungen → Feedback & Ideen) wird anonym gesendet: deine Nachricht, ihre Art, die App- und Android-Version, 
+your e-mail only if you fill it in, and a scrubbed debug log only if you tick it.	deine E-Mail nur wenn ausgefüllt, und ein bereinigtes Debug-Log nur wenn angehakt.
+Your rights	Deine Rechte
+Download or delete everything at any time in Settings → Cloud backup, or on the account web page.	Lade jederzeit alles herunter oder lösche es unter Einstellungen → Cloud-Sicherung oder auf der Konto-Webseite.
+Account page	Konto-Seite
+DashWise	DashWise
+Live engine data, trip logging and car health for Android and Android Auto	Live-Motordaten, Fahrtaufzeichnung und Fahrzeugzustand für Android und Android Auto
+%1$s (build %2$s)	%1$s (Build %2$s)
+ · test build	 · Test-Build
+Not reachable right now	Gerade nicht erreichbar
+What you need	Was du brauchst
+An ELM327-compatible OBD2 adapter with Bluetooth LE or classic Bluetooth. Tested with the Vgate iCar Pro BLE.	Ein ELM327-kompatibler OBD2-Adapter mit Bluetooth LE oder klassischem Bluetooth. Getestet mit dem Vgate iCar Pro BLE.
+Any car whose OBD2 port uses CAN 11-bit at 500 kbit/s – that is most petrol and diesel cars from about 2008 on.	Ein Auto, dessen OBD2-Buchse CAN 11-Bit mit 500 kbit/s nutzt – das sind die meisten Benziner und Diesel ab etwa 2008.
+Android 8.0 or newer. Android Auto is optional.	Android 8.0 oder neuer. Android Auto ist optional.
+Safe by design	Sicher durch Bauweise
+DashWise only reads. It can send nothing but the standard read requests (OBD services 01, 03, 09 and 22) 	DashWise liest nur. Es kann ausschließlich die Standard-Leseanfragen senden (OBD-Dienste 01, 03, 09 und 22) 
+and one Suzuki read request for the engine data block (21 00). 	und eine Suzuki-Leseanfrage für den Motordatenblock (21 00). 
+Writing settings, clearing trouble codes, actuator tests and resets are blocked in the code, so the app cannot change anything in your car.	Schreiben von Einstellungen, Löschen von Fehlercodes, Stellgliedtests und Resets sind im Code gesperrt, daher kann die App nichts an deinem Auto ändern.
+Keep your eyes on the road. Values are for information only and are not a replacement for a workshop diagnosis.	Augen auf die Straße. Die Werte dienen nur zur Information und ersetzen keine Werkstattdiagnose.
+Legal	Rechtliches
+DashWise is an independent app. It is not made by, affiliated with or endorsed by any car maker, Vgate or Google. 	DashWise ist eine unabhängige App. Sie wird von keinem Autohersteller, Vgate oder Google hergestellt, unterstützt oder empfohlen. 
+Product names are used only to describe compatibility. Android and Android Auto are trademarks of Google LLC.	Produktnamen dienen nur zur Beschreibung der Kompatibilität. Android und Android Auto sind Marken von Google LLC.
+Manage your data	Deine Daten verwalten
+Engine speed	Motordrehzahl
+Long-term fuel trim	Langfristige Gemischkorrektur
+Short-term fuel trim	Kurzfristige Gemischkorrektur
+Intake air	Ansaugluft
+Oil temperature	Öltemperatur
+Unknown value	Unbekannter Wert
+Max boost 	Max. Ladedruck 
+Avg speed 	Ø Geschwindigkeit 
+Calculated · warming up	Berechnet · wärmt auf
+Calculated by the engine	Vom Motor berechnet
+Cold – keep revs low	Kalt – niedrige Drehzahl
+Warming up	Wärmt auf
+Not supported	Nicht unterstützt
+Charging OK	Ladung OK
+Starts with the engine	Startet mit dem Motor
+Engine off	Motor aus
+Runs at engine start	Läuft beim Motorstart
+Attention · tap	Achtung · tippen
+All good	Alles gut
+Tap to open the dashboard	Tippen, um das Dashboard zu öffnen
+Tap the screen, then Connect	Bildschirm antippen, dann Verbinden
+Switch the ignition on – DashWise keeps trying	Zündung einschalten – DashWise versucht es weiter
+Looking for the OBD adapter	Suche den OBD-Adapter
+Dashboard unavailable – reopen DashWise to retry	Dashboard nicht verfügbar – DashWise erneut öffnen
+Big numbers	Große Zahlen
+Top 112 km/h	Spitze 112 km/h
+Avg speed 54 km/h	Ø Geschwindigkeit 54 km/h
+Max boost 0.58	Max. Ladedruck 0,58
+Min–max +4.6 / +7.9	Min–max +4,6 / +7,9
+Min–max −3.1 / +4.7	Min–max −3,1 / +4,7
+Cranking 10.4 V · rest 12.6 V	Start 10,4 V · Ruhe 12,6 V
+Avg 41 km/h · max 112	Ø 41 km/h · max. 112
+Rest 12.6 V · crank 10.4 V	Ruhe 12,6 V · Start 10,4 V
+Pick your adapter in DashWise on the phone first	Wähle zuerst deinen Adapter in DashWise auf dem Telefon
+Allow Bluetooth in DashWise on the phone first	Erlaube zuerst Bluetooth in DashWise auf dem Telefon
+Open DashWise on the phone once and connect to the adapter.	Öffne DashWise einmal auf dem Telefon und verbinde dich mit dem Adapter.
+Switch the ignition on. The app keeps trying.	Schalte die Zündung ein. Die App versucht es weiter.
+Looking for the OBD adapter.	Suche den OBD-Adapter.
+DashWise · %1$s	DashWise · %1$s
+Codes	Codes
+Trip	Fahrt
+OK to switch off	Abstellen OK
+\nYou drove hard just now. Let the engine idle before switching off.	\nDu bist gerade sportlich gefahren. Lass den Motor vor dem Abstellen im Leerlauf laufen.
+Clearing codes	Codes löschen
+Not possible: the app only reads (safety whitelist).	Nicht möglich: Die App liest nur (Sicherheits-Whitelist).
+This trip	Diese Fahrt
+ · max %.0f km/h	 · max. %.0f km/h
+Last trip	Letzte Fahrt
+Car check: OK	Fahrzeugcheck: OK
+Measured at engine start.	Beim Motorstart gemessen.
+No trip yet	Noch keine Fahrt
+Start the engine with the adapter connected.	Starte den Motor bei verbundenem Adapter.
+My car	Mein Auto
+Car %1$s	Auto %1$s
+Recognised %1$s	%1$s erkannt
+New car: %1$s. Rename it in Settings → Cars.	Neues Auto: %1$s. Benenne es unter Einstellungen → Autos um.
+Maintenance due	Wartung fällig
+Maintenance soon	Wartung bald fällig
+%,.0f km overdue	%,.0f km überfällig
+in %,.0f km	in %,.0f km
+%1$s days overdue	%1$s Tage überfällig
+in %1$s days	in %1$s Tagen
+in %1$s months	in %1$s Monaten
+not recorded yet	noch nicht erfasst
+RPM	Drehzahl
+Speed	Geschwindigkeit
+Throttle	Drosselklappe
+Coolant	Kühlmittel
+Oil temp	Öltemp.
+MAF	Luftmasse
+MAP	Saugrohrdruck
+Baro	Luftdruck
+Boost	Ladedruck
+Fuel rail	Kraftstoffverteiler
+Timing adv	Zündzeitpunkt
+Battery	Batterie
+Fuel use	Verbrauch
+Engine load	Motorlast
+Fuel pressure	Kraftstoffdruck
+Run time since start	Laufzeit seit Start
+Distance with MIL on	Strecke mit MIL an
+Fuel rail (rel. vacuum)	Kraftstoffverteiler (rel. Unterdruck)
+O2 B1S1 lambda	O2 B1S1 Lambda
+Commanded EGR	Soll-AGR
+EGR error	AGR-Fehler
+Commanded evap purge	Soll-Tankentlüftung
+Fuel level	Tankfüllstand
+Warm-ups since codes cleared	Warmläufe seit Codes gelöscht
+Distance since codes cleared	Strecke seit Codes gelöscht
+Evap vapour pressure	Tankdampfdruck
+O2 B1S1 lambda (wide-band)	O2 B1S1 Lambda (Breitband)
+Catalyst temp B1S1	Katalysatortemp. B1S1
+Catalyst temp B2S1	Katalysatortemp. B2S1
+Catalyst temp B1S2	Katalysatortemp. B1S2
+Catalyst temp B2S2	Katalysatortemp. B2S2
+ECU voltage	Steuergerätespannung
+Absolute load	Absolute Last
+Commanded lambda	Soll-Lambda
+Relative throttle	Relative Drosselklappe
+Ambient air	Außenluft
+Throttle position B	Drosselklappe B
+Throttle position C	Drosselklappe C
+Accelerator pedal D	Gaspedal D
+Accelerator pedal E	Gaspedal E
+Accelerator pedal F	Gaspedal F
+Commanded throttle	Soll-Drosselklappe
+Time with MIL on	Zeit mit MIL an
+Time since codes cleared	Zeit seit Codes gelöscht
+Ethanol	Ethanol
+Relative pedal	Relatives Pedal
+Injection timing	Einspritzzeitpunkt
+Fuel rate	Kraftstoffrate
+Driver demand torque	Fahrerwunschmoment
+Actual torque	Ist-Moment
+Reference torque	Referenzmoment
+Odometer	Kilometerstand
+Car	Auto
+Live	Live
+0–100 km/h	0–100 km/h
+80–120 km/h	80–120 km/h
+1/4 mile	1/4 Meile
+Petrol (E5)	Benzin (E5)
+Petrol E10	Benzin E10
+Diesel	Diesel
+LPG	Autogas (LPG)
+last %1$s trips	letzte %1$s Fahrten
+Version	Version
+Connected	Verbunden
+Checking…	Wird geprüft…
+Phone	Handy
+App updates	App-Updates
+No update server in this build.	Diese Version hat keinen Update-Server.
+Last checked: %1$s	Zuletzt geprüft: %1$s
+Checking for updates…	Suche nach Updates…
+DashWise is up to date	DashWise ist auf dem neuesten Stand
+Update %1$s is available	Update %1$s ist verfügbar
+Downloading update %1$s… %2$s	Update %1$s wird geladen… %2$s
+Update %1$s is ready to install	Update %1$s ist bereit zur Installation
+What’s new	Neu in dieser Version
+Install	Installieren
+Download	Herunterladen
+Check now	Jetzt prüfen
+Download updates automatically	Updates automatisch herunterladen
+Only download on Wi-Fi	Nur über WLAN herunterladen
+Updates come from your own server. Android shows its own install screen – nothing is installed without your OK.	Updates kommen von deinem eigenen Server. Android zeigt seinen eigenen Installationsbildschirm – ohne dein OK wird nichts installiert.
+After an update installed this way, Android Auto may treat DashWise as sideloaded. If it disappears from the car screen, install it once more over USB with adb install -i com.android.vending, or turn on Unknown sources in Android Auto’s developer settings.	Nach einem so installierten Update behandelt Android Auto DashWise eventuell als seitlich geladen. Verschwindet es vom Autodisplay, installiere es noch einmal per USB mit adb install -i com.android.vending oder schalte „Unbekannte Quellen“ in den Entwicklereinstellungen von Android Auto ein.
+Update check failed: %1$s	Update-Prüfung fehlgeschlagen: %1$s
+The update is signed with a different key and can’t be installed.	Das Update ist mit einem anderen Schlüssel signiert und kann nicht installiert werden.
+Download failed: %1$s	Download fehlgeschlagen: %1$s
+interrupted	unterbrochen
+The download was damaged. It will be tried again.	Der Download war beschädigt. Er wird erneut versucht.
+This file is not a DashWise update.	Diese Datei ist kein DashWise-Update.
+Allow DashWise to install apps, then tap Install again.	Erlaube DashWise, Apps zu installieren, und tippe dann erneut auf Installieren.
+Tap to install version %1$s	Tippen, um Version %1$s zu installieren
+Tap to download version %1$s	Tippen, um Version %1$s herunterzuladen
+DashWise update ready	DashWise-Update bereit
+DashWise update available	DashWise-Update verfügbar
+Starting simulator	Simulator wird gestartet
+Connecting (classic Bluetooth)	Verbinden (klassisches Bluetooth)
+Connecting	Verbinden
+Requesting MTU	MTU wird angefordert
+Discovering services	Dienste werden gesucht
+Enabling notifications	Benachrichtigungen werden aktiviert
+OBD connection	OBD-Verbindung
+Off	Aus
+Reconnecting (attempt %1$s)	Neuer Verbindungsversuch (%1$s)
+Adapter connected, ECU not answering	Adapter verbunden, Steuergerät antwortet nicht
+logging %1$s rows	Aufzeichnung: %1$s Zeilen
+decode recording	Decode-Aufnahme
+scan %1$s	Scan %1$s
+Connection	Verbindung
+Maintenance	Wartung
+Advanced	Erweitert
+About	Info
+Scanner	Scanner
+Decode	Entschlüsseln

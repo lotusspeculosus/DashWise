@@ -1,0 +1,712 @@
+# DashWise hr – generated, 711/723 strings. Native review welcome.
+No stored trouble codes.	Nema spremljenih kodova grešaka.
+Could not read codes: %1$s	Čitanje kodova nije uspjelo: %1$s
+Your car	Vaš automobil
+Health, last drive and connection at a glance	Stanje, posljednja vožnja i veza na prvi pogled
+Stored trouble codes	Spremljeni kodovi grešaka
+Clearing codes (mode 04) is blocked by the safety whitelist.	Brisanje kodova (način 04) blokira sigurnosni popis.
+Close	Zatvori
+your adapter	vaš adapter
+Live data from the engine via %1$s	Podaci motora uživo putem %1$s
+Not connected	Nije povezano
+Plug in %1$s and switch the ignition on	Priključite %1$s i uključite kontakt
+No adapter set up yet	Adapter još nije postavljen
+Engine not answering	Motor ne odgovara
+Switch the ignition on – the app keeps trying	Uključite kontakt – aplikacija i dalje pokušava
+Looking for %1$s	Traženje: %1$s
+Next try in %1$s s	Sljedeći pokušaj za %1$s s
+Talking to %1$s	Povezano: %1$s
+Allow Bluetooth	Dopusti Bluetooth
+Open Live	Otvori Live
+Disconnect	Prekini vezu
+Connect to %1$s	Poveži: %1$s
+Find your adapter	Pronađi adapter
+Stop	Zaustavi
+Car health	Stanje automobila
+From this engine start	Od ovog pokretanja
+From your last drive	Od posljednje vožnje
+Measured every time the engine starts	Mjeri se pri svakom pokretanju
+%.1f V now	sada %.1f V
+rest %.1f V	mirovanje %.1f V
+cranking %.1f V	pokretanje %.1f V
+Weak – have it tested	Slab – dajte testirati
+Trouble codes	Kodovi grešaka
+Read at engine start	Pročitano pri pokretanju
+None stored	Nema spremljenih
+ · warning light on	 · lampica motora svijetli
+Fuel trim (long-term)	Korekcija smjese (dugoročna)
+last trip	posljednja vožnja
+After the first warm drive	Nakon prve zagrijane vožnje
+Slightly high	Malo visoka
+Read trouble codes now	Pročitaj kodove sada
+Diagnosis ›	Dijagnostika ›
+Driving now	Na putu
+Last drive	Posljednja vožnja
+Tap for details	Dodirnite za pojedinosti
+Distance	Udaljenost
+%.1f km	%.1f km
+Time	Vrijeme
+Top speed	Najveća brzina
+%.0f km/h	%.0f km/h
+No drives yet. They are recorded automatically while the adapter is connected and the engine runs.	Još nema vožnji. Spremaju se automatski kada je adapter povezan i motor radi.
+Average	Prosjek
+Max coolant	Rashladna tekućina maks.
+Max oil	Ulje maks.
+Max boost	Tlak punjenja maks.
+%.2f bar	%.2f bar
+Economy	Potrošnja
+%.1f L/100 km	%.1f l/100 km
+Fuel	Gorivo
+Cost	Cijena
+No drive uploaded yet	Još nijedna vožnja nije učitana
+Last drive: upload failed	Posljednja vožnja: učitavanje nije uspjelo
+Last drive: waiting to upload	Posljednja vožnja: čeka učitavanje
+Last drive uploaded ✓	Posljednja vožnja učitana ✓
+Cloud backup	Sigurnosna kopija u oblaku
+What your car supports	Što vaš automobil podržava
+%1$s standard values reported	Prijavljeno %1$s standardnih vrijednosti
+Read the first time you connect	Čita se pri prvom povezivanju
+Contacting the server…	Povezivanje s poslužiteljem…
+Signing in…	Prijava…
+Sign-in returned an unexpected credential.	Prijava je vratila neočekivane podatke.
+Google sign-in failed: %1$s	Prijava putem Googlea nije uspjela: %1$s
+The server refused the sign-in: %1$s	Poslužitelj je odbio prijavu: %1$s
+Signing out…	Odjava…
+Deleting your account…	Brisanje računa…
+Your account and all your data on the server have been deleted. Files on this phone are untouched.	Vaš račun i svi podaci na poslužitelju su izbrisani. Datoteke na ovom telefonu ostale su netaknute.
+Could not delete: %1$s	Brisanje nije uspjelo: %1$s
+Downloading your data…	Preuzimanje vaših podataka…
+My DashWise data	Moji DashWise podaci
+Could not download: %1$s	Preuzimanje nije uspjelo: %1$s
+Signed in	Prijavljeni
+Old access code	Stari pristupni kod
+Not signed in	Niste prijavljeni
+Keep your drives on the server and look back at your car's history	Čuvajte vožnje na poslužitelju i pregledajte povijest automobila
+This build has no server built in (dashwise.serverUrl in local.properties).	Ova verzija nema ugrađen poslužitelj (dashwise.serverUrl u local.properties).
+Sign-in is not available yet (the server could not be reached, or it still runs the old version).	Prijava još nije dostupna (poslužitelj nedostupan ili stare verzije).
+Sign-in is not set up on the server yet.	Prijava na poslužitelju još nije postavljena.
+Try again	Pokušaj ponovno
+Sign in with your Google account to back up your drives. Only you can see your data. 	Prijavite se Google računom za sigurnosno kopiranje vožnji. Vaše podatke vidite samo vi. 
+The server stores your e-mail address and the files you choose to upload – nothing else. 	Poslužitelj sprema vašu adresu e-pošte i datoteke koje učitate – ništa drugo. 
+Bluetooth addresses, nearby devices, your phone model and your VIN are removed before upload.	Bluetooth adrese, uređaji u blizini, model telefona i VIN uklanjaju se prije učitavanja.
+Sign in with Google	Prijava putem Googlea
+Privacy policy	Pravila o privatnosti
+This phone still uses the old shared access code. Sign in with Google to switch to your own account.	Ovaj telefon još uvijek koristi stari zajednički pristupni kod. Prijavite se putem Googlea za prelazak na vlastiti račun.
+Signed in as %1$s	Prijavljeni kao %1$s
+ of %1$s used	 od %1$s iskorišteno
+ · files are kept %1$s days	 · datoteke se čuvaju %1$s dana
+Uploading is off	Učitavanje je isključeno
+Last drive: upload failed – 	Posljednja vožnja: učitavanje nije uspjelo – 
+Last drive: uploading…	Posljednja vožnja: učitavanje…
+Last drive: waiting for Wi-Fi	Posljednja vožnja: čeka Wi-Fi
+Last drive: waiting for internet	Posljednja vožnja: čeka internet
+Upload my drives automatically	Automatski učitaj moje vožnje
+Only over Wi-Fi	Samo putem Wi-Fija
+Upload debug log	Učitaj zapisnik za otklanjanje grešaka
+Retry	Pokušaj ponovno
+Your data	Vaši podaci
+Download my data	Preuzmi moje podatke
+Delete account	Izbriši račun
+Sign out	Odjava
+Analyses	Analize
+Delete your account?	Izbrisati vaš račun?
+This permanently deletes your account and every file and analysis stored on the server. 	Time trajno brišete svoj račun i sve datoteke i analize spremljene na poslužitelju. 
+Logs on this phone are not touched. Type your e-mail address to confirm.	Zapisnici na ovom telefonu ostaju netaknuti. Za potvrdu upišite svoju adresu e-pošte.
+Delete everything	Izbriši sve
+Cancel	Odustani
+No browser found	Preglednik nije pronađen
+Uploaded	Učitano
+Uploading	Učitavanje
+Waiting	Čeka
+Upload failed	Učitavanje nije uspjelo
+Done	Gotovo
+Failed	Nije uspjelo
+Working	Obrađuje se
+Ask Claude	Pitaj Claudea
+Question (optional)	Pitanje (neobavezno)
+e.g. Is the warm-up normal? What could DID 1100 be?	npr. Je li zagrijavanje normalno? Što bi mogao biti DID 1100?
+Runs on your server with your Anthropic key; billed per use (typically a few cents).	Radi na vašem poslužitelju s vašim Anthropic ključem; naplaćuje se prema korištenju (obično nekoliko centi).
+Send	Pošalji
+Not found.	Nije pronađeno.
+Uploading files…	Učitavanje datoteka…
+Waiting for the server…	Čekanje poslužitelja…
+Claude is analysing… %1$s:%2$s	Claude analizira… %1$s:%2$s
+Question: %1$s	Pitanje: %1$s
+Note: %1$s	Napomena: %1$s
+%1$s in / %2$s out tokens	%1$s tokena ulaz / %2$s izlaz
+Copy	Kopiraj
+Delete	Izbriši
+Connect once with the ignition on to see what the engine ECU offers	Jednom se povežite s uključenim kontaktom da vidite što nudi upravljačka jedinica motora
+What the engine ECU reported it supports	Što upravljačka jedinica motora prijavljuje kao podržano
+Show list	Prikaži popis
+Not read yet.	Još nije pročitano.
+Standard values	Standardne vrijednosti
+Asked via	Upit poslan na
+Mode 22	Način 22
+not scanned	nije skenirano
+The ECU answers "service not supported" (NRC 11) to every mode 22 request, so manufacturer 	Upravljačka jedinica na svaki zahtjev načina 22 odgovara „usluga nije podržana“ (NRC 11), pa se vrijednosti proizvođača 
+values can't be read this way. Standard values still work, and on Suzuki engines the oil temperature 	ne mogu čitati na ovaj način. Standardne vrijednosti i dalje rade, a kod Suzuki motora temperatura ulja 
+comes from the engine data block (21 00) instead.	umjesto toga dolazi iz podatkovnog bloka motora (21 00).
+From the 0100/0120/0140 answers of the engine ECU. "+ Live" adds it to the current layout (%1$s).	Iz odgovora upravljačke jedinice motora 0100/0120/0140. „+ Live“ je dodaje u trenutni raspored (%1$s).
+ · not supported	 · nije podržano
+on Live	U Live
++ Live	+ Live
+Hide what your car doesn't have	Sakrij ono što vaš automobil nema
+Also show what your car doesn't have (%1$s)	Prikaži i ono što vaš automobil nema (%1$s)
+%1$s devices, %2$s unnamed; named: 	%1$s uređaja, %2$s bez naziva; imenovani: 
+Bluetooth permission needed	Potrebno je dopuštenje za Bluetooth
+Used to find and talk to the OBD adapter. Location is never used.	Koristi se za pronalaženje OBD adaptera i komunikaciju s njim. Lokacija se nikad ne koristi.
+Grant permissions	Dodijeli dopuštenja
+Bluetooth is off	Bluetooth je isključen
+Turn Bluetooth on	Uključi Bluetooth
+Adapters nearby	Adapteri u blizini
+Plug the adapter in and switch the ignition on	Priključite adapter i uključite kontakt
+Scan	Traži
+Test build only · a pretend car with moving values · nothing is uploaded or saved as a trip	Samo razvojna verzija · simulirani automobil s promjenjivim vrijednostima · ništa se ne šalje niti sprema kao vožnja
+No devices yet. Tap Scan.	Još nema uređaja. Dodirnite Traži.
+OBD adapter	OBD adapter
+%1$s · signal %2$s dBm · tap to connect	%1$s · signal %2$s dBm · dodirnite za povezivanje
+No adapter recognised yet. Plug the adapter into the OBD port and switch the ignition on, then tap Scan again. If yours has an unusual name, look under Other devices.	Još nije prepoznat nijedan adapter. Priključite adapter u OBD utičnicu, uključite kontakt i ponovno dodirnite Traži. Ako vaš adapter ima neobičan naziv, pogledajte pod Ostali uređaji.
+Other devices	Ostali uređaji
+Hide %1$s unnamed devices	Sakrij %1$s uređaja bez naziva
+Show %1$s unnamed devices	Prikaži %1$s uređaja bez naziva
+Unnamed device	Uređaj bez naziva
+Paired adapters (classic Bluetooth)	Upareni adapteri (klasični Bluetooth)
+Most cheap ELM327 adapters use classic Bluetooth. Pair them once in Android's Bluetooth settings 	Većina jeftinih ELM327 adaptera koristi klasični Bluetooth. Jednom ih uparite u Bluetooth postavkama Androida 
+(the PIN is usually 1234 or 0000), then pick them here.	(PIN je obično 1234 ili 0000), a zatim ih odaberite ovdje.
+Allow Bluetooth above first.	Najprije gore dopustite Bluetooth.
+No paired classic-Bluetooth devices.	Nema uparenih uređaja s klasičnim Bluetoothom.
+Paired device	Upareni uređaj
+ · looks like an OBD adapter · tap to connect	 · izgleda kao OBD adapter · dodirnite za povezivanje
+ · tap to connect	 · dodirnite za povezivanje
+Open Bluetooth settings to pair	Otvori Bluetooth postavke za uparivanje
+Known adapters	Poznati adapteri
+Auto-connect on start	Automatski poveži pri pokretanju
+Adapter traffic	Promet adaptera
+Read-only whitelist (01, 03, 09, 22 + safe AT) · also saved to the debug log (%1$s KB)	Popis samo za čitanje (01, 03, 09, 22 + sigurni AT) · sprema se i u zapisnik (%1$s kB)
+Share log	Podijeli zapisnik
+The debug log is empty	Zapisnik je prazan
+DashWise debug log	DashWise zapisnik
+Clear	Očisti
+Commands and replies appear here once connected. If something goes wrong, 	Naredbe i odgovori pojavljuju se ovdje nakon povezivanja. Ako nešto pođe po zlu, 
+tap Share log afterwards: the file keeps everything, including crashes.	zatim dodirnite Podijeli zapisnik: datoteka čuva sve, uključujući rušenja.
+Clear the debug log?	Očistiti zapisnik?
+Deletes the saved log file on this phone. Share it first if you still need it.	Briše spremljenu datoteku zapisnika s ovog telefona. Ako vam još treba, najprije je podijelite.
+Pick an adapter below.	Odaberite adapter ispod.
+Attempt %1$s: %2$s. Next try in %3$s s.	Pokušaj %1$s: %2$s. Sljedeći pokušaj za %3$s s.
+%1$s · engine answers as %2$s (asked via %3$s)	%1$s · motor odgovara s %2$s (upit na %3$s)
+Initializing adapter	Inicijalizacija adaptera
+ECU not answering	Upravljačka jedinica ne odgovara
+%1$s (attempt %2$s)	%1$s (pokušaj %2$s)
+Waiting for adapter…	Čekanje adaptera…
+Adapter	Adapter
+Re-initialize	Ponovno inicijaliziraj
+Connect	Poveži
+Engine cold – keep below %1$s rpm	Hladan motor – ostanite ispod %1$s o/min
+Gentle throttle until it warms up (%1$s %2$s).	Lagano s gasom dok se ne zagrije (%1$s %2$s).
+Warming up – keep below %1$s rpm	Zagrijavanje – ostanite ispod %1$s o/min
+Almost there (%1$s %2$s).	Gotovo spremno (%1$s %2$s).
+Engine warm ✓	Motor zagrijan ✓
+Full power available (%1$s %2$s).	Puna snaga dostupna (%1$s %2$s).
+OK to switch off ✓	Možete ugasiti ✓
+The turbo has cooled down.	Turbo se ohladio.
+Turbo cool-down	Hlađenje turba
+You drove hard just now. Let the engine idle before switching off.	Upravo ste vozili žustro. Pustite motor u praznom hodu prije gašenja.
+charging %.1f V	punjenje %.1f V
+no trouble codes	nema kodova grešaka
+Car check: OK ✓	Provjera: OK ✓
+Car check running…	Provjera u tijeku…
+Car check: attention	Provjera: pozor
+Trip summary	Sažetak vožnje
+Avg speed	Prosječna brzina
+Max rpm	Maks. okretaji
+Fuel used	Potrošeno gorivo
+Calculated from air flow and fuel trims – usually within 5–10 % of the pump.	Izračunato iz protoka zraka i korekcija smjese – obično unutar 5–10 % u odnosu na crpku.
+LTFT (warm)	LTFT (zagrijan)
+Warm-up	Zagrijavanje
+Car check	Provjera
+Rest %.1f V	Mirovanje %.1f V
+Cranking %.1f V	Pokretanje %.1f V
+Charging %.1f V	Punjenje %.1f V
+No trouble codes	Nema kodova grešaka
+Not measured (app connected after the engine started).	Nije izmjereno (aplikacija se povezala nakon pokretanja).
+Warnings	Upozorenja
+Uploaded ✓	Učitano ✓
+Upload waiting	Učitavanje čeka
+Not uploaded	Nije učitano
+No trips yet	Još nema vožnji
+Trips are recorded automatically when the engine runs while the adapter is connected.	Vožnje se spremaju automatski kada motor radi i adapter je povezan.
+%.1f km · 	%.1f km · 
+ · max %.0f °C	 · maks. %.0f °C
+Check	Provjera
+Driving	Vožnja
+Locked while driving	Zaključano tijekom vožnje
+Automatic features for long rides	Automatske funkcije za duga putovanja
+Record trips automatically (engine on → log, off → save & upload)	Automatski spremaj vožnje (motor radi → zapis, ugašen → spremi i učitaj)
+Turbo cool-down timer after hard driving	Mjerač hlađenja turba nakon žustre vožnje
+Warm-up guide (lower rev limit while cold)	Vodič za zagrijavanje (niža granica okretaja kad je hladan)
+Lock settings and editing while driving	Zaključaj postavke i uređivanje tijekom vožnje
+For fuel use, economy (L/100 km) and the cost of every trip.	Za potrošnju goriva (l/100 km) i trošak svake vožnje.
+Fuel type	Gorivo
+Diesel engines run lean at a changing mixture, so consumption can only be shown when the engine reports its own fuel rate (PID 5E).	Dizelski motori rade sa siromašnom, promjenjivom smjesom, pa se potrošnja može prikazati samo ako motor prijavljuje vlastiti protok goriva (PID 5E).
+Price per litre (%1$s) – optional	Cijena po litri (%1$s) – neobavezno
+Display	Prikaz
+Night mode	Noćni način
+Auto (light sensor)	Automatski (senzor svjetla)
+Dim the screen at night	Zatamni zaslon noću
+Units for all gauges	Jedinice za sve mjerače
+Sets every gauge on every layout at once. You can still change single gauges by tapping them.	Postavlja sve mjerače u svim rasporedima odjednom. Pojedinačne mjerače i dalje možete promijeniti dodirom.
+Metric (°C, bar, km/h)	Metričke (°C, bar, km/h)
+Imperial (°F, psi, mph)	Imperijalne (°F, psi, mph)
+Android Auto	Android Auto
+Full-screen dashboard drawn by DashWise, or the classic Android Auto card grid. Changes show up on the car screen straight away.	Instrument ploča preko cijelog zaslona koju crta DashWise ili klasična mreža kartica Android Auta. Promjene se na zaslonu automobila prikazuju odmah.
+Open DashWise when Android Auto starts	Otvori DashWise kada se pokrene Android Auto
+Android Auto reopens the last navigation app it showed – usually DashWise. If another app comes up instead, the car screen shows "Tap to open DashWise".	Android Auto ponovno otvara posljednju prikazanu navigacijsku aplikaciju – obično DashWise. Ako se umjesto nje pojavi druga aplikacija, zaslon automobila prikazuje „Dodirnite za otvaranje DashWisea“.
+Full-screen dashboard	Instrument ploča preko cijelog zaslona
+Needs Android Auto to trust the app (Play, or UnknownAuto for sideloaded builds). Switch off if the car shows an error.	Android Auto mora vjerovati aplikaciji (Play ili UnknownAuto za vlastite instalacije). Isključite ako automobil prikazuje grešku.
+Classic grid: six cards in Android Auto's own layout.	Klasična mreža: šest kartica u vlastitom rasporedu Android Auta.
+Design	Izgled
+Eight cards, 4 × 2 – like the phone's Live screen.	Osam kartica, 4 × 2 – kao prikaz Live na telefonu.
+Big ring in the middle (value 1 around value 2), three cards left and right.	Veliki prsten u sredini (vrijednost 1 oko vrijednosti 2), tri kartice lijevo i desno.
+Six huge numbers on black, no boxes – easiest to read at night. Uses values 1–6.	Šest golemih brojeva na crnom, bez okvira – noću najlakše čitljivo. Koristi vrijednosti 1–6.
+Shift-light bar from value 1, big value 1 and 2, four cards below. Uses values 1–6.	Traka za mijenjanje brzina iz vrijednosti 1, velike vrijednosti 1 i 2, četiri kartice ispod. Koristi vrijednosti 1–6.
+Live – exactly what the car screen shows	Live – točno ono što prikazuje zaslon automobila
+Example values – connect to the car to see your own	Primjeri vrijednosti – povežite se s automobilom da vidite svoje
+Standard	Standardno
+Wide	Široko
+Classic grid: Android Auto arranges these cards itself – an approximation.	Klasična mreža: Android Auto sam raspoređuje kartice – približno.
+Wide: head units with a long, low screen.	Široko: radiji s dugim, niskim zaslonom.
+Standard: most head units (and the test head unit).	Standardno: većina radija (i testna jedinica).
+Dashboard values	Vrijednosti instrument ploče
+Default	Zadano
+Trip (distance · time)	Vožnja (udaljenost · vrijeme)
+special card	posebna kartica
+special card · battery + trouble codes at start	posebna kartica · akumulator + kodovi pri pokretanju
+Dashboard value %1$s	Vrijednost ploče %1$s
+Android Auto tiles	Pločice Android Auta
+special tile · opens trip details	posebna pločica · otvara pojedinosti vožnje
+special tile · battery + trouble codes at start	posebna pločica · akumulator + kodovi pri pokretanju
+Tile %1$s on the car screen	Pločica %1$s na zaslonu automobila
+Driving – settings and editing are locked until you stop.	Na putu – postavke i uređivanje zaključani su dok se ne zaustavite.
+your confirmed DID %1$s %2$s	DID koji ste potvrdili: %1$s %2$s
+adapter voltage	napon adaptera
+MAP − baro	MAP − atmosferski tlak
+calculated by the engine · Suzuki data block 21 00	izračunava motor · Suzuki podatkovni blok 21 00
+calculated from air flow and fuel trims (or the engine's fuel rate)	izračunato iz protoka zraka i korekcija smjese (ili protoka goriva motora)
+ · not checked yet (connect first)	 · još nije provjereno (najprije se povežite)
+ · not supported by your car	 · vaš automobil ne podržava
+Search, e.g. oil, load, lambda	Traži, npr. ulje, opterećenje, lambda
+Nothing your car supports matches.	Ništa od onoga što vaš automobil podržava ne odgovara.
+Hide %1$s values your car doesn't have	Sakrij %1$s vrijednosti koje vaš automobil nema
+Show %1$s values your car doesn't have	Prikaži %1$s vrijednosti koje vaš automobil nema
+on screen · swaps	na zaslonu · zamjenjuje
+Gauge range (%1$s) – empty = default	Raspon mjerača (%1$s) – prazno = zadano
+Your own limits (%1$s) – orange = warning, red = alarm	Vlastite granice (%1$s) – narančasto = upozorenje, crveno = alarm
+Warn above	Upozorenje iznad
+Alarm above	Alarm iznad
+Warn below	Upozorenje ispod
+Alarm below	Alarm ispod
+Leave all four empty to keep the app's built-in colours.	Ostavite sva četiri polja prazna da zadržite boje aplikacije.
+Without limits the gauge stays blue.	Bez granica mjerač ostaje plav.
+Show lowest / highest	Prikaži min. / maks.
+This trip: lowest %1$s, 	Ova vožnja: min. %1$s, 
+No values yet this trip.	Još nema vrijednosti na ovoj vožnji.
+Reset	Poništi
+Save	Spremi
+Save as…	Spremi kao…
+Read DTCs	Čitaj DTC
+Parked only	Samo parkirano
+Edit layout	Uredi raspored
++ Add gauge	+ Dodaj mjerač
+Tap a gauge to change its value, units, limits or peaks.	Dodirnite mjerač za promjenu vrijednosti, jedinica, granica ili vršnih vrijednosti.
+Add a gauge	Dodaj mjerač
+Save layout as	Spremi raspored kao
+e.g. Track, Warm-up	npr. Staza, Zagrijavanje
+Stored trouble codes (mode 03)	Spremljeni kodovi grešaka (način 03)
+Gauge settings	Postavke mjerača
+Logger CSV	CSV zapis
+Logger	Zapis
+Timestamped CSV, one row per poll cycle. Keeps running with the screen off.	CSV s vremenskim oznakama, jedan redak po ciklusu čitanja. Nastavlja se i kad je zaslon isključen.
+Ready to record	Spremno za zapis
+Rows	Retci
+Values	Vrijednosti
+Values to record	Vrijednosti za zapis
+All	Sve
+None	Ništa
+Saved logs	Spremljeni zapisi
+Recorded automatically with the engine	Automatski spremljeno s motorom
+Share to Drive, e-mail, Files …	Podijeli na Drive, e-poštu, Datoteke …
+No logs yet	Još nema zapisa
+Start a recording and it will appear here.	Pokrenite zapis i pojavit će se ovdje.
+%1$s · %2$s KB	%1$s · %2$s kB
+Upload	Učitaj
+Share	Podijeli
+Reconnecting in %1$s s	Ponovno povezivanje za %1$s s
+Initializing · %1$s	Inicijalizacija · %1$s
+Adapter OK · ECU not answering	Adapter OK · upravljačka jedinica ne odgovara
+REC log	REC zapis
+REC decode	REC dekodiranje
+Scan %1$s %	Skeniranje %1$s %
+Turbo cooled ✓	Turbo ohlađen ✓
+Turbo cool-down 0:%02d	Hlađenje turba 0:%02d
+☾ Auto	☾ Auto
+☀ Auto	☀ Auto
+☾ Night	☾ Noć
+☀ Day	☀ Dan
+Reading trouble codes…	Čitanje kodova grešaka…
+Reading emission readiness…	Čitanje spremnosti…
+Reading freeze frame…	Čitanje freeze framea…
+Could not read – is the ignition on?	Čitanje nije uspjelo – je li kontakt uključen?
+Diagnosis	Dijagnostika
+Trouble codes in plain language, emission readiness and freeze frame. Read-only: nothing is changed or cleared.	Kodovi grešaka jednostavnim jezikom, spremnost za emisijski test i freeze frame. Samo čitanje: ništa se ne mijenja niti briše.
+Read now	Pročitaj sada
+Connect to the car first (ignition on).	Najprije se povežite s automobilom (kontakt uključen).
+No stored trouble codes ✓	Nema spremljenih kodova grešaka ✓
+DashWise cannot clear codes (read-only on purpose). A code that stays after repair is cleared by a workshop or comes back if the fault is still there.	DashWise ne može brisati kodove (namjerno samo čitanje). Kod koji ostane nakon popravka briše servis, ili se vraća ako kvar još postoji.
+Emission readiness	Spremnost za emisije
+The engine's own self-tests. An emission test that uses OBD wants them all complete and no warning light.	Vlastiti samotestovi motora. Emisijski pregled putem OBD-a zahtijeva da su svi gotovi i da lampica motora ne svijetli.
+The engine does not report readiness.	Motor ne prijavljuje spremnost.
+Warning light is on – not ready	Lampica motora svijetli – nije spremno
+Ready – all %1$s self-tests complete ✓	Spremno – svih %1$s samotestova završeno ✓
+Not ready yet – %1$s of %2$s self-tests still running	Još nije spremno – %1$s od %2$s samotestova još u tijeku
+not yet	još ne
+Self-tests finish during normal driving: a cold start, then 15–20 minutes of mixed town and steady motorway driving, sometimes spread over a few days. 	Samotestovi se dovršavaju tijekom normalne vožnje: hladno pokretanje, zatim 15–20 minuta mješovite gradske i ujednačene autocestne vožnje, ponekad kroz nekoliko dana. 
+They start again after the battery was disconnected or codes were cleared.	Počinju ispočetka nakon odspajanja akumulatora ili brisanja kodova.
+%1$s engine · %2$s stored code(s) reported	Motor %1$s · prijavljeno %2$s spremljenih kodova
+Freeze frame	Freeze frame
+The engine values saved at the moment a trouble code was stored – speed, temperature, load …	Vrijednosti motora zabilježene u trenutku nastanka koda greške – brzina, temperatura, opterećenje …
+Not available yet: reading freeze frames (OBD mode 02) is not on the app's safety whitelist.	Još nije dostupno: čitanje freeze framea (OBD način 02) nije na sigurnosnom popisu aplikacije.
+No freeze frame stored ✓	Nema spremljenog freeze framea ✓
+Stored by %1$s – %2$s	Zabilježeno za %1$s – %2$s
+Serious – have it checked now	Ozbiljno – odmah dajte provjeriti
+Have it checked soon	Uskoro dajte provjeriti
+Check when convenient	Provjerite kad vam odgovara
+ · manufacturer-specific	 · specifično za proizvođača
+ · reported by 	 · prijavio: 
+the engine (7E8)	motor (7E8)
+the transmission (7E9)	mjenjač (7E9)
+Could not send – try again later.	Slanje nije uspjelo – pokušajte kasnije.
+Feedback & ideas	Povratne informacije i ideje
+Missing a value, a gauge, a feature? Found a bug? Every message is read and helps make DashWise better.	Nedostaje vrijednost, mjerač ili funkcija? Pronašli ste grešku? Svaku poruku čitamo i pomaže poboljšati DashWise.
+This build has no feedback server set up.	Ova verzija nema poslužitelj za povratne informacije.
+What is it about?	O čemu se radi?
+Your idea – what should DashWise do?	Vaša ideja – što bi DashWise trebao raditi?
+What happened, and what did you expect?	Što se dogodilo i što ste očekivali?
+Your question	Vaše pitanje
+Your message	Vaša poruka
+Your e-mail (optional – only if you'd like a reply)	Vaša e-pošta (neobavezno – samo ako želite odgovor)
+Attach the debug log (helps with problems). Bluetooth addresses, nearby device names, the phone model and your VIN are removed first.	Priloži zapisnik (pomaže kod problema). Bluetooth adrese, nazivi uređaja u blizini, model telefona i VIN najprije se uklanjaju.
+Thank you! Your message arrived (#%1$s).	Hvala! Vaša poruka je stigla (#%1$s).
+Sent anonymously: not linked to your account, no location. Sent along: your message, the type, the app and 	Poslano anonimno: nije povezano s vašim računom, bez lokacije. Uključeno: vaša poruka, vrsta, verzija aplikacije i 
+Android version, your e-mail only if you fill it in, and the debug log only if ticked. See Settings → Privacy.	Androida, vaša e-pošta samo ako je upišete, i zapisnik samo ako je označen. Vidi Postavke → Privatnost.
+%,.0f km	%,.0f km
+Cars	Automobili
+Each car keeps its own trips, fuel settings, odometer and maintenance. When a car connects, DashWise recognises it by its VIN and switches to it.	Svaki automobil ima vlastite vožnje, postavke goriva, stanje brojača i održavanje. Kada se automobil poveže, DashWise ga prepoznaje po VIN-u i prebacuje se na njega.
+  ·  in use	  ·  u upotrebi
+VIN not read yet	VIN još nije pročitan
+Rename	Preimenuj
+Name of another car	Naziv drugog automobila
+Add	Dodaj
+Tap a car to use it. A car that connects with a VIN DashWise hasn't seen yet gets its own profile automatically. The VIN stays on this phone.	Dodirnite automobil da ga koristite. Automobil koji se poveže s VIN-om koji DashWise ne poznaje automatski dobiva vlastiti profil. VIN ostaje na ovom telefonu.
+Rename car	Preimenuj automobil
+Delete %1$s?	Izbrisati %1$s?
+Its odometer, maintenance reminders and service history are removed from this phone. Trips stay in the trip list files.	Njegovo stanje brojača, podsjetnici za održavanje i servisna povijest bit će uklonjeni s ovog telefona. Vožnje ostaju u datotekama vožnji.
+Odometer · %1$s	Brojač kilometara · %1$s
+Enter the reading once; DashWise then adds the distance of every trip.	Unesite stanje jednom; DashWise zatim dodaje udaljenost svake vožnje.
+Read from the car itself.	Pročitano izravno iz automobila.
+Your reading plus the distance DashWise measured since. Correct it now and then.	Vaše uneseno stanje plus udaljenost koju je DashWise od tada izmjerio. Povremeno ga ispravite.
+Not set	Nije postavljeno
+Measured by DashWise for this car: %1$s	DashWise je za ovaj automobil izmjerio: %1$s
+Odometer now (km)	Brojač sada (km)
+Set	Postavi
+Reminders	Podsjetnici
+Common intervals to start with – check your service book and adjust them. You get a notification when something is due.	Za početak uobičajeni intervali – provjerite servisnu knjižicu i prilagodite ih. Obavijestit ćemo vas kad nešto dospije.
+No reminders. Add one below.	Nema podsjetnika. Dodajte jedan ispod.
+not recorded yet – log a service to start	još nije zabilježeno – zabilježite servis za početak
+Add reminder	Dodaj podsjetnik
+Restore common ones	Vrati uobičajene
+Log a service	Zabilježi servis
+Service history	Servisna povijest
+Nothing logged yet.	Još ništa nije zabilježeno.
+Total spent: 	Ukupno potrošeno: 
+every %,d km	svakih %,d km
+no interval	bez intervala
+New reminder	Novi podsjetnik
+Edit reminder	Uredi podsjetnik
+What	Što
+Every … km (empty = no distance limit)	Svakih … km (prazno = bez ograničenja udaljenosti)
+Every … months (empty = no time limit)	Svakih … mjeseci (prazno = bez vremenskog ograničenja)
+Give it a name and at least one interval.	Unesite naziv i barem jedan interval.
+Delete this reminder	Izbriši ovaj podsjetnik
+Date: 	Datum: 
+Odometer at the service (km) – optional	Brojač pri servisu (km) – neobavezno
+Odometer at the service (km)	Brojač pri servisu (km)
+What was done	Što je napravljeno
+Cost (%1$s) – optional	Cijena (%1$s) – neobavezno
+Note – optional	Bilješka – neobavezno
+No odometer is set for this car yet, so this reading is also used as today's odometer.	Za ovaj automobil brojač još nije postavljen, pa se ovo stanje koristi i kao današnje stanje.
+Maintenance · %1$s	Održavanje · %1$s
+Open ›	Otvori ›
+Log your last service to get oil-change and service reminders.	Zabilježite posljednji servis za podsjetnike o zamjeni ulja i servisu.
+All good.	Sve u redu.
+ Next: %1$s 	 Sljedeće: %1$s 
+Performance	Performanse
+Only on a closed track or where it is legal and safe. Results appear after the run – keep your eyes on the road.	Samo na zatvorenoj stazi ili gdje je to zakonito i sigurno. Rezultati se prikazuju nakon vožnje – gledajte cestu.
+While this page is open only speed and rpm are read, as fast as possible, for accurate times. Other values pause.	Dok je ova stranica otvorena, što brže se čitaju samo brzina i okretaji za točna vremena. Ostale vrijednosti su pauzirane.
+Connect to the car to use the timers.	Povežite se s automobilom za mjerenje vremena.
+Timers	Mjerenje vremena
+Ready – accelerate through 80 km/h	Spremno – ubrzajte iznad 80 km/h
+Slow down below 75 km/h to arm	Usporite ispod 75 km/h za pripremu
+Ready – starts when you pull away	Spremno – počinje kad krenete
+Stop the car to arm	Zaustavite automobil za pripremu
+no run yet	još nema vožnje
+Timed from the car's own speed (several samples a second, interpolated): about ±0.2 s.	Mjereno iz vlastite brzine automobila (nekoliko mjerenja u sekundi, interpolirano): oko ±0,2 s.
+Clear all results	Očisti sve rezultate
+G-force	G-sila
+From the phone's motion sensors. Mount the phone firmly; any angle works.	Iz senzora pokreta telefona. Čvrsto pričvrstite telefon; bilo koji kut je u redu.
+This phone has no suitable motion sensors.	Ovaj telefon nema prikladne senzore pokreta.
+Accel	Ubrz.
+Brake	Kočnica
+Left	Lijevo
+Right	Desno
+Pull away or brake firmly once: DashWise then learns which way is forward and shows cornering forces too.	Jednom snažno ubrzajte ili zakočite: DashWise tako uči gdje je naprijed i prikazuje i bočne sile.
+Reset peaks	Poništi vršne vrijednosti
+Adapter, scanning, auto-connect, simulator	Adapter, traženje, automatsko povezivanje, simulator
+Google sign-in, uploading, download or delete your data	Google prijava, učitavanje, preuzimanje ili brisanje podataka
+Automatic trips, cool-down timer, warm-up guide, lock while driving	Automatske vožnje, mjerač hlađenja, vodič za zagrijavanje, zaključavanje tijekom vožnje
+The six cards on the car screen	Šest kartica na zaslonu automobila
+Night mode, dimming, metric or imperial	Noćni način, zatamnjenje, metričke ili imperijalne
+Several cars, each with its own trips and settings, recognised by VIN	Više automobila, svaki s vlastitim vožnjama i postavkama, prepoznati po VIN-u
+Oil change and service reminders, odometer, service history	Podsjetnici za zamjenu ulja i servis, brojač, servisna povijest
+Which values your engine supports	Koje vrijednosti vaš motor podržava
+Trouble codes explained, emission readiness, freeze frame	Objašnjeni kodovi grešaka, spremnost za emisije, freeze frame
+0–100, 80–120 and 1/4 mile timers, G-force meter	Mjerenje 0–100, 80–120 i 1/4 milje, mjerač G-sile
+What is stored, what is uploaded	Što se sprema, što se učitava
+Scanner, Decode, adapter traffic, debug log	Skener, Dekodiranje, promet adaptera, zapisnik
+Send an idea, a problem or a question to the developer	Pošaljite razvojnom programeru ideju, problem ili pitanje
+Version, what you need, safety, legal	Verzija, što vam treba, sigurnost, pravne informacije
+Mode 22 DID scanner	DID skener načina 22
+Find what manufacturer values and engine data bytes mean	Saznajte što znače vrijednosti proizvođača i bajtovi podataka motora
+Settings	Postavke
+‹ Settings	‹ Postavke
+Tools	Alati
+For finding values the standard OBD list doesn't have. Kept out of the way here because most people never need them.	Za traženje vrijednosti kojih nema na standardnom OBD popisu. Ovdje sa strane jer ih većina nikad ne treba.
+Scanner (mode 22)	Skener (način 22)
+Sweeps manufacturer DIDs on one control unit. Many engines refuse mode 22 – Suzuki engines too, so on those it finds nothing	Prolazi kroz DID-ove proizvođača na jednoj upravljačkoj jedinici. Mnogi motori odbijaju način 22 – uključujući Suzuki motore, gdje ne pronalazi ništa
+Works out what a value means: DIDs the scanner found, or the bytes of the engine data block 21 00 (appears by itself on Suzuki engines). Suggestions stay guesses until you confirm	Saznajte što vrijednost znači: DID-ovi koje je pronašao skener ili bajtovi podatkovnog bloka motora 21 00 (kod Suzuki motora pojavljuju se sami). Prijedlozi su nagađanja dok ih ne potvrdite
+Service 21 test (test build)	Test usluge 21 (razvojna verzija)
+Sends the read-only engine request 21 00 every 2 s for 15 minutes 	Šalje zahtjev samo za čitanje 21 00 motoru svake 2 s tijekom 15 minuta 
+and logs the raw answers next to coolant, intake air, MAF, rpm and battery. Start it parked, then drive. 	i bilježi sirove odgovore uz rashladnu tekućinu, usisni zrak, MAF, okretaje i akumulator. Počnite parkirani, zatim vozite. 
+Nothing else in the app uses this.	Ništa drugo u aplikaciji ovo ne koristi.
+Start test	Pokreni test
+Sample %1$s / %2$s · %3$s min left	Uzorak %1$s / %2$s · preostalo %3$s min
+Connect to the car first	Najprije se povežite s automobilom
+Done – %1$s samples logged	Gotovo – zabilježeno %1$s uzoraka
+Not run yet	Još nije pokrenuto
+Privacy	Privatnost
+On this phone	Na ovom telefonu
+Logs, trips and recordings stay on the phone unless you switch on uploading (Settings → Cloud backup). 	Zapisnici, vožnje i zapisi ostaju na telefonu osim ako uključite učitavanje (Postavke → Sigurnosna kopija u oblaku). 
+The app does not use GPS or your location.	Aplikacija ne koristi GPS ni vašu lokaciju.
+When uploading	Pri učitavanju
+The server stores your e-mail address, your Google account id and the files you upload. Only you can see them. 	Poslužitelj sprema vašu adresu e-pošte, ID Google računa i datoteke koje učitate. Vidite ih samo vi. 
+Before upload the app removes Bluetooth addresses, names of nearby devices, the phone model and your VIN.	Prije učitavanja aplikacija uklanja Bluetooth adrese, nazive uređaja u blizini, model telefona i VIN.
+Feedback	Povratne informacije
+Feedback (Settings → Feedback & ideas) is sent anonymously: your message, its type, the app and Android version, 	Povratne informacije (Postavke → Povratne informacije i ideje) šalju se anonimno: vaša poruka, njezina vrsta, verzija aplikacije i Androida, 
+your e-mail only if you fill it in, and a scrubbed debug log only if you tick it.	vaša e-pošta samo ako je upišete, i očišćeni zapisnik samo ako je označen.
+Your rights	Vaša prava
+Download or delete everything at any time in Settings → Cloud backup, or on the account web page.	Sve preuzmite ili izbrišite u bilo kojem trenutku u Postavke → Sigurnosna kopija u oblaku ili na web-stranici računa.
+Account page	Stranica računa
+DashWise	DashWise
+Live engine data, trip logging and car health for Android and Android Auto	Podaci motora uživo, bilježenje vožnji i stanje automobila za Android i Android Auto
+%1$s (build %2$s)	%1$s (verzija %2$s)
+ · test build	 · razvojna verzija
+Not reachable right now	Trenutno nedostupno
+What you need	Što vam treba
+An ELM327-compatible OBD2 adapter with Bluetooth LE or classic Bluetooth. Tested with the Vgate iCar Pro BLE.	OBD2 adapter kompatibilan s ELM327, s Bluetooth LE ili klasičnim Bluetoothom. Testirano s Vgate iCar Pro BLE.
+Any car whose OBD2 port uses CAN 11-bit at 500 kbit/s – that is most petrol and diesel cars from about 2008 on.	Automobil čija OBD2 utičnica koristi 11-bitni CAN pri 500 kbit/s – većina benzinskih i dizelskih automobila otprilike od 2008.
+Android 8.0 or newer. Android Auto is optional.	Android 8.0 ili noviji. Android Auto je neobavezan.
+Safe by design	Sigurno po dizajnu
+DashWise only reads. It can send nothing but the standard read requests (OBD services 01, 03, 09 and 22) 	DashWise samo čita. Može slati samo standardne zahtjeve za čitanje (OBD usluge 01, 03, 09 i 22) 
+and one Suzuki read request for the engine data block (21 00). 	i jedan Suzukijev zahtjev za čitanje podatkovnog bloka motora (21 00). 
+Writing settings, clearing trouble codes, actuator tests and resets are blocked in the code, so the app cannot change anything in your car.	Pisanje postavki, brisanje kodova grešaka, testovi aktuatora i resetiranja blokirani su u kodu, pa aplikacija ne može ništa promijeniti u vašem automobilu.
+Keep your eyes on the road. Values are for information only and are not a replacement for a workshop diagnosis.	Gledajte cestu. Vrijednosti su samo informativne i ne zamjenjuju dijagnostiku u servisu.
+Legal	Pravne informacije
+DashWise is an independent app. It is not made by, affiliated with or endorsed by any car maker, Vgate or Google. 	DashWise je neovisna aplikacija. Nije je izradio, nije povezan s njom niti ju je odobrio nijedan proizvođač automobila, Vgate ili Google. 
+Product names are used only to describe compatibility. Android and Android Auto are trademarks of Google LLC.	Nazivi proizvoda koriste se samo za opis kompatibilnosti. Android i Android Auto zaštitni su znakovi tvrtke Google LLC.
+Manage your data	Upravljajte svojim podacima
+Engine speed	Okretaji motora
+Long-term fuel trim	Dugoročna korekcija smjese
+Short-term fuel trim	Kratkoročna korekcija smjese
+Intake air	Usisni zrak
+Oil temperature	Temperatura ulja
+Unknown value	Nepoznata vrijednost
+Max boost 	Tlak punjenja maks. 
+Avg speed 	Prosječna brzina 
+Calculated · warming up	Izračunato · zagrijava se
+Calculated by the engine	Izračunava motor
+Cold – keep revs low	Hladan – niski okretaji
+Warming up	Zagrijavanje
+Not supported	Nije podržano
+Charging OK	Punjenje OK
+Starts with the engine	Počinje s motorom
+Engine off	Motor ugašen
+Runs at engine start	Izvodi se pri pokretanju
+Attention · tap	Pozor · dodirnite
+All good	Sve u redu
+Tap to open the dashboard	Dodirnite za otvaranje instrument ploče
+Tap the screen, then Connect	Dodirnite zaslon, zatim Poveži
+Switch the ignition on – DashWise keeps trying	Uključite kontakt – DashWise i dalje pokušava
+Looking for the OBD adapter	Traženje OBD adaptera
+Dashboard unavailable – reopen DashWise to retry	Instrument ploča nedostupna – ponovno otvorite DashWise
+Big numbers	Veliki brojevi
+Top 112 km/h	Vrh 112 km/h
+Avg speed 54 km/h	Prosjek 54 km/h
+Max boost 0.58	Tlak punjenja maks. 0,58
+Min–max +4.6 / +7.9	Min–maks +4,6 / +7,9
+Min–max −3.1 / +4.7	Min–maks −3,1 / +4,7
+Cranking 10.4 V · rest 12.6 V	Pokretanje 10,4 V · mirovanje 12,6 V
+Avg 41 km/h · max 112	Prosj. 41 km/h · maks. 112
+Rest 12.6 V · crank 10.4 V	Mirovanje 12,6 V · pokretanje 10,4 V
+Pick your adapter in DashWise on the phone first	Najprije odaberite adapter u DashWiseu na telefonu
+Allow Bluetooth in DashWise on the phone first	Najprije dopustite Bluetooth u DashWiseu na telefonu
+Open DashWise on the phone once and connect to the adapter.	Jednom otvorite DashWise na telefonu i povežite se s adapterom.
+Switch the ignition on. The app keeps trying.	Uključite kontakt. Aplikacija i dalje pokušava.
+Looking for the OBD adapter.	Traženje OBD adaptera.
+DashWise · %1$s	DashWise · %1$s
+Codes	Kodovi
+Trip	Vožnja
+OK to switch off	Možete ugasiti
+\nYou drove hard just now. Let the engine idle before switching off.	\nUpravo ste vozili žustro. Pustite motor u praznom hodu prije gašenja.
+Clearing codes	Brisanje kodova
+Not possible: the app only reads (safety whitelist).	Nije moguće: aplikacija samo čita (sigurnosni popis).
+This trip	Ova vožnja
+ · max %.0f km/h	 · maks. %.0f km/h
+Last trip	Posljednja vožnja
+Car check: OK	Provjera: OK
+Measured at engine start.	Izmjereno pri pokretanju.
+No trip yet	Još nema vožnje
+Start the engine with the adapter connected.	Pokrenite motor s povezanim adapterom.
+My car	Moj automobil
+Car %1$s	Automobil %1$s
+Recognised %1$s	Prepoznato: %1$s
+New car: %1$s. Rename it in Settings → Cars.	Novi automobil: %1$s. Preimenujte ga u Postavke → Automobili.
+Maintenance due	Servis je dospio
+Maintenance soon	Servis uskoro
+%,.0f km overdue	%,.0f km nakon roka
+in %,.0f km	za %,.0f km
+%1$s days overdue	%1$s dana nakon roka
+in %1$s days	za %1$s dana
+in %1$s months	za %1$s mjeseci
+not recorded yet	još nije zabilježeno
+RPM	Okretaji
+Speed	Brzina
+Throttle	Leptir za gas
+Coolant	Rashladna tekućina
+Oil temp	Temp. ulja
+MAF	Protok zraka
+MAP	Tlak u usisnoj grani
+Baro	Atmosferski tlak
+Boost	Tlak punjenja
+Fuel rail	Razvodnik goriva
+Timing adv	Pretpaljenje
+Battery	Akumulator
+Fuel use	Potrošnja goriva
+Engine load	Opterećenje motora
+Fuel pressure	Tlak goriva
+Run time since start	Vrijeme rada od pokretanja
+Distance with MIL on	Udaljenost s upaljenom lampicom
+Fuel rail (rel. vacuum)	Razvodnik goriva (rel. podtlak)
+O2 B1S1 lambda	O2 B1S1 lambda
+Commanded EGR	Zadani EGR
+EGR error	Greška EGR-a
+Commanded evap purge	Zadano odzračivanje
+Fuel level	Razina goriva
+Warm-ups since codes cleared	Zagrijavanja od brisanja
+Distance since codes cleared	Udaljenost od brisanja
+Evap vapour pressure	Tlak para u spremniku
+O2 B1S1 lambda (wide-band)	O2 B1S1 lambda (širokopojasna)
+Catalyst temp B1S1	Temperatura katalizatora B1S1
+Catalyst temp B2S1	Temperatura katalizatora B2S1
+Catalyst temp B1S2	Temperatura katalizatora B1S2
+Catalyst temp B2S2	Temperatura katalizatora B2S2
+ECU voltage	Napon upravljačke jedinice
+Absolute load	Apsolutno opterećenje
+Commanded lambda	Zadana lambda
+Relative throttle	Relativni leptir
+Ambient air	Vanjski zrak
+Throttle position B	Leptir B
+Throttle position C	Leptir C
+Accelerator pedal D	Papučica gasa D
+Accelerator pedal E	Papučica gasa E
+Accelerator pedal F	Papučica gasa F
+Commanded throttle	Zadani leptir
+Time with MIL on	Vrijeme s upaljenom lampicom
+Time since codes cleared	Vrijeme od brisanja
+Ethanol	Etanol
+Relative pedal	Relativna papučica
+Injection timing	Trenutak ubrizgavanja
+Fuel rate	Protok goriva
+Driver demand torque	Zadani zakretni moment
+Actual torque	Stvarni zakretni moment
+Reference torque	Referentni zakretni moment
+Odometer	Brojač kilometara
+Car	Automobil
+Live	Live
+0–100 km/h	0–100 km/h
+80–120 km/h	80–120 km/h
+1/4 mile	1/4 milje
+Petrol (E5)	Benzin (E5)
+Petrol E10	Benzin E10
+Diesel	Dizel
+LPG	Autoplin (LPG)
+last %1$s trips	posljednjih %1$s vožnji
+Version	Verzija
+Connected	Povezano
+Checking…	Provjera…
+Phone	Telefon
+App updates	Ažuriranja aplikacije
+No update server in this build.	Ova verzija nema poslužitelj za ažuriranja.
+Last checked: %1$s	Zadnja provjera: %1$s
+Checking for updates…	Traženje ažuriranja…
+DashWise is up to date	DashWise je ažuriran
+Update %1$s is available	Dostupno je ažuriranje %1$s
+Downloading update %1$s… %2$s	Preuzimanje ažuriranja %1$s… %2$s
+Update %1$s is ready to install	Ažuriranje %1$s spremno je za instalaciju
+What’s new	Što je novo
+Install	Instaliraj
+Download	Preuzmi
+Check now	Provjeri sada
+Download updates automatically	Automatski preuzimaj ažuriranja
+Only download on Wi-Fi	Preuzimaj samo putem Wi-Fija
+Updates come from your own server. Android shows its own install screen – nothing is installed without your OK.	Ažuriranja dolaze s vašeg vlastitog poslužitelja. Android prikazuje vlastiti zaslon za instalaciju – ništa se ne instalira bez vašeg odobrenja.
+After an update installed this way, Android Auto may treat DashWise as sideloaded. If it disappears from the car screen, install it once more over USB with adb install -i com.android.vending, or turn on Unknown sources in Android Auto’s developer settings.	Nakon ovako instaliranog ažuriranja Android Auto može DashWise smatrati aplikacijom izvan Trgovine Play. Ako nestane sa zaslona automobila, instalirajte je još jednom putem USB-a naredbom adb install -i com.android.vending ili uključite „Nepoznati izvori” u postavkama za razvojne programere Android Auta.
+Update check failed: %1$s	Provjera ažuriranja nije uspjela: %1$s
+The update is signed with a different key and can’t be installed.	Ažuriranje je potpisano drugim ključem i ne može se instalirati.
+Download failed: %1$s	Preuzimanje nije uspjelo: %1$s
+interrupted	prekinuto
+The download was damaged. It will be tried again.	Preuzeta datoteka bila je oštećena. Pokušat će se ponovno.
+This file is not a DashWise update.	Ova datoteka nije ažuriranje za DashWise.
+Allow DashWise to install apps, then tap Install again.	Dopustite DashWiseu instaliranje aplikacija, a zatim ponovno dodirnite Instaliraj.
+Tap to install version %1$s	Dodirnite za instalaciju verzije %1$s
+Tap to download version %1$s	Dodirnite za preuzimanje verzije %1$s
+DashWise update ready	Ažuriranje DashWisea spremno
+DashWise update available	Dostupno ažuriranje DashWisea
+Starting simulator	Pokretanje simulatora
+Connecting (classic Bluetooth)	Povezivanje (klasični Bluetooth)
+Connecting	Povezivanje
+Requesting MTU	Traženje MTU-a
+Discovering services	Traženje usluga
+Enabling notifications	Uključivanje obavijesti
+OBD connection	OBD veza
+Off	Isključeno
+Reconnecting (attempt %1$s)	Ponovno povezivanje (pokušaj %1$s)
+Adapter connected, ECU not answering	Adapter povezan, upravljačka jedinica ne odgovara
+logging %1$s rows	bilježenje: %1$s redaka
+decode recording	snimanje za dekodiranje
+scan %1$s	skeniranje %1$s
+Connection	Veza
+Maintenance	Održavanje
+Advanced	Napredno
+About	O aplikaciji
+Scanner	Skener
+Decode	Dekodiranje

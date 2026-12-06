@@ -1,5 +1,7 @@
 package com.dashwise.ui.live
 
+import com.dashwise.i18n.t
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -60,16 +62,17 @@ fun pickEntries(catalog: List<Signal>, isSupported: (Signal) -> Boolean?, inUse:
     catalog.map { s ->
         val sup = isSupported(s)
         val source = when (s.kind) {
-            Kind.DID -> "your confirmed DID ${s.header} ${s.did?.let { String.format(Locale.ROOT, "%04X", it) }}"
-            Kind.BATTERY -> "adapter voltage"
-            Kind.BOOST -> "MAP − baro"
-            Kind.LOCAL -> "calculated by the engine · Suzuki data block 21 00"
+            Kind.DID -> t("your confirmed DID %1\$s %2\$s", s.header, s.did?.let { String.format(Locale.ROOT, "%04X", it) })
+            Kind.BATTERY -> t("adapter voltage")
+            Kind.BOOST -> t("MAP − baro")
+            Kind.LOCAL -> t("calculated by the engine · Suzuki data block 21 00")
+            Kind.CALC -> t("calculated from air flow and fuel trims (or the engine's fuel rate)")
             Kind.PID -> "PID " + s.candidates.joinToString("/") { String.format(Locale.ROOT, "%02X", it.pid) }
         }
         val status = when (sup) {
             true -> ""
-            null -> " · not checked yet (connect first)"
-            false -> " · not supported by your car"
+            null -> t(" · not checked yet (connect first)")
+            false -> t(" · not supported by your car")
         }
         PickEntry(s.id, s.label, listOf(s.unit.ifEmpty { "count" }, source).joinToString(" · ") + status, sup != false, s.id in inUse)
     }.sortedWith(compareBy<PickEntry> { !it.supported }.thenBy { it.label.lowercase() })
@@ -86,19 +89,19 @@ fun SignalPicker(entries: List<PickEntry>, selected: String?, onPick: (String) -
     Column(modifier) {
         OutlinedTextField(
             query, { query = it }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Search, e.g. oil, load, lambda") },
+            placeholder = { Text(t("Search, e.g. oil, load, lambda")) },
         )
         Spacer(Modifier.height(8.dp))
         LazyColumn(Modifier.fillMaxWidth().heightIn(max = 380.dp)) {
             items(supported, key = { it.id }) { e -> PickRow(e, e.id == selected) { onPick(e.id) } }
             if (supported.isEmpty()) {
-                item { Text("Nothing your car supports matches.", color = Palette.TextDim, modifier = Modifier.padding(8.dp)) }
+                item { Text(t("Nothing your car supports matches."), color = Palette.TextDim, modifier = Modifier.padding(8.dp)) }
             }
             if (unsupported.isNotEmpty()) {
                 item {
                     SmallTextButton(
-                        if (showUnsupported) "Hide ${unsupported.size} values your car doesn't have"
-                        else "Show ${unsupported.size} values your car doesn't have",
+                        if (showUnsupported) t("Hide %1\$s values your car doesn't have", unsupported.size)
+                        else t("Show %1\$s values your car doesn't have", unsupported.size),
                         { showUnsupported = !showUnsupported }, color = Palette.TextDim,
                     )
                 }
@@ -128,7 +131,7 @@ private fun PickRow(e: PickEntry, selected: Boolean, onClick: (() -> Unit)?) {
                 e.label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge,
                 color = if (e.supported) Palette.Text else Palette.TextFaint,
             )
-            if (e.inUse && !selected) Text("on screen · swaps", style = MaterialTheme.typography.labelSmall, color = Palette.TextDim)
+            if (e.inUse && !selected) Text(t("on screen · swaps"), style = MaterialTheme.typography.labelSmall, color = Palette.TextDim)
         }
         Text(e.detail, style = MaterialTheme.typography.bodySmall, color = if (e.supported) Palette.TextDim else Palette.TextFaint)
     }
@@ -165,9 +168,12 @@ fun GaugeDialog(
     val unitLabel = Units.label(signal.unit, imp)
 
     // Text fields are in display units; store in the signal's own unit.
-    fun parse(t: String): Double? = t.trim().replace(',', '.').toDoubleOrNull()?.let { Units.fromDisplay(it, signal.unit, imp) }
+    // Only plain finite numbers: Kotlin also reads "NaN" / "Infinity", which can't be saved as JSON.
+    fun number(t: String): Double? = t.trim().replace(',', '.').toDoubleOrNull()?.takeIf { it.isFinite() }
+    fun parse(t: String): Double? = number(t)?.let { Units.fromDisplay(it, signal.unit, imp) }
     val fields = listOf(minText, maxText, warnAbove, alarmAbove, warnBelow, alarmBelow)
-    val invalid = fields.any { it.isNotBlank() && it.trim().replace(',', '.').toDoubleOrNull() == null }
+    val badRange = number(minText)?.let { lo -> number(maxText)?.let { hi -> hi <= lo } } == true
+    val invalid = badRange || fields.any { it.isNotBlank() && number(it) == null }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -208,30 +214,30 @@ fun GaugeDialog(
                             { decimals = options[it] }, Modifier.fillMaxWidth(),
                         )
                         Spacer(Modifier.height(12.dp))
-                        Label("Gauge range ($unitLabel) – empty = default")
+                        Label(t("Gauge range (%1\$s) – empty = default", unitLabel))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             NumberField("Min", minText, { minText = it }, Modifier.weight(1f))
                             NumberField("Max", maxText, { maxText = it }, Modifier.weight(1f))
                         }
                         Spacer(Modifier.height(12.dp))
-                        Label("Your own limits ($unitLabel) – orange = warning, red = alarm")
+                        Label(t("Your own limits (%1\$s) – orange = warning, red = alarm", unitLabel))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            NumberField("Warn above", warnAbove, { warnAbove = it }, Modifier.weight(1f))
-                            NumberField("Alarm above", alarmAbove, { alarmAbove = it }, Modifier.weight(1f))
+                            NumberField(t("Warn above"), warnAbove, { warnAbove = it }, Modifier.weight(1f))
+                            NumberField(t("Alarm above"), alarmAbove, { alarmAbove = it }, Modifier.weight(1f))
                         }
                         Spacer(Modifier.height(6.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            NumberField("Warn below", warnBelow, { warnBelow = it }, Modifier.weight(1f))
-                            NumberField("Alarm below", alarmBelow, { alarmBelow = it }, Modifier.weight(1f))
+                            NumberField(t("Warn below"), warnBelow, { warnBelow = it }, Modifier.weight(1f))
+                            NumberField(t("Alarm below"), alarmBelow, { alarmBelow = it }, Modifier.weight(1f))
                         }
                         Text(
-                            if (signal.gauge.severity != null) "Leave all four empty to keep the app's built-in colours."
-                            else "Without limits the gauge stays blue.",
+                            if (signal.gauge.severity != null) t("Leave all four empty to keep the app's built-in colours.")
+                            else t("Without limits the gauge stays blue."),
                             style = MaterialTheme.typography.bodySmall, color = Palette.TextFaint,
                         )
                         Spacer(Modifier.height(12.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("Show lowest / highest", Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                            Text(t("Show lowest / highest"), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
                             Switch(
                                 showPeaks, { showPeaks = it },
                                 colors = SwitchDefaults.colors(checkedTrackColor = Palette.Accent, checkedThumbColor = Palette.OnAccent),
@@ -241,13 +247,13 @@ fun GaugeDialog(
                             val d = Units.decimals(signal.decimals, signal.unit, imp)
                             Text(
                                 extremes?.let {
-                                    "This trip: lowest ${formatValue(Units.toDisplay(it.min, signal.unit, imp), d)}, " +
+                                    t("This trip: lowest %1\$s, ", formatValue(Units.toDisplay(it.min, signal.unit, imp), d)) +
                                         "highest ${formatValue(Units.toDisplay(it.max, signal.unit, imp), d)} $unitLabel"
-                                } ?: "No values yet this trip.",
+                                } ?: t("No values yet this trip."),
                                 Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = Palette.TextDim,
                             )
                             Spacer(Modifier.width(8.dp))
-                            SmallTextButton("Reset", onResetPeaks, enabled = extremes != null)
+                            SmallTextButton(t("Reset"), onResetPeaks, enabled = extremes != null)
                         }
                     }
                 }
@@ -255,7 +261,7 @@ fun GaugeDialog(
         },
         confirmButton = {
             if (tab == 1) {
-                SmallTextButton("Save", {
+                SmallTextButton(t("Save"), {
                     onSave(
                         GaugeSettings(
                             imperial = imperial,
@@ -271,11 +277,11 @@ fun GaugeDialog(
                     )
                 }, enabled = !invalid)
             } else {
-                SmallTextButton("Close", onDismiss)
+                SmallTextButton(t("Close"), onDismiss)
             }
         },
         dismissButton = {
-            if (tab == 1) SmallTextButton("Cancel", onDismiss, color = Palette.TextDim)
+            if (tab == 1) SmallTextButton(t("Cancel"), onDismiss, color = Palette.TextDim)
         },
     )
 }
@@ -291,6 +297,6 @@ private fun NumberField(label: String, value: String, onChange: (String) -> Unit
     OutlinedTextField(
         value, onChange, modifier = modifier, singleLine = true, label = { Text(label) },
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-        isError = value.isNotBlank() && value.trim().replace(',', '.').toDoubleOrNull() == null,
+        isError = value.isNotBlank() && value.trim().replace(',', '.').toDoubleOrNull()?.takeIf { it.isFinite() } == null,
     )
 }

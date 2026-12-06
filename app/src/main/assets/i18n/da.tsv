@@ -1,0 +1,712 @@
+# DashWise da – generated, 711/723 strings. Native review welcome.
+No stored trouble codes.	Ingen gemte fejlkoder.
+Could not read codes: %1$s	Kunne ikke læse koder: %1$s
+Your car	Din bil
+Health, last drive and connection at a glance	Tilstand, seneste tur og forbindelse på et øjeblik
+Stored trouble codes	Gemte fejlkoder
+Clearing codes (mode 04) is blocked by the safety whitelist.	Sletning af koder (mode 04) er blokeret af sikkerhedslisten.
+Close	Luk
+your adapter	din adapter
+Live data from the engine via %1$s	Live motordata via %1$s
+Not connected	Ikke forbundet
+Plug in %1$s and switch the ignition on	Sæt %1$s i og slå tændingen til
+No adapter set up yet	Ingen adapter sat op endnu
+Engine not answering	Motoren svarer ikke
+Switch the ignition on – the app keeps trying	Slå tændingen til – appen bliver ved med at prøve
+Looking for %1$s	Leder efter %1$s
+Next try in %1$s s	Næste forsøg om %1$s s
+Talking to %1$s	Taler med %1$s
+Allow Bluetooth	Tillad Bluetooth
+Open Live	Åbn Live
+Disconnect	Afbryd
+Connect to %1$s	Forbind til %1$s
+Find your adapter	Find din adapter
+Stop	Stop
+Car health	Bilens tilstand
+From this engine start	Fra denne motorstart
+From your last drive	Fra din seneste tur
+Measured every time the engine starts	Måles hver gang motoren starter
+%.1f V now	%.1f V nu
+rest %.1f V	hvile %.1f V
+cranking %.1f V	start %.1f V
+Weak – have it tested	Svagt – få det testet
+Trouble codes	Fejlkoder
+Read at engine start	Læst ved motorstart
+None stored	Ingen gemt
+ · warning light on	 · advarselslampe tændt
+Fuel trim (long-term)	Brændstofkorrektion (langsigtet)
+last trip	seneste tur
+After the first warm drive	Efter første varme tur
+Slightly high	Lidt højt
+Read trouble codes now	Læs fejlkoder nu
+Diagnosis ›	Diagnose ›
+Driving now	Kører nu
+Last drive	Seneste tur
+Tap for details	Tryk for detaljer
+Distance	Distance
+%.1f km	%.1f km
+Time	Tid
+Top speed	Topfart
+%.0f km/h	%.0f km/t
+No drives yet. They are recorded automatically while the adapter is connected and the engine runs.	Ingen ture endnu. De optages automatisk, mens adapteren er forbundet og motoren kører.
+Average	Gennemsnit
+Max coolant	Maks. kølevæske
+Max oil	Maks. olie
+Max boost	Maks. ladetryk
+%.2f bar	%.2f bar
+Economy	Forbrug
+%.1f L/100 km	%.1f L/100 km
+Fuel	Brændstof
+Cost	Pris
+No drive uploaded yet	Ingen tur uploadet endnu
+Last drive: upload failed	Seneste tur: upload mislykkedes
+Last drive: waiting to upload	Seneste tur: venter på upload
+Last drive uploaded ✓	Seneste tur uploadet ✓
+Cloud backup	Cloud-backup
+What your car supports	Hvad din bil understøtter
+%1$s standard values reported	%1$s standardværdier rapporteret
+Read the first time you connect	Læses første gang du forbinder
+Contacting the server…	Kontakter serveren…
+Signing in…	Logger ind…
+Sign-in returned an unexpected credential.	Login returnerede uventede loginoplysninger.
+Google sign-in failed: %1$s	Google-login mislykkedes: %1$s
+The server refused the sign-in: %1$s	Serveren afviste login: %1$s
+Signing out…	Logger ud…
+Deleting your account…	Sletter din konto…
+Your account and all your data on the server have been deleted. Files on this phone are untouched.	Din konto og alle dine data på serveren er slettet. Filer på denne telefon er ikke rørt.
+Could not delete: %1$s	Kunne ikke slette: %1$s
+Downloading your data…	Henter dine data…
+My DashWise data	Mine DashWise-data
+Could not download: %1$s	Kunne ikke hente: %1$s
+Signed in	Logget ind
+Old access code	Gammel adgangskode
+Not signed in	Ikke logget ind
+Keep your drives on the server and look back at your car's history	Gem dine ture på serveren, og se tilbage på din bils historik
+This build has no server built in (dashwise.serverUrl in local.properties).	Denne version har ingen indbygget server (dashwise.serverUrl i local.properties).
+Sign-in is not available yet (the server could not be reached, or it still runs the old version).	Login er ikke tilgængeligt endnu (serveren kan ikke nås eller kører en gammel version).
+Sign-in is not set up on the server yet.	Login er ikke sat op på serveren endnu.
+Try again	Prøv igen
+Sign in with your Google account to back up your drives. Only you can see your data. 	Log ind med din Google-konto for at sikkerhedskopiere dine ture. Kun du kan se dine data. 
+The server stores your e-mail address and the files you choose to upload – nothing else. 	Serveren gemmer din e-mailadresse og de filer, du uploader – intet andet. 
+Bluetooth addresses, nearby devices, your phone model and your VIN are removed before upload.	Bluetooth-adresser, enheder i nærheden, din telefonmodel og dit stelnummer fjernes før upload.
+Sign in with Google	Log ind med Google
+Privacy policy	Privatlivspolitik
+This phone still uses the old shared access code. Sign in with Google to switch to your own account.	Denne telefon bruger stadig den gamle fælles adgangskode. Log ind med Google for at skifte til din egen konto.
+Signed in as %1$s	Logget ind som %1$s
+ of %1$s used	 af %1$s brugt
+ · files are kept %1$s days	 · filer gemmes i %1$s dage
+Uploading is off	Upload er slået fra
+Last drive: upload failed – 	Seneste tur: upload mislykkedes – 
+Last drive: uploading…	Seneste tur: uploader…
+Last drive: waiting for Wi-Fi	Seneste tur: venter på wi-fi
+Last drive: waiting for internet	Seneste tur: venter på internet
+Upload my drives automatically	Upload mine ture automatisk
+Only over Wi-Fi	Kun via wi-fi
+Upload debug log	Upload fejlsøgningslog
+Retry	Prøv igen
+Your data	Dine data
+Download my data	Hent mine data
+Delete account	Slet konto
+Sign out	Log ud
+Analyses	Analyser
+Delete your account?	Slet din konto?
+This permanently deletes your account and every file and analysis stored on the server. 	Dette sletter permanent din konto og alle filer og analyser gemt på serveren. 
+Logs on this phone are not touched. Type your e-mail address to confirm.	Logfiler på denne telefon røres ikke. Skriv din e-mailadresse for at bekræfte.
+Delete everything	Slet alt
+Cancel	Annuller
+No browser found	Ingen browser fundet
+Uploaded	Uploadet
+Uploading	Uploader
+Waiting	Venter
+Upload failed	Upload mislykkedes
+Done	Færdig
+Failed	Mislykkedes
+Working	Arbejder
+Ask Claude	Spørg Claude
+Question (optional)	Spørgsmål (valgfrit)
+e.g. Is the warm-up normal? What could DID 1100 be?	f.eks. Er opvarmningen normal? Hvad kan DID 1100 være?
+Runs on your server with your Anthropic key; billed per use (typically a few cents).	Kører på din server med din Anthropic-nøgle; betales pr. brug (typisk få øre).
+Send	Send
+Not found.	Ikke fundet.
+Uploading files…	Uploader filer…
+Waiting for the server…	Venter på serveren…
+Claude is analysing… %1$s:%2$s	Claude analyserer… %1$s:%2$s
+Question: %1$s	Spørgsmål: %1$s
+Note: %1$s	Note: %1$s
+%1$s in / %2$s out tokens	%1$s tokens ind / %2$s ud
+Copy	Kopiér
+Delete	Slet
+Connect once with the ignition on to see what the engine ECU offers	Forbind én gang med tændingen slået til for at se, hvad motorstyringen tilbyder
+What the engine ECU reported it supports	Hvad motorstyringen melder, at den understøtter
+Show list	Vis liste
+Not read yet.	Ikke læst endnu.
+Standard values	Standardværdier
+Asked via	Spurgt via
+Mode 22	Mode 22
+not scanned	ikke scannet
+The ECU answers "service not supported" (NRC 11) to every mode 22 request, so manufacturer 	Styreenheden svarer "tjeneste ikke understøttet" (NRC 11) på alle mode 22-forespørgsler, så fabrikant- 
+values can't be read this way. Standard values still work, and on Suzuki engines the oil temperature 	værdier kan ikke læses på den måde. Standardværdier virker stadig, og på Suzuki-motorer kommer olietemperaturen 
+comes from the engine data block (21 00) instead.	i stedet fra motorens datablok (21 00).
+From the 0100/0120/0140 answers of the engine ECU. "+ Live" adds it to the current layout (%1$s).	Fra motorstyringens svar på 0100/0120/0140. "+ Live" tilføjer den til det nuværende layout (%1$s).
+ · not supported	 · ikke understøttet
+on Live	på Live
++ Live	+ Live
+Hide what your car doesn't have	Skjul det, din bil ikke har
+Also show what your car doesn't have (%1$s)	Vis også det, din bil ikke har (%1$s)
+%1$s devices, %2$s unnamed; named: 	%1$s enheder, %2$s uden navn; med navn: 
+Bluetooth permission needed	Bluetooth-tilladelse kræves
+Used to find and talk to the OBD adapter. Location is never used.	Bruges til at finde og tale med OBD-adapteren. Placering bruges aldrig.
+Grant permissions	Giv tilladelser
+Bluetooth is off	Bluetooth er slået fra
+Turn Bluetooth on	Slå Bluetooth til
+Adapters nearby	Adaptere i nærheden
+Plug the adapter in and switch the ignition on	Sæt adapteren i, og slå tændingen til
+Scan	Søg
+Test build only · a pretend car with moving values · nothing is uploaded or saved as a trip	Kun testversion · en simuleret bil med skiftende værdier · intet uploades eller gemmes som tur
+No devices yet. Tap Scan.	Ingen enheder endnu. Tryk på Søg.
+OBD adapter	OBD-adapter
+%1$s · signal %2$s dBm · tap to connect	%1$s · signal %2$s dBm · tryk for at forbinde
+No adapter recognised yet. Plug the adapter into the OBD port and switch the ignition on, then tap Scan again. If yours has an unusual name, look under Other devices.	Ingen adapter genkendt endnu. Sæt adapteren i OBD-stikket, slå tændingen til, og tryk på Søg igen. Hvis din har et usædvanligt navn, så kig under Andre enheder.
+Other devices	Andre enheder
+Hide %1$s unnamed devices	Skjul %1$s enheder uden navn
+Show %1$s unnamed devices	Vis %1$s enheder uden navn
+Unnamed device	Enhed uden navn
+Paired adapters (classic Bluetooth)	Parrede adaptere (klassisk Bluetooth)
+Most cheap ELM327 adapters use classic Bluetooth. Pair them once in Android's Bluetooth settings 	De fleste billige ELM327-adaptere bruger klassisk Bluetooth. Par dem én gang i Androids Bluetooth-indstillinger 
+(the PIN is usually 1234 or 0000), then pick them here.	(pinkoden er normalt 1234 eller 0000), og vælg dem så her.
+Allow Bluetooth above first.	Tillad Bluetooth ovenfor først.
+No paired classic-Bluetooth devices.	Ingen parrede klassiske Bluetooth-enheder.
+Paired device	Parret enhed
+ · looks like an OBD adapter · tap to connect	 · ligner en OBD-adapter · tryk for at forbinde
+ · tap to connect	 · tryk for at forbinde
+Open Bluetooth settings to pair	Åbn Bluetooth-indstillinger for at parre
+Known adapters	Kendte adaptere
+Auto-connect on start	Forbind automatisk ved start
+Adapter traffic	Adaptertrafik
+Read-only whitelist (01, 03, 09, 22 + safe AT) · also saved to the debug log (%1$s KB)	Skrivebeskyttet liste (01, 03, 09, 22 + sikre AT) · gemmes også i fejlsøgningsloggen (%1$s KB)
+Share log	Del log
+The debug log is empty	Fejlsøgningsloggen er tom
+DashWise debug log	DashWise-fejlsøgningslog
+Clear	Ryd
+Commands and replies appear here once connected. If something goes wrong, 	Kommandoer og svar vises her, når du er forbundet. Hvis noget går galt, 
+tap Share log afterwards: the file keeps everything, including crashes.	tryk bagefter på Del log: filen gemmer alt, også nedbrud.
+Clear the debug log?	Ryd fejlsøgningsloggen?
+Deletes the saved log file on this phone. Share it first if you still need it.	Sletter den gemte logfil på denne telefon. Del den først, hvis du stadig har brug for den.
+Pick an adapter below.	Vælg en adapter nedenfor.
+Attempt %1$s: %2$s. Next try in %3$s s.	Forsøg %1$s: %2$s. Næste forsøg om %3$s s.
+%1$s · engine answers as %2$s (asked via %3$s)	%1$s · motoren svarer som %2$s (spurgt via %3$s)
+Initializing adapter	Initialiserer adapter
+ECU not answering	Styreenheden svarer ikke
+%1$s (attempt %2$s)	%1$s (forsøg %2$s)
+Waiting for adapter…	Venter på adapter…
+Adapter	Adapter
+Re-initialize	Initialisér igen
+Connect	Forbind
+Engine cold – keep below %1$s rpm	Kold motor – hold under %1$s o/min
+Gentle throttle until it warms up (%1$s %2$s).	Blidt på speederen, til den er varm (%1$s %2$s).
+Warming up – keep below %1$s rpm	Varmer op – hold under %1$s o/min
+Almost there (%1$s %2$s).	Næsten (%1$s %2$s).
+Engine warm ✓	Motoren varm ✓
+Full power available (%1$s %2$s).	Fuld kraft tilgængelig (%1$s %2$s).
+OK to switch off ✓	OK at slukke ✓
+The turbo has cooled down.	Turboen er kølet af.
+Turbo cool-down	Turbo-afkøling
+You drove hard just now. Let the engine idle before switching off.	Du kørte hårdt lige før. Lad motoren gå i tomgang, før du slukker.
+charging %.1f V	opladning %.1f V
+no trouble codes	ingen fejlkoder
+Car check: OK ✓	Biltjek: OK ✓
+Car check running…	Biltjek kører…
+Car check: attention	Biltjek: obs
+Trip summary	Turoversigt
+Avg speed	Gns. fart
+Max rpm	Maks. omdrejninger
+Fuel used	Brændstof brugt
+Calculated from air flow and fuel trims – usually within 5–10 % of the pump.	Beregnet ud fra luftmængde og brændstofkorrektion – normalt inden for 5–10 % af pumpen.
+LTFT (warm)	LTFT (varm)
+Warm-up	Opvarmning
+Car check	Biltjek
+Rest %.1f V	Hvile %.1f V
+Cranking %.1f V	Start %.1f V
+Charging %.1f V	Opladning %.1f V
+No trouble codes	Ingen fejlkoder
+Not measured (app connected after the engine started).	Ikke målt (appen forbandt efter motorstart).
+Warnings	Advarsler
+Uploaded ✓	Uploadet ✓
+Upload waiting	Upload venter
+Not uploaded	Ikke uploadet
+No trips yet	Ingen ture endnu
+Trips are recorded automatically when the engine runs while the adapter is connected.	Ture optages automatisk, når motoren kører med adapteren forbundet.
+%.1f km · 	%.1f km · 
+ · max %.0f °C	 · maks. %.0f °C
+Check	Tjek
+Driving	Kørsel
+Locked while driving	Låst under kørsel
+Automatic features for long rides	Automatiske funktioner til lange ture
+Record trips automatically (engine on → log, off → save & upload)	Optag ture automatisk (motor tændt → log, slukket → gem og upload)
+Turbo cool-down timer after hard driving	Turbo-afkølingstimer efter hård kørsel
+Warm-up guide (lower rev limit while cold)	Opvarmningsguide (lavere omdrejningsgrænse når kold)
+Lock settings and editing while driving	Lås indstillinger og redigering under kørsel
+For fuel use, economy (L/100 km) and the cost of every trip.	Til brændstofforbrug, forbrug (L/100 km) og prisen for hver tur.
+Fuel type	Brændstoftype
+Diesel engines run lean at a changing mixture, so consumption can only be shown when the engine reports its own fuel rate (PID 5E).	Dieselmotorer kører magert med skiftende blanding, så forbruget kan kun vises, hvis motoren melder sit eget brændstofflow (PID 5E).
+Price per litre (%1$s) – optional	Pris pr. liter (%1$s) – valgfri
+Display	Visning
+Night mode	Nattilstand
+Auto (light sensor)	Auto (lyssensor)
+Dim the screen at night	Dæmp skærmen om natten
+Units for all gauges	Enheder for alle målere
+Sets every gauge on every layout at once. You can still change single gauges by tapping them.	Indstiller alle målere i alle layouts på én gang. Enkelte målere kan stadig ændres ved at trykke på dem.
+Metric (°C, bar, km/h)	Metrisk (°C, bar, km/t)
+Imperial (°F, psi, mph)	Imperial (°F, psi, mph)
+Android Auto	Android Auto
+Full-screen dashboard drawn by DashWise, or the classic Android Auto card grid. Changes show up on the car screen straight away.	Fuldskærmsinstrument tegnet af DashWise, eller Android Autos klassiske kortgitter. Ændringer vises med det samme på bilens skærm.
+Open DashWise when Android Auto starts	Åbn DashWise, når Android Auto starter
+Android Auto reopens the last navigation app it showed – usually DashWise. If another app comes up instead, the car screen shows "Tap to open DashWise".	Android Auto genåbner den sidst viste navigationsapp – normalt DashWise. Hvis en anden app kommer frem, viser bilens skærm "Tryk for at åbne DashWise".
+Full-screen dashboard	Fuldskærmsinstrument
+Needs Android Auto to trust the app (Play, or UnknownAuto for sideloaded builds). Switch off if the car shows an error.	Android Auto skal stole på appen (Play, eller UnknownAuto til sideloadede versioner). Slå fra, hvis bilen viser en fejl.
+Classic grid: six cards in Android Auto's own layout.	Klassisk gitter: seks kort i Android Autos eget layout.
+Design	Design
+Eight cards, 4 × 2 – like the phone's Live screen.	Otte kort, 4 × 2 – som telefonens Live-skærm.
+Big ring in the middle (value 1 around value 2), three cards left and right.	Stor ring i midten (værdi 1 omkring værdi 2), tre kort til venstre og højre.
+Six huge numbers on black, no boxes – easiest to read at night. Uses values 1–6.	Seks kæmpe tal på sort, uden bokse – nemmest at læse om natten. Bruger værdi 1–6.
+Shift-light bar from value 1, big value 1 and 2, four cards below. Uses values 1–6.	Skiftelys-bjælke fra værdi 1, store værdier 1 og 2, fire kort nedenunder. Bruger værdi 1–6.
+Live – exactly what the car screen shows	Live – præcis det, bilens skærm viser
+Example values – connect to the car to see your own	Eksempelværdier – forbind til bilen for at se dine egne
+Standard	Standard
+Wide	Bred
+Classic grid: Android Auto arranges these cards itself – an approximation.	Klassisk gitter: Android Auto placerer selv disse kort – en tilnærmelse.
+Wide: head units with a long, low screen.	Bred: anlæg med en lang, lav skærm.
+Standard: most head units (and the test head unit).	Standard: de fleste anlæg (og testanlægget).
+Dashboard values	Instrumentværdier
+Default	Standard
+Trip (distance · time)	Tur (distance · tid)
+special card	specialkort
+special card · battery + trouble codes at start	specialkort · batteri + fejlkoder ved start
+Dashboard value %1$s	Instrumentværdi %1$s
+Android Auto tiles	Android Auto-felter
+special tile · opens trip details	specialfelt · åbner turdetaljer
+special tile · battery + trouble codes at start	specialfelt · batteri + fejlkoder ved start
+Tile %1$s on the car screen	Felt %1$s på bilens skærm
+Driving – settings and editing are locked until you stop.	Kører – indstillinger og redigering er låst, til du holder stille.
+your confirmed DID %1$s %2$s	dit bekræftede DID %1$s %2$s
+adapter voltage	adapterspænding
+MAP − baro	MAP − lufttryk
+calculated by the engine · Suzuki data block 21 00	beregnet af motoren · Suzuki-datablok 21 00
+calculated from air flow and fuel trims (or the engine's fuel rate)	beregnet ud fra luftmængde og brændstofkorrektion (eller motorens brændstofflow)
+ · not checked yet (connect first)	 · ikke tjekket endnu (forbind først)
+ · not supported by your car	 · ikke understøttet af din bil
+Search, e.g. oil, load, lambda	Søg, f.eks. olie, belastning, lambda
+Nothing your car supports matches.	Intet, som din bil understøtter, passer.
+Hide %1$s values your car doesn't have	Skjul %1$s værdier, din bil ikke har
+Show %1$s values your car doesn't have	Vis %1$s værdier, din bil ikke har
+on screen · swaps	på skærmen · bytter
+Gauge range (%1$s) – empty = default	Målerens område (%1$s) – tomt = standard
+Your own limits (%1$s) – orange = warning, red = alarm	Dine egne grænser (%1$s) – orange = advarsel, rød = alarm
+Warn above	Advar over
+Alarm above	Alarm over
+Warn below	Advar under
+Alarm below	Alarm under
+Leave all four empty to keep the app's built-in colours.	Lad alle fire være tomme for at beholde appens indbyggede farver.
+Without limits the gauge stays blue.	Uden grænser forbliver måleren blå.
+Show lowest / highest	Vis laveste / højeste
+This trip: lowest %1$s, 	Denne tur: laveste %1$s, 
+No values yet this trip.	Ingen værdier endnu på denne tur.
+Reset	Nulstil
+Save	Gem
+Save as…	Gem som…
+Read DTCs	Læs DTC
+Parked only	Kun parkeret
+Edit layout	Redigér layout
++ Add gauge	+ Tilføj måler
+Tap a gauge to change its value, units, limits or peaks.	Tryk på en måler for at ændre værdi, enheder, grænser eller toppe.
+Add a gauge	Tilføj en måler
+Save layout as	Gem layout som
+e.g. Track, Warm-up	f.eks. Bane, Opvarmning
+Stored trouble codes (mode 03)	Gemte fejlkoder (mode 03)
+Gauge settings	Målerindstillinger
+Logger CSV	Logger-CSV
+Logger	Logger
+Timestamped CSV, one row per poll cycle. Keeps running with the screen off.	CSV med tidsstempel, én række pr. aflæsning. Kører videre med skærmen slukket.
+Ready to record	Klar til at optage
+Rows	Rækker
+Values	Værdier
+Values to record	Værdier at optage
+All	Alle
+None	Ingen
+Saved logs	Gemte logs
+Recorded automatically with the engine	Optaget automatisk med motoren
+Share to Drive, e-mail, Files …	Del til Drev, e-mail, Filer …
+No logs yet	Ingen logs endnu
+Start a recording and it will appear here.	Start en optagelse, så vises den her.
+%1$s · %2$s KB	%1$s · %2$s KB
+Upload	Upload
+Share	Del
+Reconnecting in %1$s s	Forbinder igen om %1$s s
+Initializing · %1$s	Initialiserer · %1$s
+Adapter OK · ECU not answering	Adapter OK · styreenheden svarer ikke
+REC log	REC log
+REC decode	REC afkodning
+Scan %1$s %	Scan %1$s %
+Turbo cooled ✓	Turbo kølet af ✓
+Turbo cool-down 0:%02d	Turbo-afkøling 0:%02d
+☾ Auto	☾ Auto
+☀ Auto	☀ Auto
+☾ Night	☾ Nat
+☀ Day	☀ Dag
+Reading trouble codes…	Læser fejlkoder…
+Reading emission readiness…	Læser emissionsparathed…
+Reading freeze frame…	Læser freeze frame…
+Could not read – is the ignition on?	Kunne ikke læse – er tændingen slået til?
+Diagnosis	Diagnose
+Trouble codes in plain language, emission readiness and freeze frame. Read-only: nothing is changed or cleared.	Fejlkoder i klart sprog, emissionsparathed og freeze frame. Kun læsning: intet ændres eller slettes.
+Read now	Læs nu
+Connect to the car first (ignition on).	Forbind til bilen først (tændingen slået til).
+No stored trouble codes ✓	Ingen gemte fejlkoder ✓
+DashWise cannot clear codes (read-only on purpose). A code that stays after repair is cleared by a workshop or comes back if the fault is still there.	DashWise kan ikke slette koder (kun læsning, med vilje). En kode, der bliver efter reparation, slettes af et værksted eller kommer igen, hvis fejlen stadig er der.
+Emission readiness	Emissionsparathed
+The engine's own self-tests. An emission test that uses OBD wants them all complete and no warning light.	Motorens egne selvtests. En emissionstest via OBD kræver, at de alle er færdige, og at ingen advarselslampe lyser.
+The engine does not report readiness.	Motoren melder ikke parathed.
+Warning light is on – not ready	Advarselslampe tændt – ikke klar
+Ready – all %1$s self-tests complete ✓	Klar – alle %1$s selvtests færdige ✓
+Not ready yet – %1$s of %2$s self-tests still running	Ikke klar endnu – %1$s af %2$s selvtests kører stadig
+not yet	ikke endnu
+Self-tests finish during normal driving: a cold start, then 15–20 minutes of mixed town and steady motorway driving, sometimes spread over a few days. 	Selvtests bliver færdige under normal kørsel: en koldstart, derefter 15–20 minutters blandet bykørsel og jævn motorvejskørsel, nogle gange fordelt over et par dage. 
+They start again after the battery was disconnected or codes were cleared.	De starter forfra, når batteriet har været frakoblet eller koder er slettet.
+%1$s engine · %2$s stored code(s) reported	%1$s-motor · %2$s gemt(e) kode(r) rapporteret
+Freeze frame	Freeze frame
+The engine values saved at the moment a trouble code was stored – speed, temperature, load …	Motorværdierne gemt i det øjeblik, en fejlkode blev gemt – fart, temperatur, belastning …
+Not available yet: reading freeze frames (OBD mode 02) is not on the app's safety whitelist.	Ikke tilgængeligt endnu: læsning af freeze frames (OBD mode 02) er ikke på appens sikkerhedsliste.
+No freeze frame stored ✓	Ingen freeze frame gemt ✓
+Stored by %1$s – %2$s	Gemt af %1$s – %2$s
+Serious – have it checked now	Alvorligt – få det tjekket nu
+Have it checked soon	Få det tjekket snart
+Check when convenient	Tjek når det passer
+ · manufacturer-specific	 · fabrikantspecifik
+ · reported by 	 · rapporteret af 
+the engine (7E8)	motoren (7E8)
+the transmission (7E9)	gearkassen (7E9)
+Could not send – try again later.	Kunne ikke sende – prøv igen senere.
+Feedback & ideas	Feedback og idéer
+Missing a value, a gauge, a feature? Found a bug? Every message is read and helps make DashWise better.	Mangler du en værdi, en måler, en funktion? Fundet en fejl? Hver besked bliver læst og hjælper med at gøre DashWise bedre.
+This build has no feedback server set up.	Denne version har ingen feedbackserver.
+What is it about?	Hvad handler det om?
+Your idea – what should DashWise do?	Din idé – hvad skal DashWise kunne?
+What happened, and what did you expect?	Hvad skete der, og hvad forventede du?
+Your question	Dit spørgsmål
+Your message	Din besked
+Your e-mail (optional – only if you'd like a reply)	Din e-mail (valgfri – kun hvis du vil have svar)
+Attach the debug log (helps with problems). Bluetooth addresses, nearby device names, the phone model and your VIN are removed first.	Vedhæft fejlsøgningsloggen (hjælper ved problemer). Bluetooth-adresser, navne på enheder i nærheden, telefonmodellen og dit stelnummer fjernes først.
+Thank you! Your message arrived (#%1$s).	Tak! Din besked er modtaget (#%1$s).
+Sent anonymously: not linked to your account, no location. Sent along: your message, the type, the app and 	Sendt anonymt: ikke knyttet til din konto, ingen placering. Sendes med: din besked, typen, app- og 
+Android version, your e-mail only if you fill it in, and the debug log only if ticked. See Settings → Privacy.	Android-version, din e-mail kun hvis du udfylder den, og loggen kun hvis afkrydset. Se Indstillinger → Privatliv.
+%,.0f km	%,.0f km
+Cars	Biler
+Each car keeps its own trips, fuel settings, odometer and maintenance. When a car connects, DashWise recognises it by its VIN and switches to it.	Hver bil har egne ture, brændstofindstillinger, kilometertæller og vedligeholdelse. Når en bil forbinder, genkender DashWise den på stelnummeret og skifter til den.
+  ·  in use	  ·  i brug
+VIN not read yet	Stelnummer ikke læst endnu
+Rename	Omdøb
+Name of another car	Navn på en anden bil
+Add	Tilføj
+Tap a car to use it. A car that connects with a VIN DashWise hasn't seen yet gets its own profile automatically. The VIN stays on this phone.	Tryk på en bil for at bruge den. En bil, der forbinder med et stelnummer, DashWise ikke har set, får automatisk sin egen profil. Stelnummeret bliver på denne telefon.
+Rename car	Omdøb bil
+Delete %1$s?	Slet %1$s?
+Its odometer, maintenance reminders and service history are removed from this phone. Trips stay in the trip list files.	Kilometertæller, vedligeholdelsespåmindelser og servicehistorik fjernes fra denne telefon. Ture forbliver i turfilerne.
+Odometer · %1$s	Kilometertæller · %1$s
+Enter the reading once; DashWise then adds the distance of every trip.	Indtast tallet én gang; DashWise lægger derefter hver turs distance til.
+Read from the car itself.	Læst direkte fra bilen.
+Your reading plus the distance DashWise measured since. Correct it now and then.	Dit tal plus den distance, DashWise har målt siden. Ret det af og til.
+Not set	Ikke sat
+Measured by DashWise for this car: %1$s	Målt af DashWise for denne bil: %1$s
+Odometer now (km)	Kilometertæller nu (km)
+Set	Sæt
+Reminders	Påmindelser
+Common intervals to start with – check your service book and adjust them. You get a notification when something is due.	Almindelige intervaller at starte med – tjek din servicebog, og tilpas dem. Du får en notifikation, når noget skal gøres.
+No reminders. Add one below.	Ingen påmindelser. Tilføj en nedenfor.
+not recorded yet – log a service to start	ikke registreret endnu – log et service for at starte
+Add reminder	Tilføj påmindelse
+Restore common ones	Gendan de almindelige
+Log a service	Log et service
+Service history	Servicehistorik
+Nothing logged yet.	Intet logget endnu.
+Total spent: 	Brugt i alt: 
+every %,d km	hver %,d km
+no interval	intet interval
+New reminder	Ny påmindelse
+Edit reminder	Redigér påmindelse
+What	Hvad
+Every … km (empty = no distance limit)	Hver … km (tomt = ingen distancegrænse)
+Every … months (empty = no time limit)	Hver … måned (tomt = ingen tidsgrænse)
+Give it a name and at least one interval.	Giv den et navn og mindst ét interval.
+Delete this reminder	Slet denne påmindelse
+Date: 	Dato: 
+Odometer at the service (km) – optional	Kilometertæller ved service (km) – valgfri
+Odometer at the service (km)	Kilometertæller ved service (km)
+What was done	Hvad der blev gjort
+Cost (%1$s) – optional	Pris (%1$s) – valgfri
+Note – optional	Note – valgfri
+No odometer is set for this car yet, so this reading is also used as today's odometer.	Der er endnu ingen kilometertæller sat for denne bil, så dette tal bruges også som dagens stand.
+Maintenance · %1$s	Vedligeholdelse · %1$s
+Open ›	Åbn ›
+Log your last service to get oil-change and service reminders.	Log dit seneste service for at få påmindelser om olieskift og service.
+All good.	Alt er godt.
+ Next: %1$s 	 Næste: %1$s 
+Performance	Ydelse
+Only on a closed track or where it is legal and safe. Results appear after the run – keep your eyes on the road.	Kun på lukket bane eller hvor det er lovligt og sikkert. Resultaterne vises efter kørslen – hold øjnene på vejen.
+While this page is open only speed and rpm are read, as fast as possible, for accurate times. Other values pause.	Mens denne side er åben, læses kun fart og omdrejninger, så hurtigt som muligt, for præcise tider. Andre værdier sættes på pause.
+Connect to the car to use the timers.	Forbind til bilen for at bruge tidtagningen.
+Timers	Tidtagning
+Ready – accelerate through 80 km/h	Klar – accelerér forbi 80 km/t
+Slow down below 75 km/h to arm	Sæt farten ned under 75 km/t for at aktivere
+Ready – starts when you pull away	Klar – starter når du kører
+Stop the car to arm	Stop bilen for at aktivere
+no run yet	ingen kørsel endnu
+Timed from the car's own speed (several samples a second, interpolated): about ±0.2 s.	Taget ud fra bilens egen fart (flere målinger pr. sekund, interpoleret): ca. ±0,2 s.
+Clear all results	Ryd alle resultater
+G-force	G-kraft
+From the phone's motion sensors. Mount the phone firmly; any angle works.	Fra telefonens bevægelsessensorer. Montér telefonen fast; enhver vinkel virker.
+This phone has no suitable motion sensors.	Denne telefon har ingen egnede bevægelsessensorer.
+Accel	Accel.
+Brake	Bremse
+Left	Venstre
+Right	Højre
+Pull away or brake firmly once: DashWise then learns which way is forward and shows cornering forces too.	Accelerér eller brems kraftigt én gang: DashWise lærer så, hvor fremad er, og viser også sidekræfter.
+Reset peaks	Nulstil toppe
+Adapter, scanning, auto-connect, simulator	Adapter, søgning, automatisk forbindelse, simulator
+Google sign-in, uploading, download or delete your data	Google-login, upload, hent eller slet dine data
+Automatic trips, cool-down timer, warm-up guide, lock while driving	Automatiske ture, afkølingstimer, opvarmningsguide, lås under kørsel
+The six cards on the car screen	De seks kort på bilens skærm
+Night mode, dimming, metric or imperial	Nattilstand, dæmpning, metrisk eller imperial
+Several cars, each with its own trips and settings, recognised by VIN	Flere biler, hver med egne ture og indstillinger, genkendt via stelnummer
+Oil change and service reminders, odometer, service history	Påmindelser om olieskift og service, kilometertæller, servicehistorik
+Which values your engine supports	Hvilke værdier din motor understøtter
+Trouble codes explained, emission readiness, freeze frame	Fejlkoder forklaret, emissionsparathed, freeze frame
+0–100, 80–120 and 1/4 mile timers, G-force meter	Tidtagning 0–100, 80–120 og 1/4 mile, G-kraftmåler
+What is stored, what is uploaded	Hvad der gemmes, hvad der uploades
+Scanner, Decode, adapter traffic, debug log	Scanner, Afkodning, adaptertrafik, fejlsøgningslog
+Send an idea, a problem or a question to the developer	Send en idé, et problem eller et spørgsmål til udvikleren
+Version, what you need, safety, legal	Version, hvad du skal bruge, sikkerhed, juridisk
+Mode 22 DID scanner	Mode 22 DID-scanner
+Find what manufacturer values and engine data bytes mean	Find ud af, hvad fabrikantværdier og motordatabytes betyder
+Settings	Indstillinger
+‹ Settings	‹ Indstillinger
+Tools	Værktøjer
+For finding values the standard OBD list doesn't have. Kept out of the way here because most people never need them.	Til at finde værdier, standard-OBD-listen ikke har. Gemt af vejen her, fordi de fleste aldrig får brug for dem.
+Scanner (mode 22)	Scanner (mode 22)
+Sweeps manufacturer DIDs on one control unit. Many engines refuse mode 22 – Suzuki engines too, so on those it finds nothing	Gennemsøger fabrikant-DID'er på én styreenhed. Mange motorer afviser mode 22 – også Suzuki-motorer, så der finder den intet
+Works out what a value means: DIDs the scanner found, or the bytes of the engine data block 21 00 (appears by itself on Suzuki engines). Suggestions stay guesses until you confirm	Finder ud af, hvad en værdi betyder: DID'er, scanneren fandt, eller bytes i motorens datablok 21 00 (dukker selv op på Suzuki-motorer). Forslag forbliver gæt, til du bekræfter dem
+Service 21 test (test build)	Service 21-test (testversion)
+Sends the read-only engine request 21 00 every 2 s for 15 minutes 	Sender den skrivebeskyttede motorforespørgsel 21 00 hvert 2. sekund i 15 minutter 
+and logs the raw answers next to coolant, intake air, MAF, rpm and battery. Start it parked, then drive. 	og logger de rå svar ved siden af kølevæske, indsugningsluft, MAF, omdrejninger og batteri. Start parkeret, og kør så. 
+Nothing else in the app uses this.	Intet andet i appen bruger dette.
+Start test	Start test
+Sample %1$s / %2$s · %3$s min left	Måling %1$s / %2$s · %3$s min tilbage
+Connect to the car first	Forbind til bilen først
+Done – %1$s samples logged	Færdig – %1$s målinger logget
+Not run yet	Ikke kørt endnu
+Privacy	Privatliv
+On this phone	På denne telefon
+Logs, trips and recordings stay on the phone unless you switch on uploading (Settings → Cloud backup). 	Logs, ture og optagelser bliver på telefonen, medmindre du slår upload til (Indstillinger → Cloud-backup). 
+The app does not use GPS or your location.	Appen bruger ikke GPS eller din placering.
+When uploading	Ved upload
+The server stores your e-mail address, your Google account id and the files you upload. Only you can see them. 	Serveren gemmer din e-mailadresse, dit Google-konto-ID og de filer, du uploader. Kun du kan se dem. 
+Before upload the app removes Bluetooth addresses, names of nearby devices, the phone model and your VIN.	Før upload fjerner appen Bluetooth-adresser, navne på enheder i nærheden, telefonmodellen og dit stelnummer.
+Feedback	Feedback
+Feedback (Settings → Feedback & ideas) is sent anonymously: your message, its type, the app and Android version, 	Feedback (Indstillinger → Feedback og idéer) sendes anonymt: din besked, typen, app- og Android-version, 
+your e-mail only if you fill it in, and a scrubbed debug log only if you tick it.	din e-mail kun hvis du udfylder den, og en renset log kun hvis afkrydset.
+Your rights	Dine rettigheder
+Download or delete everything at any time in Settings → Cloud backup, or on the account web page.	Hent eller slet alt når som helst under Indstillinger → Cloud-backup eller på kontoens webside.
+Account page	Kontoside
+DashWise	DashWise
+Live engine data, trip logging and car health for Android and Android Auto	Live motordata, turlogning og bilens tilstand til Android og Android Auto
+%1$s (build %2$s)	%1$s (build %2$s)
+ · test build	 · testversion
+Not reachable right now	Kan ikke nås lige nu
+What you need	Hvad du skal bruge
+An ELM327-compatible OBD2 adapter with Bluetooth LE or classic Bluetooth. Tested with the Vgate iCar Pro BLE.	En ELM327-kompatibel OBD2-adapter med Bluetooth LE eller klassisk Bluetooth. Testet med Vgate iCar Pro BLE.
+Any car whose OBD2 port uses CAN 11-bit at 500 kbit/s – that is most petrol and diesel cars from about 2008 on.	En bil, hvis OBD2-stik bruger CAN 11-bit ved 500 kbit/s – det er de fleste benzin- og dieselbiler fra ca. 2008.
+Android 8.0 or newer. Android Auto is optional.	Android 8.0 eller nyere. Android Auto er valgfrit.
+Safe by design	Sikker fra starten
+DashWise only reads. It can send nothing but the standard read requests (OBD services 01, 03, 09 and 22) 	DashWise læser kun. Den kan kun sende standard læseforespørgsler (OBD-tjenester 01, 03, 09 og 22) 
+and one Suzuki read request for the engine data block (21 00). 	og én Suzuki-læseforespørgsel til motorens datablok (21 00). 
+Writing settings, clearing trouble codes, actuator tests and resets are blocked in the code, so the app cannot change anything in your car.	Skrivning af indstillinger, sletning af fejlkoder, aktuatortests og nulstillinger er blokeret i koden, så appen kan ikke ændre noget i din bil.
+Keep your eyes on the road. Values are for information only and are not a replacement for a workshop diagnosis.	Hold øjnene på vejen. Værdierne er kun til information og erstatter ikke en diagnose på et værksted.
+Legal	Juridisk
+DashWise is an independent app. It is not made by, affiliated with or endorsed by any car maker, Vgate or Google. 	DashWise er en uafhængig app. Den er ikke lavet af, tilknyttet eller godkendt af nogen bilproducent, Vgate eller Google. 
+Product names are used only to describe compatibility. Android and Android Auto are trademarks of Google LLC.	Produktnavne bruges kun til at beskrive kompatibilitet. Android og Android Auto er varemærker tilhørende Google LLC.
+Manage your data	Administrér dine data
+Engine speed	Motoromdrejninger
+Long-term fuel trim	Langsigtet brændstofkorrektion
+Short-term fuel trim	Kortsigtet brændstofkorrektion
+Intake air	Indsugningsluft
+Oil temperature	Olietemperatur
+Unknown value	Ukendt værdi
+Max boost 	Maks. ladetryk 
+Avg speed 	Gns. fart 
+Calculated · warming up	Beregnet · varmer op
+Calculated by the engine	Beregnet af motoren
+Cold – keep revs low	Kold – lave omdrejninger
+Warming up	Varmer op
+Not supported	Ikke understøttet
+Charging OK	Opladning OK
+Starts with the engine	Starter med motoren
+Engine off	Motor slukket
+Runs at engine start	Kører ved motorstart
+Attention · tap	Obs · tryk
+All good	Alt er godt
+Tap to open the dashboard	Tryk for at åbne instrumentet
+Tap the screen, then Connect	Tryk på skærmen, og så på Forbind
+Switch the ignition on – DashWise keeps trying	Slå tændingen til – DashWise bliver ved med at prøve
+Looking for the OBD adapter	Leder efter OBD-adapteren
+Dashboard unavailable – reopen DashWise to retry	Instrumentet er ikke tilgængeligt – åbn DashWise igen
+Big numbers	Store tal
+Top 112 km/h	Top 112 km/t
+Avg speed 54 km/h	Gns. fart 54 km/t
+Max boost 0.58	Maks. ladetryk 0,58
+Min–max +4.6 / +7.9	Min–maks +4,6 / +7,9
+Min–max −3.1 / +4.7	Min–maks −3,1 / +4,7
+Cranking 10.4 V · rest 12.6 V	Start 10,4 V · hvile 12,6 V
+Avg 41 km/h · max 112	Gns. 41 km/t · maks. 112
+Rest 12.6 V · crank 10.4 V	Hvile 12,6 V · start 10,4 V
+Pick your adapter in DashWise on the phone first	Vælg først din adapter i DashWise på telefonen
+Allow Bluetooth in DashWise on the phone first	Tillad først Bluetooth i DashWise på telefonen
+Open DashWise on the phone once and connect to the adapter.	Åbn DashWise én gang på telefonen, og forbind til adapteren.
+Switch the ignition on. The app keeps trying.	Slå tændingen til. Appen bliver ved med at prøve.
+Looking for the OBD adapter.	Leder efter OBD-adapteren.
+DashWise · %1$s	DashWise · %1$s
+Codes	Koder
+Trip	Tur
+OK to switch off	OK at slukke
+\nYou drove hard just now. Let the engine idle before switching off.	\nDu kørte hårdt lige før. Lad motoren gå i tomgang, før du slukker.
+Clearing codes	Sletning af koder
+Not possible: the app only reads (safety whitelist).	Ikke muligt: appen læser kun (sikkerhedsliste).
+This trip	Denne tur
+ · max %.0f km/h	 · maks. %.0f km/t
+Last trip	Seneste tur
+Car check: OK	Biltjek: OK
+Measured at engine start.	Målt ved motorstart.
+No trip yet	Ingen tur endnu
+Start the engine with the adapter connected.	Start motoren med adapteren forbundet.
+My car	Min bil
+Car %1$s	Bil %1$s
+Recognised %1$s	Genkendte %1$s
+New car: %1$s. Rename it in Settings → Cars.	Ny bil: %1$s. Omdøb den under Indstillinger → Biler.
+Maintenance due	Vedligeholdelse påkrævet
+Maintenance soon	Vedligeholdelse snart
+%,.0f km overdue	%,.0f km over
+in %,.0f km	om %,.0f km
+%1$s days overdue	%1$s dage over
+in %1$s days	om %1$s dage
+in %1$s months	om %1$s måneder
+not recorded yet	ikke registreret endnu
+RPM	Omdrejninger
+Speed	Fart
+Throttle	Gasspjæld
+Coolant	Kølevæske
+Oil temp	Olietemp.
+MAF	Luftmængde
+MAP	Indsugningstryk
+Baro	Lufttryk
+Boost	Ladetryk
+Fuel rail	Brændstoframpe
+Timing adv	Tændingsforstilling
+Battery	Batteri
+Fuel use	Brændstofforbrug
+Engine load	Motorbelastning
+Fuel pressure	Brændstoftryk
+Run time since start	Køretid siden start
+Distance with MIL on	Distance med MIL tændt
+Fuel rail (rel. vacuum)	Brændstoframpe (rel. vakuum)
+O2 B1S1 lambda	O2 B1S1 lambda
+Commanded EGR	Ønsket EGR
+EGR error	EGR-fejl
+Commanded evap purge	Ønsket tankudluftning
+Fuel level	Brændstofniveau
+Warm-ups since codes cleared	Opvarmninger siden sletning
+Distance since codes cleared	Distance siden sletning
+Evap vapour pressure	Tankdamptryk
+O2 B1S1 lambda (wide-band)	O2 B1S1 lambda (bredbånd)
+Catalyst temp B1S1	Katalysatortemp. B1S1
+Catalyst temp B2S1	Katalysatortemp. B2S1
+Catalyst temp B1S2	Katalysatortemp. B1S2
+Catalyst temp B2S2	Katalysatortemp. B2S2
+ECU voltage	Styreenhedsspænding
+Absolute load	Absolut belastning
+Commanded lambda	Ønsket lambda
+Relative throttle	Relativt gasspjæld
+Ambient air	Udeluft
+Throttle position B	Gasspjæld B
+Throttle position C	Gasspjæld C
+Accelerator pedal D	Speederpedal D
+Accelerator pedal E	Speederpedal E
+Accelerator pedal F	Speederpedal F
+Commanded throttle	Ønsket gasspjæld
+Time with MIL on	Tid med MIL tændt
+Time since codes cleared	Tid siden sletning
+Ethanol	Ethanol
+Relative pedal	Relativ pedal
+Injection timing	Indsprøjtningstidspunkt
+Fuel rate	Brændstofflow
+Driver demand torque	Ønsket moment
+Actual torque	Faktisk moment
+Reference torque	Referencemoment
+Odometer	Kilometertæller
+Car	Bil
+Live	Live
+0–100 km/h	0–100 km/t
+80–120 km/h	80–120 km/t
+1/4 mile	1/4 mile
+Petrol (E5)	Benzin (E5)
+Petrol E10	Benzin E10
+Diesel	Diesel
+LPG	Autogas (LPG)
+last %1$s trips	seneste %1$s ture
+Version	Version
+Connected	Forbundet
+Checking…	Kontrollerer…
+Phone	Telefon
+App updates	Appopdateringer
+No update server in this build.	Denne version har ingen opdateringsserver.
+Last checked: %1$s	Sidst kontrolleret: %1$s
+Checking for updates…	Søger efter opdateringer…
+DashWise is up to date	DashWise er opdateret
+Update %1$s is available	Opdatering %1$s er tilgængelig
+Downloading update %1$s… %2$s	Henter opdatering %1$s… %2$s
+Update %1$s is ready to install	Opdatering %1$s er klar til installation
+What’s new	Nyheder
+Install	Installer
+Download	Hent
+Check now	Kontrollér nu
+Download updates automatically	Hent opdateringer automatisk
+Only download on Wi-Fi	Hent kun via wi-fi
+Updates come from your own server. Android shows its own install screen – nothing is installed without your OK.	Opdateringer kommer fra din egen server. Android viser sin egen installationsskærm – intet installeres uden dit OK.
+After an update installed this way, Android Auto may treat DashWise as sideloaded. If it disappears from the car screen, install it once more over USB with adb install -i com.android.vending, or turn on Unknown sources in Android Auto’s developer settings.	Efter en opdatering installeret på denne måde kan Android Auto behandle DashWise som sideloadet. Hvis den forsvinder fra bilens skærm, så installer den igen via USB med adb install -i com.android.vending, eller slå »Ukendte kilder« til i Android Autos udviklerindstillinger.
+Update check failed: %1$s	Søgning efter opdateringer mislykkedes: %1$s
+The update is signed with a different key and can’t be installed.	Opdateringen er signeret med en anden nøgle og kan ikke installeres.
+Download failed: %1$s	Download mislykkedes: %1$s
+interrupted	afbrudt
+The download was damaged. It will be tried again.	Downloaden var beskadiget. Den prøves igen.
+This file is not a DashWise update.	Denne fil er ikke en DashWise-opdatering.
+Allow DashWise to install apps, then tap Install again.	Tillad DashWise at installere apps, og tryk så på Installer igen.
+Tap to install version %1$s	Tryk for at installere version %1$s
+Tap to download version %1$s	Tryk for at hente version %1$s
+DashWise update ready	DashWise-opdatering klar
+DashWise update available	DashWise-opdatering tilgængelig
+Starting simulator	Starter simulatoren
+Connecting (classic Bluetooth)	Forbinder (klassisk Bluetooth)
+Connecting	Forbinder
+Requesting MTU	Anmoder om MTU
+Discovering services	Søger efter tjenester
+Enabling notifications	Slår notifikationer til
+OBD connection	OBD-forbindelse
+Off	Fra
+Reconnecting (attempt %1$s)	Forbinder igen (forsøg %1$s)
+Adapter connected, ECU not answering	Adapter forbundet, styreenheden svarer ikke
+logging %1$s rows	logger %1$s rækker
+decode recording	afkodningsoptagelse
+scan %1$s	scanning %1$s
+Connection	Forbindelse
+Maintenance	Vedligeholdelse
+Advanced	Avanceret
+About	Om
+Scanner	Scanner
+Decode	Afkod

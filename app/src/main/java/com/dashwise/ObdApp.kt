@@ -25,6 +25,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 class ObdApp : Application() {
@@ -34,8 +35,13 @@ class ObdApp : Application() {
     override fun onCreate() {
         super.onCreate()
         DebugLog.init(this)
+        com.dashwise.i18n.I18n.init(this)
         container = AppContainer(this)
         com.dashwise.auto.AutoLauncher.start(this, container)
+        if (container.updater.available && container.prefs.autoUpdate) {
+            com.dashwise.update.UpdateJobService.schedule(this)
+            container.updater.checkSoon() // at most every few hours, see Updater
+        }
     }
 }
 
@@ -62,6 +68,31 @@ class AppContainer(val app: Application) {
     val recorder = DecodeRecorder(app, live, poller, scope)
     val cloud = com.dashwise.cloud.CloudSync(app, prefs, scope)
     val drive = com.dashwise.drive.DriveMonitor(app, prefs, session, live, logger, cloud, scope)
+
+    val garage = com.dashwise.garage.GarageStore(app, prefs, scope)
+    val updater = com.dashwise.update.Updater(app, prefs, cloud, scope)
+    /** Trips of the car that is selected now. */
+    val activeTrips = kotlinx.coroutines.flow.combine(drive.trips, garage.activeId) { t, id -> garage.tripsFor(id, t) }
+        .stateIn(scope, kotlinx.coroutines.flow.SharingStarted.Eagerly, emptyList())
+
+    init {
+        live.fuelType = { com.dashwise.obd.FuelType.of(prefs.fuelType) }
+        drive.carId = { garage.activeId.value }
+        drive.onTripSaved = { garage.onTrip(it) }
+        garage.checkDates()
+        // A connected car is recognised by its VIN; its own odometer (PID A6) is used when it has one.
+        scope.launch {
+            kotlinx.coroutines.flow.combine(session.state, live.supported) { st, sup -> st to sup }
+                .distinctUntilChanged()
+                .collect { (st, sup) ->
+                    if (st !is ObdSession.State.Ready || com.dashwise.sim.Simulator.active) return@collect
+                    garage.onVin(st.vin)
+                    if (sup != null && 0xA6 in sup) {
+                        runCatching { session.readOdometer() }.getOrNull()?.let { garage.onCarOdometer(it) }
+                    }
+                }
+        }
+    }
     val localIdTest = com.dashwise.scan.LocalIdTest(session, live, scope, app.getExternalFilesDir("debug"))
 
     init {

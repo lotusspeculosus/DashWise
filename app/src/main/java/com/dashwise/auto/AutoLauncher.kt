@@ -1,5 +1,7 @@
 package com.dashwise.auto
 
+import com.dashwise.i18n.t
+
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -78,15 +80,15 @@ object AutoLauncher {
         )
         val n = NotificationCompat.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_obd)
-            .setContentTitle("DashWise")
-            .setContentText("Tap to open the dashboard")
+            .setContentTitle(t("DashWise"))
+            .setContentText(t("Tap to open the dashboard"))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)
             .setOnlyAlertOnce(true)
             .extend(
                 CarAppExtender.Builder()
-                    .setContentTitle("DashWise")
-                    .setContentText("Tap to open the dashboard")
+                    .setContentTitle(t("DashWise"))
+                    .setContentText(t("Tap to open the dashboard"))
                     .setContentIntent(open)
                     .setImportance(NotificationManager.IMPORTANCE_HIGH)
                     .build(),
@@ -103,6 +105,7 @@ object AutoLauncher {
  */
 class BluetoothWakeReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action != android.bluetooth.BluetoothDevice.ACTION_ACL_CONNECTED) return
         // Creating the Application (ObdApp) already starts AutoLauncher.
     }
 }

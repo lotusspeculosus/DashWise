@@ -103,6 +103,23 @@ class CloudSync(private val context: Context, private val prefs: Prefs, private 
 
     fun config() = CloudConfig(prefs.cloudUrl, prefs.cloudToken)
 
+    /** Whether this build knows a server to send feedback to. */
+    val canSendFeedback: Boolean get() = config().hasUrl
+
+    /** Sends feedback anonymously (see [CloudClient.sendFeedback]); returns the feedback number. */
+    suspend fun sendFeedback(kind: String, message: String, contact: String?, log: String?, appVersion: String, android: String): Int =
+        client.sendFeedback(kind, message, contact, log, appVersion, android)
+
+    suspend fun shareDecodes(family: String, label: String, installId: String, decodes: List<com.dashwise.community.Community.Decode>): Int =
+        client.shareDecodes(family, label, installId, decodes)
+
+    suspend fun communityDecodes(family: String): List<com.dashwise.community.Community.Decode> = client.communityDecodes(family)
+
+    suspend fun updateCheck(currentCode: Int): com.dashwise.update.Release? = client.updateCheck(currentCode)
+
+    suspend fun downloadUpdate(code: Int, dest: File, total: Long, onProgress: (Long) -> Unit) =
+        client.downloadUpdate(code, dest, total, onProgress)
+
     init {
         load()
         if (!config().isComplete) _server.value = ServerState.NotSet
@@ -314,6 +331,11 @@ class CloudSync(private val context: Context, private val prefs: Prefs, private 
                 put(item.copy(status = Status.ERROR, error = e.message))
                 true
             }
+        } catch (e: Exception) {
+            // Never let one odd file stop the whole queue (the worker coroutine would die with it).
+            DebugLog.log("CLOUD", "upload ${file.name} crashed: $e")
+            put(item.copy(status = Status.ERROR, error = e.message ?: e.javaClass.simpleName))
+            true
         }
     }
 
@@ -367,6 +389,10 @@ class CloudSync(private val context: Context, private val prefs: Prefs, private 
                 }
             } catch (e: CloudException) {
                 updateAnalysis(key) { it.copy(status = "error", error = e.message) }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                updateAnalysis(key) { it.copy(status = "error", error = e.message ?: e.javaClass.simpleName) }
             }
         }
         return key

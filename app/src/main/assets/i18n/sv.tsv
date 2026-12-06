@@ -1,0 +1,712 @@
+# DashWise sv – generated, 711/723 strings. Native review welcome.
+No stored trouble codes.	Inga sparade felkoder.
+Could not read codes: %1$s	Kunde inte läsa koder: %1$s
+Your car	Din bil
+Health, last drive and connection at a glance	Skick, senaste resa och anslutning i en överblick
+Stored trouble codes	Sparade felkoder
+Clearing codes (mode 04) is blocked by the safety whitelist.	Att radera koder (läge 04) blockeras av säkerhetslistan.
+Close	Stäng
+your adapter	din adapter
+Live data from the engine via %1$s	Motordata live via %1$s
+Not connected	Inte ansluten
+Plug in %1$s and switch the ignition on	Koppla in %1$s och slå på tändningen
+No adapter set up yet	Ingen adapter inställd än
+Engine not answering	Motorn svarar inte
+Switch the ignition on – the app keeps trying	Slå på tändningen – appen fortsätter försöka
+Looking for %1$s	Letar efter %1$s
+Next try in %1$s s	Nytt försök om %1$s s
+Talking to %1$s	Pratar med %1$s
+Allow Bluetooth	Tillåt Bluetooth
+Open Live	Öppna Live
+Disconnect	Koppla från
+Connect to %1$s	Anslut till %1$s
+Find your adapter	Hitta din adapter
+Stop	Stopp
+Car health	Bilens skick
+From this engine start	Från denna motorstart
+From your last drive	Från din senaste resa
+Measured every time the engine starts	Mäts varje gång motorn startar
+%.1f V now	%.1f V nu
+rest %.1f V	vila %.1f V
+cranking %.1f V	start %.1f V
+Weak – have it tested	Svagt – låt testa det
+Trouble codes	Felkoder
+Read at engine start	Lästa vid motorstart
+None stored	Inga sparade
+ · warning light on	 · varningslampa tänd
+Fuel trim (long-term)	Bränslekorrigering (långsiktig)
+last trip	senaste resa
+After the first warm drive	Efter första varma resan
+Slightly high	Något högt
+Read trouble codes now	Läs felkoder nu
+Diagnosis ›	Diagnos ›
+Driving now	Kör nu
+Last drive	Senaste resa
+Tap for details	Tryck för detaljer
+Distance	Sträcka
+%.1f km	%.1f km
+Time	Tid
+Top speed	Toppfart
+%.0f km/h	%.0f km/h
+No drives yet. They are recorded automatically while the adapter is connected and the engine runs.	Inga resor än. De sparas automatiskt när adaptern är ansluten och motorn går.
+Average	Snitt
+Max coolant	Max kylvätska
+Max oil	Max olja
+Max boost	Max laddtryck
+%.2f bar	%.2f bar
+Economy	Förbrukning
+%.1f L/100 km	%.1f L/100 km
+Fuel	Bränsle
+Cost	Kostnad
+No drive uploaded yet	Ingen resa uppladdad än
+Last drive: upload failed	Senaste resa: uppladdning misslyckades
+Last drive: waiting to upload	Senaste resa: väntar på uppladdning
+Last drive uploaded ✓	Senaste resa uppladdad ✓
+Cloud backup	Molnbackup
+What your car supports	Vad din bil stöder
+%1$s standard values reported	%1$s standardvärden rapporterade
+Read the first time you connect	Läses första gången du ansluter
+Contacting the server…	Kontaktar servern…
+Signing in…	Loggar in…
+Sign-in returned an unexpected credential.	Inloggningen gav en oväntad behörighet.
+Google sign-in failed: %1$s	Google-inloggning misslyckades: %1$s
+The server refused the sign-in: %1$s	Servern nekade inloggningen: %1$s
+Signing out…	Loggar ut…
+Deleting your account…	Raderar ditt konto…
+Your account and all your data on the server have been deleted. Files on this phone are untouched.	Ditt konto och alla dina data på servern har raderats. Filer på den här telefonen påverkas inte.
+Could not delete: %1$s	Kunde inte radera: %1$s
+Downloading your data…	Laddar ner dina data…
+My DashWise data	Mina DashWise-data
+Could not download: %1$s	Kunde inte ladda ner: %1$s
+Signed in	Inloggad
+Old access code	Gammal åtkomstkod
+Not signed in	Inte inloggad
+Keep your drives on the server and look back at your car's history	Spara dina resor på servern och se tillbaka på bilens historik
+This build has no server built in (dashwise.serverUrl in local.properties).	Den här versionen har ingen inbyggd server (dashwise.serverUrl i local.properties).
+Sign-in is not available yet (the server could not be reached, or it still runs the old version).	Inloggning är inte tillgänglig än (servern nås inte eller kör gammal version).
+Sign-in is not set up on the server yet.	Inloggning är inte inställd på servern än.
+Try again	Försök igen
+Sign in with your Google account to back up your drives. Only you can see your data. 	Logga in med ditt Google-konto för att säkerhetskopiera dina resor. Bara du ser dina data. 
+The server stores your e-mail address and the files you choose to upload – nothing else. 	Servern sparar din e-postadress och filerna du laddar upp – inget annat. 
+Bluetooth addresses, nearby devices, your phone model and your VIN are removed before upload.	Bluetooth-adresser, enheter i närheten, telefonmodell och ditt VIN tas bort före uppladdning.
+Sign in with Google	Logga in med Google
+Privacy policy	Integritetspolicy
+This phone still uses the old shared access code. Sign in with Google to switch to your own account.	Den här telefonen använder fortfarande den gamla gemensamma åtkomstkoden. Logga in med Google för att byta till ditt eget konto.
+Signed in as %1$s	Inloggad som %1$s
+ of %1$s used	 av %1$s använt
+ · files are kept %1$s days	 · filer sparas i %1$s dagar
+Uploading is off	Uppladdning är av
+Last drive: upload failed – 	Senaste resa: uppladdning misslyckades – 
+Last drive: uploading…	Senaste resa: laddar upp…
+Last drive: waiting for Wi-Fi	Senaste resa: väntar på wifi
+Last drive: waiting for internet	Senaste resa: väntar på internet
+Upload my drives automatically	Ladda upp mina resor automatiskt
+Only over Wi-Fi	Bara via wifi
+Upload debug log	Ladda upp felsökningslogg
+Retry	Försök igen
+Your data	Dina data
+Download my data	Ladda ner mina data
+Delete account	Radera konto
+Sign out	Logga ut
+Analyses	Analyser
+Delete your account?	Radera ditt konto?
+This permanently deletes your account and every file and analysis stored on the server. 	Detta raderar permanent ditt konto och alla filer och analyser på servern. 
+Logs on this phone are not touched. Type your e-mail address to confirm.	Loggar på den här telefonen påverkas inte. Skriv din e-postadress för att bekräfta.
+Delete everything	Radera allt
+Cancel	Avbryt
+No browser found	Ingen webbläsare hittades
+Uploaded	Uppladdad
+Uploading	Laddar upp
+Waiting	Väntar
+Upload failed	Uppladdning misslyckades
+Done	Klar
+Failed	Misslyckades
+Working	Arbetar
+Ask Claude	Fråga Claude
+Question (optional)	Fråga (valfritt)
+e.g. Is the warm-up normal? What could DID 1100 be?	t.ex. Är uppvärmningen normal? Vad kan DID 1100 vara?
+Runs on your server with your Anthropic key; billed per use (typically a few cents).	Körs på din server med din Anthropic-nyckel; debiteras per användning (oftast några ören).
+Send	Skicka
+Not found.	Hittades inte.
+Uploading files…	Laddar upp filer…
+Waiting for the server…	Väntar på servern…
+Claude is analysing… %1$s:%2$s	Claude analyserar… %1$s:%2$s
+Question: %1$s	Fråga: %1$s
+Note: %1$s	Notering: %1$s
+%1$s in / %2$s out tokens	%1$s token in / %2$s ut
+Copy	Kopiera
+Delete	Radera
+Connect once with the ignition on to see what the engine ECU offers	Anslut en gång med tändningen på för att se vad motorstyrenheten erbjuder
+What the engine ECU reported it supports	Vad motorstyrenheten säger att den stöder
+Show list	Visa lista
+Not read yet.	Inte läst än.
+Standard values	Standardvärden
+Asked via	Frågat via
+Mode 22	Läge 22
+not scanned	inte skannat
+The ECU answers "service not supported" (NRC 11) to every mode 22 request, so manufacturer 	Styrenheten svarar ”tjänsten stöds inte” (NRC 11) på varje läge 22-förfrågan, så tillverkar- 
+values can't be read this way. Standard values still work, and on Suzuki engines the oil temperature 	värden kan inte läsas så. Standardvärden fungerar fortfarande, och på Suzuki-motorer kommer oljetemperaturen 
+comes from the engine data block (21 00) instead.	i stället från motorns datablock (21 00).
+From the 0100/0120/0140 answers of the engine ECU. "+ Live" adds it to the current layout (%1$s).	Från motorstyrenhetens svar på 0100/0120/0140. ”+ Live” lägger till den i nuvarande layout (%1$s).
+ · not supported	 · stöds inte
+on Live	på Live
++ Live	+ Live
+Hide what your car doesn't have	Dölj det din bil inte har
+Also show what your car doesn't have (%1$s)	Visa även det din bil inte har (%1$s)
+%1$s devices, %2$s unnamed; named: 	%1$s enheter, %2$s utan namn; med namn: 
+Bluetooth permission needed	Bluetooth-behörighet behövs
+Used to find and talk to the OBD adapter. Location is never used.	Används för att hitta och prata med OBD-adaptern. Platsen används aldrig.
+Grant permissions	Ge behörighet
+Bluetooth is off	Bluetooth är av
+Turn Bluetooth on	Slå på Bluetooth
+Adapters nearby	Adaptrar i närheten
+Plug the adapter in and switch the ignition on	Koppla in adaptern och slå på tändningen
+Scan	Sök
+Test build only · a pretend car with moving values · nothing is uploaded or saved as a trip	Endast testversion · en låtsasbil med rörliga värden · inget laddas upp eller sparas som resa
+No devices yet. Tap Scan.	Inga enheter än. Tryck på Sök.
+OBD adapter	OBD-adapter
+%1$s · signal %2$s dBm · tap to connect	%1$s · signal %2$s dBm · tryck för att ansluta
+No adapter recognised yet. Plug the adapter into the OBD port and switch the ignition on, then tap Scan again. If yours has an unusual name, look under Other devices.	Ingen adapter känns igen än. Koppla in adaptern i OBD-uttaget, slå på tändningen och tryck på Sök igen. Om din har ett ovanligt namn, titta under Andra enheter.
+Other devices	Andra enheter
+Hide %1$s unnamed devices	Dölj %1$s enheter utan namn
+Show %1$s unnamed devices	Visa %1$s enheter utan namn
+Unnamed device	Enhet utan namn
+Paired adapters (classic Bluetooth)	Parkopplade adaptrar (klassisk Bluetooth)
+Most cheap ELM327 adapters use classic Bluetooth. Pair them once in Android's Bluetooth settings 	De flesta billiga ELM327-adaptrar använder klassisk Bluetooth. Parkoppla dem en gång i Androids Bluetooth-inställningar 
+(the PIN is usually 1234 or 0000), then pick them here.	(PIN-koden är oftast 1234 eller 0000) och välj dem sedan här.
+Allow Bluetooth above first.	Tillåt Bluetooth ovan först.
+No paired classic-Bluetooth devices.	Inga parkopplade klassiska Bluetooth-enheter.
+Paired device	Parkopplad enhet
+ · looks like an OBD adapter · tap to connect	 · ser ut som en OBD-adapter · tryck för att ansluta
+ · tap to connect	 · tryck för att ansluta
+Open Bluetooth settings to pair	Öppna Bluetooth-inställningar för att parkoppla
+Known adapters	Kända adaptrar
+Auto-connect on start	Anslut automatiskt vid start
+Adapter traffic	Adaptertrafik
+Read-only whitelist (01, 03, 09, 22 + safe AT) · also saved to the debug log (%1$s KB)	Lista med endast läsning (01, 03, 09, 22 + säkra AT) · sparas även i felsökningsloggen (%1$s KB)
+Share log	Dela logg
+The debug log is empty	Felsökningsloggen är tom
+DashWise debug log	DashWise felsökningslogg
+Clear	Rensa
+Commands and replies appear here once connected. If something goes wrong, 	Kommandon och svar visas här när du är ansluten. Om något går fel, 
+tap Share log afterwards: the file keeps everything, including crashes.	tryck sedan på Dela logg: filen behåller allt, även krascher.
+Clear the debug log?	Rensa felsökningsloggen?
+Deletes the saved log file on this phone. Share it first if you still need it.	Raderar den sparade loggfilen på den här telefonen. Dela den först om du fortfarande behöver den.
+Pick an adapter below.	Välj en adapter nedan.
+Attempt %1$s: %2$s. Next try in %3$s s.	Försök %1$s: %2$s. Nytt försök om %3$s s.
+%1$s · engine answers as %2$s (asked via %3$s)	%1$s · motorn svarar som %2$s (frågat via %3$s)
+Initializing adapter	Initierar adapter
+ECU not answering	Styrenheten svarar inte
+%1$s (attempt %2$s)	%1$s (försök %2$s)
+Waiting for adapter…	Väntar på adapter…
+Adapter	Adapter
+Re-initialize	Initiera om
+Connect	Anslut
+Engine cold – keep below %1$s rpm	Kall motor – håll under %1$s v/min
+Gentle throttle until it warms up (%1$s %2$s).	Mjukt på gasen tills den är varm (%1$s %2$s).
+Warming up – keep below %1$s rpm	Värms upp – håll under %1$s v/min
+Almost there (%1$s %2$s).	Nästan där (%1$s %2$s).
+Engine warm ✓	Motorn varm ✓
+Full power available (%1$s %2$s).	Full effekt tillgänglig (%1$s %2$s).
+OK to switch off ✓	OK att stänga av ✓
+The turbo has cooled down.	Turbon har svalnat.
+Turbo cool-down	Turbonedkylning
+You drove hard just now. Let the engine idle before switching off.	Du körde hårt nyss. Låt motorn gå på tomgång innan du stänger av.
+charging %.1f V	laddning %.1f V
+no trouble codes	inga felkoder
+Car check: OK ✓	Bilkontroll: OK ✓
+Car check running…	Bilkontroll pågår…
+Car check: attention	Bilkontroll: observera
+Trip summary	Resesammanfattning
+Avg speed	Snittfart
+Max rpm	Max varvtal
+Fuel used	Bränsle använt
+Calculated from air flow and fuel trims – usually within 5–10 % of the pump.	Beräknat från luftflöde och bränslekorrigering – oftast inom 5–10 % av pumpen.
+LTFT (warm)	LTFT (varm)
+Warm-up	Uppvärmning
+Car check	Bilkontroll
+Rest %.1f V	Vila %.1f V
+Cranking %.1f V	Start %.1f V
+Charging %.1f V	Laddning %.1f V
+No trouble codes	Inga felkoder
+Not measured (app connected after the engine started).	Inte mätt (appen anslöt efter motorstart).
+Warnings	Varningar
+Uploaded ✓	Uppladdad ✓
+Upload waiting	Uppladdning väntar
+Not uploaded	Inte uppladdad
+No trips yet	Inga resor än
+Trips are recorded automatically when the engine runs while the adapter is connected.	Resor sparas automatiskt när motorn går och adaptern är ansluten.
+%.1f km · 	%.1f km · 
+ · max %.0f °C	 · max %.0f °C
+Check	Kontroll
+Driving	Körning
+Locked while driving	Låst under körning
+Automatic features for long rides	Automatiska funktioner för långa resor
+Record trips automatically (engine on → log, off → save & upload)	Spara resor automatiskt (motor på → logga, av → spara och ladda upp)
+Turbo cool-down timer after hard driving	Timer för turbonedkylning efter hård körning
+Warm-up guide (lower rev limit while cold)	Uppvärmningsguide (lägre varvtalsgräns när motorn är kall)
+Lock settings and editing while driving	Lås inställningar och redigering under körning
+For fuel use, economy (L/100 km) and the cost of every trip.	För bränsleåtgång, förbrukning (L/100 km) och kostnaden för varje resa.
+Fuel type	Bränsletyp
+Diesel engines run lean at a changing mixture, so consumption can only be shown when the engine reports its own fuel rate (PID 5E).	Dieselmotorer går magert med varierande blandning, så förbrukningen kan bara visas om motorn rapporterar sitt eget bränsleflöde (PID 5E).
+Price per litre (%1$s) – optional	Pris per liter (%1$s) – valfritt
+Display	Visning
+Night mode	Nattläge
+Auto (light sensor)	Auto (ljussensor)
+Dim the screen at night	Dämpa skärmen på natten
+Units for all gauges	Enheter för alla mätare
+Sets every gauge on every layout at once. You can still change single gauges by tapping them.	Ställer in alla mätare i alla layouter på en gång. Enskilda mätare kan du fortfarande ändra genom att trycka på dem.
+Metric (°C, bar, km/h)	Metriskt (°C, bar, km/h)
+Imperial (°F, psi, mph)	Imperiskt (°F, psi, mph)
+Android Auto	Android Auto
+Full-screen dashboard drawn by DashWise, or the classic Android Auto card grid. Changes show up on the car screen straight away.	Helskärmsinstrument ritat av DashWise, eller Android Autos klassiska kortrutnät. Ändringar syns direkt på bilskärmen.
+Open DashWise when Android Auto starts	Öppna DashWise när Android Auto startar
+Android Auto reopens the last navigation app it showed – usually DashWise. If another app comes up instead, the car screen shows "Tap to open DashWise".	Android Auto öppnar den senast visade navigeringsappen igen – oftast DashWise. Om en annan app visas, visar bilskärmen ”Tryck för att öppna DashWise”.
+Full-screen dashboard	Helskärmsinstrument
+Needs Android Auto to trust the app (Play, or UnknownAuto for sideloaded builds). Switch off if the car shows an error.	Android Auto måste lita på appen (Play, eller UnknownAuto för sidladdade versioner). Stäng av om bilen visar ett fel.
+Classic grid: six cards in Android Auto's own layout.	Klassiskt rutnät: sex kort i Android Autos egen layout.
+Design	Design
+Eight cards, 4 × 2 – like the phone's Live screen.	Åtta kort, 4 × 2 – som telefonens Live-skärm.
+Big ring in the middle (value 1 around value 2), three cards left and right.	Stor ring i mitten (värde 1 runt värde 2), tre kort till vänster och höger.
+Six huge numbers on black, no boxes – easiest to read at night. Uses values 1–6.	Sex jättesiffror på svart, utan rutor – lättast att läsa på natten. Använder värde 1–6.
+Shift-light bar from value 1, big value 1 and 2, four cards below. Uses values 1–6.	Växlingsljusrad från värde 1, stora värden 1 och 2, fyra kort under. Använder värde 1–6.
+Live – exactly what the car screen shows	Live – exakt det bilskärmen visar
+Example values – connect to the car to see your own	Exempelvärden – anslut till bilen för att se dina egna
+Standard	Standard
+Wide	Bred
+Classic grid: Android Auto arranges these cards itself – an approximation.	Klassiskt rutnät: Android Auto ordnar korten själv – en uppskattning.
+Wide: head units with a long, low screen.	Bred: bilstereor med lång, låg skärm.
+Standard: most head units (and the test head unit).	Standard: de flesta bilstereor (och testenheten).
+Dashboard values	Instrumentvärden
+Default	Standard
+Trip (distance · time)	Resa (sträcka · tid)
+special card	specialkort
+special card · battery + trouble codes at start	specialkort · batteri + felkoder vid start
+Dashboard value %1$s	Instrumentvärde %1$s
+Android Auto tiles	Android Auto-rutor
+special tile · opens trip details	specialruta · öppnar resedetaljer
+special tile · battery + trouble codes at start	specialruta · batteri + felkoder vid start
+Tile %1$s on the car screen	Ruta %1$s på bilskärmen
+Driving – settings and editing are locked until you stop.	Kör – inställningar och redigering är låsta tills du stannar.
+your confirmed DID %1$s %2$s	ditt bekräftade DID %1$s %2$s
+adapter voltage	adapterspänning
+MAP − baro	MAP − lufttryck
+calculated by the engine · Suzuki data block 21 00	beräknat av motorn · Suzuki-datablock 21 00
+calculated from air flow and fuel trims (or the engine's fuel rate)	beräknat från luftflöde och bränslekorrigering (eller motorns bränsleflöde)
+ · not checked yet (connect first)	 · inte kontrollerat än (anslut först)
+ · not supported by your car	 · stöds inte av din bil
+Search, e.g. oil, load, lambda	Sök, t.ex. olja, last, lambda
+Nothing your car supports matches.	Inget din bil stöder matchar.
+Hide %1$s values your car doesn't have	Dölj %1$s värden din bil inte har
+Show %1$s values your car doesn't have	Visa %1$s värden din bil inte har
+on screen · swaps	på skärmen · byter
+Gauge range (%1$s) – empty = default	Mätarens område (%1$s) – tomt = standard
+Your own limits (%1$s) – orange = warning, red = alarm	Egna gränser (%1$s) – orange = varning, röd = larm
+Warn above	Varna över
+Alarm above	Larm över
+Warn below	Varna under
+Alarm below	Larm under
+Leave all four empty to keep the app's built-in colours.	Lämna alla fyra tomma för att behålla appens inbyggda färger.
+Without limits the gauge stays blue.	Utan gränser förblir mätaren blå.
+Show lowest / highest	Visa lägsta / högsta
+This trip: lowest %1$s, 	Denna resa: lägst %1$s, 
+No values yet this trip.	Inga värden än denna resa.
+Reset	Återställ
+Save	Spara
+Save as…	Spara som…
+Read DTCs	Läs DTC
+Parked only	Endast parkerad
+Edit layout	Redigera layout
++ Add gauge	+ Lägg till mätare
+Tap a gauge to change its value, units, limits or peaks.	Tryck på en mätare för att ändra värde, enheter, gränser eller toppar.
+Add a gauge	Lägg till en mätare
+Save layout as	Spara layout som
+e.g. Track, Warm-up	t.ex. Bana, Uppvärmning
+Stored trouble codes (mode 03)	Sparade felkoder (läge 03)
+Gauge settings	Mätarinställningar
+Logger CSV	Logger-CSV
+Logger	Logger
+Timestamped CSV, one row per poll cycle. Keeps running with the screen off.	CSV med tidsstämpel, en rad per avläsningscykel. Fortsätter med skärmen av.
+Ready to record	Redo att spela in
+Rows	Rader
+Values	Värden
+Values to record	Värden att spela in
+All	Alla
+None	Inga
+Saved logs	Sparade loggar
+Recorded automatically with the engine	Spelas in automatiskt med motorn
+Share to Drive, e-mail, Files …	Dela till Drive, e-post, Filer …
+No logs yet	Inga loggar än
+Start a recording and it will appear here.	Starta en inspelning så visas den här.
+%1$s · %2$s KB	%1$s · %2$s KB
+Upload	Ladda upp
+Share	Dela
+Reconnecting in %1$s s	Ansluter igen om %1$s s
+Initializing · %1$s	Initierar · %1$s
+Adapter OK · ECU not answering	Adapter OK · styrenheten svarar inte
+REC log	REC logg
+REC decode	REC avkodning
+Scan %1$s %	Skanning %1$s %
+Turbo cooled ✓	Turbo nedkyld ✓
+Turbo cool-down 0:%02d	Turbonedkylning 0:%02d
+☾ Auto	☾ Auto
+☀ Auto	☀ Auto
+☾ Night	☾ Natt
+☀ Day	☀ Dag
+Reading trouble codes…	Läser felkoder…
+Reading emission readiness…	Läser utsläppsberedskap…
+Reading freeze frame…	Läser freeze frame…
+Could not read – is the ignition on?	Kunde inte läsa – är tändningen på?
+Diagnosis	Diagnos
+Trouble codes in plain language, emission readiness and freeze frame. Read-only: nothing is changed or cleared.	Felkoder i klartext, utsläppsberedskap och freeze frame. Endast läsning: inget ändras eller raderas.
+Read now	Läs nu
+Connect to the car first (ignition on).	Anslut till bilen först (tändningen på).
+No stored trouble codes ✓	Inga sparade felkoder ✓
+DashWise cannot clear codes (read-only on purpose). A code that stays after repair is cleared by a workshop or comes back if the fault is still there.	DashWise kan inte radera koder (endast läsning, avsiktligt). En kod som finns kvar efter reparation raderas av en verkstad eller kommer tillbaka om felet kvarstår.
+Emission readiness	Utsläppsberedskap
+The engine's own self-tests. An emission test that uses OBD wants them all complete and no warning light.	Motorns egna självtester. En utsläppskontroll via OBD kräver att alla är klara och att ingen varningslampa lyser.
+The engine does not report readiness.	Motorn rapporterar ingen beredskap.
+Warning light is on – not ready	Varningslampa tänd – inte redo
+Ready – all %1$s self-tests complete ✓	Redo – alla %1$s självtester klara ✓
+Not ready yet – %1$s of %2$s self-tests still running	Inte redo än – %1$s av %2$s självtester pågår fortfarande
+not yet	inte än
+Self-tests finish during normal driving: a cold start, then 15–20 minutes of mixed town and steady motorway driving, sometimes spread over a few days. 	Självtester blir klara vid normal körning: en kallstart, sedan 15–20 minuter blandad stadskörning och jämn motorvägskörning, ibland utspritt över några dagar. 
+They start again after the battery was disconnected or codes were cleared.	De börjar om efter att batteriet kopplats bort eller koder raderats.
+%1$s engine · %2$s stored code(s) reported	%1$s-motor · %2$s sparad(e) kod(er) rapporterad(e)
+Freeze frame	Freeze frame
+The engine values saved at the moment a trouble code was stored – speed, temperature, load …	Motorvärdena som sparades när en felkod lagrades – fart, temperatur, last …
+Not available yet: reading freeze frames (OBD mode 02) is not on the app's safety whitelist.	Inte tillgängligt än: att läsa freeze frames (OBD läge 02) finns inte på appens säkerhetslista.
+No freeze frame stored ✓	Ingen freeze frame sparad ✓
+Stored by %1$s – %2$s	Sparad av %1$s – %2$s
+Serious – have it checked now	Allvarligt – låt kontrollera nu
+Have it checked soon	Låt kontrollera snart
+Check when convenient	Kontrollera när det passar
+ · manufacturer-specific	 · tillverkarspecifik
+ · reported by 	 · rapporterad av 
+the engine (7E8)	motorn (7E8)
+the transmission (7E9)	växellådan (7E9)
+Could not send – try again later.	Kunde inte skicka – försök igen senare.
+Feedback & ideas	Feedback och idéer
+Missing a value, a gauge, a feature? Found a bug? Every message is read and helps make DashWise better.	Saknar du ett värde, en mätare, en funktion? Hittat en bugg? Varje meddelande läses och hjälper till att göra DashWise bättre.
+This build has no feedback server set up.	Den här versionen har ingen feedbackserver.
+What is it about?	Vad gäller det?
+Your idea – what should DashWise do?	Din idé – vad borde DashWise göra?
+What happened, and what did you expect?	Vad hände, och vad förväntade du dig?
+Your question	Din fråga
+Your message	Ditt meddelande
+Your e-mail (optional – only if you'd like a reply)	Din e-post (valfritt – bara om du vill ha svar)
+Attach the debug log (helps with problems). Bluetooth addresses, nearby device names, the phone model and your VIN are removed first.	Bifoga felsökningsloggen (hjälper vid problem). Bluetooth-adresser, namn på enheter i närheten, telefonmodell och ditt VIN tas bort först.
+Thank you! Your message arrived (#%1$s).	Tack! Ditt meddelande har kommit fram (#%1$s).
+Sent anonymously: not linked to your account, no location. Sent along: your message, the type, the app and 	Skickas anonymt: inte kopplat till ditt konto, ingen plats. Skickas med: ditt meddelande, typen, app- och 
+Android version, your e-mail only if you fill it in, and the debug log only if ticked. See Settings → Privacy.	Android-version, din e-post bara om du fyller i den, och loggen bara om den är ikryssad. Se Inställningar → Integritet.
+%,.0f km	%,.0f km
+Cars	Bilar
+Each car keeps its own trips, fuel settings, odometer and maintenance. When a car connects, DashWise recognises it by its VIN and switches to it.	Varje bil har egna resor, bränsleinställningar, mätarställning och underhåll. När en bil ansluter känner DashWise igen den på VIN och byter till den.
+  ·  in use	  ·  används
+VIN not read yet	VIN inte läst än
+Rename	Byt namn
+Name of another car	Namn på en annan bil
+Add	Lägg till
+Tap a car to use it. A car that connects with a VIN DashWise hasn't seen yet gets its own profile automatically. The VIN stays on this phone.	Tryck på en bil för att använda den. En bil som ansluter med ett VIN som DashWise inte sett får automatiskt en egen profil. VIN stannar på den här telefonen.
+Rename car	Byt namn på bil
+Delete %1$s?	Radera %1$s?
+Its odometer, maintenance reminders and service history are removed from this phone. Trips stay in the trip list files.	Mätarställning, underhållspåminnelser och servicehistorik tas bort från den här telefonen. Resor finns kvar i resefilerna.
+Odometer · %1$s	Mätarställning · %1$s
+Enter the reading once; DashWise then adds the distance of every trip.	Ange ställningen en gång; DashWise lägger sedan till sträckan för varje resa.
+Read from the car itself.	Läst direkt från bilen.
+Your reading plus the distance DashWise measured since. Correct it now and then.	Din avläsning plus sträckan DashWise mätt sedan dess. Korrigera den ibland.
+Not set	Inte angiven
+Measured by DashWise for this car: %1$s	Mätt av DashWise för den här bilen: %1$s
+Odometer now (km)	Mätarställning nu (km)
+Set	Ange
+Reminders	Påminnelser
+Common intervals to start with – check your service book and adjust them. You get a notification when something is due.	Vanliga intervall att börja med – kontrollera servicehäftet och justera dem. Du får en avisering när något ska göras.
+No reminders. Add one below.	Inga påminnelser. Lägg till en nedan.
+not recorded yet – log a service to start	inte registrerat än – logga en service för att börja
+Add reminder	Lägg till påminnelse
+Restore common ones	Återställ vanliga
+Log a service	Logga en service
+Service history	Servicehistorik
+Nothing logged yet.	Inget loggat än.
+Total spent: 	Totalt spenderat: 
+every %,d km	var %,d km
+no interval	inget intervall
+New reminder	Ny påminnelse
+Edit reminder	Redigera påminnelse
+What	Vad
+Every … km (empty = no distance limit)	Var … km (tomt = ingen sträckgräns)
+Every … months (empty = no time limit)	Var … månad (tomt = ingen tidsgräns)
+Give it a name and at least one interval.	Ange ett namn och minst ett intervall.
+Delete this reminder	Radera denna påminnelse
+Date: 	Datum: 
+Odometer at the service (km) – optional	Mätarställning vid service (km) – valfritt
+Odometer at the service (km)	Mätarställning vid service (km)
+What was done	Vad som gjordes
+Cost (%1$s) – optional	Kostnad (%1$s) – valfritt
+Note – optional	Anteckning – valfritt
+No odometer is set for this car yet, so this reading is also used as today's odometer.	Ingen mätarställning är angiven för den här bilen än, så denna avläsning används också som dagens ställning.
+Maintenance · %1$s	Underhåll · %1$s
+Open ›	Öppna ›
+Log your last service to get oil-change and service reminders.	Logga din senaste service för att få påminnelser om oljebyte och service.
+All good.	Allt bra.
+ Next: %1$s 	 Nästa: %1$s 
+Performance	Prestanda
+Only on a closed track or where it is legal and safe. Results appear after the run – keep your eyes on the road.	Endast på avstängd bana eller där det är lagligt och säkert. Resultaten visas efter körningen – håll blicken på vägen.
+While this page is open only speed and rpm are read, as fast as possible, for accurate times. Other values pause.	Medan den här sidan är öppen läses bara fart och varvtal, så snabbt som möjligt, för exakta tider. Andra värden pausas.
+Connect to the car to use the timers.	Anslut till bilen för att använda tidtagningen.
+Timers	Tidtagning
+Ready – accelerate through 80 km/h	Redo – accelerera förbi 80 km/h
+Slow down below 75 km/h to arm	Sakta ner under 75 km/h för att aktivera
+Ready – starts when you pull away	Redo – startar när du kör iväg
+Stop the car to arm	Stanna bilen för att aktivera
+no run yet	ingen körning än
+Timed from the car's own speed (several samples a second, interpolated): about ±0.2 s.	Tidtagen från bilens egen fart (flera mätningar per sekund, interpolerade): cirka ±0,2 s.
+Clear all results	Rensa alla resultat
+G-force	G-kraft
+From the phone's motion sensors. Mount the phone firmly; any angle works.	Från telefonens rörelsesensorer. Montera telefonen stadigt; vilken vinkel som helst fungerar.
+This phone has no suitable motion sensors.	Den här telefonen saknar lämpliga rörelsesensorer.
+Accel	Accel.
+Brake	Broms
+Left	Vänster
+Right	Höger
+Pull away or brake firmly once: DashWise then learns which way is forward and shows cornering forces too.	Accelerera eller bromsa kraftigt en gång: DashWise lär sig då var framåt är och visar även sidokrafter.
+Reset peaks	Återställ toppar
+Adapter, scanning, auto-connect, simulator	Adapter, sökning, automatisk anslutning, simulator
+Google sign-in, uploading, download or delete your data	Google-inloggning, uppladdning, ladda ner eller radera dina data
+Automatic trips, cool-down timer, warm-up guide, lock while driving	Automatiska resor, nedkylningstimer, uppvärmningsguide, lås under körning
+The six cards on the car screen	De sex korten på bilskärmen
+Night mode, dimming, metric or imperial	Nattläge, dämpning, metriskt eller imperiskt
+Several cars, each with its own trips and settings, recognised by VIN	Flera bilar, var och en med egna resor och inställningar, igenkända via VIN
+Oil change and service reminders, odometer, service history	Påminnelser om oljebyte och service, mätarställning, servicehistorik
+Which values your engine supports	Vilka värden din motor stöder
+Trouble codes explained, emission readiness, freeze frame	Felkoder förklarade, utsläppsberedskap, freeze frame
+0–100, 80–120 and 1/4 mile timers, G-force meter	Tidtagning 0–100, 80–120 och 1/4 mile, G-kraftmätare
+What is stored, what is uploaded	Vad som sparas, vad som laddas upp
+Scanner, Decode, adapter traffic, debug log	Skanner, Avkodning, adaptertrafik, felsökningslogg
+Send an idea, a problem or a question to the developer	Skicka en idé, ett problem eller en fråga till utvecklaren
+Version, what you need, safety, legal	Version, vad du behöver, säkerhet, juridik
+Mode 22 DID scanner	Läge 22 DID-skanner
+Find what manufacturer values and engine data bytes mean	Ta reda på vad tillverkarvärden och motordatabyte betyder
+Settings	Inställningar
+‹ Settings	‹ Inställningar
+Tools	Verktyg
+For finding values the standard OBD list doesn't have. Kept out of the way here because most people never need them.	För att hitta värden som standard-OBD-listan saknar. Undanstoppade här eftersom de flesta aldrig behöver dem.
+Scanner (mode 22)	Skanner (läge 22)
+Sweeps manufacturer DIDs on one control unit. Many engines refuse mode 22 – Suzuki engines too, so on those it finds nothing	Söker igenom tillverkar-DID:er på en styrenhet. Många motorer nekar läge 22 – även Suzuki-motorer, så där hittar den inget
+Works out what a value means: DIDs the scanner found, or the bytes of the engine data block 21 00 (appears by itself on Suzuki engines). Suggestions stay guesses until you confirm	Tar reda på vad ett värde betyder: DID:er som skannern hittat, eller byten i motorns datablock 21 00 (dyker upp av sig självt på Suzuki-motorer). Förslag förblir gissningar tills du bekräftar dem
+Service 21 test (test build)	Service 21-test (testversion)
+Sends the read-only engine request 21 00 every 2 s for 15 minutes 	Skickar läsförfrågan 21 00 till motorn var 2:a sekund i 15 minuter 
+and logs the raw answers next to coolant, intake air, MAF, rpm and battery. Start it parked, then drive. 	och loggar råsvaren bredvid kylvätska, insugsluft, MAF, varvtal och batteri. Starta parkerad, kör sedan. 
+Nothing else in the app uses this.	Inget annat i appen använder detta.
+Start test	Starta test
+Sample %1$s / %2$s · %3$s min left	Mätning %1$s / %2$s · %3$s min kvar
+Connect to the car first	Anslut till bilen först
+Done – %1$s samples logged	Klart – %1$s mätningar loggade
+Not run yet	Inte kört än
+Privacy	Integritet
+On this phone	På den här telefonen
+Logs, trips and recordings stay on the phone unless you switch on uploading (Settings → Cloud backup). 	Loggar, resor och inspelningar stannar på telefonen om du inte slår på uppladdning (Inställningar → Molnbackup). 
+The app does not use GPS or your location.	Appen använder inte GPS eller din plats.
+When uploading	Vid uppladdning
+The server stores your e-mail address, your Google account id and the files you upload. Only you can see them. 	Servern sparar din e-postadress, ditt Google-konto-ID och filerna du laddar upp. Bara du kan se dem. 
+Before upload the app removes Bluetooth addresses, names of nearby devices, the phone model and your VIN.	Före uppladdning tar appen bort Bluetooth-adresser, namn på enheter i närheten, telefonmodell och ditt VIN.
+Feedback	Feedback
+Feedback (Settings → Feedback & ideas) is sent anonymously: your message, its type, the app and Android version, 	Feedback (Inställningar → Feedback och idéer) skickas anonymt: ditt meddelande, typen, app- och Android-version, 
+your e-mail only if you fill it in, and a scrubbed debug log only if you tick it.	din e-post bara om du fyller i den, och en rensad logg bara om den är ikryssad.
+Your rights	Dina rättigheter
+Download or delete everything at any time in Settings → Cloud backup, or on the account web page.	Ladda ner eller radera allt när som helst under Inställningar → Molnbackup, eller på kontots webbsida.
+Account page	Kontosida
+DashWise	DashWise
+Live engine data, trip logging and car health for Android and Android Auto	Motordata live, reseloggning och bilens skick för Android och Android Auto
+%1$s (build %2$s)	%1$s (version %2$s)
+ · test build	 · testversion
+Not reachable right now	Nås inte just nu
+What you need	Vad du behöver
+An ELM327-compatible OBD2 adapter with Bluetooth LE or classic Bluetooth. Tested with the Vgate iCar Pro BLE.	En ELM327-kompatibel OBD2-adapter med Bluetooth LE eller klassisk Bluetooth. Testad med Vgate iCar Pro BLE.
+Any car whose OBD2 port uses CAN 11-bit at 500 kbit/s – that is most petrol and diesel cars from about 2008 on.	En bil vars OBD2-uttag använder CAN 11-bit med 500 kbit/s – det gäller de flesta bensin- och dieselbilar från cirka 2008.
+Android 8.0 or newer. Android Auto is optional.	Android 8.0 eller nyare. Android Auto är valfritt.
+Safe by design	Säker från grunden
+DashWise only reads. It can send nothing but the standard read requests (OBD services 01, 03, 09 and 22) 	DashWise läser bara. Den kan inte skicka annat än standardförfrågningar för läsning (OBD-tjänster 01, 03, 09 och 22) 
+and one Suzuki read request for the engine data block (21 00). 	och en Suzuki-läsförfrågan för motorns datablock (21 00). 
+Writing settings, clearing trouble codes, actuator tests and resets are blocked in the code, so the app cannot change anything in your car.	Att skriva inställningar, radera felkoder, ställdonstester och återställningar är blockerat i koden, så appen kan inte ändra något i din bil.
+Keep your eyes on the road. Values are for information only and are not a replacement for a workshop diagnosis.	Håll blicken på vägen. Värdena är endast information och ersätter inte en verkstadsdiagnos.
+Legal	Juridik
+DashWise is an independent app. It is not made by, affiliated with or endorsed by any car maker, Vgate or Google. 	DashWise är en oberoende app. Den är inte gjord av, ansluten till eller godkänd av någon biltillverkare, Vgate eller Google. 
+Product names are used only to describe compatibility. Android and Android Auto are trademarks of Google LLC.	Produktnamn används bara för att beskriva kompatibilitet. Android och Android Auto är varumärken som tillhör Google LLC.
+Manage your data	Hantera dina data
+Engine speed	Motorvarvtal
+Long-term fuel trim	Långsiktig bränslekorrigering
+Short-term fuel trim	Kortsiktig bränslekorrigering
+Intake air	Insugsluft
+Oil temperature	Oljetemperatur
+Unknown value	Okänt värde
+Max boost 	Max laddtryck 
+Avg speed 	Snittfart 
+Calculated · warming up	Beräknat · värms upp
+Calculated by the engine	Beräknat av motorn
+Cold – keep revs low	Kall – låga varv
+Warming up	Värms upp
+Not supported	Stöds inte
+Charging OK	Laddning OK
+Starts with the engine	Startar med motorn
+Engine off	Motorn av
+Runs at engine start	Körs vid motorstart
+Attention · tap	Observera · tryck
+All good	Allt bra
+Tap to open the dashboard	Tryck för att öppna instrumentet
+Tap the screen, then Connect	Tryck på skärmen, sedan Anslut
+Switch the ignition on – DashWise keeps trying	Slå på tändningen – DashWise fortsätter försöka
+Looking for the OBD adapter	Letar efter OBD-adaptern
+Dashboard unavailable – reopen DashWise to retry	Instrumentet är inte tillgängligt – öppna DashWise igen
+Big numbers	Stora siffror
+Top 112 km/h	Topp 112 km/h
+Avg speed 54 km/h	Snittfart 54 km/h
+Max boost 0.58	Max laddtryck 0,58
+Min–max +4.6 / +7.9	Min–max +4,6 / +7,9
+Min–max −3.1 / +4.7	Min–max −3,1 / +4,7
+Cranking 10.4 V · rest 12.6 V	Start 10,4 V · vila 12,6 V
+Avg 41 km/h · max 112	Snitt 41 km/h · max 112
+Rest 12.6 V · crank 10.4 V	Vila 12,6 V · start 10,4 V
+Pick your adapter in DashWise on the phone first	Välj din adapter i DashWise på telefonen först
+Allow Bluetooth in DashWise on the phone first	Tillåt Bluetooth i DashWise på telefonen först
+Open DashWise on the phone once and connect to the adapter.	Öppna DashWise en gång på telefonen och anslut till adaptern.
+Switch the ignition on. The app keeps trying.	Slå på tändningen. Appen fortsätter försöka.
+Looking for the OBD adapter.	Letar efter OBD-adaptern.
+DashWise · %1$s	DashWise · %1$s
+Codes	Koder
+Trip	Resa
+OK to switch off	OK att stänga av
+\nYou drove hard just now. Let the engine idle before switching off.	\nDu körde hårt nyss. Låt motorn gå på tomgång innan du stänger av.
+Clearing codes	Radera koder
+Not possible: the app only reads (safety whitelist).	Inte möjligt: appen läser bara (säkerhetslista).
+This trip	Denna resa
+ · max %.0f km/h	 · max %.0f km/h
+Last trip	Senaste resa
+Car check: OK	Bilkontroll: OK
+Measured at engine start.	Mätt vid motorstart.
+No trip yet	Ingen resa än
+Start the engine with the adapter connected.	Starta motorn med adaptern ansluten.
+My car	Min bil
+Car %1$s	Bil %1$s
+Recognised %1$s	Kände igen %1$s
+New car: %1$s. Rename it in Settings → Cars.	Ny bil: %1$s. Byt namn i Inställningar → Bilar.
+Maintenance due	Underhåll krävs
+Maintenance soon	Underhåll snart
+%,.0f km overdue	%,.0f km försenat
+in %,.0f km	om %,.0f km
+%1$s days overdue	%1$s dagar försenat
+in %1$s days	om %1$s dagar
+in %1$s months	om %1$s månader
+not recorded yet	inte registrerat än
+RPM	Varvtal
+Speed	Fart
+Throttle	Gasspjäll
+Coolant	Kylvätska
+Oil temp	Oljetemp.
+MAF	Luftflöde
+MAP	Insugstryck
+Baro	Lufttryck
+Boost	Laddtryck
+Fuel rail	Bränsleramp
+Timing adv	Tändläge
+Battery	Batteri
+Fuel use	Bränsleåtgång
+Engine load	Motorlast
+Fuel pressure	Bränsletryck
+Run time since start	Gångtid sedan start
+Distance with MIL on	Sträcka med MIL tänd
+Fuel rail (rel. vacuum)	Bränsleramp (rel. vakuum)
+O2 B1S1 lambda	O2 B1S1 lambda
+Commanded EGR	Begärd EGR
+EGR error	EGR-fel
+Commanded evap purge	Begärd tankventilation
+Fuel level	Bränslenivå
+Warm-ups since codes cleared	Uppvärmningar sedan radering
+Distance since codes cleared	Sträcka sedan radering
+Evap vapour pressure	Tankångtryck
+O2 B1S1 lambda (wide-band)	O2 B1S1 lambda (bredband)
+Catalyst temp B1S1	Katalysatortemp. B1S1
+Catalyst temp B2S1	Katalysatortemp. B2S1
+Catalyst temp B1S2	Katalysatortemp. B1S2
+Catalyst temp B2S2	Katalysatortemp. B2S2
+ECU voltage	Styrenhetsspänning
+Absolute load	Absolut last
+Commanded lambda	Begärd lambda
+Relative throttle	Relativt gasspjäll
+Ambient air	Omgivningsluft
+Throttle position B	Gasspjäll B
+Throttle position C	Gasspjäll C
+Accelerator pedal D	Gaspedal D
+Accelerator pedal E	Gaspedal E
+Accelerator pedal F	Gaspedal F
+Commanded throttle	Begärt gasspjäll
+Time with MIL on	Tid med MIL tänd
+Time since codes cleared	Tid sedan radering
+Ethanol	Etanol
+Relative pedal	Relativ pedal
+Injection timing	Insprutningsvinkel
+Fuel rate	Bränsleflöde
+Driver demand torque	Begärt moment
+Actual torque	Verkligt moment
+Reference torque	Referensmoment
+Odometer	Mätarställning
+Car	Bil
+Live	Live
+0–100 km/h	0–100 km/h
+80–120 km/h	80–120 km/h
+1/4 mile	1/4 mile
+Petrol (E5)	Bensin (E5)
+Petrol E10	Bensin E10
+Diesel	Diesel
+LPG	Gasol (LPG)
+last %1$s trips	senaste %1$s resorna
+Version	Version
+Connected	Ansluten
+Checking…	Kontrollerar…
+Phone	Telefon
+App updates	Appuppdateringar
+No update server in this build.	Den här versionen har ingen uppdateringsserver.
+Last checked: %1$s	Senast kontrollerad: %1$s
+Checking for updates…	Söker efter uppdateringar…
+DashWise is up to date	DashWise är uppdaterad
+Update %1$s is available	Uppdatering %1$s finns
+Downloading update %1$s… %2$s	Laddar ned uppdatering %1$s… %2$s
+Update %1$s is ready to install	Uppdatering %1$s är redo att installeras
+What’s new	Nyheter
+Install	Installera
+Download	Ladda ned
+Check now	Kontrollera nu
+Download updates automatically	Ladda ned uppdateringar automatiskt
+Only download on Wi-Fi	Ladda bara ned via wifi
+Updates come from your own server. Android shows its own install screen – nothing is installed without your OK.	Uppdateringar kommer från din egen server. Android visar sin egen installationsskärm – inget installeras utan ditt OK.
+After an update installed this way, Android Auto may treat DashWise as sideloaded. If it disappears from the car screen, install it once more over USB with adb install -i com.android.vending, or turn on Unknown sources in Android Auto’s developer settings.	Efter en uppdatering som installerats så här kan Android Auto behandla DashWise som sidladdad. Om den försvinner från bilskärmen, installera den en gång till via USB med adb install -i com.android.vending, eller slå på ”Okända källor” i Android Autos utvecklarinställningar.
+Update check failed: %1$s	Uppdateringskontrollen misslyckades: %1$s
+The update is signed with a different key and can’t be installed.	Uppdateringen är signerad med en annan nyckel och kan inte installeras.
+Download failed: %1$s	Nedladdningen misslyckades: %1$s
+interrupted	avbruten
+The download was damaged. It will be tried again.	Nedladdningen var skadad. Den försöks igen.
+This file is not a DashWise update.	Den här filen är ingen DashWise-uppdatering.
+Allow DashWise to install apps, then tap Install again.	Tillåt DashWise att installera appar och tryck sedan på Installera igen.
+Tap to install version %1$s	Tryck för att installera version %1$s
+Tap to download version %1$s	Tryck för att ladda ned version %1$s
+DashWise update ready	DashWise-uppdatering klar
+DashWise update available	DashWise-uppdatering finns
+Starting simulator	Startar simulatorn
+Connecting (classic Bluetooth)	Ansluter (klassisk Bluetooth)
+Connecting	Ansluter
+Requesting MTU	Begär MTU
+Discovering services	Söker tjänster
+Enabling notifications	Aktiverar aviseringar
+OBD connection	OBD-anslutning
+Off	Av
+Reconnecting (attempt %1$s)	Ansluter igen (försök %1$s)
+Adapter connected, ECU not answering	Adapter ansluten, styrenheten svarar inte
+logging %1$s rows	loggar %1$s rader
+decode recording	avkodningsinspelning
+scan %1$s	skanning %1$s
+Connection	Anslutning
+Maintenance	Underhåll
+Advanced	Avancerat
+About	Om
+Scanner	Skanner
+Decode	Avkoda

@@ -43,6 +43,21 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope) {
     @Volatile var obdRx: String = ECU_RX
         private set
 
+    /** The car's bus: 11-bit CAN (most cars, incl. Suzuki), 29-bit CAN, or K-line / J1850. */
+    @Volatile var bus: BusMode = BusMode.CAN11
+        private set
+
+    /** ELM protocol number found by automatic detection (null = fixed CAN 11-bit 500k). */
+    @Volatile var protocol: Char? = null
+        private set
+
+    /** Whether automatic protocol detection (ATSP0) is on the command whitelist. */
+    val autoProtocolAllowed: Boolean
+        get() = com.dashwise.safety.CommandGuard.check("ATSP0") is com.dashwise.safety.CommandGuard.Verdict.Allowed
+
+    /** Where mode 03 goes: the 11-bit broadcast on 11-bit CAN, otherwise the adapter's default. */
+    private val dtcHeader: String get() = if (bus == BusMode.CAN11) BROADCAST else DEFAULT_HEADER
+
     private val _state = MutableStateFlow<State>(State.Offline)
     val state: StateFlow<State> = _state.asStateFlow()
 
@@ -81,15 +96,22 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope) {
         state.first { it is State.Ready }
     }
 
-    /** Sends [command] to the ECU at CAN ID [header] (sets ATSH first when it changes). */
+    /**
+     * Sends [command] to the ECU at CAN ID [header] (sets ATSH first when it changes). [DEFAULT_HEADER]
+     * keeps the adapter's own default (29-bit CAN, K-line). An 11-bit header is refused on other buses,
+     * so a request meant for 11-bit CAN can never become an odd frame on a 29-bit or K-line bus.
+     */
     suspend fun request(header: String, command: String, timeoutMs: Long = 1_500): ElmReply =
         opMutex.withLock {
-            if (currentHeader != header) {
+            if (header != DEFAULT_HEADER && bus != BusMode.CAN11) {
+                throw ElmErrorException("Not available on this car's protocol")
+            }
+            if (header != DEFAULT_HEADER && currentHeader != header) {
                 val r = link.send("ATSH$header")
                 if (!r.contains("OK")) throw ElmErrorException("ATSH$header answered '${ElmParser.oneLine(r)}'")
                 currentHeader = header
             }
-            ElmParser.parse(command, link.send(command, timeoutMs))
+            ElmParser.parse(command, link.send(command, timeoutMs), bus)
         }
 
     /**
@@ -106,6 +128,50 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope) {
     suspend fun at(command: String, timeoutMs: Long = 1_500): String =
         opMutex.withLock { link.send(command, timeoutMs) }
 
+    private suspend fun finishInit(adapter: String) {
+        com.dashwise.DebugLog.log("SESSION", "standard OBD via ${obdHeader.ifEmpty { "adapter default" }}, engine answers as $obdRx, bus $bus")
+        val vin = try {
+            if (bus == BusMode.LEGACY) null else readVin() // the VIN comes in numbered lines on K-line; not parsed
+        } catch (e: ObdException) {
+            null
+        }
+        _state.value = State.Ready(adapter, vin)
+    }
+
+    /** Sets the bus mode for ELM protocol number [p] (and turns headers off for K-line / J1850). */
+    private suspend fun useBusFor(p: Char) {
+        val mode = when (p) {
+            '6', '8' -> BusMode.CAN11
+            '7', '9' -> BusMode.CAN29
+            else -> BusMode.LEGACY
+        }
+        if (mode == BusMode.LEGACY) opMutex.withLock { link.send("ATH0") }
+        bus = mode
+        currentHeader = null
+    }
+
+    /**
+     * Automatic protocol search (ATSP0, only when whitelisted): asks 0100 while the adapter tries
+     * every OBD2 protocol, reads which one answered (ATDPN) and sets the bus mode. True when found.
+     */
+    private suspend fun detectProtocol(): Boolean {
+        _state.value = State.Initializing("Searching the car's protocol (can take 15 s)")
+        val p = opMutex.withLock {
+            link.send("ATSP0")
+            currentHeader = null
+            link.send("0100", 20_000) // the adapter prints SEARCHING… and settles on the protocol that answers
+            ElmParser.oneLine(link.send("ATDPN")).uppercase().lastOrNull { it in '1'..'9' }
+        } ?: return false
+        protocol = p
+        useBusFor(p)
+        val header = if (bus == BusMode.CAN11) BROADCAST else DEFAULT_HEADER
+        val r = request(header, "0100", 8_000)
+        val rx = r.positiveHeader(0x01, intArrayOf(0x00), prefer = ECU_RX) ?: return false
+        obdHeader = header
+        obdRx = rx
+        return true
+    }
+
     suspend fun readVin(): String? {
         val data = request(obdHeader, "0902", 3_000).positive(0x09, intArrayOf(0x02), fromHeader = obdRx) ?: return null
         // First byte is the number of data items (01), then 17 ASCII characters.
@@ -113,14 +179,56 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope) {
         return chars.joinToString("").trim().ifEmpty { null }
     }
 
+    /** The car's own odometer (mode 01 PID A6, read-only) in km; null when it doesn't have one. */
+    suspend fun readOdometer(): Double? {
+        val data = request(obdHeader, "01A6", 2_000).positive(0x01, intArrayOf(0xA6), fromHeader = obdRx) ?: return null
+        if (data.size < 4) return null
+        return com.dashwise.obd.PidCatalog.entry(0xA6)?.fn?.invoke(data.take(4).toIntArray())
+    }
+
+    /** Emission readiness (mode 01 PID 01, read-only) from the engine. Null when it doesn't answer. */
+    suspend fun readReadiness(): com.dashwise.obd.Diagnostics.Readiness? {
+        val data = request(obdHeader, "0101", 2_000).positive(0x01, intArrayOf(0x01), fromHeader = obdRx) ?: return null
+        return com.dashwise.obd.Diagnostics.parseReadiness(data)
+    }
+
+    /** Whether freeze-frame requests (mode 02) are on the command whitelist. */
+    val freezeFrameAllowed: Boolean
+        get() = com.dashwise.safety.CommandGuard.check("020200") is com.dashwise.safety.CommandGuard.Verdict.Allowed
+
+    /** A freeze frame: the code that stored it and the engine values at that moment. */
+    data class FreezeFrame(val dtc: String?, val values: List<Pair<String, String>>)
+
+    /**
+     * Freeze frame 0 (mode 02, read-only): which code stored it (PID 02) and the standard values
+     * saved at that moment. Null when not allowed by the whitelist or when there is no freeze frame.
+     */
+    suspend fun readFreezeFrame(): FreezeFrame? {
+        if (!freezeFrameAllowed) return null
+        val cause = request(obdHeader, "020200", 2_000).positive(0x02, intArrayOf(0x02, 0x00), fromHeader = obdRx)
+        val dtc = cause?.takeIf { it.size >= 2 && (it[0] != 0 || it[1] != 0) }?.let { decodeDtc(it[0], it[1]) }
+            ?: return null // no freeze frame stored
+        val values = mutableListOf<Pair<String, String>>()
+        for (pid in com.dashwise.obd.Diagnostics.FREEZE_PIDS) {
+            if (pid == 0x02) continue
+            val entry = com.dashwise.obd.PidCatalog.entry(pid) ?: continue
+            val d = request(obdHeader, "02" + hex2(pid) + "00", 2_000)
+                .positive(0x02, intArrayOf(pid, 0x00), fromHeader = obdRx) ?: continue
+            if (d.size < entry.bytes) continue
+            val v = entry.fn(d)
+            values += entry.name to (String.format(java.util.Locale.ROOT, "%.${entry.decimals}f", v) + if (entry.unit.isNotEmpty()) " ${entry.unit}" else "")
+        }
+        return FreezeFrame(dtc, values)
+    }
+
     /** Mode 03 sent to all emission ECUs (7DF). Returns codes per responding CAN ID. */
     suspend fun readDtcs(): Map<String, List<String>> {
-        val reply = request(BROADCAST, "03", 3_000)
+        val reply = request(dtcHeader, "03", 3_000)
         val out = LinkedHashMap<String, List<String>>()
         for (header in reply.frames.keys) {
             val data = reply.positive(0x03, fromHeader = header) ?: continue
-            // CAN: first byte is the DTC count, then two bytes per code.
-            val codes = data.drop(1).chunked(2)
+            // CAN: first byte is the DTC count, then two bytes per code. K-line / J1850: no count.
+            val codes = (if (bus == BusMode.LEGACY) data.toList() else data.drop(1)).chunked(2)
                 .filter { it.size == 2 && (it[0] != 0 || it[1] != 0) }
                 .map { decodeDtc(it[0], it[1]) }
             out[header] = codes
@@ -135,16 +243,30 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope) {
             try {
                 val adapter = opMutex.withLock {
                     currentHeader = null
+                    bus = BusMode.CAN11
                     _state.value = State.Initializing("ATZ (reset adapter)")
                     val banner = link.send("ATZ", 5_000)
                     delay(500)
-                    for (cmd in INIT_SEQUENCE) {
+                    // A protocol found earlier this session: use it straight away (faster reconnects).
+                    val seq = protocol?.takeIf { autoProtocolAllowed && it != '6' }
+                        ?.let { p -> INIT_SEQUENCE.map { c -> if (c == "ATSP6") "ATSP$p" else c } } ?: INIT_SEQUENCE
+                    for (cmd in seq) {
                         _state.value = State.Initializing(cmd)
                         val r = link.send(cmd, 2_000)
                         if (!r.contains("OK")) throw ElmErrorException("$cmd answered '${ElmParser.oneLine(r)}'")
                     }
                     ElmParser.lines(banner).lastOrNull { it.contains("ELM", ignoreCase = true) }
                         ?: ElmParser.oneLine(banner).ifEmpty { "ELM327" }
+                }
+                val p = protocol
+                if (p != null && p != '6' && p != '8' && autoProtocolAllowed) {
+                    // Known non-11-bit protocol: set the bus mode and ask with the adapter's default header.
+                    useBusFor(p)
+                    val r = request(DEFAULT_HEADER, "0100", 8_000)
+                    obdHeader = DEFAULT_HEADER
+                    obdRx = r.positiveHeader(0x01, intArrayOf(0x00)) ?: throw ElmErrorException("ECU did not answer 0100 on protocol $p")
+                    finishInit(adapter)
+                    return
                 }
                 _state.value = State.Initializing("0100 (asking the ECU)")
                 // Standard OBD first to the engine ECU directly (7E0). Some ECUs (e.g. Suzuki K14C)
@@ -159,19 +281,18 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope) {
                     _state.value = State.Initializing("0100 via 7DF (broadcast)")
                     val broadcast = request(BROADCAST, "0100", 6_000)
                     val rx = broadcast.positiveHeader(0x01, intArrayOf(0x00), prefer = ECU_RX)
-                        ?: throw ElmErrorException(
+                    if (rx != null) {
+                        obdHeader = BROADCAST
+                        obdRx = rx
+                    } else if (autoProtocolAllowed && detectProtocol()) {
+                        com.dashwise.DebugLog.log("SESSION", "protocol $protocol found automatically ($bus)")
+                    } else {
+                        throw ElmErrorException(
                             "ECU did not answer 0100 (direct: ${direct.summary()}; broadcast: ${broadcast.summary()}). Is the ignition on?",
                         )
-                    obdHeader = BROADCAST
-                    obdRx = rx
+                    }
                 }
-                com.dashwise.DebugLog.log("SESSION", "standard OBD via $obdHeader, engine answers as $obdRx")
-                val vin = try {
-                    readVin()
-                } catch (e: ObdException) {
-                    null
-                }
-                _state.value = State.Ready(adapter, vin)
+                finishInit(adapter)
                 return
             } catch (e: CancellationException) {
                 throw e
@@ -189,11 +310,13 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope) {
         const val ECU = "7E0"
         const val ECU_RX = "7E8"
         const val BROADCAST = "7DF"
+        /** No ATSH: keep the adapter's default header (29-bit CAN functional, K-line). */
+        const val DEFAULT_HEADER = ""
         private const val TRAFFIC_LINES = 80
 
         /** Physical request ID 7Ex → response ID 7Ex+8. Null for the functional 7DF. */
         fun responseHeaderFor(header: String): String? =
-            if (header == BROADCAST) null
+            if (header == BROADCAST || header == DEFAULT_HEADER) null
             else Integer.toHexString(header.toInt(16) + 8).uppercase()
 
         fun decodeDtc(a: Int, b: Int): String {

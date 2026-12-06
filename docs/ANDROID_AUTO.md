@@ -64,6 +64,11 @@ This records Google Play as the *installer of record*. Tools like UnknownAuto (t
 same on the phone. Also turn on Android Auto's developer settings → *Unknown sources*.
 A plain `adb install` resets the installer and Android Auto hides the app again.
 
+The same applies to an update installed from inside the app (Settings → About → App updates): Android
+records its package installer as the installer. If DashWise disappears from the car screen after such
+an update, install it once more with the `adb` command above, or keep *Unknown sources* on in Android
+Auto's developer settings. The app shows this hint on the update card.
+
 The full-screen dashboard uses the navigation category and drawing surface. That's fine for your own
 use; an app published on Google Play would have to follow Google's Android Auto quality rules for
 its category.

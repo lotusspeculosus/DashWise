@@ -34,6 +34,13 @@ Everything else, including `04` (clear codes), `10` (diagnostic session control)
 - Internal names used inside the app (such as the Decode tool's `21@7E0` for the engine block) can
   never become a CAN ID: the guard rejects them.
 
+## Prepared but switched off
+
+The code can read **freeze frames** (mode `02`) and can **search the car's protocol automatically**
+(`ATSP0` and friends, for K-line / J1850 / 29-bit cars). Both are switched off: they only run when the
+guard allows those commands, and it doesn't. Turning them on means changing `CommandGuard` on purpose
+(and its tests). Nothing in the app can do that at runtime.
+
 ## Tests
 
 `CommandGuardTest` checks the allowed shapes, every blocked service, malformed input, adapter commands

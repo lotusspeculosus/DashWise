@@ -15,6 +15,7 @@ import android.os.Build
 import android.util.Log
 import com.dashwise.DebugLog
 import com.dashwise.elm.LinkLostException
+import com.dashwise.i18n.t
 import com.dashwise.safety.CommandGuard
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -34,12 +35,14 @@ import java.util.UUID
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * BluetoothGatt wrapper for ELM327 BLE adapters (tested with the Vgate iCar Pro BLE).
+ * Bluetooth link to an ELM327 adapter: Bluetooth LE (GATT) or classic Bluetooth (serial / SPP).
  *
- * - Connects, raises MTU, discovers services, finds a write + notify characteristic
- *   (preferred service e7810a71-…, then FFF0/FFE0, then any other service) and enables notifications.
+ * - BLE (tested with the Vgate iCar Pro BLE): connects, raises MTU, discovers services, finds a
+ *   write + notify characteristic (preferred service e7810a71-…, then FFF0/FFE0, then any other
+ *   service) and enables notifications.
+ * - Classic Bluetooth (most cheap ELM327 adapters): an RFCOMM serial socket to a paired adapter.
  * - Keeps reconnecting with backoff until [disconnect] is called.
- * - [writeCommand] is the only path to the radio; it re-checks the command whitelist.
+ * - [writeCommand] is the only path to the radio for both kinds; it re-checks the command whitelist.
  */
 @SuppressLint("MissingPermission") // permissions are requested in the Connect screen before connect()
 class BleTransport(private val context: Context, private val scope: CoroutineScope) {
@@ -60,7 +63,7 @@ class BleTransport(private val context: Context, private val scope: CoroutineSco
     val state: StateFlow<LinkState> = _state.asStateFlow()
 
     @Volatile private var listener: Listener? = null
-    @Volatile private var active: GattLink? = null
+    @Volatile private var active: Link? = null
     private var loopJob: Job? = null
     private val writeMutex = Mutex()
 
@@ -86,7 +89,7 @@ class BleTransport(private val context: Context, private val scope: CoroutineSco
 
     private suspend fun runSimulator() {
         try {
-            _state.value = LinkState.Connecting(com.dashwise.sim.Simulator.ADDRESS, "Starting simulator")
+            _state.value = LinkState.Connecting(com.dashwise.sim.Simulator.ADDRESS, t("Starting simulator"))
             delay(400)
             com.dashwise.sim.Simulator.reset()
             com.dashwise.sim.Simulator.active = true
@@ -126,11 +129,11 @@ class BleTransport(private val context: Context, private val scope: CoroutineSco
     private suspend fun runLoop(address: String) {
         var attempt = 0
         while (true) {
-            var link: GattLink? = null
+            var link: Link? = null
             val reason = try {
                 link = openLink(address)
                 attempt = 0
-                _state.value = LinkState.Ready(address, link.name, link.payloadSize + 3)
+                _state.value = LinkState.Ready(address, link.name, if (link.payloadSize > 0) link.payloadSize + 3 else 0)
                 link.disconnected.await()
                 "Link lost"
             } catch (e: CancellationException) {
@@ -151,24 +154,125 @@ class BleTransport(private val context: Context, private val scope: CoroutineSco
         }
     }
 
-    @Suppress("DEPRECATION") // connectGatt(…, TRANSPORT_LE) is deprecated in API 37 but is the call for Android 8–16
-    private suspend fun openLink(address: String): GattLink {
+    /** A connected adapter, BLE or classic: write bytes, learn when it drops, close it. */
+    private interface Link {
+        val name: String?
+        /** Largest write per packet (BLE MTU − 3); 0 for classic Bluetooth (a stream). */
+        val payloadSize: Int
+        val disconnected: CompletableDeferred<Unit>
+        suspend fun write(bytes: ByteArray)
+        fun close()
+    }
+
+    private suspend fun openLink(address: String): Link {
         val adapter = manager?.adapter ?: throw IOException("No Bluetooth adapter")
         if (!adapter.isEnabled) throw IOException("Bluetooth is off")
         val device = adapter.getRemoteDevice(address)
+        return if (isClassic(device)) openSpp(device, address) else openGatt(device, address)
+    }
+
+    /** Classic-only adapters (and paired adapters Android knows only as classic) use the serial port profile. */
+    private fun isClassic(device: BluetoothDevice): Boolean = device.type == BluetoothDevice.DEVICE_TYPE_CLASSIC
+
+    // ---- classic Bluetooth (SPP) ----
+
+    private suspend fun openSpp(device: BluetoothDevice, address: String): Link {
+        step(address, t("Connecting (classic Bluetooth)"))
+        if (device.bondState != BluetoothDevice.BOND_BONDED) {
+            throw IOException("Pair the adapter in Android's Bluetooth settings first (PIN usually 1234 or 0000)")
+        }
+        manager?.adapter?.cancelDiscovery() // discovery slows RFCOMM connects down a lot
+        val socket = device.createRfcommSocketToServiceRecord(SPP)
+        val link = SppLink(device.name, socket)
+        try {
+            // socket.connect() blocks and ignores coroutine cancellation: a watchdog closes the
+            // socket after 15 s, which makes connect() fail at once.
+            val timedOut = AtomicBoolean(false)
+            val watchdog = scope.launch {
+                delay(15_000)
+                timedOut.set(true)
+                runCatching { socket.close() }
+            }
+            try {
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { socket.connect() }
+            } catch (e: IOException) {
+                if (timedOut.get()) throw IOException("Connect timeout")
+                throw e
+            } finally {
+                watchdog.cancel()
+            }
+            link.startReading()
+            DebugLog.log("BLE", "Using classic Bluetooth (SPP) to ${device.name ?: address}")
+            active = link
+            return link
+        } catch (t: Throwable) {
+            link.close()
+            throw if (t is IOException && t.message?.contains("timeout") != true) IOException("Classic Bluetooth connect failed: ${t.message}") else t
+        }
+    }
+
+    private inner class SppLink(override val name: String?, private val socket: android.bluetooth.BluetoothSocket) : Link {
+        override val payloadSize = 0
+        override val disconnected = CompletableDeferred<Unit>()
+        private val closed = AtomicBoolean(false)
+
+        fun startReading() {
+            scope.launch(kotlinx.coroutines.Dispatchers.IO) {
+                val buf = ByteArray(512)
+                try {
+                    val input = socket.inputStream
+                    while (true) {
+                        val n = input.read(buf)
+                        if (n < 0) break
+                        if (n > 0) listener?.onData(buf.copyOf(n))
+                    }
+                } catch (e: IOException) {
+                    // socket closed or adapter gone
+                } finally {
+                    disconnected.complete(Unit)
+                }
+            }
+        }
+
+        override suspend fun write(bytes: ByteArray) {
+            try {
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    socket.outputStream.write(bytes)
+                    socket.outputStream.flush()
+                }
+            } catch (e: IOException) {
+                throw LinkLostException(e.message ?: "Link lost")
+            }
+        }
+
+        override fun close() {
+            if (!closed.compareAndSet(false, true)) return
+            try {
+                socket.close()
+            } catch (e: IOException) {
+                Log.w(TAG, "close", e)
+            }
+            disconnected.complete(Unit)
+        }
+    }
+
+    // ---- Bluetooth LE (GATT) ----
+
+    @Suppress("DEPRECATION") // connectGatt(…, TRANSPORT_LE) is deprecated in API 37 but is the call for Android 8–16
+    private suspend fun openGatt(device: BluetoothDevice, address: String): Link {
         val link = GattLink(device.name)
         try {
-            step(address, "Connecting")
+            step(address, t("Connecting"))
             link.gatt = device.connectGatt(context, false, link, BluetoothDevice.TRANSPORT_LE)
                 ?: throw IOException("connectGatt returned null")
             withTimeoutOrNull(15_000) { link.connected.await() } ?: throw IOException("Connect timeout")
             val gatt = link.gatt!!
             delay(300) // some adapters drop the first request when it comes straight after connect
 
-            step(address, "Requesting MTU")
+            step(address, t("Requesting MTU"))
             if (gatt.requestMtu(247)) withTimeoutOrNull(3_000) { link.mtu.await() }
 
-            step(address, "Discovering services")
+            step(address, t("Discovering services"))
             if (!gatt.discoverServices()) throw IOException("discoverServices refused")
             withTimeoutOrNull(10_000) { link.services.await() } ?: throw IOException("Service discovery timeout")
 
@@ -183,7 +287,7 @@ class BleTransport(private val context: Context, private val scope: CoroutineSco
             Log.i(TAG, "Using $chosen")
             DebugLog.log("BLE", "Using $chosen")
 
-            step(address, "Enabling notifications")
+            step(address, t("Enabling notifications"))
             if (!gatt.setCharacteristicNotification(notifyChar, true)) throw IOException("setCharacteristicNotification failed")
             val cccd = notifyChar.getDescriptor(CCCD)
             if (cccd != null) {
@@ -257,20 +361,20 @@ class BleTransport(private val context: Context, private val scope: CoroutineSco
         }
 
     /** One GATT connection attempt. A fresh instance per attempt keeps stale callbacks harmless. */
-    private inner class GattLink(val name: String?) : BluetoothGattCallback() {
+    private inner class GattLink(override val name: String?) : BluetoothGattCallback(), Link {
         var gatt: BluetoothGatt? = null
         var writeChar: BluetoothGattCharacteristic? = null
-        @Volatile var payloadSize = 20
+        @Volatile override var payloadSize = 20
 
         val connected = CompletableDeferred<Unit>()
-        val disconnected = CompletableDeferred<Unit>()
+        override val disconnected = CompletableDeferred<Unit>()
         val mtu = CompletableDeferred<Int>()
         val services = CompletableDeferred<Unit>()
         val descriptorWritten = CompletableDeferred<Unit>()
         @Volatile private var writeAck: CompletableDeferred<Int>? = null
         private val closed = AtomicBoolean(false)
 
-        fun close() {
+        override fun close() {
             if (!closed.compareAndSet(false, true)) return
             failAll(IOException("Closed"))
             try {
@@ -291,7 +395,7 @@ class BleTransport(private val context: Context, private val scope: CoroutineSco
         }
 
         @Suppress("DEPRECATION")
-        suspend fun write(bytes: ByteArray) {
+        override suspend fun write(bytes: ByteArray) {
             val g = gatt ?: throw LinkLostException()
             val c = writeChar ?: throw LinkLostException()
             val type = if (c.properties and BluetoothGattCharacteristic.PROPERTY_WRITE != 0)
@@ -364,6 +468,8 @@ class BleTransport(private val context: Context, private val scope: CoroutineSco
     companion object {
         private const val TAG = "BleTransport"
         val VLINK_SERVICE: UUID = UUID.fromString("e7810a71-73ae-499d-8c15-faa9aef0c3f2")
+        /** Serial Port Profile – what classic-Bluetooth ELM327 adapters speak. */
+        val SPP: UUID = UUID.fromString("00001101-0000-1000-8000-00805F9B34FB")
         val FFF0: UUID = uuid16(0xFFF0)
         val FFE0: UUID = uuid16(0xFFE0)
         private val CCCD: UUID = uuid16(0x2902)

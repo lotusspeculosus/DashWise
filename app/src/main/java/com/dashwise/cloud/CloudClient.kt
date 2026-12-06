@@ -1,6 +1,7 @@
 package com.dashwise.cloud
 
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONException
@@ -51,6 +52,8 @@ data class CloudConfig(val url: String, val token: String) {
         fun normalizeToken(input: String): String = input.trim().replace(" ", "").lowercase()
     }
 }
+
+private const val UNEXPECTED = "Unexpected answer from the server. Is the server up to date?"
 
 class CloudException(message: String, val retryable: Boolean = false, val httpCode: Int = 0) : Exception(message) {
     /** The server no longer accepts this phone's key (signed out elsewhere, account deleted). */
@@ -111,6 +114,8 @@ class CloudClient(private val config: () -> CloudConfig) {
             dest
         } catch (e: IOException) {
             throw CloudException("No connection to the server: ${e.message}", retryable = true)
+        } catch (e: JSONException) {
+            throw CloudException(UNEXPECTED)
         } finally {
             conn.disconnect()
         }
@@ -134,10 +139,93 @@ class CloudClient(private val config: () -> CloudConfig) {
                 parse(readJson(conn))
             } catch (e: IOException) {
                 throw CloudException("No connection to the server: ${e.message}", retryable = true)
+            } catch (e: JSONException) {
+                throw CloudException(UNEXPECTED)
             } finally {
                 conn.disconnect()
             }
         }
+
+    /**
+     * Feedback (idea / problem / question / other). Always anonymous: sent without the device key,
+     * so it is never linked to an account. [log] is an already scrubbed debug log, or null.
+     */
+    suspend fun sendFeedback(kind: String, message: String, contact: String?, log: String?, appVersion: String, android: String): Int =
+        postJson(
+            "feedback",
+            JSONObject()
+                .put("kind", kind).put("message", message)
+                .put("contact", contact ?: "").put("log", log ?: "")
+                .put("app_version", appVersion).put("android", android),
+            auth = false,
+        ) { it.optInt("id") }
+
+    /**
+     * Community decodes. Anonymous like feedback: no device key, only a random install id (so one
+     * phone counts once), the car family hash and the decodes themselves.
+     */
+    suspend fun shareDecodes(family: String, label: String, installId: String, decodes: List<com.dashwise.community.Community.Decode>): Int =
+        postJson(
+            "community_share",
+            JSONObject().put("family", family).put("label", label).put("contributor", installId)
+                .put("decodes", org.json.JSONArray(decodes.map { it.toJson() })),
+            auth = false,
+        ) { it.optInt("stored") }
+
+    suspend fun communityDecodes(family: String): List<com.dashwise.community.Community.Decode> =
+        call("community_list", "GET", "&family=" + java.net.URLEncoder.encode(family, "UTF-8"), auth = false) {
+            com.dashwise.community.Community.parseList(it)
+        }
+
+    /** Newest app build on the server if it is newer than [currentCode], else null. Sends only the build number. */
+    suspend fun updateCheck(currentCode: Int): com.dashwise.update.Release? =
+        call("update_check", "GET", "&code=$currentCode", auth = false) { com.dashwise.update.Release.parse(it) }
+
+    /**
+     * Downloads build [code] into [dest], continuing a partial file (HTTP Range) when the server
+     * allows it. [onProgress] gets the bytes on disk so far. Returns when the server closed the
+     * stream; the caller checks size and checksum.
+     */
+    suspend fun downloadUpdate(code: Int, dest: File, total: Long, onProgress: (Long) -> Unit) = withContext(Dispatchers.IO) {
+        val have = if (dest.exists()) dest.length() else 0L
+        if (total > 0 && have >= total) return@withContext
+        val conn = open("update_download", "GET", "&code=$code", readTimeoutMs = 60_000, auth = false)
+        try {
+            if (have > 0) conn.setRequestProperty("Range", "bytes=$have-")
+            val status = conn.responseCode
+            if (status == 416) {
+                // The part on disk doesn't fit the file on the server any more: start over next attempt.
+                dest.delete()
+                throw CloudException("Download restarted.", retryable = true)
+            }
+            if (status !in 200..299) {
+                readJson(conn) // throws with the server's own message
+                throw CloudException("HTTP $status")
+            }
+            val append = status == 206 && have > 0 // 200 = the server sent the whole file again
+            var done = if (append) have else 0L
+            conn.inputStream.use { input ->
+                java.io.FileOutputStream(dest, append).use { out ->
+                    val buf = ByteArray(64 * 1024)
+                    var lastReport = 0L
+                    while (true) {
+                        ensureActive() // job stopped by Android: keep the part, continue next time
+                        val n = input.read(buf)
+                        if (n < 0) break
+                        out.write(buf, 0, n)
+                        done += n
+                        if (total > 0 && done > total) throw CloudException("The download is bigger than announced.")
+                        if (done - lastReport > 256 * 1024) { onProgress(done); lastReport = done }
+                    }
+                }
+            }
+            onProgress(done)
+        } catch (e: IOException) {
+            throw CloudException("Download interrupted: ${e.message}", retryable = true)
+        } finally {
+            conn.disconnect()
+        }
+    }
 
     suspend fun ping(): ServerInfo = call("ping", "GET") { json ->
         ServerInfo(json.optBoolean("analysis_enabled"), json.optString("model").takeIf { it.isNotEmpty() && it != "null" })
@@ -147,7 +235,11 @@ class CloudClient(private val config: () -> CloudConfig) {
     suspend fun upload(file: File, kind: String, cacheDir: File, meta: JSONObject? = null): Int = withContext(Dispatchers.IO) {
         val gz = File(cacheDir, "upload_${System.nanoTime()}.gz")
         try {
-            GZIPOutputStream(gz.outputStream().buffered()).use { out -> file.inputStream().use { it.copyTo(out) } }
+            try {
+                GZIPOutputStream(gz.outputStream().buffered()).use { out -> file.inputStream().use { it.copyTo(out) } }
+            } catch (e: IOException) {
+                throw CloudException("Could not read ${file.name}: ${e.message}") // deleted meanwhile, disk full …
+            }
             val boundary = "----dashwise" + UUID.randomUUID().toString().replace("-", "")
             fun field(name: String, value: String) =
                 "--$boundary\r\nContent-Disposition: form-data; name=\"$name\"\r\n\r\n$value\r\n".toByteArray()
@@ -177,6 +269,8 @@ class CloudClient(private val config: () -> CloudConfig) {
                 readJson(conn).getJSONObject("upload").getInt("id")
             } catch (e: IOException) {
                 throw CloudException("Upload interrupted: ${e.message}", retryable = true)
+            } catch (e: JSONException) {
+                throw CloudException(UNEXPECTED)
             } finally {
                 conn.disconnect()
             }
@@ -195,6 +289,8 @@ class CloudClient(private val config: () -> CloudConfig) {
             readJson(conn).getJSONObject("analysis").getInt("id")
         } catch (e: IOException) {
             throw CloudException("No connection to your server: ${e.message}", retryable = true)
+        } catch (e: JSONException) {
+            throw CloudException(UNEXPECTED)
         } finally {
             conn.disconnect()
         }
@@ -222,6 +318,8 @@ class CloudClient(private val config: () -> CloudConfig) {
                 parse(readJson(conn))
             } catch (e: IOException) {
                 throw CloudException("No connection to your server: ${e.message}", retryable = true)
+            } catch (e: JSONException) {
+                throw CloudException(UNEXPECTED)
             } finally {
                 conn.disconnect()
             }

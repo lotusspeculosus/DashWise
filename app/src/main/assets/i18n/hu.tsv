@@ -1,0 +1,712 @@
+# DashWise hu – generated, 711/723 strings. Native review welcome.
+No stored trouble codes.	Nincs tárolt hibakód.
+Could not read codes: %1$s	A kódok olvasása sikertelen: %1$s
+Your car	Az autód
+Health, last drive and connection at a glance	Állapot, utolsó út és kapcsolat egy pillantással
+Stored trouble codes	Tárolt hibakódok
+Clearing codes (mode 04) is blocked by the safety whitelist.	A kódok törlését (04-es mód) a biztonsági lista tiltja.
+Close	Bezárás
+your adapter	az adaptered
+Live data from the engine via %1$s	Élő motoradatok – %1$s
+Not connected	Nincs kapcsolat
+Plug in %1$s and switch the ignition on	Csatlakoztasd: %1$s, és kapcsold be a gyújtást
+No adapter set up yet	Még nincs beállított adapter
+Engine not answering	A motor nem válaszol
+Switch the ignition on – the app keeps trying	Kapcsold be a gyújtást – az alkalmazás tovább próbálkozik
+Looking for %1$s	Keresés: %1$s
+Next try in %1$s s	Újrapróbálás %1$s mp múlva
+Talking to %1$s	Csatlakozva: %1$s
+Allow Bluetooth	Bluetooth engedélyezése
+Open Live	Live megnyitása
+Disconnect	Leválasztás
+Connect to %1$s	Csatlakozás: %1$s
+Find your adapter	Adapter keresése
+Stop	Leállítás
+Car health	Autó állapota
+From this engine start	Ebből az indításból
+From your last drive	Az utolsó útból
+Measured every time the engine starts	Minden indításkor mérve
+%.1f V now	most %.1f V
+rest %.1f V	nyugalmi %.1f V
+cranking %.1f V	indítás %.1f V
+Weak – have it tested	Gyenge – teszteltesd
+Trouble codes	Hibakódok
+Read at engine start	Indításkor olvasva
+None stored	Nincs tárolt
+ · warning light on	 · motorhiba-lámpa világít
+Fuel trim (long-term)	Keverékkorrekció (hosszú távú)
+last trip	utolsó út
+After the first warm drive	Az első meleg út után
+Slightly high	Kissé magas
+Read trouble codes now	Kódok olvasása most
+Diagnosis ›	Diagnosztika ›
+Driving now	Úton
+Last drive	Utolsó út
+Tap for details	Koppints a részletekért
+Distance	Távolság
+%.1f km	%.1f km
+Time	Idő
+Top speed	Csúcssebesség
+%.0f km/h	%.0f km/h
+No drives yet. They are recorded automatically while the adapter is connected and the engine runs.	Még nincsenek utak. Automatikusan mentődnek, ha az adapter csatlakoztatva van és a motor jár.
+Average	Átlag
+Max coolant	Hűtőfolyadék max.
+Max oil	Olaj max.
+Max boost	Töltőnyomás max.
+%.2f bar	%.2f bar
+Economy	Fogyasztás
+%.1f L/100 km	%.1f l/100 km
+Fuel	Üzemanyag
+Cost	Költség
+No drive uploaded yet	Még egy út sincs feltöltve
+Last drive: upload failed	Utolsó út: a feltöltés sikertelen
+Last drive: waiting to upload	Utolsó út: feltöltésre vár
+Last drive uploaded ✓	Utolsó út feltöltve ✓
+Cloud backup	Felhőalapú biztonsági mentés
+What your car supports	Mit támogat az autód
+%1$s standard values reported	%1$s szabványos érték jelentve
+Read the first time you connect	Az első csatlakozáskor olvasva
+Contacting the server…	Csatlakozás a szerverhez…
+Signing in…	Bejelentkezés…
+Sign-in returned an unexpected credential.	A bejelentkezés váratlan adatokat adott vissza.
+Google sign-in failed: %1$s	A Google-bejelentkezés sikertelen: %1$s
+The server refused the sign-in: %1$s	A szerver elutasította a bejelentkezést: %1$s
+Signing out…	Kijelentkezés…
+Deleting your account…	Fiók törlése…
+Your account and all your data on the server have been deleted. Files on this phone are untouched.	A fiókod és minden adatod törölve lett a szerverről. A telefonon lévő fájlokhoz nem nyúltunk.
+Could not delete: %1$s	A törlés sikertelen: %1$s
+Downloading your data…	Adataid letöltése…
+My DashWise data	DashWise-adataim
+Could not download: %1$s	A letöltés sikertelen: %1$s
+Signed in	Bejelentkezve
+Old access code	Régi hozzáférési kód
+Not signed in	Nincs bejelentkezve
+Keep your drives on the server and look back at your car's history	Tárold útjaidat a szerveren, és nézd meg az autód előzményeit
+This build has no server built in (dashwise.serverUrl in local.properties).	Ebben a verzióban nincs beépített szerver (dashwise.serverUrl a local.properties fájlban).
+Sign-in is not available yet (the server could not be reached, or it still runs the old version).	A bejelentkezés még nem érhető el (a szerver nem elérhető vagy régi verziójú).
+Sign-in is not set up on the server yet.	A bejelentkezés még nincs beállítva a szerveren.
+Try again	Újra
+Sign in with your Google account to back up your drives. Only you can see your data. 	Jelentkezz be Google-fiókoddal az útjaid mentéséhez. Az adataidat csak te látod. 
+The server stores your e-mail address and the files you choose to upload – nothing else. 	A szerver az e-mail-címedet és a feltöltött fájlokat tárolja – semmi mást. 
+Bluetooth addresses, nearby devices, your phone model and your VIN are removed before upload.	A Bluetooth-címek, a közeli eszközök, a telefon típusa és a VIN feltöltés előtt eltávolításra kerül.
+Sign in with Google	Bejelentkezés Google-lel
+Privacy policy	Adatvédelmi irányelvek
+This phone still uses the old shared access code. Sign in with Google to switch to your own account.	Ez a telefon még a régi közös hozzáférési kódot használja. Jelentkezz be Google-lel, hogy saját fiókra válts.
+Signed in as %1$s	Bejelentkezve mint %1$s
+ of %1$s used	 / %1$s felhasználva
+ · files are kept %1$s days	 · a fájlok %1$s napig megmaradnak
+Uploading is off	A feltöltés ki van kapcsolva
+Last drive: upload failed – 	Utolsó út: a feltöltés sikertelen – 
+Last drive: uploading…	Utolsó út: feltöltés…
+Last drive: waiting for Wi-Fi	Utolsó út: Wi-Fire vár
+Last drive: waiting for internet	Utolsó út: internetre vár
+Upload my drives automatically	Útjaim automatikus feltöltése
+Only over Wi-Fi	Csak Wi-Fin
+Upload debug log	Hibakeresési napló feltöltése
+Retry	Újrapróbálás
+Your data	Adataid
+Download my data	Adataim letöltése
+Delete account	Fiók törlése
+Sign out	Kijelentkezés
+Analyses	Elemzések
+Delete your account?	Törlöd a fiókodat?
+This permanently deletes your account and every file and analysis stored on the server. 	Ez véglegesen törli a fiókodat és a szerveren tárolt összes fájlt és elemzést. 
+Logs on this phone are not touched. Type your e-mail address to confirm.	A telefonon lévő naplókhoz nem nyúlunk. A megerősítéshez írd be az e-mail-címedet.
+Delete everything	Összes törlése
+Cancel	Mégse
+No browser found	Nem található böngésző
+Uploaded	Feltöltve
+Uploading	Feltöltés
+Waiting	Várakozik
+Upload failed	A feltöltés sikertelen
+Done	Kész
+Failed	Sikertelen
+Working	Feldolgozás
+Ask Claude	Kérdezd Claude-ot
+Question (optional)	Kérdés (nem kötelező)
+e.g. Is the warm-up normal? What could DID 1100 be?	pl. Normális a bemelegedés? Mi lehet a DID 1100?
+Runs on your server with your Anthropic key; billed per use (typically a few cents).	A saját szervereden fut a saját Anthropic-kulcsoddal; használat alapján számlázva (általában néhány cent).
+Send	Küldés
+Not found.	Nem található.
+Uploading files…	Fájlok feltöltése…
+Waiting for the server…	Várakozás a szerverre…
+Claude is analysing… %1$s:%2$s	Claude elemez… %1$s:%2$s
+Question: %1$s	Kérdés: %1$s
+Note: %1$s	Megjegyzés: %1$s
+%1$s in / %2$s out tokens	%1$s token be / %2$s ki
+Copy	Másolás
+Delete	Törlés
+Connect once with the ignition on to see what the engine ECU offers	Csatlakozz egyszer bekapcsolt gyújtással, hogy lásd, mit kínál a motorvezérlő
+What the engine ECU reported it supports	Amit a motorvezérlő támogatottnak jelent
+Show list	Lista megjelenítése
+Not read yet.	Még nincs beolvasva.
+Standard values	Szabványos értékek
+Asked via	Lekérdezve:
+Mode 22	22-es mód
+not scanned	nincs vizsgálva
+The ECU answers "service not supported" (NRC 11) to every mode 22 request, so manufacturer 	A vezérlőegység minden 22-es módú kérésre „a szolgáltatás nem támogatott” (NRC 11) választ ad, így a gyártói értékek 
+values can't be read this way. Standard values still work, and on Suzuki engines the oil temperature 	így nem olvashatók. A szabványos értékek továbbra is működnek, Suzuki motoroknál pedig az olajhőmérséklet 
+comes from the engine data block (21 00) instead.	ehelyett a motor adatblokkjából (21 00) érkezik.
+From the 0100/0120/0140 answers of the engine ECU. "+ Live" adds it to the current layout (%1$s).	A motorvezérlő 0100/0120/0140 válaszaiból. A „+ Live” hozzáadja a jelenlegi elrendezéshez (%1$s).
+ · not supported	 · nem támogatott
+on Live	Live-ban
++ Live	+ Live
+Hide what your car doesn't have	Amit az autód nem tud, legyen rejtve
+Also show what your car doesn't have (%1$s)	Mutasd azt is, amit az autód nem tud (%1$s)
+%1$s devices, %2$s unnamed; named: 	%1$s eszköz, %2$s név nélküli; nevesítettek: 
+Bluetooth permission needed	Bluetooth-engedély szükséges
+Used to find and talk to the OBD adapter. Location is never used.	Az OBD-adapter megkereséséhez és a vele való kommunikációhoz. A helyadatokat soha nem használjuk.
+Grant permissions	Engedélyek megadása
+Bluetooth is off	A Bluetooth ki van kapcsolva
+Turn Bluetooth on	Bluetooth bekapcsolása
+Adapters nearby	Közeli adapterek
+Plug the adapter in and switch the ignition on	Csatlakoztasd az adaptert, és kapcsold be a gyújtást
+Scan	Keresés
+Test build only · a pretend car with moving values · nothing is uploaded or saved as a trip	Csak fejlesztői verzió · szimulált autó változó értékekkel · semmit nem küld és nem ment útként
+No devices yet. Tap Scan.	Még nincsenek eszközök. Koppints a Keresésre.
+OBD adapter	OBD-adapter
+%1$s · signal %2$s dBm · tap to connect	%1$s · jel %2$s dBm · koppints a csatlakozáshoz
+No adapter recognised yet. Plug the adapter into the OBD port and switch the ignition on, then tap Scan again. If yours has an unusual name, look under Other devices.	Még nem ismertünk fel adaptert. Csatlakoztasd az adaptert az OBD-aljzatba, kapcsold be a gyújtást, és koppints újra a Keresésre. Ha az adaptered neve szokatlan, nézd meg az Egyéb eszközök között.
+Other devices	Egyéb eszközök
+Hide %1$s unnamed devices	%1$s név nélküli eszköz elrejtése
+Show %1$s unnamed devices	%1$s név nélküli eszköz megjelenítése
+Unnamed device	Név nélküli eszköz
+Paired adapters (classic Bluetooth)	Párosított adapterek (klasszikus Bluetooth)
+Most cheap ELM327 adapters use classic Bluetooth. Pair them once in Android's Bluetooth settings 	A legtöbb olcsó ELM327-adapter klasszikus Bluetootht használ. Párosítsd egyszer az Android Bluetooth-beállításaiban 
+(the PIN is usually 1234 or 0000), then pick them here.	(a PIN általában 1234 vagy 0000), majd válaszd ki itt.
+Allow Bluetooth above first.	Előbb engedélyezd a Bluetootht fent.
+No paired classic-Bluetooth devices.	Nincsenek párosított klasszikus Bluetooth-eszközök.
+Paired device	Párosított eszköz
+ · looks like an OBD adapter · tap to connect	 · OBD-adapternek tűnik · koppints a csatlakozáshoz
+ · tap to connect	 · koppints a csatlakozáshoz
+Open Bluetooth settings to pair	Bluetooth-beállítások megnyitása a párosításhoz
+Known adapters	Ismert adapterek
+Auto-connect on start	Automatikus csatlakozás indításkor
+Adapter traffic	Adapterforgalom
+Read-only whitelist (01, 03, 09, 22 + safe AT) · also saved to the debug log (%1$s KB)	Csak olvasható lista (01, 03, 09, 22 + biztonságos AT) · a hibakeresési naplóba is mentve (%1$s kB)
+Share log	Napló megosztása
+The debug log is empty	A hibakeresési napló üres
+DashWise debug log	DashWise hibakeresési napló
+Clear	Törlés
+Commands and replies appear here once connected. If something goes wrong, 	A parancsok és válaszok csatlakozás után itt jelennek meg. Ha valami elromlik, 
+tap Share log afterwards: the file keeps everything, including crashes.	utána koppints a Napló megosztására: a fájl mindent megőriz, az összeomlásokat is.
+Clear the debug log?	Törlöd a hibakeresési naplót?
+Deletes the saved log file on this phone. Share it first if you still need it.	Törli a mentett naplófájlt erről a telefonról. Ha még szükséged van rá, előbb oszd meg.
+Pick an adapter below.	Válassz adaptert lent.
+Attempt %1$s: %2$s. Next try in %3$s s.	%1$s. kísérlet: %2$s. Újrapróbálás %3$s mp múlva.
+%1$s · engine answers as %2$s (asked via %3$s)	%1$s · a motor innen válaszol: %2$s (lekérdezve: %3$s)
+Initializing adapter	Adapter inicializálása
+ECU not answering	A vezérlőegység nem válaszol
+%1$s (attempt %2$s)	%1$s (%2$s. kísérlet)
+Waiting for adapter…	Várakozás az adapterre…
+Adapter	Adapter
+Re-initialize	Újrainicializálás
+Connect	Csatlakozás
+Engine cold – keep below %1$s rpm	Hideg motor – maradj %1$s/perc alatt
+Gentle throttle until it warms up (%1$s %2$s).	Óvatosan a gázzal, amíg bemelegszik (%1$s %2$s).
+Warming up – keep below %1$s rpm	Bemelegedés – maradj %1$s/perc alatt
+Almost there (%1$s %2$s).	Majdnem kész (%1$s %2$s).
+Engine warm ✓	A motor meleg ✓
+Full power available (%1$s %2$s).	Teljes teljesítmény elérhető (%1$s %2$s).
+OK to switch off ✓	Leállíthatod ✓
+The turbo has cooled down.	A turbó lehűlt.
+Turbo cool-down	Turbóhűtés
+You drove hard just now. Let the engine idle before switching off.	Most keményen hajtottál. Hagyd alapjáraton járni a motort leállítás előtt.
+charging %.1f V	töltés %.1f V
+no trouble codes	nincs hibakód
+Car check: OK ✓	Ellenőrzés: OK ✓
+Car check running…	Ellenőrzés folyamatban…
+Car check: attention	Ellenőrzés: figyelem
+Trip summary	Út összefoglalója
+Avg speed	Átlagsebesség
+Max rpm	Max. fordulatszám
+Fuel used	Elhasznált üzemanyag
+Calculated from air flow and fuel trims – usually within 5–10 % of the pump.	A légtömegáramból és a keverékkorrekciókból számolva – általában 5–10 százalékon belül a kúthoz képest.
+LTFT (warm)	LTFT (meleg)
+Warm-up	Bemelegedés
+Car check	Ellenőrzés
+Rest %.1f V	Nyugalmi %.1f V
+Cranking %.1f V	Indítás %.1f V
+Charging %.1f V	Töltés %.1f V
+No trouble codes	Nincs hibakód
+Not measured (app connected after the engine started).	Nem mérve (az alkalmazás az indítás után csatlakozott).
+Warnings	Figyelmeztetések
+Uploaded ✓	Feltöltve ✓
+Upload waiting	Feltöltésre vár
+Not uploaded	Nincs feltöltve
+No trips yet	Még nincsenek utak
+Trips are recorded automatically when the engine runs while the adapter is connected.	Az utak automatikusan mentődnek, amikor a motor jár és az adapter csatlakoztatva van.
+%.1f km · 	%.1f km · 
+ · max %.0f °C	 · max. %.0f °C
+Check	Ellenőrzés
+Driving	Út
+Locked while driving	Vezetés közben zárolva
+Automatic features for long rides	Automatikus funkciók hosszú utakra
+Record trips automatically (engine on → log, off → save & upload)	Utak automatikus mentése (motor jár → napló, leáll → mentés és feltöltés)
+Turbo cool-down timer after hard driving	Turbóhűtés-időzítő kemény vezetés után
+Warm-up guide (lower rev limit while cold)	Bemelegedési útmutató (hidegen alacsonyabb fordulatkorlát)
+Lock settings and editing while driving	Beállítások és szerkesztés zárolása vezetés közben
+For fuel use, economy (L/100 km) and the cost of every trip.	Az üzemanyag-fogyasztáshoz (l/100 km) és minden út költségéhez.
+Fuel type	Üzemanyag
+Diesel engines run lean at a changing mixture, so consumption can only be shown when the engine reports its own fuel rate (PID 5E).	A dízelmotorok szegény, változó keverékkel járnak, így a fogyasztás csak akkor jeleníthető meg, ha a motor jelenti saját üzemanyag-áramát (PID 5E).
+Price per litre (%1$s) – optional	Literár (%1$s) – nem kötelező
+Display	Megjelenítés
+Night mode	Éjszakai mód
+Auto (light sensor)	Automatikus (fényérzékelő)
+Dim the screen at night	Képernyő halványítása éjszaka
+Units for all gauges	Minden műszer mértékegysége
+Sets every gauge on every layout at once. You can still change single gauges by tapping them.	Az összes elrendezés minden műszerét egyszerre állítja. Az egyes műszerek koppintással továbbra is módosíthatók.
+Metric (°C, bar, km/h)	Metrikus (°C, bar, km/h)
+Imperial (°F, psi, mph)	Angolszász (°F, psi, mph)
+Android Auto	Android Auto
+Full-screen dashboard drawn by DashWise, or the classic Android Auto card grid. Changes show up on the car screen straight away.	A DashWise által rajzolt teljes képernyős műszerfal, vagy az Android Auto klasszikus kártyarácsa. A változások azonnal megjelennek az autó kijelzőjén.
+Open DashWise when Android Auto starts	DashWise megnyitása az Android Auto indulásakor
+Android Auto reopens the last navigation app it showed – usually DashWise. If another app comes up instead, the car screen shows "Tap to open DashWise".	Az Android Auto az utoljára megjelenített navigációs alkalmazást nyitja meg újra – általában a DashWise-t. Ha helyette másik alkalmazás jelenik meg, az autó kijelzőjén „Koppints a DashWise megnyitásához” látható.
+Full-screen dashboard	Teljes képernyős műszerfal
+Needs Android Auto to trust the app (Play, or UnknownAuto for sideloaded builds). Switch off if the car shows an error.	Az Android Autónak meg kell bíznia az alkalmazásban (Play vagy UnknownAuto saját telepítésekhez). Kapcsold ki, ha az autó hibát mutat.
+Classic grid: six cards in Android Auto's own layout.	Klasszikus rács: hat kártya az Android Auto saját elrendezésében.
+Design	Megjelenés
+Eight cards, 4 × 2 – like the phone's Live screen.	Nyolc kártya, 4 × 2 – mint a telefon Live nézete.
+Big ring in the middle (value 1 around value 2), three cards left and right.	Nagy gyűrű középen (1. érték a 2. körül), három kártya balra és jobbra.
+Six huge numbers on black, no boxes – easiest to read at night. Uses values 1–6.	Hat óriási szám feketén, keretek nélkül – éjjel a legjobban olvasható. Az 1–6. értéket használja.
+Shift-light bar from value 1, big value 1 and 2, four cards below. Uses values 1–6.	Váltásjelző sáv az 1. értékből, nagy 1. és 2. érték, alatta négy kártya. Az 1–6. értéket használja.
+Live – exactly what the car screen shows	Live – pontosan az, amit az autó kijelzője mutat
+Example values – connect to the car to see your own	Mintaértékek – csatlakozz az autóhoz a sajátjaidért
+Standard	Normál
+Wide	Széles
+Classic grid: Android Auto arranges these cards itself – an approximation.	Klasszikus rács: az Android Auto maga rendezi el a kártyákat – hozzávetőleges.
+Wide: head units with a long, low screen.	Széles: hosszú, alacsony kijelzős fejegységek.
+Standard: most head units (and the test head unit).	Normál: a legtöbb fejegység (és a tesztegység).
+Dashboard values	Műszerfal értékei
+Default	Alapértelmezett
+Trip (distance · time)	Út (távolság · idő)
+special card	különleges kártya
+special card · battery + trouble codes at start	különleges kártya · akkumulátor + kódok indításkor
+Dashboard value %1$s	%1$s. műszerfal-érték
+Android Auto tiles	Android Auto csempék
+special tile · opens trip details	különleges csempe · megnyitja az út részleteit
+special tile · battery + trouble codes at start	különleges csempe · akkumulátor + kódok indításkor
+Tile %1$s on the car screen	%1$s. csempe az autó kijelzőjén
+Driving – settings and editing are locked until you stop.	Úton – a beállítások és a szerkesztés zárolva vannak, amíg meg nem állsz.
+your confirmed DID %1$s %2$s	általad megerősített DID %1$s %2$s
+adapter voltage	adapterfeszültség
+MAP − baro	MAP − légköri nyomás
+calculated by the engine · Suzuki data block 21 00	a motor számolja · Suzuki adatblokk 21 00
+calculated from air flow and fuel trims (or the engine's fuel rate)	a légtömegáramból és a keverékkorrekciókból számolva (vagy a motor üzemanyag-áramából)
+ · not checked yet (connect first)	 · még nincs ellenőrizve (előbb csatlakozz)
+ · not supported by your car	 · az autód nem támogatja
+Search, e.g. oil, load, lambda	Keresés, pl. olaj, terhelés, lambda
+Nothing your car supports matches.	Semmi, amit az autód támogat, nem egyezik.
+Hide %1$s values your car doesn't have	%1$s érték elrejtése, amely az autódban nincs
+Show %1$s values your car doesn't have	%1$s érték megjelenítése, amely az autódban nincs
+on screen · swaps	a kijelzőn · lecseréli
+Gauge range (%1$s) – empty = default	Műszer tartománya (%1$s) – üres = alapértelmezett
+Your own limits (%1$s) – orange = warning, red = alarm	Saját határok (%1$s) – narancs = figyelmeztetés, piros = riasztás
+Warn above	Figyelmeztetés felett
+Alarm above	Riasztás felett
+Warn below	Figyelmeztetés alatt
+Alarm below	Riasztás alatt
+Leave all four empty to keep the app's built-in colours.	Hagyd mind a négyet üresen az alkalmazás saját színeihez.
+Without limits the gauge stays blue.	Határok nélkül a műszer kék marad.
+Show lowest / highest	Min. / max. megjelenítése
+This trip: lowest %1$s, 	Ez az út: min. %1$s, 
+No values yet this trip.	Ezen az úton még nincsenek értékek.
+Reset	Nullázás
+Save	Mentés
+Save as…	Mentés másként…
+Read DTCs	DTC olvasása
+Parked only	Csak parkoláskor
+Edit layout	Elrendezés szerkesztése
++ Add gauge	+ Műszer hozzáadása
+Tap a gauge to change its value, units, limits or peaks.	Koppints egy műszerre az érték, mértékegység, határok vagy csúcsok módosításához.
+Add a gauge	Műszer hozzáadása
+Save layout as	Elrendezés mentése mint
+e.g. Track, Warm-up	pl. Pálya, Bemelegedés
+Stored trouble codes (mode 03)	Tárolt hibakódok (03-as mód)
+Gauge settings	Műszer beállításai
+Logger CSV	CSV-napló
+Logger	Napló
+Timestamped CSV, one row per poll cycle. Keeps running with the screen off.	Időbélyeges CSV, olvasási ciklusonként egy sor. Kikapcsolt képernyővel is folytatódik.
+Ready to record	Rögzítésre kész
+Rows	Sorok
+Values	Értékek
+Values to record	Rögzítendő értékek
+All	Mind
+None	Egyik sem
+Saved logs	Mentett naplók
+Recorded automatically with the engine	Automatikusan mentve a motorral
+Share to Drive, e-mail, Files …	Megosztás Drive-ra, e-mailben, Fájlokba …
+No logs yet	Még nincsenek naplók
+Start a recording and it will appear here.	Indíts rögzítést, és itt megjelenik.
+%1$s · %2$s KB	%1$s · %2$s kB
+Upload	Feltöltés
+Share	Megosztás
+Reconnecting in %1$s s	Újracsatlakozás %1$s mp múlva
+Initializing · %1$s	Inicializálás · %1$s
+Adapter OK · ECU not answering	Adapter OK · a vezérlőegység nem válaszol
+REC log	REC napló
+REC decode	REC dekódolás
+Scan %1$s %	Vizsgálat %1$s %
+Turbo cooled ✓	Turbó lehűlt ✓
+Turbo cool-down 0:%02d	Turbóhűtés 0:%02d
+☾ Auto	☾ Auto
+☀ Auto	☀ Auto
+☾ Night	☾ Éjszaka
+☀ Day	☀ Nappal
+Reading trouble codes…	Hibakódok olvasása…
+Reading emission readiness…	Készenlét olvasása…
+Reading freeze frame…	Freeze frame olvasása…
+Could not read – is the ignition on?	Az olvasás sikertelen – be van kapcsolva a gyújtás?
+Diagnosis	Diagnosztika
+Trouble codes in plain language, emission readiness and freeze frame. Read-only: nothing is changed or cleared.	Hibakódok érthetően, károsanyag-vizsga készenlét és freeze frame. Csak olvasás: semmi nem módosul és nem törlődik.
+Read now	Olvasás most
+Connect to the car first (ignition on).	Előbb csatlakozz az autóhoz (gyújtás bekapcsolva).
+No stored trouble codes ✓	Nincs tárolt hibakód ✓
+DashWise cannot clear codes (read-only on purpose). A code that stays after repair is cleared by a workshop or comes back if the fault is still there.	A DashWise nem tud kódokat törölni (szándékosan csak olvas). A javítás után megmaradó kódot a szerviz törli, vagy visszatér, ha a hiba továbbra is fennáll.
+Emission readiness	Károsanyag-vizsga készenlét
+The engine's own self-tests. An emission test that uses OBD wants them all complete and no warning light.	A motor saját öntesztjei. Az OBD-alapú károsanyag-vizsgához mindegyiknek késznek kell lennie, és a motorhiba-lámpa nem világíthat.
+The engine does not report readiness.	A motor nem jelent készenlétet.
+Warning light is on – not ready	Motorhiba-lámpa világít – nem kész
+Ready – all %1$s self-tests complete ✓	Kész – mind a(z) %1$s önteszt lefutott ✓
+Not ready yet – %1$s of %2$s self-tests still running	Még nem kész – %2$s önteszt közül %1$s még fut
+not yet	még nem
+Self-tests finish during normal driving: a cold start, then 15–20 minutes of mixed town and steady motorway driving, sometimes spread over a few days. 	Az öntesztek normál vezetés közben futnak le: hidegindítás, majd 15–20 perc vegyes városi és egyenletes autópályás vezetés, néha több nap alatt. 
+They start again after the battery was disconnected or codes were cleared.	Az akkumulátor lekötése vagy a kódok törlése után újrakezdődnek.
+%1$s engine · %2$s stored code(s) reported	%1$s motor · %2$s tárolt kód jelentve
+Freeze frame	Freeze frame
+The engine values saved at the moment a trouble code was stored – speed, temperature, load …	A hibakód keletkezésekor rögzített motorértékek – sebesség, hőmérséklet, terhelés …
+Not available yet: reading freeze frames (OBD mode 02) is not on the app's safety whitelist.	Még nem érhető el: a freeze frame olvasása (OBD 02-es mód) nincs az alkalmazás biztonsági listáján.
+No freeze frame stored ✓	Nincs tárolt freeze frame ✓
+Stored by %1$s – %2$s	Rögzítve: %1$s – %2$s
+Serious – have it checked now	Súlyos – azonnal ellenőriztesd
+Have it checked soon	Hamarosan ellenőriztesd
+Check when convenient	Ellenőrizd, amikor alkalmas
+ · manufacturer-specific	 · gyártóspecifikus
+ · reported by 	 · jelentette: 
+the engine (7E8)	motor (7E8)
+the transmission (7E9)	sebességváltó (7E9)
+Could not send – try again later.	A küldés sikertelen – próbáld később.
+Feedback & ideas	Visszajelzés és ötletek
+Missing a value, a gauge, a feature? Found a bug? Every message is read and helps make DashWise better.	Hiányzik egy érték, műszer vagy funkció? Hibát találtál? Minden üzenetet elolvasunk, és segít jobbá tenni a DashWise-t.
+This build has no feedback server set up.	Ebben a verzióban nincs visszajelzési szerver.
+What is it about?	Miről van szó?
+Your idea – what should DashWise do?	Az ötleted – mit tudjon a DashWise?
+What happened, and what did you expect?	Mi történt, és mire számítottál?
+Your question	A kérdésed
+Your message	Az üzeneted
+Your e-mail (optional – only if you'd like a reply)	Az e-mail-címed (nem kötelező – csak ha választ szeretnél)
+Attach the debug log (helps with problems). Bluetooth addresses, nearby device names, the phone model and your VIN are removed first.	Hibakeresési napló csatolása (problémáknál segít). A Bluetooth-címeket, a közeli eszközök nevét, a telefon típusát és a VIN-t előbb eltávolítjuk.
+Thank you! Your message arrived (#%1$s).	Köszönjük! Az üzeneted megérkezett (#%1$s).
+Sent anonymously: not linked to your account, no location. Sent along: your message, the type, the app and 	Névtelenül küldve: nincs a fiókodhoz kötve, nincs helyadat. Tartalmazza: az üzenetedet, a típust, az alkalmazás és 
+Android version, your e-mail only if you fill it in, and the debug log only if ticked. See Settings → Privacy.	az Android verzióját, az e-mail-címedet csak ha megadod, és a naplót csak ha bejelölöd. Lásd Beállítások → Adatvédelem.
+%,.0f km	%,.0f km
+Cars	Autók
+Each car keeps its own trips, fuel settings, odometer and maintenance. When a car connects, DashWise recognises it by its VIN and switches to it.	Minden autónak saját útjai, üzemanyag-beállításai, kilométer-állása és karbantartása van. Amikor egy autó csatlakozik, a DashWise a VIN alapján felismeri és átvált rá.
+  ·  in use	  ·  használatban
+VIN not read yet	A VIN még nincs beolvasva
+Rename	Átnevezés
+Name of another car	A második autó neve
+Add	Hozzáadás
+Tap a car to use it. A car that connects with a VIN DashWise hasn't seen yet gets its own profile automatically. The VIN stays on this phone.	Koppints egy autóra a használatához. Az az autó, amely a DashWise számára ismeretlen VIN-nel csatlakozik, automatikusan saját profilt kap. A VIN ezen a telefonon marad.
+Rename car	Autó átnevezése
+Delete %1$s?	Törlöd: %1$s?
+Its odometer, maintenance reminders and service history are removed from this phone. Trips stay in the trip list files.	A kilométer-állása, a karbantartási emlékeztetői és a szervizelőzményei törlődnek erről a telefonról. Az utak megmaradnak az útfájlokban.
+Odometer · %1$s	Kilométer-számláló · %1$s
+Enter the reading once; DashWise then adds the distance of every trip.	Add meg egyszer az állást; a DashWise ezután minden út távolságát hozzáadja.
+Read from the car itself.	Közvetlenül az autóból olvasva.
+Your reading plus the distance DashWise measured since. Correct it now and then.	A megadott állásod plusz a DashWise által azóta mért távolság. Időnként javítsd.
+Not set	Nincs beállítva
+Measured by DashWise for this car: %1$s	A DashWise által mért ennél az autónál: %1$s
+Odometer now (km)	Kilométer-állás most (km)
+Set	Beállítás
+Reminders	Emlékeztetők
+Common intervals to start with – check your service book and adjust them. You get a notification when something is due.	Kezdetnek szokásos intervallumok – nézd meg a szervizkönyvet, és igazítsd őket. Értesítünk, ha valami esedékes.
+No reminders. Add one below.	Nincsenek emlékeztetők. Adj hozzá egyet lent.
+not recorded yet – log a service to start	még nincs rögzítve – rögzíts egy szervizt a kezdéshez
+Add reminder	Emlékeztető hozzáadása
+Restore common ones	Szokásosak visszaállítása
+Log a service	Szerviz rögzítése
+Service history	Szervizelőzmények
+Nothing logged yet.	Még semmi nincs rögzítve.
+Total spent: 	Összesen elköltve: 
+every %,d km	%,d km-enként
+no interval	nincs intervallum
+New reminder	Új emlékeztető
+Edit reminder	Emlékeztető szerkesztése
+What	Mi
+Every … km (empty = no distance limit)	Minden … km (üres = nincs távolsághatár)
+Every … months (empty = no time limit)	Minden … hónap (üres = nincs időhatár)
+Give it a name and at least one interval.	Adj meg egy nevet és legalább egy intervallumot.
+Delete this reminder	Emlékeztető törlése
+Date: 	Dátum: 
+Odometer at the service (km) – optional	Kilométer-állás a szerviznél (km) – nem kötelező
+Odometer at the service (km)	Kilométer-állás a szerviznél (km)
+What was done	Mi készült el
+Cost (%1$s) – optional	Költség (%1$s) – nem kötelező
+Note – optional	Megjegyzés – nem kötelező
+No odometer is set for this car yet, so this reading is also used as today's odometer.	Ennél az autónál még nincs beállítva kilométer-állás, ezért ez az állás a mai állásként is szolgál.
+Maintenance · %1$s	Karbantartás · %1$s
+Open ›	Megnyitás ›
+Log your last service to get oil-change and service reminders.	Rögzítsd az utolsó szervizt, hogy olajcsere- és szervizemlékeztetőket kapj.
+All good.	Minden rendben.
+ Next: %1$s 	 Következő: %1$s 
+Performance	Teljesítmény
+Only on a closed track or where it is legal and safe. Results appear after the run – keep your eyes on the road.	Csak zárt pályán vagy ahol ez legális és biztonságos. Az eredmények a menet után jelennek meg – figyeld az utat.
+While this page is open only speed and rpm are read, as fast as possible, for accurate times. Other values pause.	Amíg ez az oldal nyitva van, csak a sebesség és a fordulatszám olvasása történik a lehető leggyorsabban a pontos időkért. A többi érték szünetel.
+Connect to the car to use the timers.	Csatlakozz az autóhoz az időméréshez.
+Timers	Időmérés
+Ready – accelerate through 80 km/h	Kész – gyorsíts 80 km/h fölé
+Slow down below 75 km/h to arm	Lassíts 75 km/h alá az élesítéshez
+Ready – starts when you pull away	Kész – indul, amint elindulsz
+Stop the car to arm	Állítsd meg az autót az élesítéshez
+no run yet	még nincs menet
+Timed from the car's own speed (several samples a second, interpolated): about ±0.2 s.	Az autó saját sebességéből mérve (másodpercenként több mérés, interpolálva): kb. ±0,2 mp.
+Clear all results	Összes eredmény törlése
+G-force	G-erő
+From the phone's motion sensors. Mount the phone firmly; any angle works.	A telefon mozgásérzékelőiből. Rögzítsd szilárdan a telefont; bármilyen szög megfelelő.
+This phone has no suitable motion sensors.	Ennek a telefonnak nincsenek megfelelő mozgásérzékelői.
+Accel	Gyors.
+Brake	Fék
+Left	Bal
+Right	Jobb
+Pull away or brake firmly once: DashWise then learns which way is forward and shows cornering forces too.	Gyorsíts vagy fékezz egyszer erősen: így tanulja meg a DashWise, merre van előre, és az oldalirányú erőket is mutatja.
+Reset peaks	Csúcsok nullázása
+Adapter, scanning, auto-connect, simulator	Adapter, keresés, automatikus csatlakozás, szimulátor
+Google sign-in, uploading, download or delete your data	Google-bejelentkezés, feltöltés, adatok letöltése vagy törlése
+Automatic trips, cool-down timer, warm-up guide, lock while driving	Automatikus utak, hűtésidőzítő, bemelegedési útmutató, zárolás vezetés közben
+The six cards on the car screen	Hat kártya az autó kijelzőjén
+Night mode, dimming, metric or imperial	Éjszakai mód, halványítás, metrikus vagy angolszász
+Several cars, each with its own trips and settings, recognised by VIN	Több autó, mindegyik saját utakkal és beállításokkal, VIN alapján felismerve
+Oil change and service reminders, odometer, service history	Olajcsere- és szervizemlékeztetők, kilométer-számláló, szervizelőzmények
+Which values your engine supports	Milyen értékeket támogat a motorod
+Trouble codes explained, emission readiness, freeze frame	Elmagyarázott hibakódok, károsanyag-vizsga készenlét, freeze frame
+0–100, 80–120 and 1/4 mile timers, G-force meter	0–100, 80–120 és 1/4 mérföld időmérés, G-erő-mérő
+What is stored, what is uploaded	Mi mentődik, mi töltődik fel
+Scanner, Decode, adapter traffic, debug log	Szkenner, Dekódolás, adapterforgalom, hibakeresési napló
+Send an idea, a problem or a question to the developer	Küldj ötletet, problémát vagy kérdést a fejlesztőnek
+Version, what you need, safety, legal	Verzió, mire van szükséged, biztonság, jogi tudnivalók
+Mode 22 DID scanner	22-es módú DID-szkenner
+Find what manufacturer values and engine data bytes mean	Derítsd ki, mit jelentenek a gyártói értékek és a motor adatbájtjai
+Settings	Beállítások
+‹ Settings	‹ Beállítások
+Tools	Eszközök
+For finding values the standard OBD list doesn't have. Kept out of the way here because most people never need them.	Olyan értékek kereséséhez, amelyek nincsenek a szabványos OBD-listán. Itt félreállítva, mert a legtöbben soha nem használják.
+Scanner (mode 22)	Szkenner (22-es mód)
+Sweeps manufacturer DIDs on one control unit. Many engines refuse mode 22 – Suzuki engines too, so on those it finds nothing	Végigpróbálja a gyártói DID-eket egy vezérlőegységen. Sok motor elutasítja a 22-es módot – a Suzuki motorok is, ott semmit nem talál
+Works out what a value means: DIDs the scanner found, or the bytes of the engine data block 21 00 (appears by itself on Suzuki engines). Suggestions stay guesses until you confirm	Kideríti, mit jelent egy érték: a szkenner által talált DID-ek vagy a motor 21 00 adatblokkjának bájtjai (Suzuki motoroknál maguktól megjelennek). A javaslatok tippek, amíg meg nem erősíted őket
+Service 21 test (test build)	21-es szolgáltatás tesztje (fejlesztői verzió)
+Sends the read-only engine request 21 00 every 2 s for 15 minutes 	2 másodpercenként csak olvasási 21 00 kérést küld a motornak 15 percen át 
+and logs the raw answers next to coolant, intake air, MAF, rpm and battery. Start it parked, then drive. 	és a nyers válaszokat a hűtőfolyadék, a szívott levegő, a MAF, a fordulatszám és az akkumulátor mellett naplózza. Parkolva kezdd, aztán vezess. 
+Nothing else in the app uses this.	Az alkalmazásban semmi más nem használja ezt.
+Start test	Teszt indítása
+Sample %1$s / %2$s · %3$s min left	%1$s. / %2$s minta · %3$s perc van hátra
+Connect to the car first	Előbb csatlakozz az autóhoz
+Done – %1$s samples logged	Kész – %1$s minta naplózva
+Not run yet	Még nem futott
+Privacy	Adatvédelem
+On this phone	Ezen a telefonon
+Logs, trips and recordings stay on the phone unless you switch on uploading (Settings → Cloud backup). 	A naplók, utak és felvételek a telefonon maradnak, hacsak be nem kapcsolod a feltöltést (Beállítások → Felhőalapú biztonsági mentés). 
+The app does not use GPS or your location.	Az alkalmazás nem használ GPS-t és nem használja a helyadataidat.
+When uploading	Feltöltéskor
+The server stores your e-mail address, your Google account id and the files you upload. Only you can see them. 	A szerver az e-mail-címedet, a Google-fiókod azonosítóját és a feltöltött fájlokat tárolja. Csak te látod őket. 
+Before upload the app removes Bluetooth addresses, names of nearby devices, the phone model and your VIN.	Feltöltés előtt az alkalmazás eltávolítja a Bluetooth-címeket, a közeli eszközök nevét, a telefon típusát és a VIN-t.
+Feedback	Visszajelzés
+Feedback (Settings → Feedback & ideas) is sent anonymously: your message, its type, the app and Android version, 	A visszajelzés (Beállítások → Visszajelzés és ötletek) névtelenül megy: az üzeneted, típusa, az alkalmazás és az Android verziója, 
+your e-mail only if you fill it in, and a scrubbed debug log only if you tick it.	az e-mail-címed csak ha megadod, és a megtisztított napló csak ha bejelölöd.
+Your rights	Jogaid
+Download or delete everything at any time in Settings → Cloud backup, or on the account web page.	Bármikor letölthetsz vagy törölhetsz mindent a Beállítások → Felhőalapú biztonsági mentés menüben vagy a fiók weboldalán.
+Account page	Fiókoldal
+DashWise	DashWise
+Live engine data, trip logging and car health for Android and Android Auto	Élő motoradatok, útnaplózás és autóállapot Androidra és Android Autóra
+%1$s (build %2$s)	%1$s (build %2$s)
+ · test build	 · fejlesztői verzió
+Not reachable right now	Jelenleg nem érhető el
+What you need	Amire szükséged van
+An ELM327-compatible OBD2 adapter with Bluetooth LE or classic Bluetooth. Tested with the Vgate iCar Pro BLE.	ELM327-kompatibilis OBD2-adapter Bluetooth LE-vel vagy hagyományos Bluetooth-szal. A Vgate iCar Pro BLE-vel tesztelve.
+Any car whose OBD2 port uses CAN 11-bit at 500 kbit/s – that is most petrol and diesel cars from about 2008 on.	Olyan autó, amelynek OBD2-aljzata 11 bites CAN-t használ 500 kbit/s-on – a legtöbb benzines és dízel autó kb. 2008-tól.
+Android 8.0 or newer. Android Auto is optional.	Android 8.0 vagy újabb. Az Android Auto nem kötelező.
+Safe by design	Eleve biztonságos
+DashWise only reads. It can send nothing but the standard read requests (OBD services 01, 03, 09 and 22) 	A DashWise csak olvas. Csak szabványos olvasási kéréseket küldhet (01, 03, 09 és 22-es OBD-szolgáltatás) 
+and one Suzuki read request for the engine data block (21 00). 	és egy Suzuki olvasási kérést a motor adatblokkjához (21 00). 
+Writing settings, clearing trouble codes, actuator tests and resets are blocked in the code, so the app cannot change anything in your car.	A beállítások írása, a hibakódok törlése, a beavatkozó-tesztek és a visszaállítások a kódban tiltva vannak, így az alkalmazás semmit nem tud megváltoztatni az autódban.
+Keep your eyes on the road. Values are for information only and are not a replacement for a workshop diagnosis.	Figyeld az utat. Az értékek csak tájékoztató jellegűek, és nem helyettesítik a szervizdiagnosztikát.
+Legal	Jogi tudnivalók
+DashWise is an independent app. It is not made by, affiliated with or endorsed by any car maker, Vgate or Google. 	A DashWise független alkalmazás. Nem autógyártó, a Vgate vagy a Google készítette, nem áll velük kapcsolatban, és nem ők hagyták jóvá. 
+Product names are used only to describe compatibility. Android and Android Auto are trademarks of Google LLC.	A terméknevek csak a kompatibilitás leírására szolgálnak. Az Android és az Android Auto a Google LLC védjegyei.
+Manage your data	Adataid kezelése
+Engine speed	Motorfordulatszám
+Long-term fuel trim	Hosszú távú keverékkorrekció
+Short-term fuel trim	Rövid távú keverékkorrekció
+Intake air	Szívott levegő
+Oil temperature	Olajhőmérséklet
+Unknown value	Ismeretlen érték
+Max boost 	Töltőnyomás max. 
+Avg speed 	Átlagsebesség 
+Calculated · warming up	Számolt · melegszik
+Calculated by the engine	A motor számolja
+Cold – keep revs low	Hideg – alacsony fordulat
+Warming up	Bemelegedés
+Not supported	Nem támogatott
+Charging OK	Töltés OK
+Starts with the engine	A motorral indul
+Engine off	Motor leállítva
+Runs at engine start	Indításkor fut le
+Attention · tap	Figyelem · koppints
+All good	Minden rendben
+Tap to open the dashboard	Koppints a műszerfal megnyitásához
+Tap the screen, then Connect	Koppints a kijelzőre, majd a Csatlakozásra
+Switch the ignition on – DashWise keeps trying	Kapcsold be a gyújtást – a DashWise tovább próbálkozik
+Looking for the OBD adapter	OBD-adapter keresése
+Dashboard unavailable – reopen DashWise to retry	A műszerfal nem érhető el – nyisd meg újra a DashWise-t
+Big numbers	Nagy számok
+Top 112 km/h	Csúcs 112 km/h
+Avg speed 54 km/h	Átlag 54 km/h
+Max boost 0.58	Töltőnyomás max. 0,58
+Min–max +4.6 / +7.9	Min–max +4,6 / +7,9
+Min–max −3.1 / +4.7	Min–max −3,1 / +4,7
+Cranking 10.4 V · rest 12.6 V	Indítás 10,4 V · nyugalmi 12,6 V
+Avg 41 km/h · max 112	Átl. 41 km/h · max. 112
+Rest 12.6 V · crank 10.4 V	Nyugalmi 12,6 V · indítás 10,4 V
+Pick your adapter in DashWise on the phone first	Előbb válassz adaptert a telefonos DashWise-ban
+Allow Bluetooth in DashWise on the phone first	Előbb engedélyezd a Bluetootht a telefonos DashWise-ban
+Open DashWise on the phone once and connect to the adapter.	Nyisd meg egyszer a DashWise-t a telefonon, és csatlakozz az adapterhez.
+Switch the ignition on. The app keeps trying.	Kapcsold be a gyújtást. Az alkalmazás tovább próbálkozik.
+Looking for the OBD adapter.	OBD-adapter keresése.
+DashWise · %1$s	DashWise · %1$s
+Codes	Kódok
+Trip	Út
+OK to switch off	Leállíthatod
+\nYou drove hard just now. Let the engine idle before switching off.	\nMost keményen hajtottál. Hagyd alapjáraton járni a motort leállítás előtt.
+Clearing codes	Kódok törlése
+Not possible: the app only reads (safety whitelist).	Nem lehetséges: az alkalmazás csak olvas (biztonsági lista).
+This trip	Ez az út
+ · max %.0f km/h	 · max. %.0f km/h
+Last trip	Utolsó út
+Car check: OK	Ellenőrzés: OK
+Measured at engine start.	Indításkor mérve.
+No trip yet	Még nincs út
+Start the engine with the adapter connected.	Indítsd a motort csatlakoztatott adapterrel.
+My car	Az autóm
+Car %1$s	%1$s. autó
+Recognised %1$s	Felismerve: %1$s
+New car: %1$s. Rename it in Settings → Cars.	Új autó: %1$s. Nevezd át a Beállítások → Autók menüben.
+Maintenance due	Szerviz esedékes
+Maintenance soon	Szerviz hamarosan
+%,.0f km overdue	%,.0f km-rel lejárt
+in %,.0f km	%,.0f km múlva
+%1$s days overdue	%1$s napja lejárt
+in %1$s days	%1$s nap múlva
+in %1$s months	%1$s hónap múlva
+not recorded yet	még nincs rögzítve
+RPM	Fordulatszám
+Speed	Sebesség
+Throttle	Fojtószelep
+Coolant	Hűtőfolyadék
+Oil temp	Olajhőm.
+MAF	Légtömegáram
+MAP	Szívócső-nyomás
+Baro	Légköri nyomás
+Boost	Töltőnyomás
+Fuel rail	Üzemanyag-elosztó cső
+Timing adv	Gyújtási előgyújtás
+Battery	Akkumulátor
+Fuel use	Üzemanyag-fogyasztás
+Engine load	Motorterhelés
+Fuel pressure	Üzemanyagnyomás
+Run time since start	Üzemidő indítás óta
+Distance with MIL on	Távolság égő motorhiba-lámpával
+Fuel rail (rel. vacuum)	Üzemanyag-elosztó (rel. vákuum)
+O2 B1S1 lambda	O2 B1S1 lambda
+Commanded EGR	Kért EGR
+EGR error	EGR-hiba
+Commanded evap purge	Kért öblítés
+Fuel level	Üzemanyagszint
+Warm-ups since codes cleared	Bemelegedések törlés óta
+Distance since codes cleared	Távolság törlés óta
+Evap vapour pressure	Tartály gőznyomása
+O2 B1S1 lambda (wide-band)	O2 B1S1 lambda (szélessávú)
+Catalyst temp B1S1	Katalizátor hőmérséklet B1S1
+Catalyst temp B2S1	Katalizátor hőmérséklet B2S1
+Catalyst temp B1S2	Katalizátor hőmérséklet B1S2
+Catalyst temp B2S2	Katalizátor hőmérséklet B2S2
+ECU voltage	Vezérlőegység feszültsége
+Absolute load	Abszolút terhelés
+Commanded lambda	Kért lambda
+Relative throttle	Relatív fojtószelep
+Ambient air	Külső levegő
+Throttle position B	Fojtószelep B
+Throttle position C	Fojtószelep C
+Accelerator pedal D	Gázpedál D
+Accelerator pedal E	Gázpedál E
+Accelerator pedal F	Gázpedál F
+Commanded throttle	Kért fojtószelep
+Time with MIL on	Idő égő motorhiba-lámpával
+Time since codes cleared	Idő törlés óta
+Ethanol	Etanol
+Relative pedal	Relatív pedál
+Injection timing	Befecskendezés időzítése
+Fuel rate	Üzemanyag-áram
+Driver demand torque	Kért nyomaték
+Actual torque	Tényleges nyomaték
+Reference torque	Referencianyomaték
+Odometer	Kilométer-számláló
+Car	Autó
+Live	Live
+0–100 km/h	0–100 km/h
+80–120 km/h	80–120 km/h
+1/4 mile	1/4 mérföld
+Petrol (E5)	Benzin (E5)
+Petrol E10	Benzin E10
+Diesel	Dízel
+LPG	Autógáz (LPG)
+last %1$s trips	utolsó %1$s út
+Version	Verzió
+Connected	Csatlakozva
+Checking…	Ellenőrzés…
+Phone	Telefon
+App updates	Alkalmazásfrissítések
+No update server in this build.	Ebben a verzióban nincs frissítési szerver.
+Last checked: %1$s	Utoljára ellenőrizve: %1$s
+Checking for updates…	Frissítések keresése…
+DashWise is up to date	A DashWise naprakész
+Update %1$s is available	Elérhető a(z) %1$s frissítés
+Downloading update %1$s… %2$s	A(z) %1$s frissítés letöltése… %2$s
+Update %1$s is ready to install	A(z) %1$s frissítés telepítésre kész
+What’s new	Újdonságok
+Install	Telepítés
+Download	Letöltés
+Check now	Ellenőrzés most
+Download updates automatically	Frissítések automatikus letöltése
+Only download on Wi-Fi	Letöltés csak Wi-Fin
+Updates come from your own server. Android shows its own install screen – nothing is installed without your OK.	A frissítések a saját szerveredről érkeznek. Az Android a saját telepítőképernyőjét mutatja – semmi nem települ a jóváhagyásod nélkül.
+After an update installed this way, Android Auto may treat DashWise as sideloaded. If it disappears from the car screen, install it once more over USB with adb install -i com.android.vending, or turn on Unknown sources in Android Auto’s developer settings.	Egy így telepített frissítés után az Android Auto a DashWise-t oldalról telepítettnek tekintheti. Ha eltűnik az autó kijelzőjéről, telepítsd újra egyszer USB-n az adb install -i com.android.vending paranccsal, vagy kapcsold be az „Ismeretlen források” lehetőséget az Android Auto fejlesztői beállításaiban.
+Update check failed: %1$s	A frissítések keresése sikertelen: %1$s
+The update is signed with a different key and can’t be installed.	A frissítés más kulccsal van aláírva, ezért nem telepíthető.
+Download failed: %1$s	A letöltés sikertelen: %1$s
+interrupted	megszakadt
+The download was damaged. It will be tried again.	A letöltött fájl sérült volt. Újrapróbáljuk.
+This file is not a DashWise update.	Ez a fájl nem DashWise-frissítés.
+Allow DashWise to install apps, then tap Install again.	Engedélyezd a DashWise-nak az alkalmazások telepítését, majd koppints újra a Telepítésre.
+Tap to install version %1$s	Koppints a(z) %1$s verzió telepítéséhez
+Tap to download version %1$s	Koppints a(z) %1$s verzió letöltéséhez
+DashWise update ready	A DashWise-frissítés kész
+DashWise update available	DashWise-frissítés érhető el
+Starting simulator	Szimulátor indítása
+Connecting (classic Bluetooth)	Csatlakozás (hagyományos Bluetooth)
+Connecting	Csatlakozás
+Requesting MTU	MTU kérése
+Discovering services	Szolgáltatások keresése
+Enabling notifications	Értesítések bekapcsolása
+OBD connection	OBD-kapcsolat
+Off	Ki
+Reconnecting (attempt %1$s)	Újracsatlakozás (%1$s. kísérlet)
+Adapter connected, ECU not answering	Az adapter csatlakozott, a vezérlőegység nem válaszol
+logging %1$s rows	naplózás: %1$s sor
+decode recording	dekódolási felvétel
+scan %1$s	keresés %1$s
+Connection	Kapcsolat
+Maintenance	Karbantartás
+Advanced	Speciális
+About	Névjegy
+Scanner	Szkenner
+Decode	Dekódolás

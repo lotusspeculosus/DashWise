@@ -1,0 +1,712 @@
+# DashWise ro – generated, 711/723 strings. Native review welcome.
+No stored trouble codes.	Niciun cod de eroare memorat.
+Could not read codes: %1$s	Citirea codurilor a eșuat: %1$s
+Your car	Mașina ta
+Health, last drive and connection at a glance	Stare, ultima cursă și conexiune dintr-o privire
+Stored trouble codes	Coduri de eroare memorate
+Clearing codes (mode 04) is blocked by the safety whitelist.	Ștergerea codurilor (modul 04) este blocată de lista de siguranță.
+Close	Închide
+your adapter	adaptorul tău
+Live data from the engine via %1$s	Date live ale motorului prin %1$s
+Not connected	Neconectat
+Plug in %1$s and switch the ignition on	Conectează %1$s și pune contactul
+No adapter set up yet	Niciun adaptor configurat încă
+Engine not answering	Motorul nu răspunde
+Switch the ignition on – the app keeps trying	Pune contactul – aplicația continuă să încerce
+Looking for %1$s	Se caută: %1$s
+Next try in %1$s s	Reîncercare în %1$s s
+Talking to %1$s	Conectat: %1$s
+Allow Bluetooth	Permite Bluetooth
+Open Live	Deschide Live
+Disconnect	Deconectează
+Connect to %1$s	Conectează: %1$s
+Find your adapter	Caută adaptorul
+Stop	Oprește
+Car health	Starea mașinii
+From this engine start	De la această pornire
+From your last drive	Din ultima cursă
+Measured every time the engine starts	Măsurat la fiecare pornire
+%.1f V now	acum %.1f V
+rest %.1f V	repaus %.1f V
+cranking %.1f V	pornire %.1f V
+Weak – have it tested	Slabă – testeaz-o
+Trouble codes	Coduri de eroare
+Read at engine start	Citite la pornire
+None stored	Niciunul memorat
+ · warning light on	 · martorul de motor aprins
+Fuel trim (long-term)	Corecție amestec (pe termen lung)
+last trip	ultima cursă
+After the first warm drive	După prima cursă cu motorul cald
+Slightly high	Puțin ridicată
+Read trouble codes now	Citește codurile acum
+Diagnosis ›	Diagnoză ›
+Driving now	În cursă
+Last drive	Ultima cursă
+Tap for details	Atinge pentru detalii
+Distance	Distanță
+%.1f km	%.1f km
+Time	Timp
+Top speed	Viteză maximă
+%.0f km/h	%.0f km/h
+No drives yet. They are recorded automatically while the adapter is connected and the engine runs.	Încă nicio cursă. Se salvează automat când adaptorul e conectat și motorul merge.
+Average	Medie
+Max coolant	Lichid de răcire max.
+Max oil	Ulei max.
+Max boost	Presiune turbo max.
+%.2f bar	%.2f bar
+Economy	Consum
+%.1f L/100 km	%.1f l/100 km
+Fuel	Combustibil
+Cost	Cost
+No drive uploaded yet	Nicio cursă încărcată încă
+Last drive: upload failed	Ultima cursă: încărcarea a eșuat
+Last drive: waiting to upload	Ultima cursă: așteaptă încărcarea
+Last drive uploaded ✓	Ultima cursă încărcată ✓
+Cloud backup	Backup în cloud
+What your car supports	Ce suportă mașina ta
+%1$s standard values reported	%1$s valori standard raportate
+Read the first time you connect	Citit la prima conectare
+Contacting the server…	Conectare la server…
+Signing in…	Autentificare…
+Sign-in returned an unexpected credential.	Autentificarea a returnat date neașteptate.
+Google sign-in failed: %1$s	Autentificarea Google a eșuat: %1$s
+The server refused the sign-in: %1$s	Serverul a refuzat autentificarea: %1$s
+Signing out…	Deconectare…
+Deleting your account…	Ștergerea contului…
+Your account and all your data on the server have been deleted. Files on this phone are untouched.	Contul tău și toate datele de pe server au fost șterse. Fișierele de pe acest telefon nu au fost atinse.
+Could not delete: %1$s	Ștergerea a eșuat: %1$s
+Downloading your data…	Descărcarea datelor tale…
+My DashWise data	Datele mele DashWise
+Could not download: %1$s	Descărcarea a eșuat: %1$s
+Signed in	Autentificat
+Old access code	Cod de acces vechi
+Not signed in	Neautentificat
+Keep your drives on the server and look back at your car's history	Păstrează cursele pe server și vezi istoricul mașinii
+This build has no server built in (dashwise.serverUrl in local.properties).	Această versiune nu are server integrat (dashwise.serverUrl în local.properties).
+Sign-in is not available yet (the server could not be reached, or it still runs the old version).	Autentificarea nu este încă disponibilă (server inaccesibil sau versiune veche).
+Sign-in is not set up on the server yet.	Autentificarea nu este încă configurată pe server.
+Try again	Reîncearcă
+Sign in with your Google account to back up your drives. Only you can see your data. 	Autentifică-te cu contul Google pentru a face backup curselor. Doar tu îți vezi datele. 
+The server stores your e-mail address and the files you choose to upload – nothing else. 	Serverul stochează adresa ta de e-mail și fișierele pe care le încarci – nimic altceva. 
+Bluetooth addresses, nearby devices, your phone model and your VIN are removed before upload.	Adresele Bluetooth, dispozitivele din apropiere, modelul telefonului și VIN-ul sunt eliminate înainte de încărcare.
+Sign in with Google	Autentificare cu Google
+Privacy policy	Politica de confidențialitate
+This phone still uses the old shared access code. Sign in with Google to switch to your own account.	Acest telefon folosește încă vechiul cod de acces comun. Autentifică-te cu Google pentru a trece la propriul cont.
+Signed in as %1$s	Autentificat ca %1$s
+ of %1$s used	 din %1$s folosit
+ · files are kept %1$s days	 · fișierele sunt păstrate %1$s zile
+Uploading is off	Încărcarea este dezactivată
+Last drive: upload failed – 	Ultima cursă: încărcarea a eșuat – 
+Last drive: uploading…	Ultima cursă: se încarcă…
+Last drive: waiting for Wi-Fi	Ultima cursă: așteaptă Wi-Fi
+Last drive: waiting for internet	Ultima cursă: așteaptă internet
+Upload my drives automatically	Încarcă automat cursele mele
+Only over Wi-Fi	Doar prin Wi-Fi
+Upload debug log	Încarcă jurnalul de depanare
+Retry	Reîncearcă
+Your data	Datele tale
+Download my data	Descarcă datele mele
+Delete account	Șterge contul
+Sign out	Deconectare
+Analyses	Analize
+Delete your account?	Ștergi contul?
+This permanently deletes your account and every file and analysis stored on the server. 	Aceasta șterge definitiv contul tău și toate fișierele și analizele stocate pe server. 
+Logs on this phone are not touched. Type your e-mail address to confirm.	Jurnalele de pe acest telefon nu sunt atinse. Introdu adresa de e-mail pentru confirmare.
+Delete everything	Șterge tot
+Cancel	Anulează
+No browser found	Nu s-a găsit niciun browser
+Uploaded	Încărcat
+Uploading	Se încarcă
+Waiting	În așteptare
+Upload failed	Încărcare eșuată
+Done	Gata
+Failed	Eșuat
+Working	Se procesează
+Ask Claude	Întreabă-l pe Claude
+Question (optional)	Întrebare (opțional)
+e.g. Is the warm-up normal? What could DID 1100 be?	ex. Este normală încălzirea? Ce ar putea fi DID 1100?
+Runs on your server with your Anthropic key; billed per use (typically a few cents).	Rulează pe serverul tău cu cheia ta Anthropic; facturat după utilizare (de obicei câțiva cenți).
+Send	Trimite
+Not found.	Negăsit.
+Uploading files…	Se încarcă fișierele…
+Waiting for the server…	Se așteaptă serverul…
+Claude is analysing… %1$s:%2$s	Claude analizează… %1$s:%2$s
+Question: %1$s	Întrebare: %1$s
+Note: %1$s	Notă: %1$s
+%1$s in / %2$s out tokens	%1$s tokeni intrare / %2$s ieșire
+Copy	Copiază
+Delete	Șterge
+Connect once with the ignition on to see what the engine ECU offers	Conectează-te o dată cu contactul pus pentru a vedea ce oferă calculatorul motorului
+What the engine ECU reported it supports	Ce raportează calculatorul motorului ca fiind suportat
+Show list	Arată lista
+Not read yet.	Necitit încă.
+Standard values	Valori standard
+Asked via	Interogat la
+Mode 22	Modul 22
+not scanned	nescanat
+The ECU answers "service not supported" (NRC 11) to every mode 22 request, so manufacturer 	Calculatorul răspunde la fiecare cerere în modul 22 cu „serviciu nesuportat” (NRC 11), deci valorile producătorului 
+values can't be read this way. Standard values still work, and on Suzuki engines the oil temperature 	nu pot fi citite astfel. Valorile standard funcționează în continuare, iar la motoarele Suzuki temperatura uleiului 
+comes from the engine data block (21 00) instead.	provine în schimb din blocul de date al motorului (21 00).
+From the 0100/0120/0140 answers of the engine ECU. "+ Live" adds it to the current layout (%1$s).	Din răspunsurile 0100/0120/0140 ale calculatorului motorului. „+ Live” o adaugă la aspectul curent (%1$s).
+ · not supported	 · nesuportat
+on Live	În Live
++ Live	+ Live
+Hide what your car doesn't have	Ascunde ce nu are mașina ta
+Also show what your car doesn't have (%1$s)	Arată și ce nu are mașina ta (%1$s)
+%1$s devices, %2$s unnamed; named: 	%1$s dispozitive, %2$s fără nume; cu nume: 
+Bluetooth permission needed	Este necesară permisiunea Bluetooth
+Used to find and talk to the OBD adapter. Location is never used.	Folosită pentru a găsi adaptorul OBD și a comunica cu el. Locația nu este folosită niciodată.
+Grant permissions	Acordă permisiunile
+Bluetooth is off	Bluetooth este oprit
+Turn Bluetooth on	Pornește Bluetooth
+Adapters nearby	Adaptoare din apropiere
+Plug the adapter in and switch the ignition on	Conectează adaptorul și pune contactul
+Scan	Caută
+Test build only · a pretend car with moving values · nothing is uploaded or saved as a trip	Doar versiune de depanare · mașină simulată cu valori variabile · nimic nu este trimis sau salvat ca o cursă
+No devices yet. Tap Scan.	Încă niciun dispozitiv. Atinge Caută.
+OBD adapter	Adaptor OBD
+%1$s · signal %2$s dBm · tap to connect	%1$s · semnal %2$s dBm · atinge pentru conectare
+No adapter recognised yet. Plug the adapter into the OBD port and switch the ignition on, then tap Scan again. If yours has an unusual name, look under Other devices.	Niciun adaptor recunoscut încă. Conectează adaptorul în priza OBD, pune contactul și atinge din nou Caută. Dacă adaptorul tău are un nume neobișnuit, uită-te la Alte dispozitive.
+Other devices	Alte dispozitive
+Hide %1$s unnamed devices	Ascunde %1$s dispozitive fără nume
+Show %1$s unnamed devices	Arată %1$s dispozitive fără nume
+Unnamed device	Dispozitiv fără nume
+Paired adapters (classic Bluetooth)	Adaptoare asociate (Bluetooth clasic)
+Most cheap ELM327 adapters use classic Bluetooth. Pair them once in Android's Bluetooth settings 	Majoritatea adaptoarelor ELM327 ieftine folosesc Bluetooth clasic. Asociază-le o dată în setările Bluetooth Android 
+(the PIN is usually 1234 or 0000), then pick them here.	(PIN-ul este de obicei 1234 sau 0000), apoi alege-le aici.
+Allow Bluetooth above first.	Permite mai întâi Bluetooth mai sus.
+No paired classic-Bluetooth devices.	Niciun dispozitiv Bluetooth clasic asociat.
+Paired device	Dispozitiv asociat
+ · looks like an OBD adapter · tap to connect	 · pare un adaptor OBD · atinge pentru conectare
+ · tap to connect	 · atinge pentru conectare
+Open Bluetooth settings to pair	Deschide setările Bluetooth pentru asociere
+Known adapters	Adaptoare cunoscute
+Auto-connect on start	Conectare automată la pornire
+Adapter traffic	Traficul adaptorului
+Read-only whitelist (01, 03, 09, 22 + safe AT) · also saved to the debug log (%1$s KB)	Listă doar-citire (01, 03, 09, 22 + AT sigure) · salvat și în jurnalul de depanare (%1$s kB)
+Share log	Partajează jurnalul
+The debug log is empty	Jurnalul de depanare este gol
+DashWise debug log	Jurnal de depanare DashWise
+Clear	Golește
+Commands and replies appear here once connected. If something goes wrong, 	Comenzile și răspunsurile apar aici după conectare. Dacă ceva nu merge, 
+tap Share log afterwards: the file keeps everything, including crashes.	atinge apoi Partajează jurnalul: fișierul păstrează totul, inclusiv blocările.
+Clear the debug log?	Golești jurnalul de depanare?
+Deletes the saved log file on this phone. Share it first if you still need it.	Șterge fișierul jurnal salvat de pe acest telefon. Partajează-l mai întâi dacă încă ai nevoie de el.
+Pick an adapter below.	Alege un adaptor mai jos.
+Attempt %1$s: %2$s. Next try in %3$s s.	Încercarea %1$s: %2$s. Reîncercare în %3$s s.
+%1$s · engine answers as %2$s (asked via %3$s)	%1$s · motorul răspunde de la %2$s (interogat la %3$s)
+Initializing adapter	Inițializarea adaptorului
+ECU not answering	Calculatorul nu răspunde
+%1$s (attempt %2$s)	%1$s (încercarea %2$s)
+Waiting for adapter…	Se așteaptă adaptorul…
+Adapter	Adaptor
+Re-initialize	Reinițializează
+Connect	Conectează
+Engine cold – keep below %1$s rpm	Motor rece – rămâi sub %1$s rpm
+Gentle throttle until it warms up (%1$s %2$s).	Ușor cu accelerația până se încălzește (%1$s %2$s).
+Warming up – keep below %1$s rpm	Se încălzește – rămâi sub %1$s rpm
+Almost there (%1$s %2$s).	Aproape gata (%1$s %2$s).
+Engine warm ✓	Motor cald ✓
+Full power available (%1$s %2$s).	Putere maximă disponibilă (%1$s %2$s).
+OK to switch off ✓	Poți opri ✓
+The turbo has cooled down.	Turbo s-a răcit.
+Turbo cool-down	Răcire turbo
+You drove hard just now. Let the engine idle before switching off.	Tocmai ai condus sportiv. Lasă motorul la ralanti înainte de a-l opri.
+charging %.1f V	încărcare %.1f V
+no trouble codes	niciun cod de eroare
+Car check: OK ✓	Verificare: OK ✓
+Car check running…	Verificare în curs…
+Car check: attention	Verificare: atenție
+Trip summary	Rezumatul cursei
+Avg speed	Viteză medie
+Max rpm	Turație max.
+Fuel used	Combustibil consumat
+Calculated from air flow and fuel trims – usually within 5–10 % of the pump.	Calculat din debitul de aer și corecțiile amestecului – de obicei cu o precizie de 5–10 % față de pompă.
+LTFT (warm)	LTFT (cald)
+Warm-up	Încălzire
+Car check	Verificare
+Rest %.1f V	Repaus %.1f V
+Cranking %.1f V	Pornire %.1f V
+Charging %.1f V	Încărcare %.1f V
+No trouble codes	Niciun cod de eroare
+Not measured (app connected after the engine started).	Nemăsurat (aplicația s-a conectat după pornire).
+Warnings	Avertismente
+Uploaded ✓	Încărcat ✓
+Upload waiting	Încărcare în așteptare
+Not uploaded	Neîncărcat
+No trips yet	Încă nicio cursă
+Trips are recorded automatically when the engine runs while the adapter is connected.	Cursele se salvează automat când motorul merge și adaptorul e conectat.
+%.1f km · 	%.1f km · 
+ · max %.0f °C	 · max. %.0f °C
+Check	Verificare
+Driving	Cursă
+Locked while driving	Blocat în timpul condusului
+Automatic features for long rides	Funcții automate pentru drumuri lungi
+Record trips automatically (engine on → log, off → save & upload)	Salvează cursele automat (motor pornit → jurnal, oprit → salvare și încărcare)
+Turbo cool-down timer after hard driving	Temporizator de răcire turbo după condus sportiv
+Warm-up guide (lower rev limit while cold)	Ghid de încălzire (limită de turație mai mică la rece)
+Lock settings and editing while driving	Blochează setările și editarea în timpul condusului
+For fuel use, economy (L/100 km) and the cost of every trip.	Pentru consumul de combustibil (l/100 km) și costul fiecărei curse.
+Fuel type	Combustibil
+Diesel engines run lean at a changing mixture, so consumption can only be shown when the engine reports its own fuel rate (PID 5E).	Motoarele diesel funcționează cu amestec sărac, variabil, așa că consumul poate fi afișat doar dacă motorul își raportează propriul debit de combustibil (PID 5E).
+Price per litre (%1$s) – optional	Preț pe litru (%1$s) – opțional
+Display	Afișaj
+Night mode	Mod de noapte
+Auto (light sensor)	Automat (senzor de lumină)
+Dim the screen at night	Estompează ecranul noaptea
+Units for all gauges	Unități pentru toate indicatoarele
+Sets every gauge on every layout at once. You can still change single gauges by tapping them.	Setează toate indicatoarele din toate aspectele deodată. Indicatoarele individuale pot fi schimbate în continuare atingându-le.
+Metric (°C, bar, km/h)	Metric (°C, bar, km/h)
+Imperial (°F, psi, mph)	Imperial (°F, psi, mph)
+Android Auto	Android Auto
+Full-screen dashboard drawn by DashWise, or the classic Android Auto card grid. Changes show up on the car screen straight away.	Bord pe tot ecranul desenat de DashWise sau grila clasică de carduri Android Auto. Modificările apar imediat pe ecranul mașinii.
+Open DashWise when Android Auto starts	Deschide DashWise când pornește Android Auto
+Android Auto reopens the last navigation app it showed – usually DashWise. If another app comes up instead, the car screen shows "Tap to open DashWise".	Android Auto redeschide ultima aplicație de navigație afișată – de obicei DashWise. Dacă apare altă aplicație în loc, ecranul mașinii arată „Atinge pentru a deschide DashWise”.
+Full-screen dashboard	Bord pe tot ecranul
+Needs Android Auto to trust the app (Play, or UnknownAuto for sideloaded builds). Switch off if the car shows an error.	Android Auto trebuie să aibă încredere în aplicație (Play sau UnknownAuto pentru instalări proprii). Dezactivează dacă mașina arată o eroare.
+Classic grid: six cards in Android Auto's own layout.	Grilă clasică: șase carduri în aspectul propriu Android Auto.
+Design	Aspect
+Eight cards, 4 × 2 – like the phone's Live screen.	Opt carduri, 4 × 2 – ca vizualizarea Live de pe telefon.
+Big ring in the middle (value 1 around value 2), three cards left and right.	Inel mare în centru (valoarea 1 în jurul valorii 2), trei carduri la stânga și la dreapta.
+Six huge numbers on black, no boxes – easiest to read at night. Uses values 1–6.	Șase numere uriașe pe negru, fără chenare – cel mai ușor de citit noaptea. Folosește valorile 1–6.
+Shift-light bar from value 1, big value 1 and 2, four cards below. Uses values 1–6.	Bară de schimbare a treptei din valoarea 1, valorile 1 și 2 mari, patru carduri dedesubt. Folosește valorile 1–6.
+Live – exactly what the car screen shows	Live – exact ce arată ecranul mașinii
+Example values – connect to the car to see your own	Valori de exemplu – conectează-te la mașină pentru a le vedea pe ale tale
+Standard	Standard
+Wide	Lat
+Classic grid: Android Auto arranges these cards itself – an approximation.	Grilă clasică: Android Auto aranjează singur cardurile – aproximativ.
+Wide: head units with a long, low screen.	Lat: unități cu ecran lung și jos.
+Standard: most head units (and the test head unit).	Standard: majoritatea unităților (și unitatea de test).
+Dashboard values	Valorile bordului
+Default	Implicit
+Trip (distance · time)	Cursă (distanță · timp)
+special card	card special
+special card · battery + trouble codes at start	card special · baterie + coduri la pornire
+Dashboard value %1$s	Valoarea bordului %1$s
+Android Auto tiles	Plăci Android Auto
+special tile · opens trip details	placă specială · deschide detaliile cursei
+special tile · battery + trouble codes at start	placă specială · baterie + coduri la pornire
+Tile %1$s on the car screen	Placa %1$s pe ecranul mașinii
+Driving – settings and editing are locked until you stop.	În cursă – setările și editarea sunt blocate până te oprești.
+your confirmed DID %1$s %2$s	DID confirmat de tine %1$s %2$s
+adapter voltage	tensiunea adaptorului
+MAP − baro	MAP − presiune atmosferică
+calculated by the engine · Suzuki data block 21 00	calculat de motor · bloc de date Suzuki 21 00
+calculated from air flow and fuel trims (or the engine's fuel rate)	calculat din debitul de aer și corecțiile amestecului (sau din debitul de combustibil al motorului)
+ · not checked yet (connect first)	 · neverificat încă (conectează-te mai întâi)
+ · not supported by your car	 · nesuportat de mașina ta
+Search, e.g. oil, load, lambda	Caută, ex. ulei, sarcină, lambda
+Nothing your car supports matches.	Nimic din ce suportă mașina ta nu se potrivește.
+Hide %1$s values your car doesn't have	Ascunde %1$s valori pe care mașina ta nu le are
+Show %1$s values your car doesn't have	Arată %1$s valori pe care mașina ta nu le are
+on screen · swaps	pe ecran · înlocuiește
+Gauge range (%1$s) – empty = default	Domeniul indicatorului (%1$s) – gol = implicit
+Your own limits (%1$s) – orange = warning, red = alarm	Limite proprii (%1$s) – portocaliu = avertisment, roșu = alarmă
+Warn above	Avertisment peste
+Alarm above	Alarmă peste
+Warn below	Avertisment sub
+Alarm below	Alarmă sub
+Leave all four empty to keep the app's built-in colours.	Lasă toate patru goale pentru a păstra culorile aplicației.
+Without limits the gauge stays blue.	Fără limite, indicatorul rămâne albastru.
+Show lowest / highest	Arată min. / max.
+This trip: lowest %1$s, 	Această cursă: min. %1$s, 
+No values yet this trip.	Încă nicio valoare în această cursă.
+Reset	Resetează
+Save	Salvează
+Save as…	Salvează ca…
+Read DTCs	Citește DTC
+Parked only	Doar parcat
+Edit layout	Editează aspectul
++ Add gauge	+ Adaugă indicator
+Tap a gauge to change its value, units, limits or peaks.	Atinge un indicator pentru a schimba valoarea, unitățile, limitele sau vârfurile.
+Add a gauge	Adaugă indicator
+Save layout as	Salvează aspectul ca
+e.g. Track, Warm-up	ex. Circuit, Încălzire
+Stored trouble codes (mode 03)	Coduri de eroare memorate (modul 03)
+Gauge settings	Setările indicatorului
+Logger CSV	Jurnal CSV
+Logger	Jurnal
+Timestamped CSV, one row per poll cycle. Keeps running with the screen off.	CSV cu marcaje de timp, un rând per ciclu de citire. Continuă și cu ecranul stins.
+Ready to record	Gata de înregistrare
+Rows	Rânduri
+Values	Valori
+Values to record	Valori de înregistrat
+All	Toate
+None	Niciuna
+Saved logs	Jurnale salvate
+Recorded automatically with the engine	Salvat automat cu motorul
+Share to Drive, e-mail, Files …	Partajează în Drive, e-mail, Fișiere …
+No logs yet	Încă niciun jurnal
+Start a recording and it will appear here.	Pornește o înregistrare și va apărea aici.
+%1$s · %2$s KB	%1$s · %2$s kB
+Upload	Încarcă
+Share	Partajează
+Reconnecting in %1$s s	Reconectare în %1$s s
+Initializing · %1$s	Inițializare · %1$s
+Adapter OK · ECU not answering	Adaptor OK · calculatorul nu răspunde
+REC log	REC jurnal
+REC decode	REC decodare
+Scan %1$s %	Scanare %1$s %
+Turbo cooled ✓	Turbo răcit ✓
+Turbo cool-down 0:%02d	Răcire turbo 0:%02d
+☾ Auto	☾ Auto
+☀ Auto	☀ Auto
+☾ Night	☾ Noapte
+☀ Day	☀ Zi
+Reading trouble codes…	Se citesc codurile de eroare…
+Reading emission readiness…	Se citește pregătirea…
+Reading freeze frame…	Se citește freeze frame…
+Could not read – is the ignition on?	Citirea a eșuat – este contactul pus?
+Diagnosis	Diagnoză
+Trouble codes in plain language, emission readiness and freeze frame. Read-only: nothing is changed or cleared.	Coduri de eroare pe înțeles, pregătirea pentru testul de emisii și freeze frame. Doar citire: nimic nu este modificat sau șters.
+Read now	Citește acum
+Connect to the car first (ignition on).	Conectează-te mai întâi la mașină (contact pus).
+No stored trouble codes ✓	Niciun cod de eroare memorat ✓
+DashWise cannot clear codes (read-only on purpose). A code that stays after repair is cleared by a workshop or comes back if the fault is still there.	DashWise nu poate șterge coduri (intenționat doar citire). Un cod care rămâne după reparație este șters de service, sau revine dacă defectul persistă.
+Emission readiness	Pregătire emisii
+The engine's own self-tests. An emission test that uses OBD wants them all complete and no warning light.	Autotestele proprii ale motorului. Un test de emisii bazat pe OBD necesită ca toate să fie finalizate și martorul de motor să fie stins.
+The engine does not report readiness.	Motorul nu raportează pregătirea.
+Warning light is on – not ready	Martorul de motor aprins – nepregătit
+Ready – all %1$s self-tests complete ✓	Pregătit – toate cele %1$s autoteste finalizate ✓
+Not ready yet – %1$s of %2$s self-tests still running	Încă nepregătit – %1$s din %2$s autoteste încă în curs
+not yet	încă nu
+Self-tests finish during normal driving: a cold start, then 15–20 minutes of mixed town and steady motorway driving, sometimes spread over a few days. 	Autotestele se finalizează în condus normal: pornire la rece, apoi 15–20 de minute de condus mixt în oraș și constant pe autostradă, uneori în câteva zile. 
+They start again after the battery was disconnected or codes were cleared.	Reîncep după deconectarea bateriei sau ștergerea codurilor.
+%1$s engine · %2$s stored code(s) reported	Motor %1$s · %2$s coduri memorate raportate
+Freeze frame	Freeze frame
+The engine values saved at the moment a trouble code was stored – speed, temperature, load …	Valorile motorului înregistrate în momentul apariției unui cod de eroare – viteză, temperatură, sarcină …
+Not available yet: reading freeze frames (OBD mode 02) is not on the app's safety whitelist.	Încă indisponibil: citirea freeze frame (modul OBD 02) nu este pe lista de siguranță a aplicației.
+No freeze frame stored ✓	Niciun freeze frame memorat ✓
+Stored by %1$s – %2$s	Înregistrat pentru %1$s – %2$s
+Serious – have it checked now	Grav – verifică imediat
+Have it checked soon	Verifică în curând
+Check when convenient	Verifică atunci când îți convine
+ · manufacturer-specific	 · specific producătorului
+ · reported by 	 · raportat de: 
+the engine (7E8)	motor (7E8)
+the transmission (7E9)	cutie de viteze (7E9)
+Could not send – try again later.	Trimiterea a eșuat – încearcă mai târziu.
+Feedback & ideas	Feedback și idei
+Missing a value, a gauge, a feature? Found a bug? Every message is read and helps make DashWise better.	Lipsește o valoare, un indicator sau o funcție? Ai găsit o eroare? Fiecare mesaj este citit și ajută la îmbunătățirea DashWise.
+This build has no feedback server set up.	Această versiune nu are server de feedback.
+What is it about?	Despre ce este vorba?
+Your idea – what should DashWise do?	Ideea ta – ce ar trebui să facă DashWise?
+What happened, and what did you expect?	Ce s-a întâmplat și ce te așteptai?
+Your question	Întrebarea ta
+Your message	Mesajul tău
+Your e-mail (optional – only if you'd like a reply)	E-mailul tău (opțional – doar dacă vrei un răspuns)
+Attach the debug log (helps with problems). Bluetooth addresses, nearby device names, the phone model and your VIN are removed first.	Atașează jurnalul de depanare (ajută la probleme). Adresele Bluetooth, numele dispozitivelor din apropiere, modelul telefonului și VIN-ul sunt eliminate mai întâi.
+Thank you! Your message arrived (#%1$s).	Mulțumim! Mesajul tău a ajuns (#%1$s).
+Sent anonymously: not linked to your account, no location. Sent along: your message, the type, the app and 	Trimis anonim: nelegat de contul tău, fără locație. Include: mesajul tău, tipul, versiunea aplicației și 
+Android version, your e-mail only if you fill it in, and the debug log only if ticked. See Settings → Privacy.	a Android, e-mailul tău doar dacă îl completezi, și jurnalul doar dacă e bifat. Vezi Setări → Confidențialitate.
+%,.0f km	%,.0f km
+Cars	Mașini
+Each car keeps its own trips, fuel settings, odometer and maintenance. When a car connects, DashWise recognises it by its VIN and switches to it.	Fiecare mașină are propriile curse, setări de combustibil, kilometraj și întreținere. Când o mașină se conectează, DashWise o recunoaște după VIN și trece la ea.
+  ·  in use	  ·  în uz
+VIN not read yet	VIN necitit încă
+Rename	Redenumește
+Name of another car	Numele celei de-a doua mașini
+Add	Adaugă
+Tap a car to use it. A car that connects with a VIN DashWise hasn't seen yet gets its own profile automatically. The VIN stays on this phone.	Atinge o mașină pentru a o folosi. O mașină care se conectează cu un VIN necunoscut pentru DashWise primește automat propriul profil. VIN-ul rămâne pe acest telefon.
+Rename car	Redenumește mașina
+Delete %1$s?	Ștergi %1$s?
+Its odometer, maintenance reminders and service history are removed from this phone. Trips stay in the trip list files.	Kilometrajul, mementourile de întreținere și istoricul de service vor fi eliminate de pe acest telefon. Cursele rămân în fișierele de curse.
+Odometer · %1$s	Kilometraj · %1$s
+Enter the reading once; DashWise then adds the distance of every trip.	Introdu valoarea o dată; DashWise adaugă apoi distanța fiecărei curse.
+Read from the car itself.	Citit direct din mașină.
+Your reading plus the distance DashWise measured since. Correct it now and then.	Valoarea introdusă de tine plus distanța măsurată de DashWise de atunci. Corecteaz-o din când în când.
+Not set	Nesetat
+Measured by DashWise for this car: %1$s	Măsurat de DashWise pentru această mașină: %1$s
+Odometer now (km)	Kilometraj acum (km)
+Set	Setează
+Reminders	Mementouri
+Common intervals to start with – check your service book and adjust them. You get a notification when something is due.	Intervale obișnuite pentru început – verifică carnetul de service și ajustează-le. Primești o notificare când ceva este scadent.
+No reminders. Add one below.	Niciun memento. Adaugă unul mai jos.
+not recorded yet – log a service to start	neînregistrat încă – înregistrează un service pentru a începe
+Add reminder	Adaugă memento
+Restore common ones	Restabilește cele obișnuite
+Log a service	Înregistrează service
+Service history	Istoric service
+Nothing logged yet.	Nimic înregistrat încă.
+Total spent: 	Total cheltuit: 
+every %,d km	la fiecare %,d km
+no interval	fără interval
+New reminder	Memento nou
+Edit reminder	Editează mementoul
+What	Ce
+Every … km (empty = no distance limit)	La fiecare … km (gol = fără limită de distanță)
+Every … months (empty = no time limit)	La fiecare … luni (gol = fără limită de timp)
+Give it a name and at least one interval.	Introdu un nume și cel puțin un interval.
+Delete this reminder	Șterge acest memento
+Date: 	Data: 
+Odometer at the service (km) – optional	Kilometraj la service (km) – opțional
+Odometer at the service (km)	Kilometraj la service (km)
+What was done	Ce s-a făcut
+Cost (%1$s) – optional	Cost (%1$s) – opțional
+Note – optional	Notă – opțional
+No odometer is set for this car yet, so this reading is also used as today's odometer.	Nu este setat încă un kilometraj pentru această mașină, așa că această valoare este folosită și ca valoarea de azi.
+Maintenance · %1$s	Întreținere · %1$s
+Open ›	Deschide ›
+Log your last service to get oil-change and service reminders.	Înregistrează ultimul service pentru mementouri de schimb de ulei și service.
+All good.	Totul în regulă.
+ Next: %1$s 	 Următorul: %1$s 
+Performance	Performanță
+Only on a closed track or where it is legal and safe. Results appear after the run – keep your eyes on the road.	Doar pe un circuit închis sau unde este legal și sigur. Rezultatele apar după cursă – privește drumul.
+While this page is open only speed and rpm are read, as fast as possible, for accurate times. Other values pause.	Cât timp această pagină este deschisă, doar viteza și turația sunt citite cât mai rapid pentru timpi exacți. Celelalte valori sunt în pauză.
+Connect to the car to use the timers.	Conectează-te la mașină pentru a folosi cronometrele.
+Timers	Cronometre
+Ready – accelerate through 80 km/h	Gata – accelerează peste 80 km/h
+Slow down below 75 km/h to arm	Încetinește sub 75 km/h pentru a arma
+Ready – starts when you pull away	Gata – pornește când pleci de pe loc
+Stop the car to arm	Oprește mașina pentru a arma
+no run yet	încă nicio cursă
+Timed from the car's own speed (several samples a second, interpolated): about ±0.2 s.	Cronometrat din viteza proprie a mașinii (mai multe citiri pe secundă, interpolate): aproximativ ±0,2 s.
+Clear all results	Șterge toate rezultatele
+G-force	Forța G
+From the phone's motion sensors. Mount the phone firmly; any angle works.	Din senzorii de mișcare ai telefonului. Fixează telefonul ferm; orice unghi este bun.
+This phone has no suitable motion sensors.	Acest telefon nu are senzori de mișcare potriviți.
+Accel	Accel.
+Brake	Frână
+Left	Stânga
+Right	Dreapta
+Pull away or brake firmly once: DashWise then learns which way is forward and shows cornering forces too.	Accelerează sau frânează puternic o dată: astfel DashWise învață unde este înainte și arată și forțele laterale.
+Reset peaks	Resetează vârfurile
+Adapter, scanning, auto-connect, simulator	Adaptor, căutare, conectare automată, simulator
+Google sign-in, uploading, download or delete your data	Autentificare Google, încărcare, descărcare sau ștergere date
+Automatic trips, cool-down timer, warm-up guide, lock while driving	Curse automate, temporizator de răcire, ghid de încălzire, blocare în timpul condusului
+The six cards on the car screen	Șase carduri pe ecranul mașinii
+Night mode, dimming, metric or imperial	Mod de noapte, estompare, metric sau imperial
+Several cars, each with its own trips and settings, recognised by VIN	Mai multe mașini, fiecare cu propriile curse și setări, recunoscute după VIN
+Oil change and service reminders, odometer, service history	Mementouri de schimb de ulei și service, kilometraj, istoric service
+Which values your engine supports	Ce valori suportă motorul tău
+Trouble codes explained, emission readiness, freeze frame	Coduri de eroare explicate, pregătire emisii, freeze frame
+0–100, 80–120 and 1/4 mile timers, G-force meter	Cronometre 0–100, 80–120 și 1/4 milă, indicator de forță G
+What is stored, what is uploaded	Ce se salvează, ce se încarcă
+Scanner, Decode, adapter traffic, debug log	Scaner, Decodare, traficul adaptorului, jurnal de depanare
+Send an idea, a problem or a question to the developer	Trimite dezvoltatorului o idee, o problemă sau o întrebare
+Version, what you need, safety, legal	Versiune, de ce ai nevoie, siguranță, informații legale
+Mode 22 DID scanner	Scaner DID modul 22
+Find what manufacturer values and engine data bytes mean	Află ce înseamnă valorile producătorului și octeții de date ai motorului
+Settings	Setări
+‹ Settings	‹ Setări
+Tools	Instrumente
+For finding values the standard OBD list doesn't have. Kept out of the way here because most people never need them.	Pentru găsirea valorilor care nu sunt în lista OBD standard. Aici deoparte, pentru că majoritatea oamenilor nu au nevoie niciodată de ele.
+Scanner (mode 22)	Scaner (modul 22)
+Sweeps manufacturer DIDs on one control unit. Many engines refuse mode 22 – Suzuki engines too, so on those it finds nothing	Parcurge DID-urile producătorului pe un calculator. Multe motoare refuză modul 22 – inclusiv motoarele Suzuki, unde nu găsește nimic
+Works out what a value means: DIDs the scanner found, or the bytes of the engine data block 21 00 (appears by itself on Suzuki engines). Suggestions stay guesses until you confirm	Află ce înseamnă o valoare: DID-urile găsite de scaner sau octeții blocului de date al motorului 21 00 (apar singuri la motoarele Suzuki). Sugestiile sunt presupuneri până când le confirmi
+Service 21 test (test build)	Test serviciu 21 (versiune de depanare)
+Sends the read-only engine request 21 00 every 2 s for 15 minutes 	Trimite cererea doar-citire 21 00 către motor la fiecare 2 s timp de 15 minute 
+and logs the raw answers next to coolant, intake air, MAF, rpm and battery. Start it parked, then drive. 	și înregistrează răspunsurile brute alături de lichidul de răcire, aerul admis, MAF, turație și baterie. Începe parcat, apoi condu. 
+Nothing else in the app uses this.	Nimic altceva din aplicație nu folosește aceasta.
+Start test	Pornește testul
+Sample %1$s / %2$s · %3$s min left	Eșantion %1$s / %2$s · %3$s min rămase
+Connect to the car first	Conectează-te mai întâi la mașină
+Done – %1$s samples logged	Gata – %1$s eșantioane înregistrate
+Not run yet	Nerulat încă
+Privacy	Confidențialitate
+On this phone	Pe acest telefon
+Logs, trips and recordings stay on the phone unless you switch on uploading (Settings → Cloud backup). 	Jurnalele, cursele și înregistrările rămân pe telefon, dacă nu activezi încărcarea (Setări → Backup în cloud). 
+The app does not use GPS or your location.	Aplicația nu folosește GPS-ul sau locația ta.
+When uploading	La încărcare
+The server stores your e-mail address, your Google account id and the files you upload. Only you can see them. 	Serverul stochează adresa ta de e-mail, ID-ul contului Google și fișierele pe care le încarci. Doar tu le vezi. 
+Before upload the app removes Bluetooth addresses, names of nearby devices, the phone model and your VIN.	Înainte de încărcare, aplicația elimină adresele Bluetooth, numele dispozitivelor din apropiere, modelul telefonului și VIN-ul.
+Feedback	Feedback
+Feedback (Settings → Feedback & ideas) is sent anonymously: your message, its type, the app and Android version, 	Feedbackul (Setări → Feedback și idei) este trimis anonim: mesajul tău, tipul lui, versiunea aplicației și a Android, 
+your e-mail only if you fill it in, and a scrubbed debug log only if you tick it.	e-mailul tău doar dacă îl completezi, și un jurnal curățat doar dacă e bifat.
+Your rights	Drepturile tale
+Download or delete everything at any time in Settings → Cloud backup, or on the account web page.	Descarcă sau șterge totul oricând în Setări → Backup în cloud sau pe pagina web a contului.
+Account page	Pagina contului
+DashWise	DashWise
+Live engine data, trip logging and car health for Android and Android Auto	Date live ale motorului, înregistrarea curselor și starea mașinii pentru Android și Android Auto
+%1$s (build %2$s)	%1$s (build %2$s)
+ · test build	 · versiune de depanare
+Not reachable right now	Indisponibil momentan
+What you need	De ce ai nevoie
+An ELM327-compatible OBD2 adapter with Bluetooth LE or classic Bluetooth. Tested with the Vgate iCar Pro BLE.	Un adaptor OBD2 compatibil ELM327, cu Bluetooth LE sau Bluetooth clasic. Testat cu Vgate iCar Pro BLE.
+Any car whose OBD2 port uses CAN 11-bit at 500 kbit/s – that is most petrol and diesel cars from about 2008 on.	O mașină a cărei priză OBD2 folosește CAN pe 11 biți la 500 kbit/s – majoritatea mașinilor pe benzină și diesel din jurul anului 2008 încoace.
+Android 8.0 or newer. Android Auto is optional.	Android 8.0 sau mai nou. Android Auto este opțional.
+Safe by design	Sigur prin design
+DashWise only reads. It can send nothing but the standard read requests (OBD services 01, 03, 09 and 22) 	DashWise doar citește. Poate trimite doar cereri standard de citire (serviciile OBD 01, 03, 09 și 22) 
+and one Suzuki read request for the engine data block (21 00). 	și o cerere de citire Suzuki pentru blocul de date al motorului (21 00). 
+Writing settings, clearing trouble codes, actuator tests and resets are blocked in the code, so the app cannot change anything in your car.	Scrierea setărilor, ștergerea codurilor de eroare, testele actuatorilor și resetările sunt blocate în cod, așa că aplicația nu poate schimba nimic în mașina ta.
+Keep your eyes on the road. Values are for information only and are not a replacement for a workshop diagnosis.	Privește drumul. Valorile sunt doar informative și nu înlocuiesc diagnoza unui service.
+Legal	Informații legale
+DashWise is an independent app. It is not made by, affiliated with or endorsed by any car maker, Vgate or Google. 	DashWise este o aplicație independentă. Nu este realizată, afiliată sau aprobată de vreun producător auto, Vgate sau Google. 
+Product names are used only to describe compatibility. Android and Android Auto are trademarks of Google LLC.	Numele produselor sunt folosite doar pentru a descrie compatibilitatea. Android și Android Auto sunt mărci comerciale ale Google LLC.
+Manage your data	Gestionează-ți datele
+Engine speed	Turația motorului
+Long-term fuel trim	Corecție amestec pe termen lung
+Short-term fuel trim	Corecție amestec pe termen scurt
+Intake air	Aer admis
+Oil temperature	Temperatura uleiului
+Unknown value	Valoare necunoscută
+Max boost 	Presiune turbo max. 
+Avg speed 	Viteză medie 
+Calculated · warming up	Calculat · se încălzește
+Calculated by the engine	Calculat de motor
+Cold – keep revs low	Rece – turație mică
+Warming up	Se încălzește
+Not supported	Nesuportat
+Charging OK	Încărcare OK
+Starts with the engine	Pornește odată cu motorul
+Engine off	Motor oprit
+Runs at engine start	Rulează la pornire
+Attention · tap	Atenție · atinge
+All good	Totul în regulă
+Tap to open the dashboard	Atinge pentru a deschide bordul
+Tap the screen, then Connect	Atinge ecranul, apoi Conectează
+Switch the ignition on – DashWise keeps trying	Pune contactul – DashWise continuă să încerce
+Looking for the OBD adapter	Se caută adaptorul OBD
+Dashboard unavailable – reopen DashWise to retry	Bord indisponibil – redeschide DashWise
+Big numbers	Numere mari
+Top 112 km/h	Vârf 112 km/h
+Avg speed 54 km/h	Medie 54 km/h
+Max boost 0.58	Presiune turbo max. 0,58
+Min–max +4.6 / +7.9	Min–max +4,6 / +7,9
+Min–max −3.1 / +4.7	Min–max −3,1 / +4,7
+Cranking 10.4 V · rest 12.6 V	Pornire 10,4 V · repaus 12,6 V
+Avg 41 km/h · max 112	Medie 41 km/h · max. 112
+Rest 12.6 V · crank 10.4 V	Repaus 12,6 V · pornire 10,4 V
+Pick your adapter in DashWise on the phone first	Alege mai întâi un adaptor în DashWise pe telefon
+Allow Bluetooth in DashWise on the phone first	Permite mai întâi Bluetooth în DashWise pe telefon
+Open DashWise on the phone once and connect to the adapter.	Deschide o dată DashWise pe telefon și conectează-te la adaptor.
+Switch the ignition on. The app keeps trying.	Pune contactul. Aplicația continuă să încerce.
+Looking for the OBD adapter.	Se caută adaptorul OBD.
+DashWise · %1$s	DashWise · %1$s
+Codes	Coduri
+Trip	Cursă
+OK to switch off	Poți opri
+\nYou drove hard just now. Let the engine idle before switching off.	\nTocmai ai condus sportiv. Lasă motorul la ralanti înainte de a-l opri.
+Clearing codes	Ștergerea codurilor
+Not possible: the app only reads (safety whitelist).	Imposibil: aplicația doar citește (lista de siguranță).
+This trip	Această cursă
+ · max %.0f km/h	 · max. %.0f km/h
+Last trip	Ultima cursă
+Car check: OK	Verificare: OK
+Measured at engine start.	Măsurat la pornire.
+No trip yet	Încă nicio cursă
+Start the engine with the adapter connected.	Pornește motorul cu adaptorul conectat.
+My car	Mașina mea
+Car %1$s	Mașina %1$s
+Recognised %1$s	Recunoscut: %1$s
+New car: %1$s. Rename it in Settings → Cars.	Mașină nouă: %1$s. Redenumește-o în Setări → Mașini.
+Maintenance due	Service scadent
+Maintenance soon	Service în curând
+%,.0f km overdue	depășit cu %,.0f km
+in %,.0f km	peste %,.0f km
+%1$s days overdue	depășit cu %1$s zile
+in %1$s days	peste %1$s zile
+in %1$s months	peste %1$s luni
+not recorded yet	neînregistrat încă
+RPM	Turație
+Speed	Viteză
+Throttle	Clapetă
+Coolant	Lichid de răcire
+Oil temp	Temp. ulei
+MAF	Debit de aer
+MAP	Presiune galerie
+Baro	Presiune atmosferică
+Boost	Presiune turbo
+Fuel rail	Rampă de combustibil
+Timing adv	Avans la aprindere
+Battery	Baterie
+Fuel use	Consum de combustibil
+Engine load	Sarcina motorului
+Fuel pressure	Presiunea combustibilului
+Run time since start	Timp de funcționare de la pornire
+Distance with MIL on	Distanță cu martorul aprins
+Fuel rail (rel. vacuum)	Rampă combustibil (vacuum rel.)
+O2 B1S1 lambda	O2 B1S1 lambda
+Commanded EGR	EGR comandat
+EGR error	Eroare EGR
+Commanded evap purge	Purjare comandată
+Fuel level	Nivel combustibil
+Warm-ups since codes cleared	Încălziri de la ștergere
+Distance since codes cleared	Distanță de la ștergere
+Evap vapour pressure	Presiunea vaporilor în rezervor
+O2 B1S1 lambda (wide-band)	O2 B1S1 lambda (bandă largă)
+Catalyst temp B1S1	Temp. catalizator B1S1
+Catalyst temp B2S1	Temp. catalizator B2S1
+Catalyst temp B1S2	Temp. catalizator B1S2
+Catalyst temp B2S2	Temp. catalizator B2S2
+ECU voltage	Tensiunea calculatorului
+Absolute load	Sarcină absolută
+Commanded lambda	Lambda comandată
+Relative throttle	Clapetă relativă
+Ambient air	Aer exterior
+Throttle position B	Clapetă B
+Throttle position C	Clapetă C
+Accelerator pedal D	Pedală accelerație D
+Accelerator pedal E	Pedală accelerație E
+Accelerator pedal F	Pedală accelerație F
+Commanded throttle	Clapetă comandată
+Time with MIL on	Timp cu martorul aprins
+Time since codes cleared	Timp de la ștergere
+Ethanol	Etanol
+Relative pedal	Pedală relativă
+Injection timing	Momentul injecției
+Fuel rate	Debit de combustibil
+Driver demand torque	Cuplu cerut
+Actual torque	Cuplu real
+Reference torque	Cuplu de referință
+Odometer	Kilometraj
+Car	Mașină
+Live	Live
+0–100 km/h	0–100 km/h
+80–120 km/h	80–120 km/h
+1/4 mile	1/4 milă
+Petrol (E5)	Benzină (E5)
+Petrol E10	Benzină E10
+Diesel	Motorină
+LPG	GPL
+last %1$s trips	ultimele %1$s curse
+Version	Versiune
+Connected	Conectat
+Checking…	Se verifică…
+Phone	Telefon
+App updates	Actualizări aplicație
+No update server in this build.	Această versiune nu are server de actualizări.
+Last checked: %1$s	Ultima verificare: %1$s
+Checking for updates…	Se caută actualizări…
+DashWise is up to date	DashWise este actualizat
+Update %1$s is available	Actualizarea %1$s este disponibilă
+Downloading update %1$s… %2$s	Se descarcă actualizarea %1$s… %2$s
+Update %1$s is ready to install	Actualizarea %1$s este gata de instalare
+What’s new	Noutăți
+Install	Instalează
+Download	Descarcă
+Check now	Verifică acum
+Download updates automatically	Descarcă automat actualizările
+Only download on Wi-Fi	Descarcă doar prin Wi-Fi
+Updates come from your own server. Android shows its own install screen – nothing is installed without your OK.	Actualizările vin de pe propriul tău server. Android afișează propriul ecran de instalare – nimic nu se instalează fără acordul tău.
+After an update installed this way, Android Auto may treat DashWise as sideloaded. If it disappears from the car screen, install it once more over USB with adb install -i com.android.vending, or turn on Unknown sources in Android Auto’s developer settings.	După o actualizare instalată astfel, Android Auto poate trata DashWise ca aplicație instalată din afara Play. Dacă dispare de pe ecranul mașinii, instaleaz-o încă o dată prin USB cu adb install -i com.android.vending sau activează „Surse necunoscute” în setările pentru dezvoltatori ale Android Auto.
+Update check failed: %1$s	Verificarea actualizărilor a eșuat: %1$s
+The update is signed with a different key and can’t be installed.	Actualizarea este semnată cu altă cheie și nu poate fi instalată.
+Download failed: %1$s	Descărcarea a eșuat: %1$s
+interrupted	întreruptă
+The download was damaged. It will be tried again.	Descărcarea a fost deteriorată. Se va încerca din nou.
+This file is not a DashWise update.	Acest fișier nu este o actualizare DashWise.
+Allow DashWise to install apps, then tap Install again.	Permite-i lui DashWise să instaleze aplicații, apoi atinge din nou Instalează.
+Tap to install version %1$s	Atinge pentru a instala versiunea %1$s
+Tap to download version %1$s	Atinge pentru a descărca versiunea %1$s
+DashWise update ready	Actualizare DashWise pregătită
+DashWise update available	Actualizare DashWise disponibilă
+Starting simulator	Se pornește simulatorul
+Connecting (classic Bluetooth)	Conectare (Bluetooth clasic)
+Connecting	Conectare
+Requesting MTU	Se cere MTU
+Discovering services	Se caută serviciile
+Enabling notifications	Se activează notificările
+OBD connection	Conexiune OBD
+Off	Oprit
+Reconnecting (attempt %1$s)	Reconectare (încercarea %1$s)
+Adapter connected, ECU not answering	Adaptor conectat, calculatorul nu răspunde
+logging %1$s rows	înregistrare: %1$s rânduri
+decode recording	înregistrare pentru decodare
+scan %1$s	scanare %1$s
+Connection	Conexiune
+Maintenance	Întreținere
+Advanced	Avansat
+About	Despre
+Scanner	Scaner
+Decode	Decodare

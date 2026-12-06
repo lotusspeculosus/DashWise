@@ -1,0 +1,712 @@
+# DashWise fi – generated, 711/723 strings. Native review welcome.
+No stored trouble codes.	Ei tallennettuja vikakoodeja.
+Could not read codes: %1$s	Koodien lukeminen epäonnistui: %1$s
+Your car	Autosi
+Health, last drive and connection at a glance	Kunto, viimeisin ajo ja yhteys yhdellä silmäyksellä
+Stored trouble codes	Tallennetut vikakoodit
+Clearing codes (mode 04) is blocked by the safety whitelist.	Koodien poisto (tila 04) on estetty turvallisuuslistalla.
+Close	Sulje
+your adapter	sovittimesi
+Live data from the engine via %1$s	Moottorin reaaliaikaiset tiedot sovittimen %1$s kautta
+Not connected	Ei yhteyttä
+Plug in %1$s and switch the ignition on	Kytke %1$s ja käännä virta päälle
+No adapter set up yet	Sovitinta ei ole vielä määritetty
+Engine not answering	Moottori ei vastaa
+Switch the ignition on – the app keeps trying	Käännä virta päälle – sovellus yrittää edelleen
+Looking for %1$s	Etsitään: %1$s
+Next try in %1$s s	Seuraava yritys %1$s s kuluttua
+Talking to %1$s	Yhteys: %1$s
+Allow Bluetooth	Salli Bluetooth
+Open Live	Avaa Live
+Disconnect	Katkaise yhteys
+Connect to %1$s	Yhdistä: %1$s
+Find your adapter	Etsi sovitin
+Stop	Pysäytä
+Car health	Auton kunto
+From this engine start	Tästä käynnistyksestä
+From your last drive	Viimeisimmältä ajolta
+Measured every time the engine starts	Mitataan joka käynnistyksellä
+%.1f V now	%.1f V nyt
+rest %.1f V	lepo %.1f V
+cranking %.1f V	käynnistys %.1f V
+Weak – have it tested	Heikko – testauta
+Trouble codes	Vikakoodit
+Read at engine start	Luettu käynnistyksessä
+None stored	Ei tallennettuja
+ · warning light on	 · vikavalo palaa
+Fuel trim (long-term)	Seoksen korjaus (pitkäaikainen)
+last trip	viimeisin ajo
+After the first warm drive	Ensimmäisen lämpimän ajon jälkeen
+Slightly high	Hieman korkea
+Read trouble codes now	Lue vikakoodit nyt
+Diagnosis ›	Diagnoosi ›
+Driving now	Ajossa
+Last drive	Viimeisin ajo
+Tap for details	Napauta nähdäksesi tiedot
+Distance	Matka
+%.1f km	%.1f km
+Time	Aika
+Top speed	Huippunopeus
+%.0f km/h	%.0f km/h
+No drives yet. They are recorded automatically while the adapter is connected and the engine runs.	Ei vielä ajoja. Ne tallennetaan automaattisesti, kun sovitin on yhdistetty ja moottori käy.
+Average	Keskiarvo
+Max coolant	Jäähdytysneste maks.
+Max oil	Öljy maks.
+Max boost	Ahtopaine maks.
+%.2f bar	%.2f bar
+Economy	Kulutus
+%.1f L/100 km	%.1f L/100 km
+Fuel	Polttoaine
+Cost	Hinta
+No drive uploaded yet	Ajoa ei ole vielä lähetetty
+Last drive: upload failed	Viimeisin ajo: lähetys epäonnistui
+Last drive: waiting to upload	Viimeisin ajo: odottaa lähetystä
+Last drive uploaded ✓	Viimeisin ajo lähetetty ✓
+Cloud backup	Pilvivarmuuskopio
+What your car supports	Mitä autosi tukee
+%1$s standard values reported	%1$s vakioarvoa ilmoitettu
+Read the first time you connect	Luetaan ensimmäisellä yhdistämiskerralla
+Contacting the server…	Yhdistetään palvelimeen…
+Signing in…	Kirjaudutaan…
+Sign-in returned an unexpected credential.	Kirjautuminen palautti odottamattomat tunnistetiedot.
+Google sign-in failed: %1$s	Google-kirjautuminen epäonnistui: %1$s
+The server refused the sign-in: %1$s	Palvelin hylkäsi kirjautumisen: %1$s
+Signing out…	Kirjaudutaan ulos…
+Deleting your account…	Poistetaan tiliä…
+Your account and all your data on the server have been deleted. Files on this phone are untouched.	Tilisi ja kaikki tietosi palvelimella on poistettu. Tämän puhelimen tiedostoihin ei kosketa.
+Could not delete: %1$s	Poisto epäonnistui: %1$s
+Downloading your data…	Ladataan tietojasi…
+My DashWise data	Omat DashWise-tiedot
+Could not download: %1$s	Lataus epäonnistui: %1$s
+Signed in	Kirjautunut
+Old access code	Vanha pääsykoodi
+Not signed in	Ei kirjautunut
+Keep your drives on the server and look back at your car's history	Säilytä ajosi palvelimella ja katso autosi historiaa
+This build has no server built in (dashwise.serverUrl in local.properties).	Tässä versiossa ei ole sisäänrakennettua palvelinta (dashwise.serverUrl tiedostossa local.properties).
+Sign-in is not available yet (the server could not be reached, or it still runs the old version).	Kirjautuminen ei ole vielä käytettävissä (palvelinta ei tavoiteta tai siinä on vanha versio).
+Sign-in is not set up on the server yet.	Kirjautumista ei ole vielä määritetty palvelimelle.
+Try again	Yritä uudelleen
+Sign in with your Google account to back up your drives. Only you can see your data. 	Kirjaudu Google-tililläsi varmuuskopioidaksesi ajosi. Vain sinä näet tietosi. 
+The server stores your e-mail address and the files you choose to upload – nothing else. 	Palvelin tallentaa sähköpostiosoitteesi ja lähettämäsi tiedostot – ei muuta. 
+Bluetooth addresses, nearby devices, your phone model and your VIN are removed before upload.	Bluetooth-osoitteet, lähellä olevat laitteet, puhelimesi malli ja VIN poistetaan ennen lähetystä.
+Sign in with Google	Kirjaudu Googlella
+Privacy policy	Tietosuojakäytäntö
+This phone still uses the old shared access code. Sign in with Google to switch to your own account.	Tämä puhelin käyttää yhä vanhaa yhteistä pääsykoodia. Kirjaudu Googlella siirtyäksesi omaan tiliin.
+Signed in as %1$s	Kirjautunut: %1$s
+ of %1$s used	 / %1$s käytetty
+ · files are kept %1$s days	 · tiedostoja säilytetään %1$s päivää
+Uploading is off	Lähetys on pois päältä
+Last drive: upload failed – 	Viimeisin ajo: lähetys epäonnistui – 
+Last drive: uploading…	Viimeisin ajo: lähetetään…
+Last drive: waiting for Wi-Fi	Viimeisin ajo: odottaa Wi-Fiä
+Last drive: waiting for internet	Viimeisin ajo: odottaa internetiä
+Upload my drives automatically	Lähetä ajoni automaattisesti
+Only over Wi-Fi	Vain Wi-Fin kautta
+Upload debug log	Lähetä vianetsintäloki
+Retry	Yritä uudelleen
+Your data	Tietosi
+Download my data	Lataa tietoni
+Delete account	Poista tili
+Sign out	Kirjaudu ulos
+Analyses	Analyysit
+Delete your account?	Poistetaanko tilisi?
+This permanently deletes your account and every file and analysis stored on the server. 	Tämä poistaa pysyvästi tilisi sekä kaikki palvelimelle tallennetut tiedostot ja analyysit. 
+Logs on this phone are not touched. Type your e-mail address to confirm.	Tämän puhelimen lokeihin ei kosketa. Vahvista kirjoittamalla sähköpostiosoitteesi.
+Delete everything	Poista kaikki
+Cancel	Peruuta
+No browser found	Selainta ei löytynyt
+Uploaded	Lähetetty
+Uploading	Lähetetään
+Waiting	Odottaa
+Upload failed	Lähetys epäonnistui
+Done	Valmis
+Failed	Epäonnistui
+Working	Käsitellään
+Ask Claude	Kysy Claudelta
+Question (optional)	Kysymys (valinnainen)
+e.g. Is the warm-up normal? What could DID 1100 be?	esim. Onko lämpeneminen normaalia? Mikä DID 1100 voisi olla?
+Runs on your server with your Anthropic key; billed per use (typically a few cents).	Toimii palvelimellasi Anthropic-avaimellasi; laskutetaan käytön mukaan (yleensä muutama sentti).
+Send	Lähetä
+Not found.	Ei löytynyt.
+Uploading files…	Lähetetään tiedostoja…
+Waiting for the server…	Odotetaan palvelinta…
+Claude is analysing… %1$s:%2$s	Claude analysoi… %1$s:%2$s
+Question: %1$s	Kysymys: %1$s
+Note: %1$s	Huomautus: %1$s
+%1$s in / %2$s out tokens	%1$s tokenia sisään / %2$s ulos
+Copy	Kopioi
+Delete	Poista
+Connect once with the ignition on to see what the engine ECU offers	Yhdistä kerran virta päällä nähdäksesi, mitä moottorinohjain tarjoaa
+What the engine ECU reported it supports	Mitä moottorinohjain ilmoittaa tukevansa
+Show list	Näytä luettelo
+Not read yet.	Ei vielä luettu.
+Standard values	Vakioarvot
+Asked via	Kysytty osoitteesta
+Mode 22	Tila 22
+not scanned	ei skannattu
+The ECU answers "service not supported" (NRC 11) to every mode 22 request, so manufacturer 	Ohjainlaite vastaa jokaiseen tilan 22 pyyntöön ”palvelua ei tueta” (NRC 11), joten valmistajan 
+values can't be read this way. Standard values still work, and on Suzuki engines the oil temperature 	arvoja ei voi lukea näin. Vakioarvot toimivat edelleen, ja Suzuki-moottoreissa öljyn lämpötila 
+comes from the engine data block (21 00) instead.	tulee sen sijaan moottorin tietolohkosta (21 00).
+From the 0100/0120/0140 answers of the engine ECU. "+ Live" adds it to the current layout (%1$s).	Moottorinohjaimen 0100/0120/0140-vastauksista. ”+ Live” lisää sen nykyiseen asetteluun (%1$s).
+ · not supported	 · ei tuettu
+on Live	Livessä
++ Live	+ Live
+Hide what your car doesn't have	Piilota se, mitä autossasi ei ole
+Also show what your car doesn't have (%1$s)	Näytä myös se, mitä autossasi ei ole (%1$s)
+%1$s devices, %2$s unnamed; named: 	%1$s laitetta, %2$s nimetöntä; nimetyt: 
+Bluetooth permission needed	Bluetooth-lupa tarvitaan
+Used to find and talk to the OBD adapter. Location is never used.	Käytetään OBD-sovittimen etsimiseen ja sen kanssa viestimiseen. Sijaintia ei koskaan käytetä.
+Grant permissions	Myönnä luvat
+Bluetooth is off	Bluetooth on pois päältä
+Turn Bluetooth on	Ota Bluetooth käyttöön
+Adapters nearby	Lähellä olevat sovittimet
+Plug the adapter in and switch the ignition on	Kytke sovitin ja käännä virta päälle
+Scan	Etsi
+Test build only · a pretend car with moving values · nothing is uploaded or saved as a trip	Vain testiversio · simuloitu auto vaihtuvilla arvoilla · mitään ei lähetetä eikä tallenneta ajona
+No devices yet. Tap Scan.	Ei vielä laitteita. Napauta Etsi.
+OBD adapter	OBD-sovitin
+%1$s · signal %2$s dBm · tap to connect	%1$s · signaali %2$s dBm · napauta yhdistääksesi
+No adapter recognised yet. Plug the adapter into the OBD port and switch the ignition on, then tap Scan again. If yours has an unusual name, look under Other devices.	Sovitinta ei vielä tunnistettu. Kytke sovitin OBD-liitäntään, käännä virta päälle ja napauta Etsi uudelleen. Jos sovittimellasi on epätavallinen nimi, katso kohdasta Muut laitteet.
+Other devices	Muut laitteet
+Hide %1$s unnamed devices	Piilota %1$s nimetöntä laitetta
+Show %1$s unnamed devices	Näytä %1$s nimetöntä laitetta
+Unnamed device	Nimetön laite
+Paired adapters (classic Bluetooth)	Paritetut sovittimet (perinteinen Bluetooth)
+Most cheap ELM327 adapters use classic Bluetooth. Pair them once in Android's Bluetooth settings 	Useimmat edulliset ELM327-sovittimet käyttävät perinteistä Bluetoothia. Pariliitä ne kerran Androidin Bluetooth-asetuksissa 
+(the PIN is usually 1234 or 0000), then pick them here.	(PIN on yleensä 1234 tai 0000) ja valitse ne sitten täältä.
+Allow Bluetooth above first.	Salli ensin Bluetooth yllä.
+No paired classic-Bluetooth devices.	Ei paritettuja perinteisiä Bluetooth-laitteita.
+Paired device	Paritettu laite
+ · looks like an OBD adapter · tap to connect	 · näyttää OBD-sovittimelta · napauta yhdistääksesi
+ · tap to connect	 · napauta yhdistääksesi
+Open Bluetooth settings to pair	Avaa Bluetooth-asetukset pariliitosta varten
+Known adapters	Tunnetut sovittimet
+Auto-connect on start	Yhdistä automaattisesti käynnistyksessä
+Adapter traffic	Sovittimen liikenne
+Read-only whitelist (01, 03, 09, 22 + safe AT) · also saved to the debug log (%1$s KB)	Vain luku -lista (01, 03, 09, 22 + turvalliset AT) · tallennetaan myös vianetsintälokiin (%1$s kt)
+Share log	Jaa loki
+The debug log is empty	Vianetsintäloki on tyhjä
+DashWise debug log	DashWise-vianetsintäloki
+Clear	Tyhjennä
+Commands and replies appear here once connected. If something goes wrong, 	Komennot ja vastaukset näkyvät täällä, kun yhteys on muodostettu. Jos jokin menee pieleen, 
+tap Share log afterwards: the file keeps everything, including crashes.	napauta sen jälkeen Jaa loki: tiedosto säilyttää kaiken, myös kaatumiset.
+Clear the debug log?	Tyhjennetäänkö vianetsintäloki?
+Deletes the saved log file on this phone. Share it first if you still need it.	Poistaa tallennetun lokitiedoston tästä puhelimesta. Jaa se ensin, jos tarvitset sitä vielä.
+Pick an adapter below.	Valitse sovitin alta.
+Attempt %1$s: %2$s. Next try in %3$s s.	Yritys %1$s: %2$s. Seuraava yritys %3$s s kuluttua.
+%1$s · engine answers as %2$s (asked via %3$s)	%1$s · moottori vastaa osoitteesta %2$s (kysytty osoitteesta %3$s)
+Initializing adapter	Alustetaan sovitinta
+ECU not answering	Ohjainlaite ei vastaa
+%1$s (attempt %2$s)	%1$s (yritys %2$s)
+Waiting for adapter…	Odotetaan sovitinta…
+Adapter	Sovitin
+Re-initialize	Alusta uudelleen
+Connect	Yhdistä
+Engine cold – keep below %1$s rpm	Moottori kylmä – pysy alle %1$s r/min
+Gentle throttle until it warms up (%1$s %2$s).	Kevyesti kaasua, kunnes se lämpenee (%1$s %2$s).
+Warming up – keep below %1$s rpm	Lämpenee – pysy alle %1$s r/min
+Almost there (%1$s %2$s).	Melkein valmis (%1$s %2$s).
+Engine warm ✓	Moottori lämmin ✓
+Full power available (%1$s %2$s).	Täysi teho käytettävissä (%1$s %2$s).
+OK to switch off ✓	Saa sammuttaa ✓
+The turbo has cooled down.	Turbo on jäähtynyt.
+Turbo cool-down	Turbon jäähdytys
+You drove hard just now. Let the engine idle before switching off.	Ajoit juuri kovaa. Anna moottorin käydä tyhjäkäynnillä ennen sammuttamista.
+charging %.1f V	lataus %.1f V
+no trouble codes	ei vikakoodeja
+Car check: OK ✓	Tarkastus: OK ✓
+Car check running…	Tarkastus käynnissä…
+Car check: attention	Tarkastus: huomio
+Trip summary	Ajon yhteenveto
+Avg speed	Keskinopeus
+Max rpm	Kierrokset maks.
+Fuel used	Polttoainetta kului
+Calculated from air flow and fuel trims – usually within 5–10 % of the pump.	Laskettu ilmamäärästä ja seoksen korjauksista – yleensä 5–10 %:n tarkkuudella pumppuun verrattuna.
+LTFT (warm)	LTFT (lämmin)
+Warm-up	Lämpeneminen
+Car check	Tarkastus
+Rest %.1f V	Lepo %.1f V
+Cranking %.1f V	Käynnistys %.1f V
+Charging %.1f V	Lataus %.1f V
+No trouble codes	Ei vikakoodeja
+Not measured (app connected after the engine started).	Ei mitattu (sovellus yhdisti käynnistyksen jälkeen).
+Warnings	Varoitukset
+Uploaded ✓	Lähetetty ✓
+Upload waiting	Lähetys odottaa
+Not uploaded	Ei lähetetty
+No trips yet	Ei vielä ajoja
+Trips are recorded automatically when the engine runs while the adapter is connected.	Ajot tallennetaan automaattisesti, kun moottori käy ja sovitin on yhdistetty.
+%.1f km · 	%.1f km · 
+ · max %.0f °C	 · maks. %.0f °C
+Check	Tarkastus
+Driving	Ajo
+Locked while driving	Lukittu ajon ajaksi
+Automatic features for long rides	Automaattiset toiminnot pitkille matkoille
+Record trips automatically (engine on → log, off → save & upload)	Tallenna ajot automaattisesti (moottori käy → loki, sammuu → tallenna ja lähetä)
+Turbo cool-down timer after hard driving	Turbon jäähdytysajastin kovan ajon jälkeen
+Warm-up guide (lower rev limit while cold)	Lämpenemisopas (matalampi kierrosraja kylmänä)
+Lock settings and editing while driving	Lukitse asetukset ja muokkaus ajon ajaksi
+For fuel use, economy (L/100 km) and the cost of every trip.	Polttoaineen kulutusta (L/100 km) ja jokaisen ajon hintaa varten.
+Fuel type	Polttoaine
+Diesel engines run lean at a changing mixture, so consumption can only be shown when the engine reports its own fuel rate (PID 5E).	Dieselmoottorit käyvät laihalla, vaihtelevalla seoksella, joten kulutus voidaan näyttää vain, jos moottori ilmoittaa oman polttoainevirtansa (PID 5E).
+Price per litre (%1$s) – optional	Litrahinta (%1$s) – valinnainen
+Display	Näyttö
+Night mode	Yötila
+Auto (light sensor)	Automaattinen (valoanturi)
+Dim the screen at night	Himmennä näyttö yöllä
+Units for all gauges	Kaikkien mittarien yksiköt
+Sets every gauge on every layout at once. You can still change single gauges by tapping them.	Asettaa kaikki mittarit kaikissa asetteluissa kerralla. Yksittäisiä mittareita voi yhä muuttaa napauttamalla.
+Metric (°C, bar, km/h)	Metrinen (°C, bar, km/h)
+Imperial (°F, psi, mph)	Brittiläinen (°F, psi, mph)
+Android Auto	Android Auto
+Full-screen dashboard drawn by DashWise, or the classic Android Auto card grid. Changes show up on the car screen straight away.	DashWisen piirtämä koko näytön mittaristo tai Android Auton perinteinen korttiruudukko. Muutokset näkyvät heti auton näytöllä.
+Open DashWise when Android Auto starts	Avaa DashWise, kun Android Auto käynnistyy
+Android Auto reopens the last navigation app it showed – usually DashWise. If another app comes up instead, the car screen shows "Tap to open DashWise".	Android Auto avaa uudelleen viimeksi näytetyn navigointisovelluksen – yleensä DashWisen. Jos tilalle tulee toinen sovellus, auton näytöllä lukee ”Avaa DashWise napauttamalla”.
+Full-screen dashboard	Koko näytön mittaristo
+Needs Android Auto to trust the app (Play, or UnknownAuto for sideloaded builds). Switch off if the car shows an error.	Android Auton täytyy luottaa sovellukseen (Play tai UnknownAuto itse asennetuille versioille). Poista käytöstä, jos auto näyttää virheen.
+Classic grid: six cards in Android Auto's own layout.	Perinteinen ruudukko: kuusi korttia Android Auton omassa asettelussa.
+Design	Ulkoasu
+Eight cards, 4 × 2 – like the phone's Live screen.	Kahdeksan korttia, 4 × 2 – kuten puhelimen Live-näkymä.
+Big ring in the middle (value 1 around value 2), three cards left and right.	Iso rengas keskellä (arvo 1 arvon 2 ympärillä), kolme korttia vasemmalla ja oikealla.
+Six huge numbers on black, no boxes – easiest to read at night. Uses values 1–6.	Kuusi valtavaa numeroa mustalla, ei laatikoita – helpoin lukea yöllä. Käyttää arvoja 1–6.
+Shift-light bar from value 1, big value 1 and 2, four cards below. Uses values 1–6.	Vaihtovalopalkki arvosta 1, isot arvot 1 ja 2, neljä korttia alla. Käyttää arvoja 1–6.
+Live – exactly what the car screen shows	Live – juuri se, mitä auton näyttö näyttää
+Example values – connect to the car to see your own	Esimerkkiarvot – yhdistä autoon nähdäksesi omasi
+Standard	Vakio
+Wide	Leveä
+Classic grid: Android Auto arranges these cards itself – an approximation.	Perinteinen ruudukko: Android Auto asettelee kortit itse – likimääräinen.
+Wide: head units with a long, low screen.	Leveä: soittimet, joissa on pitkä, matala näyttö.
+Standard: most head units (and the test head unit).	Vakio: useimmat soittimet (ja testisoitin).
+Dashboard values	Mittariston arvot
+Default	Oletus
+Trip (distance · time)	Ajo (matka · aika)
+special card	erikoiskortti
+special card · battery + trouble codes at start	erikoiskortti · akku + vikakoodit käynnistyksessä
+Dashboard value %1$s	Mittariston arvo %1$s
+Android Auto tiles	Android Auto -ruudut
+special tile · opens trip details	erikoisruutu · avaa ajon tiedot
+special tile · battery + trouble codes at start	erikoisruutu · akku + vikakoodit käynnistyksessä
+Tile %1$s on the car screen	Ruutu %1$s auton näytöllä
+Driving – settings and editing are locked until you stop.	Ajossa – asetukset ja muokkaus on lukittu, kunnes pysähdyt.
+your confirmed DID %1$s %2$s	vahvistamasi DID %1$s %2$s
+adapter voltage	sovittimen jännite
+MAP − baro	MAP − ilmanpaine
+calculated by the engine · Suzuki data block 21 00	moottorin laskema · Suzukin tietolohko 21 00
+calculated from air flow and fuel trims (or the engine's fuel rate)	laskettu ilmamäärästä ja seoksen korjauksista (tai moottorin polttoainevirrasta)
+ · not checked yet (connect first)	 · ei vielä tarkistettu (yhdistä ensin)
+ · not supported by your car	 · autosi ei tue
+Search, e.g. oil, load, lambda	Hae, esim. öljy, kuorma, lambda
+Nothing your car supports matches.	Mikään autosi tukema ei vastaa hakua.
+Hide %1$s values your car doesn't have	Piilota %1$s arvoa, joita autossasi ei ole
+Show %1$s values your car doesn't have	Näytä %1$s arvoa, joita autossasi ei ole
+on screen · swaps	näytöllä · vaihtaa
+Gauge range (%1$s) – empty = default	Mittarin alue (%1$s) – tyhjä = oletus
+Your own limits (%1$s) – orange = warning, red = alarm	Omat rajat (%1$s) – oranssi = varoitus, punainen = hälytys
+Warn above	Varoitus yli
+Alarm above	Hälytys yli
+Warn below	Varoitus alle
+Alarm below	Hälytys alle
+Leave all four empty to keep the app's built-in colours.	Jätä kaikki neljä tyhjiksi säilyttääksesi sovelluksen omat värit.
+Without limits the gauge stays blue.	Ilman rajoja mittari pysyy sinisenä.
+Show lowest / highest	Näytä pienin / suurin
+This trip: lowest %1$s, 	Tämä ajo: pienin %1$s, 
+No values yet this trip.	Ei vielä arvoja tällä ajolla.
+Reset	Nollaa
+Save	Tallenna
+Save as…	Tallenna nimellä…
+Read DTCs	Lue DTC
+Parked only	Vain pysäköitynä
+Edit layout	Muokkaa asettelua
++ Add gauge	+ Lisää mittari
+Tap a gauge to change its value, units, limits or peaks.	Napauta mittaria muuttaaksesi arvoa, yksiköitä, rajoja tai huippuja.
+Add a gauge	Lisää mittari
+Save layout as	Tallenna asettelu nimellä
+e.g. Track, Warm-up	esim. Rata, Lämpeneminen
+Stored trouble codes (mode 03)	Tallennetut vikakoodit (tila 03)
+Gauge settings	Mittarin asetukset
+Logger CSV	Lokin CSV
+Logger	Loki
+Timestamped CSV, one row per poll cycle. Keeps running with the screen off.	Aikaleimattu CSV, yksi rivi lukukierrosta kohti. Jatkuu näytön ollessa pois päältä.
+Ready to record	Valmis tallentamaan
+Rows	Rivit
+Values	Arvot
+Values to record	Tallennettavat arvot
+All	Kaikki
+None	Ei mitään
+Saved logs	Tallennetut lokit
+Recorded automatically with the engine	Tallennettu automaattisesti moottorin kanssa
+Share to Drive, e-mail, Files …	Jaa Driveen, sähköpostiin, Tiedostoihin …
+No logs yet	Ei vielä lokeja
+Start a recording and it will appear here.	Aloita tallennus, niin se näkyy täällä.
+%1$s · %2$s KB	%1$s · %2$s kt
+Upload	Lähetä
+Share	Jaa
+Reconnecting in %1$s s	Yhdistetään uudelleen %1$s s kuluttua
+Initializing · %1$s	Alustetaan · %1$s
+Adapter OK · ECU not answering	Sovitin OK · ohjainlaite ei vastaa
+REC log	REC loki
+REC decode	REC dekoodaus
+Scan %1$s %	Skannaus %1$s %
+Turbo cooled ✓	Turbo jäähtynyt ✓
+Turbo cool-down 0:%02d	Turbon jäähdytys 0:%02d
+☾ Auto	☾ Auto
+☀ Auto	☀ Auto
+☾ Night	☾ Yö
+☀ Day	☀ Päivä
+Reading trouble codes…	Luetaan vikakoodeja…
+Reading emission readiness…	Luetaan päästövalmiutta…
+Reading freeze frame…	Luetaan freeze framea…
+Could not read – is the ignition on?	Lukeminen epäonnistui – onko virta päällä?
+Diagnosis	Diagnoosi
+Trouble codes in plain language, emission readiness and freeze frame. Read-only: nothing is changed or cleared.	Vikakoodit selkokielellä, päästövalmius ja freeze frame. Vain luku: mitään ei muuteta eikä poisteta.
+Read now	Lue nyt
+Connect to the car first (ignition on).	Yhdistä ensin autoon (virta päällä).
+No stored trouble codes ✓	Ei tallennettuja vikakoodeja ✓
+DashWise cannot clear codes (read-only on purpose). A code that stays after repair is cleared by a workshop or comes back if the fault is still there.	DashWise ei voi poistaa koodeja (tarkoituksella vain luku). Korjauksen jälkeen jäävän koodin poistaa korjaamo, tai se palaa, jos vika on yhä olemassa.
+Emission readiness	Päästövalmius
+The engine's own self-tests. An emission test that uses OBD wants them all complete and no warning light.	Moottorin omat itsetestit. OBD-pohjainen päästötesti edellyttää, että kaikki ovat valmiita eikä vikavalo pala.
+The engine does not report readiness.	Moottori ei ilmoita valmiutta.
+Warning light is on – not ready	Vikavalo palaa – ei valmis
+Ready – all %1$s self-tests complete ✓	Valmis – kaikki %1$s itsetestiä valmiina ✓
+Not ready yet – %1$s of %2$s self-tests still running	Ei vielä valmis – %1$s / %2$s itsetestiä vielä käynnissä
+not yet	ei vielä
+Self-tests finish during normal driving: a cold start, then 15–20 minutes of mixed town and steady motorway driving, sometimes spread over a few days. 	Itsetestit valmistuvat normaalissa ajossa: kylmäkäynnistys ja sen jälkeen 15–20 minuuttia sekalaista kaupunki- ja tasaista moottoritieajoa, joskus usean päivän aikana. 
+They start again after the battery was disconnected or codes were cleared.	Ne alkavat alusta, kun akku on irrotettu tai koodit poistettu.
+%1$s engine · %2$s stored code(s) reported	%1$s-moottori · %2$s tallennettua koodia ilmoitettu
+Freeze frame	Freeze frame
+The engine values saved at the moment a trouble code was stored – speed, temperature, load …	Moottorin arvot, jotka tallentuivat vikakoodin syntyhetkellä – nopeus, lämpötila, kuorma …
+Not available yet: reading freeze frames (OBD mode 02) is not on the app's safety whitelist.	Ei vielä käytettävissä: freeze framejen lukeminen (OBD-tila 02) ei ole sovelluksen turvallisuuslistalla.
+No freeze frame stored ✓	Ei tallennettua freeze framea ✓
+Stored by %1$s – %2$s	Tallentanut %1$s – %2$s
+Serious – have it checked now	Vakava – tarkastuta heti
+Have it checked soon	Tarkastuta pian
+Check when convenient	Tarkasta sopivana hetkenä
+ · manufacturer-specific	 · valmistajakohtainen
+ · reported by 	 · ilmoittaja: 
+the engine (7E8)	moottori (7E8)
+the transmission (7E9)	vaihteisto (7E9)
+Could not send – try again later.	Lähetys epäonnistui – yritä myöhemmin uudelleen.
+Feedback & ideas	Palaute ja ideat
+Missing a value, a gauge, a feature? Found a bug? Every message is read and helps make DashWise better.	Puuttuuko arvo, mittari tai toiminto? Löysitkö virheen? Jokainen viesti luetaan, ja se auttaa tekemään DashWisesta paremman.
+This build has no feedback server set up.	Tässä versiossa ei ole palautepalvelinta.
+What is it about?	Mitä asia koskee?
+Your idea – what should DashWise do?	Ideasi – mitä DashWisen pitäisi tehdä?
+What happened, and what did you expect?	Mitä tapahtui ja mitä odotit?
+Your question	Kysymyksesi
+Your message	Viestisi
+Your e-mail (optional – only if you'd like a reply)	Sähköpostisi (valinnainen – vain jos haluat vastauksen)
+Attach the debug log (helps with problems). Bluetooth addresses, nearby device names, the phone model and your VIN are removed first.	Liitä vianetsintäloki (auttaa ongelmissa). Bluetooth-osoitteet, lähellä olevien laitteiden nimet, puhelimen malli ja VIN poistetaan ensin.
+Thank you! Your message arrived (#%1$s).	Kiitos! Viestisi saapui (#%1$s).
+Sent anonymously: not linked to your account, no location. Sent along: your message, the type, the app and 	Lähetetään nimettömänä: ei yhdistetä tiliisi, ei sijaintia. Mukana: viestisi, tyyppi, sovelluksen ja 
+Android version, your e-mail only if you fill it in, and the debug log only if ticked. See Settings → Privacy.	Androidin versio, sähköpostisi vain jos täytät sen, ja loki vain jos valittu. Katso Asetukset → Tietosuoja.
+%,.0f km	%,.0f km
+Cars	Autot
+Each car keeps its own trips, fuel settings, odometer and maintenance. When a car connects, DashWise recognises it by its VIN and switches to it.	Jokaisella autolla on omat ajot, polttoaineasetukset, matkamittari ja huollot. Kun auto yhdistää, DashWise tunnistaa sen VIN-koodista ja vaihtaa siihen.
+  ·  in use	  ·  käytössä
+VIN not read yet	VIN-koodia ei vielä luettu
+Rename	Nimeä uudelleen
+Name of another car	Toisen auton nimi
+Add	Lisää
+Tap a car to use it. A car that connects with a VIN DashWise hasn't seen yet gets its own profile automatically. The VIN stays on this phone.	Napauta autoa käyttääksesi sitä. Auto, joka yhdistää DashWiselle tuntemattomalla VIN-koodilla, saa automaattisesti oman profiilin. VIN pysyy tässä puhelimessa.
+Rename car	Nimeä auto uudelleen
+Delete %1$s?	Poistetaanko %1$s?
+Its odometer, maintenance reminders and service history are removed from this phone. Trips stay in the trip list files.	Sen matkamittari, huoltomuistutukset ja huoltohistoria poistetaan tästä puhelimesta. Ajot jäävät ajotiedostoihin.
+Odometer · %1$s	Matkamittari · %1$s
+Enter the reading once; DashWise then adds the distance of every trip.	Syötä lukema kerran; DashWise lisää sitten jokaisen ajon matkan.
+Read from the car itself.	Luettu suoraan autosta.
+Your reading plus the distance DashWise measured since. Correct it now and then.	Lukemasi plus DashWisen sen jälkeen mittaama matka. Korjaa sitä aika ajoin.
+Not set	Ei asetettu
+Measured by DashWise for this car: %1$s	DashWisen mittaama tälle autolle: %1$s
+Odometer now (km)	Matkamittari nyt (km)
+Set	Aseta
+Reminders	Muistutukset
+Common intervals to start with – check your service book and adjust them. You get a notification when something is due.	Tavalliset välit alkuun – tarkista huoltokirjasi ja säädä niitä. Saat ilmoituksen, kun jokin erääntyy.
+No reminders. Add one below.	Ei muistutuksia. Lisää yksi alta.
+not recorded yet – log a service to start	ei vielä kirjattu – kirjaa huolto aloittaaksesi
+Add reminder	Lisää muistutus
+Restore common ones	Palauta tavalliset
+Log a service	Kirjaa huolto
+Service history	Huoltohistoria
+Nothing logged yet.	Ei vielä mitään kirjattu.
+Total spent: 	Yhteensä käytetty: 
+every %,d km	%,d km välein
+no interval	ei väliä
+New reminder	Uusi muistutus
+Edit reminder	Muokkaa muistutusta
+What	Mitä
+Every … km (empty = no distance limit)	Joka … km (tyhjä = ei matkarajaa)
+Every … months (empty = no time limit)	Joka … kuukausi (tyhjä = ei aikarajaa)
+Give it a name and at least one interval.	Anna nimi ja vähintään yksi väli.
+Delete this reminder	Poista tämä muistutus
+Date: 	Päivämäärä: 
+Odometer at the service (km) – optional	Matkamittari huollossa (km) – valinnainen
+Odometer at the service (km)	Matkamittari huollossa (km)
+What was done	Mitä tehtiin
+Cost (%1$s) – optional	Hinta (%1$s) – valinnainen
+Note – optional	Muistiinpano – valinnainen
+No odometer is set for this car yet, so this reading is also used as today's odometer.	Tälle autolle ei ole vielä asetettu matkamittaria, joten tätä lukemaa käytetään myös tämän päivän lukemana.
+Maintenance · %1$s	Huolto · %1$s
+Open ›	Avaa ›
+Log your last service to get oil-change and service reminders.	Kirjaa viimeisin huoltosi saadaksesi öljynvaihto- ja huoltomuistutuksia.
+All good.	Kaikki hyvin.
+ Next: %1$s 	 Seuraavaksi: %1$s 
+Performance	Suorituskyky
+Only on a closed track or where it is legal and safe. Results appear after the run – keep your eyes on the road.	Vain suljetulla radalla tai siellä, missä se on laillista ja turvallista. Tulokset näkyvät ajon jälkeen – pidä katse tiessä.
+While this page is open only speed and rpm are read, as fast as possible, for accurate times. Other values pause.	Kun tämä sivu on auki, luetaan vain nopeutta ja kierroksia mahdollisimman nopeasti tarkkoja aikoja varten. Muut arvot ovat tauolla.
+Connect to the car to use the timers.	Yhdistä autoon käyttääksesi ajanottoa.
+Timers	Ajanotto
+Ready – accelerate through 80 km/h	Valmis – kiihdytä yli 80 km/h
+Slow down below 75 km/h to arm	Hidasta alle 75 km/h virittääksesi
+Ready – starts when you pull away	Valmis – alkaa, kun lähdet liikkeelle
+Stop the car to arm	Pysäytä auto virittääksesi
+no run yet	ei vielä ajoa
+Timed from the car's own speed (several samples a second, interpolated): about ±0.2 s.	Ajoitettu auton omasta nopeudesta (useita mittauksia sekunnissa, interpoloitu): noin ±0,2 s.
+Clear all results	Tyhjennä kaikki tulokset
+G-force	G-voima
+From the phone's motion sensors. Mount the phone firmly; any angle works.	Puhelimen liikeantureista. Kiinnitä puhelin tukevasti; mikä tahansa kulma käy.
+This phone has no suitable motion sensors.	Tässä puhelimessa ei ole sopivia liikeantureita.
+Accel	Kiihd.
+Brake	Jarru
+Left	Vasen
+Right	Oikea
+Pull away or brake firmly once: DashWise then learns which way is forward and shows cornering forces too.	Kiihdytä tai jarruta kerran voimakkaasti: DashWise oppii silloin, missä on eteenpäin, ja näyttää myös kaarrevoimat.
+Reset peaks	Nollaa huiput
+Adapter, scanning, auto-connect, simulator	Sovitin, haku, automaattinen yhdistäminen, simulaattori
+Google sign-in, uploading, download or delete your data	Google-kirjautuminen, lähetys, tietojen lataus tai poisto
+Automatic trips, cool-down timer, warm-up guide, lock while driving	Automaattiset ajot, jäähdytysajastin, lämpenemisopas, lukitus ajon aikana
+The six cards on the car screen	Kuusi korttia auton näytöllä
+Night mode, dimming, metric or imperial	Yötila, himmennys, metrinen tai brittiläinen
+Several cars, each with its own trips and settings, recognised by VIN	Useita autoja, kullakin omat ajot ja asetukset, tunnistetaan VIN-koodista
+Oil change and service reminders, odometer, service history	Öljynvaihto- ja huoltomuistutukset, matkamittari, huoltohistoria
+Which values your engine supports	Mitä arvoja moottorisi tukee
+Trouble codes explained, emission readiness, freeze frame	Vikakoodit selitettyinä, päästövalmius, freeze frame
+0–100, 80–120 and 1/4 mile timers, G-force meter	0–100-, 80–120- ja 1/4 mailin ajanotto, G-voimamittari
+What is stored, what is uploaded	Mitä tallennetaan, mitä lähetetään
+Scanner, Decode, adapter traffic, debug log	Skanneri, Dekoodaus, sovittimen liikenne, vianetsintäloki
+Send an idea, a problem or a question to the developer	Lähetä kehittäjälle idea, ongelma tai kysymys
+Version, what you need, safety, legal	Versio, mitä tarvitset, turvallisuus, oikeudelliset tiedot
+Mode 22 DID scanner	Tilan 22 DID-skanneri
+Find what manufacturer values and engine data bytes mean	Selvitä, mitä valmistajan arvot ja moottorin tietotavut tarkoittavat
+Settings	Asetukset
+‹ Settings	‹ Asetukset
+Tools	Työkalut
+For finding values the standard OBD list doesn't have. Kept out of the way here because most people never need them.	Arvojen etsimiseen, joita vakio-OBD-luettelossa ei ole. Täällä sivussa, koska useimmat eivät koskaan tarvitse niitä.
+Scanner (mode 22)	Skanneri (tila 22)
+Sweeps manufacturer DIDs on one control unit. Many engines refuse mode 22 – Suzuki engines too, so on those it finds nothing	Käy läpi valmistajan DID:t yhdessä ohjainlaitteessa. Monet moottorit hylkäävät tilan 22 – myös Suzuki-moottorit, joten niistä se ei löydä mitään
+Works out what a value means: DIDs the scanner found, or the bytes of the engine data block 21 00 (appears by itself on Suzuki engines). Suggestions stay guesses until you confirm	Selvittää, mitä arvo tarkoittaa: skannerin löytämät DID:t tai moottorin tietolohkon 21 00 tavut (ilmestyy itsestään Suzuki-moottoreissa). Ehdotukset ovat arvauksia, kunnes vahvistat ne
+Service 21 test (test build)	Palvelun 21 testi (testiversio)
+Sends the read-only engine request 21 00 every 2 s for 15 minutes 	Lähettää vain luku -pyynnön 21 00 moottorille 2 s välein 15 minuutin ajan 
+and logs the raw answers next to coolant, intake air, MAF, rpm and battery. Start it parked, then drive. 	ja kirjaa raakavastaukset jäähdytysnesteen, imuilman, MAF:n, kierrosten ja akun rinnalle. Aloita pysäköitynä ja aja sitten. 
+Nothing else in the app uses this.	Mikään muu sovelluksessa ei käytä tätä.
+Start test	Aloita testi
+Sample %1$s / %2$s · %3$s min left	Mittaus %1$s / %2$s · %3$s min jäljellä
+Connect to the car first	Yhdistä ensin autoon
+Done – %1$s samples logged	Valmis – %1$s mittausta kirjattu
+Not run yet	Ei vielä ajettu
+Privacy	Tietosuoja
+On this phone	Tässä puhelimessa
+Logs, trips and recordings stay on the phone unless you switch on uploading (Settings → Cloud backup). 	Lokit, ajot ja tallenteet pysyvät puhelimessa, ellet ota lähetystä käyttöön (Asetukset → Pilvivarmuuskopio). 
+The app does not use GPS or your location.	Sovellus ei käytä GPS:ää eikä sijaintiasi.
+When uploading	Lähetettäessä
+The server stores your e-mail address, your Google account id and the files you upload. Only you can see them. 	Palvelin tallentaa sähköpostiosoitteesi, Google-tilisi tunnuksen ja lähettämäsi tiedostot. Vain sinä näet ne. 
+Before upload the app removes Bluetooth addresses, names of nearby devices, the phone model and your VIN.	Ennen lähetystä sovellus poistaa Bluetooth-osoitteet, lähellä olevien laitteiden nimet, puhelimen mallin ja VIN-koodin.
+Feedback	Palaute
+Feedback (Settings → Feedback & ideas) is sent anonymously: your message, its type, the app and Android version, 	Palaute (Asetukset → Palaute ja ideat) lähetetään nimettömänä: viestisi, sen tyyppi, sovelluksen ja Androidin versio, 
+your e-mail only if you fill it in, and a scrubbed debug log only if you tick it.	sähköpostisi vain jos täytät sen, ja puhdistettu loki vain jos valittu.
+Your rights	Oikeutesi
+Download or delete everything at any time in Settings → Cloud backup, or on the account web page.	Lataa tai poista kaikki milloin tahansa kohdassa Asetukset → Pilvivarmuuskopio tai tilin verkkosivulla.
+Account page	Tilin sivu
+DashWise	DashWise
+Live engine data, trip logging and car health for Android and Android Auto	Moottorin reaaliaikatiedot, ajojen tallennus ja auton kunto Androidille ja Android Autolle
+%1$s (build %2$s)	%1$s (koontiversio %2$s)
+ · test build	 · testiversio
+Not reachable right now	Ei tavoitettavissa juuri nyt
+What you need	Mitä tarvitset
+An ELM327-compatible OBD2 adapter with Bluetooth LE or classic Bluetooth. Tested with the Vgate iCar Pro BLE.	ELM327-yhteensopiva OBD2-sovitin, jossa on Bluetooth LE tai perinteinen Bluetooth. Testattu Vgate iCar Pro BLE -sovittimella.
+Any car whose OBD2 port uses CAN 11-bit at 500 kbit/s – that is most petrol and diesel cars from about 2008 on.	Auton, jonka OBD2-liitäntä käyttää 11-bittistä CAN-väylää 500 kbit/s – useimmat bensiini- ja dieselautot noin vuodesta 2008.
+Android 8.0 or newer. Android Auto is optional.	Android 8.0 tai uudempi. Android Auto on valinnainen.
+Safe by design	Turvallinen rakenteeltaan
+DashWise only reads. It can send nothing but the standard read requests (OBD services 01, 03, 09 and 22) 	DashWise vain lukee. Se voi lähettää ainoastaan vakiolukupyyntöjä (OBD-palvelut 01, 03, 09 ja 22) 
+and one Suzuki read request for the engine data block (21 00). 	ja yhden Suzukin lukupyynnön moottorin tietolohkolle (21 00). 
+Writing settings, clearing trouble codes, actuator tests and resets are blocked in the code, so the app cannot change anything in your car.	Asetusten kirjoitus, vikakoodien poisto, toimilaitetestit ja nollaukset on estetty koodissa, joten sovellus ei voi muuttaa autossasi mitään.
+Keep your eyes on the road. Values are for information only and are not a replacement for a workshop diagnosis.	Pidä katse tiessä. Arvot ovat vain tiedoksi eivätkä korvaa korjaamon diagnoosia.
+Legal	Oikeudelliset tiedot
+DashWise is an independent app. It is not made by, affiliated with or endorsed by any car maker, Vgate or Google. 	DashWise on itsenäinen sovellus. Sitä ei ole tehnyt, siihen ei liity eikä sitä ole hyväksynyt mikään autonvalmistaja, Vgate tai Google. 
+Product names are used only to describe compatibility. Android and Android Auto are trademarks of Google LLC.	Tuotenimiä käytetään vain yhteensopivuuden kuvaamiseen. Android ja Android Auto ovat Google LLC:n tavaramerkkejä.
+Manage your data	Hallitse tietojasi
+Engine speed	Moottorin kierrokset
+Long-term fuel trim	Seoksen pitkäaikainen korjaus
+Short-term fuel trim	Seoksen lyhytaikainen korjaus
+Intake air	Imuilma
+Oil temperature	Öljyn lämpötila
+Unknown value	Tuntematon arvo
+Max boost 	Ahtopaine maks. 
+Avg speed 	Keskinopeus 
+Calculated · warming up	Laskettu · lämpenee
+Calculated by the engine	Moottorin laskema
+Cold – keep revs low	Kylmä – matalat kierrokset
+Warming up	Lämpenee
+Not supported	Ei tuettu
+Charging OK	Lataus OK
+Starts with the engine	Alkaa moottorin kanssa
+Engine off	Moottori sammutettu
+Runs at engine start	Suoritetaan käynnistyksessä
+Attention · tap	Huomio · napauta
+All good	Kaikki hyvin
+Tap to open the dashboard	Avaa mittaristo napauttamalla
+Tap the screen, then Connect	Napauta näyttöä ja sitten Yhdistä
+Switch the ignition on – DashWise keeps trying	Käännä virta päälle – DashWise yrittää edelleen
+Looking for the OBD adapter	Etsitään OBD-sovitinta
+Dashboard unavailable – reopen DashWise to retry	Mittaristo ei käytettävissä – avaa DashWise uudelleen
+Big numbers	Isot numerot
+Top 112 km/h	Huippu 112 km/h
+Avg speed 54 km/h	Keskinopeus 54 km/h
+Max boost 0.58	Ahtopaine maks. 0,58
+Min–max +4.6 / +7.9	Min–maks +4,6 / +7,9
+Min–max −3.1 / +4.7	Min–maks −3,1 / +4,7
+Cranking 10.4 V · rest 12.6 V	Käynnistys 10,4 V · lepo 12,6 V
+Avg 41 km/h · max 112	Ka. 41 km/h · maks. 112
+Rest 12.6 V · crank 10.4 V	Lepo 12,6 V · käynnistys 10,4 V
+Pick your adapter in DashWise on the phone first	Valitse ensin sovitin puhelimen DashWisessa
+Allow Bluetooth in DashWise on the phone first	Salli ensin Bluetooth puhelimen DashWisessa
+Open DashWise on the phone once and connect to the adapter.	Avaa DashWise kerran puhelimessa ja yhdistä sovittimeen.
+Switch the ignition on. The app keeps trying.	Käännä virta päälle. Sovellus yrittää edelleen.
+Looking for the OBD adapter.	Etsitään OBD-sovitinta.
+DashWise · %1$s	DashWise · %1$s
+Codes	Koodit
+Trip	Ajo
+OK to switch off	Saa sammuttaa
+\nYou drove hard just now. Let the engine idle before switching off.	\nAjoit juuri kovaa. Anna moottorin käydä tyhjäkäynnillä ennen sammuttamista.
+Clearing codes	Koodien poisto
+Not possible: the app only reads (safety whitelist).	Ei mahdollista: sovellus vain lukee (turvallisuuslista).
+This trip	Tämä ajo
+ · max %.0f km/h	 · maks. %.0f km/h
+Last trip	Viimeisin ajo
+Car check: OK	Tarkastus: OK
+Measured at engine start.	Mitattu käynnistyksessä.
+No trip yet	Ei vielä ajoa
+Start the engine with the adapter connected.	Käynnistä moottori sovittimen ollessa yhdistettynä.
+My car	Oma auto
+Car %1$s	Auto %1$s
+Recognised %1$s	Tunnistettiin %1$s
+New car: %1$s. Rename it in Settings → Cars.	Uusi auto: %1$s. Nimeä se uudelleen kohdassa Asetukset → Autot.
+Maintenance due	Huolto erääntynyt
+Maintenance soon	Huolto pian
+%,.0f km overdue	%,.0f km myöhässä
+in %,.0f km	%,.0f km päästä
+%1$s days overdue	%1$s päivää myöhässä
+in %1$s days	%1$s päivän päästä
+in %1$s months	%1$s kuukauden päästä
+not recorded yet	ei vielä kirjattu
+RPM	Kierrokset
+Speed	Nopeus
+Throttle	Kaasuläppä
+Coolant	Jäähdytysneste
+Oil temp	Öljyn lämpö
+MAF	Ilmamäärä
+MAP	Imusarjan paine
+Baro	Ilmanpaine
+Boost	Ahtopaine
+Fuel rail	Polttoainekisko
+Timing adv	Sytytysennakko
+Battery	Akku
+Fuel use	Polttoaineen kulutus
+Engine load	Moottorin kuorma
+Fuel pressure	Polttoaineen paine
+Run time since start	Käyntiaika käynnistyksestä
+Distance with MIL on	Matka vikavalo palaen
+Fuel rail (rel. vacuum)	Polttoainekisko (suht. alipaine)
+O2 B1S1 lambda	O2 B1S1 lambda
+Commanded EGR	Pyydetty EGR
+EGR error	EGR-virhe
+Commanded evap purge	Pyydetty huuhtelu
+Fuel level	Polttoaineen määrä
+Warm-ups since codes cleared	Lämpenemiset poiston jälkeen
+Distance since codes cleared	Matka poiston jälkeen
+Evap vapour pressure	Säiliön höyrynpaine
+O2 B1S1 lambda (wide-band)	O2 B1S1 lambda (laajakaista)
+Catalyst temp B1S1	Katalysaattorin lämpö B1S1
+Catalyst temp B2S1	Katalysaattorin lämpö B2S1
+Catalyst temp B1S2	Katalysaattorin lämpö B1S2
+Catalyst temp B2S2	Katalysaattorin lämpö B2S2
+ECU voltage	Ohjainlaitteen jännite
+Absolute load	Absoluuttinen kuorma
+Commanded lambda	Pyydetty lambda
+Relative throttle	Suhteellinen kaasuläppä
+Ambient air	Ulkoilma
+Throttle position B	Kaasuläppä B
+Throttle position C	Kaasuläppä C
+Accelerator pedal D	Kaasupoljin D
+Accelerator pedal E	Kaasupoljin E
+Accelerator pedal F	Kaasupoljin F
+Commanded throttle	Pyydetty kaasuläppä
+Time with MIL on	Aika vikavalo palaen
+Time since codes cleared	Aika poiston jälkeen
+Ethanol	Etanoli
+Relative pedal	Suhteellinen poljin
+Injection timing	Ruiskutusajoitus
+Fuel rate	Polttoainevirta
+Driver demand torque	Pyydetty vääntö
+Actual torque	Todellinen vääntö
+Reference torque	Viitevääntö
+Odometer	Matkamittari
+Car	Auto
+Live	Live
+0–100 km/h	0–100 km/h
+80–120 km/h	80–120 km/h
+1/4 mile	1/4 mailia
+Petrol (E5)	Bensiini (E5)
+Petrol E10	Bensiini E10
+Diesel	Diesel
+LPG	Nestekaasu (LPG)
+last %1$s trips	viimeiset %1$s ajoa
+Version	Versio
+Connected	Yhdistetty
+Checking…	Tarkistetaan…
+Phone	Puhelin
+App updates	Sovelluspäivitykset
+No update server in this build.	Tässä versiossa ei ole päivityspalvelinta.
+Last checked: %1$s	Tarkistettu viimeksi: %1$s
+Checking for updates…	Etsitään päivityksiä…
+DashWise is up to date	DashWise on ajan tasalla
+Update %1$s is available	Päivitys %1$s on saatavilla
+Downloading update %1$s… %2$s	Ladataan päivitystä %1$s… %2$s
+Update %1$s is ready to install	Päivitys %1$s on valmis asennettavaksi
+What’s new	Uutta
+Install	Asenna
+Download	Lataa
+Check now	Tarkista nyt
+Download updates automatically	Lataa päivitykset automaattisesti
+Only download on Wi-Fi	Lataa vain Wi-Fin kautta
+Updates come from your own server. Android shows its own install screen – nothing is installed without your OK.	Päivitykset tulevat omalta palvelimeltasi. Android näyttää oman asennusnäkymänsä – mitään ei asenneta ilman lupaasi.
+After an update installed this way, Android Auto may treat DashWise as sideloaded. If it disappears from the car screen, install it once more over USB with adb install -i com.android.vending, or turn on Unknown sources in Android Auto’s developer settings.	Näin asennetun päivityksen jälkeen Android Auto saattaa pitää DashWisea sivuladattuna. Jos se katoaa auton näytöltä, asenna se vielä kerran USB:n kautta komennolla adb install -i com.android.vending tai ota ”Tuntemattomat lähteet” käyttöön Android Auton kehittäjäasetuksista.
+Update check failed: %1$s	Päivitysten tarkistus epäonnistui: %1$s
+The update is signed with a different key and can’t be installed.	Päivitys on allekirjoitettu eri avaimella, eikä sitä voi asentaa.
+Download failed: %1$s	Lataus epäonnistui: %1$s
+interrupted	keskeytyi
+The download was damaged. It will be tried again.	Ladattu tiedosto oli vioittunut. Sitä yritetään uudelleen.
+This file is not a DashWise update.	Tämä tiedosto ei ole DashWise-päivitys.
+Allow DashWise to install apps, then tap Install again.	Salli DashWisen asentaa sovelluksia ja napauta sitten uudelleen Asenna.
+Tap to install version %1$s	Asenna versio %1$s napauttamalla
+Tap to download version %1$s	Lataa versio %1$s napauttamalla
+DashWise update ready	DashWise-päivitys valmis
+DashWise update available	DashWise-päivitys saatavilla
+Starting simulator	Käynnistetään simulaattoria
+Connecting (classic Bluetooth)	Yhdistetään (perinteinen Bluetooth)
+Connecting	Yhdistetään
+Requesting MTU	Pyydetään MTU:ta
+Discovering services	Etsitään palveluja
+Enabling notifications	Otetaan ilmoitukset käyttöön
+OBD connection	OBD-yhteys
+Off	Pois
+Reconnecting (attempt %1$s)	Yhdistetään uudelleen (yritys %1$s)
+Adapter connected, ECU not answering	Sovitin yhdistetty, ohjainlaite ei vastaa
+logging %1$s rows	tallennetaan: %1$s riviä
+decode recording	dekoodaustallennus
+scan %1$s	skannaus %1$s
+Connection	Yhteys
+Maintenance	Huolto
+Advanced	Lisäasetukset
+About	Tietoja
+Scanner	Skanneri
+Decode	Dekoodaus
