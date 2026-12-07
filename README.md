@@ -9,8 +9,6 @@ BLE, and works with most cars whose OBD2 port uses CAN 11-bit at 500 kbit/s (rou
 diesel car from about 2008 on). The app speaks the 24 official EU languages and follows the phone's
 language.
 
-![Android Auto – "Cards" design](docs/images/A_cards_wide.png)
-
 ## Highlights
 
 - **Live gauges**: round, bar or big-number tiles with sparklines, your own limits
@@ -26,8 +24,8 @@ language.
 - **Maintenance**: oil-change and service reminders by distance or time, with an odometer that can come
   from the car itself.
 - **Performance**: 0–100 km/h, 80–120 km/h and 1/4-mile timers, plus a G-force meter.
-- **Android Auto**: a full-screen dashboard drawn by the app in four designs, or the classic
-  Android Auto card grid, with a live preview in the phone's settings.
+- **Android Auto** (optional build flag): six large live values in Android Auto's own grid, with
+  Log and Codes buttons, built so it can't crash Android Auto.
 - **Engine oil temperature on Suzuki engines**, read from the engine's own data block
   (`21 00`), which standard OBD doesn't offer. See [docs/ENGINE_BLOCK.md](docs/ENGINE_BLOCK.md).
 - **Logger**: CSV with one row per poll cycle (the raw engine data block included). Share or delete files.
@@ -50,7 +48,7 @@ language.
 | | |
 |---|---|
 | [docs/FEATURES.md](docs/FEATURES.md) | Every screen and setting, explained |
-| [docs/ANDROID_AUTO.md](docs/ANDROID_AUTO.md) | The car screen: designs, auto-open, connect button, sideloading |
+| [docs/ANDROID_AUTO.md](docs/ANDROID_AUTO.md) | The car screen, testing with the DHU, auto-open, sideloading |
 | [docs/SAFETY.md](docs/SAFETY.md) | Exactly what may be sent to the car, and how that is enforced |
 | [docs/ENGINE_BLOCK.md](docs/ENGINE_BLOCK.md) | The Suzuki engine data block (21 00): oil temperature and more |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the code is organised |
@@ -120,7 +118,7 @@ installer, so the app reminds you of this. Details: [docs/ANDROID_AUTO.md](docs/
 - update answers from the server
 - privacy scrubbing of uploaded logs
 - every translation file, and that every label shown on screen has a translation
-- the Android Auto screens. The test also renders every dashboard design to PNG (`app/build/dash_previews`).
+- the Android Auto screens (template rules, the six values, the 1.5 s update limit, error handling).
 
 ## Disclaimer
 

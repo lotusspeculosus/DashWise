@@ -8,13 +8,14 @@ import androidx.car.app.testing.TestCarContext
 import com.dashwise.auto.CodesScreen
 import com.dashwise.auto.CooldownScreen
 import com.dashwise.auto.StatusScreen
-import com.dashwise.auto.TripScreen
+import com.dashwise.auto.carGuard
 import com.dashwise.ble.BleTransport
 import com.dashwise.drive.Cooldown
 import com.dashwise.elm.ObdSession
 import com.dashwise.obd.LiveEngine
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -29,6 +30,11 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class AutoScreensTest {
+
+    @org.junit.Before
+    fun logToStdout() {
+        org.robolectric.shadows.ShadowLog.stream = System.out
+    }
 
     private val app get() = RuntimeEnvironment.getApplication() as ObdApp
     private val carContext get() = TestCarContext.createCarContext(RuntimeEnvironment.getApplication())
@@ -50,6 +56,9 @@ class AutoScreensTest {
         setFlow(
             c.live, "_readings",
             mapOf(
+                "rpm" to LiveEngine.Reading(3250.0, now),
+                "speed" to LiveEngine.Reading(87.0, now),
+                "oil" to LiveEngine.Reading(101.0, now),
                 "coolant" to LiveEngine.Reading(92.0, now),
                 "battery" to LiveEngine.Reading(14.1, now),
                 "boost" to LiveEngine.Reading(0.42, now),
@@ -60,22 +69,46 @@ class AutoScreensTest {
 
     @Test
     fun statusScreenWhenNotConnectedShowsMessage() {
-        val t = StatusScreen(carContext, app.container).onGetTemplate()
-        assertTrue(t is MessageTemplate)
+        val t = StatusScreen(carContext, app.container).onGetTemplate() as MessageTemplate
+        assertEquals("Not connected", t.header!!.title.toString())
+        assertEquals("Connect", t.actions.single().title.toString())
     }
 
     @Test
-    fun statusScreenShowsSixTilesWithValues() {
+    fun statusScreenShowsSixLargeTextValues() {
         connect()
         val t = StatusScreen(carContext, app.container).onGetTemplate() as GridTemplate
         val items = t.singleList!!.items.map { it as GridItem }
         assertEquals(6, items.size)
-        // Each tile is a drawn dashboard card; the line under it is a short state, never empty.
+        // Default tiles: RPM, speed, LTFT, coolant, oil temp, boost. Title = name, image = the big value.
         val titles = items.map { it.title.toString() }
-        assertTrue(titles.toString(), titles.all { it.isNotBlank() })
-        assertEquals("Not run yet", titles[5]) // car check before the engine started
+        assertEquals(listOf("Engine speed", "Speed", "LTFT", "Coolant", "Oil temp", "Boost"), titles)
         assertTrue(items.all { it.image != null && it.imageType == GridItem.IMAGE_TYPE_LARGE })
-        assertEquals(2, t.header!!.endHeaderActions.size) // Codes + Trip
+        val shown = (StatusScreen(carContext, app.container).snapshot() as StatusScreen.Shown.Live).tiles
+        assertEquals(listOf("3250", "87", "+3.1", "92", "101", "0.42"), shown.map { it.value })
+        assertEquals("rpm", shown[0].unit)
+        val actions = t.header!!.endHeaderActions.map { it.title.toString() }
+        assertEquals(listOf("Log", "Codes"), actions)
+    }
+
+    @Test
+    fun throttleAllowsOneUpdatePerOneAndAHalfSecondsAndOnlyOnChange() {
+        connect()
+        val screen = StatusScreen(carContext, app.container)
+        screen.onGetTemplate() // what the car shows now
+        val t0 = android.os.SystemClock.elapsedRealtime()
+        assertFalse("nothing changed", screen.maybeRefresh(t0 + 2_000))
+        setFlow(app.container.live, "_readings", app.container.live.readings.value + ("rpm" to LiveEngine.Reading(3300.0, System.currentTimeMillis())))
+        assertFalse("too soon", screen.maybeRefresh(t0 + 500))
+        assertTrue("changed and 1.5 s passed", screen.maybeRefresh(t0 + 2_000))
+        assertFalse("again too soon", screen.maybeRefresh(t0 + 2_100))
+        assertEquals(1, screen.refreshes)
+    }
+
+    @Test
+    fun guardTurnsExceptionsIntoFallback() {
+        val r = carGuard("test", { "fallback" }) { throw IllegalStateException("boom") }
+        assertEquals("fallback", r)
     }
 
     @Test
@@ -92,9 +125,9 @@ class AutoScreensTest {
     }
 
     @Test
-    fun codesAndTripScreensBuild() {
+    fun codesScreenBuildsConnectedAndNot() {
+        assertTrue(CodesScreen(carContext, app.container).onGetTemplate() is PaneTemplate)
         connect()
         assertTrue(CodesScreen(carContext, app.container).onGetTemplate() is PaneTemplate)
-        assertTrue(TripScreen(carContext, app.container).onGetTemplate() is PaneTemplate)
     }
 }

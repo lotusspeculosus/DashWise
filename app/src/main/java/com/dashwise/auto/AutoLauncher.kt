@@ -26,9 +26,8 @@ import com.dashwise.R
 /**
  * Opening DashWise when Android Auto starts.
  *
- * Android Auto already reopens the last navigation app it showed, and DashWise registers as one, so
- * usually the dashboard is simply there. If it isn't (for example Google Maps was used last), this
- * puts a heads-up "Tap to open DashWise" on the car screen a few seconds after Android Auto starts.
+ * If DashWise isn't on the car screen a few seconds after Android Auto starts, this puts a heads-up
+ * "Tap to open DashWise" on the car screen.
  * Android Auto only lets an app open itself through such a tap – there is no silent way.
  */
 object AutoLauncher {
@@ -56,17 +55,21 @@ object AutoLauncher {
                     if (type == lastType) return@observeForever
                     lastType = type
                     if (type == CarConnection.CONNECTION_TYPE_PROJECTION) {
-                        DebugLog.log("AUTO", "Android Auto started")
+                        carLog("Android Auto started")
                         main.postDelayed({ maybePrompt(context, c) }, WAIT_MS)
                     } else {
                         NotificationManagerCompat.from(context).cancel(NOTIFICATION_ID)
                     }
                 }
-            }.onFailure { DebugLog.error("AUTO", "could not watch the Android Auto connection", it) }
+            }.onFailure { carError("could not watch the Android Auto connection", it) }
         }
     }
 
     private fun maybePrompt(context: Context, c: AppContainer) {
+        carGuard("open-on-car prompt", {}) { prompt(context, c) }
+    }
+
+    private fun prompt(context: Context, c: AppContainer) {
         if (sessionOpen || lastType != CarConnection.CONNECTION_TYPE_PROJECTION || !c.prefs.autoOpen) return
         if (Build.VERSION.SDK_INT >= 33 &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
@@ -81,21 +84,22 @@ object AutoLauncher {
         val n = NotificationCompat.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_obd)
             .setContentTitle(t("DashWise"))
-            .setContentText(t("Tap to open the dashboard"))
+            .setContentText(t("Tap to open DashWise"))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)
             .setOnlyAlertOnce(true)
             .extend(
                 CarAppExtender.Builder()
                     .setContentTitle(t("DashWise"))
-                    .setContentText(t("Tap to open the dashboard"))
+                    .setContentText(t("Tap to open DashWise"))
                     .setContentIntent(open)
                     .setImportance(NotificationManager.IMPORTANCE_HIGH)
                     .build(),
             )
             .build()
         runCatching { NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, n) }
-            .onSuccess { DebugLog.log("AUTO", "asked on the car screen to open DashWise") }
+            .onSuccess { carLog("asked on the car screen to open DashWise") }
+            .onFailure { carError("could not post the open-on-car notification", it) }
     }
 }
 

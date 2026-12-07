@@ -1,0 +1,71 @@
+package com.dashwise.auto
+
+import com.dashwise.AppContainer
+import com.dashwise.GaugeSettings
+import com.dashwise.i18n.t
+import com.dashwise.obd.Units
+import java.util.Locale
+
+/**
+ * What one tile on the car screen shows: plain text only (Android Auto draws it in its own grid).
+ * Units and decimals follow that gauge's settings on the phone's Live layout. Also used for the
+ * preview in Settings → Android Auto, so phone and car always agree.
+ */
+data class CarTile(
+    val id: String,
+    val label: String,
+    /** "3,250", "92", "+3.1", "—" (no value yet) or "n/a" (the car doesn't report it). */
+    val value: String,
+    val unit: String,
+    /** 0 = fine … 1 = alarm, null = no limits / no value. */
+    val severity: Float?,
+    val supported: Boolean,
+) {
+    /** The big line of a tile: value plus unit. */
+    val title: String get() = if (unit.isEmpty() || value == "—" || value == "n/a") value else "$value $unit"
+}
+
+object CarTiles {
+    /** The six values the car screen shows (Settings → Android Auto can change them). */
+    val DEFAULT = listOf("rpm", "speed", "ltft", "coolant", "oil", "boost")
+    const val COUNT = 6
+
+    /** Car-screen names: short enough for a grid tile (about 14 characters at 800 × 480). */
+    fun label(id: String, fallback: String): String = when (id) {
+        "rpm" -> t("Engine speed")
+        "ltft" -> "LTFT"
+        "stft" -> "STFT"
+        "iat" -> t("Intake air")
+        "oil" -> t("Oil temp")
+        else -> fallback
+    }
+
+    fun build(c: AppContainer, ids: List<String>, now: Long = System.currentTimeMillis()): List<CarTile> = ids.map { tile(c, it, now) }
+
+    private fun tile(c: AppContainer, id: String, now: Long): CarTile {
+        val signal = c.live.catalog.value.firstOrNull { it.id == id }
+            ?: return CarTile(id, t("Unknown value"), "—", "", null, supported = false)
+        val supported = c.live.isSupported(signal) != false
+        val settings = c.layouts.items().firstOrNull { it.signalId == id }?.settings ?: GaugeSettings()
+        val r = c.live.readings.value[id]
+        val maxAge = if (signal.fast) 5_000L else 20_000L
+        val raw = r?.value?.takeIf { now - r.updatedAt <= maxAge && it.isFinite() }
+        val imp = settings.imperial && Units.convertible(signal.unit)
+        val decimals = settings.decimals ?: Units.decimals(signal.decimals, signal.unit, imp)
+        val signed = id == "ltft" || id == "stft"
+        val value = when {
+            raw == null -> if (supported) "—" else "n/a"
+            id == "rpm" -> raw.toInt().toString() // no thousands separator: a bigger number fits the tile
+            else -> String.format(Locale.ROOT, "%${if (signed) "+" else ""}.${decimals}f", Units.toDisplay(raw, signal.unit, imp))
+        }
+        val severity = raw?.let { if (settings.hasLimits) settings.severity(it) else signal.gauge.severity?.invoke(it) }
+        return CarTile(
+            id = id,
+            label = label(id, signal.label),
+            value = value,
+            unit = if (id == "rpm") "rpm" else Units.label(signal.unit, imp),
+            severity = severity,
+            supported = supported,
+        )
+    }
+}

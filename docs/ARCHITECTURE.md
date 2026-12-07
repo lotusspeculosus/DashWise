@@ -22,7 +22,7 @@ Bluetooth      →  ELM327 link  →  OBD session  →  LiveEngine (polling)  �
 | `log/` | `CsvLogger` (one row per poll cycle + raw engine block) |
 | `scan/` | Mode 22 scanner, DID poller for the Decode tool, the one-off service-21 test (debug builds) |
 | `decode/` | Recording format, `Analyzer` (correlates unknown bytes with standard values), formula language, DID database |
-| `auto/` | Android Auto: car app service/session, `DashboardScreen` (draws on the car surface), `DashRenderer` (all designs, also used for previews and tests), classic template screens, auto-open |
+| `auto/` | Android Auto (only with `-PenableAndroidAuto=true`): template car app in the IOT category, 6-tile grid (`CarTiles` text, `ValueArt` big numbers), throttled updates, codes and cool-down screens, auto-open. Logs with tag `DashWiseCar` |
 | `cloud/` | Optional link to your own server: Google sign-in, upload queue, feedback, community decodes, update check/download |
 | `update/` | App updates: `Updater` (check, resumable download, SHA-256 / package / build number / signing-key checks, install via Android's installer), `UpdateJobService` (JobScheduler, every 6 h) |
 | `garage/` | Several cars (`GarageStore`, recognised by VIN), maintenance reminders, odometer |
@@ -36,8 +36,8 @@ Bluetooth      →  ELM327 link  →  OBD session  →  LiveEngine (polling)  �
 
 - **Demand-driven polling.** Fast values (rpm, speed, boost) every cycle, slow ones (temperatures,
   trims, battery) every 5th; the engine data block at most every 2 s. Values nobody needs aren't read.
-- **One drawing engine for the car.** `DashRenderer` draws with plain `android.graphics`, so the same
-  code renders the car screen, the preview in Settings and the PNGs in `DashPreviewTest`.
+- **The car screen can't crash Android Auto.** Templates only (no drawing surface), at most one
+  update every 1.5 s, and every template, click and coroutine is wrapped and logged (`DashWiseCar`).
 - **Guesses stay guesses.** Decode suggestions never become gauges without the user's confirmation;
   the DID database ships empty.
 - **Privacy.** No GPS. Uploads are optional and opt-in; debug logs are scrubbed before upload.

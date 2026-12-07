@@ -50,7 +50,7 @@ STFT stay as they are.
 | Connection | Bluetooth permission, scan for Bluetooth LE adapters, paired classic-Bluetooth adapters, known adapters, auto-connect, connection details. Debug builds add a **simulator** (a pretend car with moving values) |
 | Cloud backup | Optional uploads to your own server: Sign in with Google, last-drive upload status, auto-upload, Wi-Fi only, download or delete all your data |
 | Driving | Automatic trips, turbo cool-down timer, warm-up guide, lock settings while driving |
-| Android Auto | Full screen or classic grid, the four designs, which values go where, live preview, open DashWise when Android Auto starts ([ANDROID_AUTO.md](ANDROID_AUTO.md)) |
+| Android Auto | Only in builds with Android Auto. The six values on the car screen, a preview, open DashWise when Android Auto starts ([ANDROID_AUTO.md](ANDROID_AUTO.md)) |
 | Display | Night mode (auto / day / night), dim at night, metric or imperial for every gauge in one tap |
 | Cars | Several cars, each with its own trips, fuel type, fuel price and maintenance. Recognised by the VIN when you connect ("new car" / "recognised your other car") |
 | Maintenance | Oil-change and service reminders by distance and/or months, service history, odometer (from the car via PID A6 when it has one, otherwise entered once and counted up by trips) |

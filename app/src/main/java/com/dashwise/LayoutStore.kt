@@ -107,40 +107,6 @@ class LayoutStore(private val prefs: Prefs) {
         prefs.autoTiles = Prefs.DEFAULT_AUTO_TILES
     }
 
-    // ---- full-screen dashboard on the car display ----
-
-    private val _dashTiles = MutableStateFlow(prefs.dashTiles)
-    val dashTiles: StateFlow<List<String>> = _dashTiles.asStateFlow()
-    private val _dashStyle = MutableStateFlow(prefs.autoDashStyle)
-    val dashStyle: StateFlow<String> = _dashStyle.asStateFlow()
-    private val _fullscreen = MutableStateFlow(prefs.autoFullscreen)
-    val fullscreen: StateFlow<Boolean> = _fullscreen.asStateFlow()
-
-    fun setDashTile(index: Int, id: String) {
-        val list = _dashTiles.value.toMutableList()
-        if (index !in list.indices) return
-        val other = list.indexOf(id)
-        if (other >= 0 && other != index) list[other] = list[index] // swap, no duplicates
-        list[index] = id
-        _dashTiles.value = list
-        prefs.dashTiles = list
-    }
-
-    fun resetDashTiles() {
-        _dashTiles.value = Prefs.DEFAULT_DASH_TILES
-        prefs.dashTiles = Prefs.DEFAULT_DASH_TILES
-    }
-
-    fun setDashStyle(name: String) {
-        _dashStyle.value = name
-        prefs.autoDashStyle = name
-    }
-
-    fun setFullscreen(on: Boolean) {
-        _fullscreen.value = on
-        prefs.autoFullscreen = on
-    }
-
     private fun persist() = prefs.saveLayouts(_layouts.value)
 
     companion object {

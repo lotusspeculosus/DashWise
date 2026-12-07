@@ -204,14 +204,17 @@ class Prefs(context: Context) {
 
     // ---- Android Auto ------------------------------------------------------------------------
 
-    /** The six tiles on the car screen: signal ids, or "@trip" / "@check" for the special tiles. */
+    /**
+     * The six values on the car screen (signal ids). Stored under a new key since the Android Auto
+     * rebuild, so everyone starts with RPM, speed, LTFT, coolant, oil temp and boost.
+     */
     var autoTiles: List<String>
         get() {
-            val raw = sp.getString("autoTiles", null) ?: return DEFAULT_AUTO_TILES
-            val list = raw.split(',').map { it.trim() }.filter { it.isNotEmpty() }
+            val raw = sp.getString("carTiles", null) ?: return DEFAULT_AUTO_TILES
+            val list = raw.split(',').map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("@") }.distinct()
             return if (list.size == AUTO_TILE_COUNT) list else DEFAULT_AUTO_TILES
         }
-        set(v) = sp.edit().putString("autoTiles", v.take(AUTO_TILE_COUNT).joinToString(",")).apply()
+        set(v) = sp.edit().putString("carTiles", v.take(AUTO_TILE_COUNT).joinToString(",")).apply()
 
     /** Performance timer results (JSON, newest first, see [com.dashwise.drive.PerformanceTimer]). */
     var perfResults: String?
@@ -228,29 +231,10 @@ class Prefs(context: Context) {
         get() = sp.getFloat("fuelPrice", 0f).toDouble()
         set(v) = sp.edit().putFloat("fuelPrice", v.toFloat()).apply()
 
-    /** Full-screen dashboard drawn on the car display (needs Android Auto to allow the app, e.g. via UnknownAuto). */
-    var autoFullscreen: Boolean
-        get() = sp.getBoolean("autoFullscreen", true)
-        set(v) = sp.edit().putBoolean("autoFullscreen", v).apply()
-
     /** When Android Auto starts and DashWise isn't open on the car screen: show a "tap to open" pop-up there. */
     var autoOpen: Boolean
         get() = sp.getBoolean("autoOpen", true)
         set(v) = sp.edit().putBoolean("autoOpen", v).apply()
-
-    /** Name of the [com.dashwise.auto.DashRenderer.Style] used on the car display. */
-    var autoDashStyle: String
-        get() = sp.getString("autoDashStyle", "GRID") ?: "GRID"
-        set(v) = sp.edit().putString("autoDashStyle", v).apply()
-
-    /** The eight values on the full-screen dashboard, in order (designs with fewer cards use the first ones). */
-    var dashTiles: List<String>
-        get() {
-            val raw = sp.getString("dashTiles", null) ?: return DEFAULT_DASH_TILES
-            val list = raw.split(',').map { it.trim() }.filter { it.isNotEmpty() }
-            return if (list.size == DASH_TILE_COUNT) list else DEFAULT_DASH_TILES
-        }
-        set(v) = sp.edit().putString("dashTiles", v.take(DASH_TILE_COUNT).joinToString(",")).apply()
 
     /** Share confirmed decodes with drivers of the same kind of car (off until switched on). */
     var communityShare: Boolean
@@ -302,11 +286,7 @@ class Prefs(context: Context) {
 
     companion object {
         const val DEFAULT_LAYOUT = "Default"
-        const val AUTO_TILE_COUNT = 6
-        const val TILE_TRIP = "@trip"
-        const val TILE_CHECK = "@check"
-        val DEFAULT_AUTO_TILES = listOf("coolant", "battery", "boost", "ltft", TILE_TRIP, TILE_CHECK)
-        const val DASH_TILE_COUNT = 8
-        val DEFAULT_DASH_TILES = listOf("rpm", "speed", "boost", "coolant", "ltft", "stft", "iat", "battery")
+        const val AUTO_TILE_COUNT = com.dashwise.auto.CarTiles.COUNT
+        val DEFAULT_AUTO_TILES = com.dashwise.auto.CarTiles.DEFAULT
     }
 }

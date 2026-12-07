@@ -15,54 +15,53 @@ the helper components the Car App Library adds by itself. Android Auto then neve
 DashWise, and Settings has no Android Auto page. The phone/tablet app works the same either way.
 `BuildConfig.ENABLE_ANDROID_AUTO` tells the code which build it is.
 
-DashWise shows live engine data on the car screen in two ways, switchable on the phone in
-**Settings → Android Auto** (the car screen changes straight away):
+## What the car screen shows
 
-1. **Full-screen dashboard** – drawn by DashWise itself on the car's display surface, in four designs.
-2. **Classic grid** – six cards in Android Auto's own template layout.
+DashWise is a plain **template app** in Android Auto's IOT category. It is *not* a navigation app:
+it doesn't draw on the car's display surface and asks for no navigation permissions. (Earlier
+builds did, and that crashed Android Auto on a real head unit.)
 
-The settings page shows a **preview**: with the car connected it uses your live values (the same
-drawing code as the car), otherwise clearly labelled example values. Switch the preview between a
-*Standard* (2:1) and a *Wide* (≈ 2.6:1) screen.
+- **Six tiles with large values.** Default: RPM, speed, LTFT, coolant, oil temperature, boost.
+  Change them in Settings → Android Auto on the phone. The number is drawn as the tile's picture,
+  white when normal, yellow at a warning, red at an alarm, grey with *Not supported by this car*
+  when the engine doesn't report that value.
+- **Log** (or **Stop log**) starts or stops a CSV log, the same as on the Logger tab.
+- **Codes** reads the stored trouble codes (mode 03, read-only).
+- **Not connected / Connecting… / ECU not answering**: a clear message with a **Connect** or
+  **Disconnect** button (it uses the last adapter picked on the phone).
+- After hard driving the **turbo cool-down** countdown pops up by itself.
 
-## Full-screen designs
+Android Auto lays out the grid itself; on an 800 × 480 screen all six tiles fit without scrolling.
 
-| Cards | Cockpit |
-|---|---|
-| ![Cards](images/A_cards_wide.png) | ![Cockpit](images/B_cockpit_wide.png) |
-| **Big numbers** | **Sport** |
-| ![Big numbers](images/C_bignumbers_wide.png) | ![Sport](images/D_sport_wide.png) |
+### Staying under Android Auto's limits
 
-- **Cards** – eight cards (4 × 2), each in the style it has on the phone's Live screen (arc, bar or
-  number with a sparkline). A card turns orange/red when its value passes its limits.
-- **Cockpit** – a large ring in the middle (value 1 around value 2, e.g. rpm around speed), three cards on
-  each side.
-- **Big numbers** – six huge numbers on black, no boxes: easiest to read at night.
-- **Sport** – a shift-light bar from value 1 (flashes red near the limit), big revs and speed, four cards.
+- The screen asks Android Auto for an update **at most every 1.5 seconds**, and only when a shown
+  value (or its colour) actually changed. Once a minute the log says how many updates were sent.
+- Every template, button and background task is wrapped: if something fails, it is logged and the
+  car shows a short message instead of crashing Android Auto.
 
-Pick the eight values per slot in Settings → Android Auto. Designs with fewer cards use the first ones.
-Without live data the dashboard dims and says *Not connected*, *Connecting…* or *Engine not answering*.
+### Debugging
 
-### On the car screen
+Everything on the car side logs with the tag `DashWiseCar`:
 
-Tap the screen to show the buttons (they hide again after a few seconds):
-**Connect / Disconnect** (last adapter used on the phone), **design** (cycles through the four),
-**trouble codes**, **trip**. After hard driving the **turbo cool-down** countdown pops up by itself.
+```bash
+adb logcat -s DashWiseCar CarApp CarAppService AndroidRuntime
+```
 
-## Classic grid
+Test with the Desktop Head Unit **2.1** (DHU 2.0 crashes current Android Auto versions):
+Android Auto → developer settings → *Start head unit server*, then
 
-![Classic grid preview](images/F_classic_std.png)
-
-Six cards chosen in Settings, with a short state line under each (*Normal*, *Check*, *Charging OK* …),
-plus *Codes* and *Trip* buttons. Android Auto arranges these itself.
+```bash
+adb forward tcp:5277 tcp:5277
+desktop-head-unit.exe -c config/default.ini       # 800 × 480
+desktop-head-unit.exe -c config/default_720p.ini  # 1280 × 720
+```
 
 ## Opening DashWise when Android Auto starts
 
-- DashWise registers as a **navigation app** (that's what gives it a drawing surface). Android Auto reopens
-  the last navigation app it showed, so usually the dashboard is simply there when the car starts.
-- If another navigation app was used last, DashWise adds **"Tap to open the dashboard"** to the car's
-  notifications a few seconds after Android Auto starts. Android Auto only lets an app open after a tap
-  on the car screen; there is no silent way.
+- If DashWise isn't on the car screen a few seconds after Android Auto starts, it adds
+  **"Tap to open DashWise"** to the car's notifications. Android Auto only lets an app open after a
+  tap on the car screen; there is no silent way.
 - This needs DashWise running on the phone at that moment. With wireless Android Auto the phone's
   Bluetooth connection to the car wakes it.
 - Switch: Settings → Android Auto → *Open DashWise when Android Auto starts*.
@@ -84,14 +83,9 @@ records its package installer as the installer. If DashWise disappears from the 
 an update, install it once more with the `adb` command above, or keep *Unknown sources* on in Android
 Auto's developer settings. The app shows this hint on the update card.
 
-The full-screen dashboard uses the navigation category and drawing surface. That's fine for your own
-use; an app published on Google Play would have to follow Google's Android Auto quality rules for
-its category.
-
 ## Known limits
 
-- If the phone app is killed or reinstalled while Android Auto stays connected, Android Auto keeps
-  handing over a dead drawing surface until it reconnects. DashWise asks for a new one once, then shows
-  the classic grid with a message instead of a frozen picture.
-- Hardware-accelerated drawing on the car surface could crash the app in that situation, so the
-  dashboard draws in software (5 frames per second is plenty).
+- Android Auto decides the tile size and the font of the names; only the big number is drawn by
+  DashWise. Very long names are cut off with "…".
+- If the phone app is killed or reinstalled while Android Auto stays connected, Android Auto simply
+  opens a new session (tested in the DHU).

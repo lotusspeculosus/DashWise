@@ -109,23 +109,10 @@ class DriveViewModel(app: Application) : AndroidViewModel(app) {
     fun isSupported(s: com.dashwise.obd.Signal) = c.live.isSupported(s)
     val sessionState = c.session.state
 
-    /**
-     * Cards for the Android Auto preview: with the car connected exactly what the car screen gets
-     * (same code), otherwise realistic example values.
-     */
-    fun previewCards(ids: List<String>, live: Boolean): List<Pair<com.dashwise.auto.TileArt.Card, String>> = ids.map { id ->
-        if (live) com.dashwise.auto.AutoCards.build(c, id)
-        else com.dashwise.auto.DashSamples.card(id, com.dashwise.auto.AutoCards.carLabel(id, c.live.catalog.value.firstOrNull { it.id == id }?.label ?: id))
-    }
+    /** The car-screen tiles with live values (same code as the car), for the preview. */
+    fun previewTiles(ids: List<String>): List<com.dashwise.auto.CarTile> = com.dashwise.auto.CarTiles.build(c, ids)
     fun setAutoTile(index: Int, id: String) = c.layouts.setAutoTile(index, id)
     fun resetAutoTiles() = c.layouts.resetAutoTiles()
-    val dashTiles = c.layouts.dashTiles
-    val dashStyle = c.layouts.dashStyle
-    val fullscreen = c.layouts.fullscreen
-    fun setDashTile(index: Int, id: String) = c.layouts.setDashTile(index, id)
-    fun resetDashTiles() = c.layouts.resetDashTiles()
-    fun setDashStyle(name: String) = c.layouts.setDashStyle(name)
-    fun setFullscreen(on: Boolean) = c.layouts.setFullscreen(on)
     // Fuel settings belong to the active car (Settings → Cars).
     val fuelType: StateFlow<String> = c.garage.activeCar.map { it.fuelType }.stateIn(viewModelScope, SharingStarted.Eagerly, c.prefs.fuelType)
     val fuelPrice: StateFlow<Double> = c.garage.activeCar.map { it.fuelPrice }.stateIn(viewModelScope, SharingStarted.Eagerly, c.prefs.fuelPrice)
@@ -530,156 +517,74 @@ fun DisplaySettingsCard(vm: DriveViewModel) {
 @Composable
 fun AutoTilesCard(vm: DriveViewModel) {
     val locked = LocalDriving.current
-    val fullscreen by vm.fullscreen.collectAsStateWithLifecycle()
-    val styleName by vm.dashStyle.collectAsStateWithLifecycle()
     SectionCard(
         title = t("Android Auto"),
-        subtitle = t("Full-screen dashboard drawn by DashWise, or the classic Android Auto card grid. Changes show up on the car screen straight away."),
+        subtitle = t("Six large values in Android Auto's own grid, with Log and Codes buttons. Changes show up on the car screen straight away."),
     ) {
         val autoOpen by vm.autoOpen.collectAsStateWithLifecycle()
         Toggle(t("Open DashWise when Android Auto starts"), autoOpen, !locked) { vm.setAutoOpen(it) }
         Text(
-            t("Android Auto reopens the last navigation app it showed – usually DashWise. If another app comes up instead, the car screen shows \"Tap to open DashWise\"."),
-            style = MaterialTheme.typography.bodySmall, color = Palette.TextDim,
-        )
-        Spacer(Modifier.height(8.dp))
-        Toggle(t("Full-screen dashboard"), fullscreen, !locked) { vm.setFullscreen(it) }
-        Text(
-            if (fullscreen) t("Needs Android Auto to trust the app (Play, or UnknownAuto for sideloaded builds). Switch off if the car shows an error.")
-            else t("Classic grid: six cards in Android Auto's own layout."),
+            t("If DashWise isn't on the car screen when Android Auto starts, the car screen shows \"Tap to open DashWise\"."),
             style = MaterialTheme.typography.bodySmall, color = Palette.TextDim,
         )
         Spacer(Modifier.height(12.dp))
-        AutoPreview(vm, fullscreen, styleName)
+        AutoPreview(vm)
         Spacer(Modifier.height(12.dp))
-        if (fullscreen) {
-            Text(t("Design"), style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
-            Spacer(Modifier.height(6.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
-                com.dashwise.auto.DashRenderer.Style.entries.forEach { st ->
-                    ChoiceChip(st.title, st.name == styleName, enabled = !locked) { vm.setDashStyle(st.name) }
-                }
-            }
-            val style = runCatching { com.dashwise.auto.DashRenderer.Style.valueOf(styleName) }.getOrDefault(com.dashwise.auto.DashRenderer.Style.GRID)
-            Text(
-                when (style) {
-                    com.dashwise.auto.DashRenderer.Style.GRID -> t("Eight cards, 4 × 2 – like the phone's Live screen.")
-                    com.dashwise.auto.DashRenderer.Style.COCKPIT -> t("Big ring in the middle (value 1 around value 2), three cards left and right.")
-                    com.dashwise.auto.DashRenderer.Style.BIG -> t("Six huge numbers on black, no boxes – easiest to read at night. Uses values 1–6.")
-                    com.dashwise.auto.DashRenderer.Style.SPORT -> t("Shift-light bar from value 1, big value 1 and 2, four cards below. Uses values 1–6.")
-                },
-                style = MaterialTheme.typography.bodySmall, color = Palette.TextDim,
-            )
-            Spacer(Modifier.height(12.dp))
-            DashTilesSetting(vm, enabled = !locked)
-        } else {
-            AutoTilesSetting(vm, enabled = !locked)
-        }
+        AutoTilesSetting(vm, enabled = !locked)
     }
 }
 
 /**
- * Preview of the car screen: live values when connected (drawn by the same code as in the car),
- * example values otherwise. Updates when the design or a slot changes, and every second while live.
+ * Rough preview of the car screen: the same six texts the car gets (live when connected, dashes
+ * otherwise). Android Auto lays out the real grid itself.
  */
 @Composable
-private fun AutoPreview(vm: DriveViewModel, fullscreen: Boolean, styleName: String) {
+private fun AutoPreview(vm: DriveViewModel) {
     val session by vm.sessionState.collectAsStateWithLifecycle()
     val live = session is com.dashwise.elm.ObdSession.State.Ready
-    val dashTiles by vm.dashTiles.collectAsStateWithLifecycle()
     val autoTiles by vm.autoTiles.collectAsStateWithLifecycle()
-    var wide by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var tick by remember { androidx.compose.runtime.mutableIntStateOf(0) }
     LaunchedEffect(live) {
         while (live) {
-            kotlinx.coroutines.delay(1_000)
+            kotlinx.coroutines.delay(1_500)
             tick++
         }
     }
-    val style = runCatching { com.dashwise.auto.DashRenderer.Style.valueOf(styleName) }.getOrDefault(com.dashwise.auto.DashRenderer.Style.GRID)
-    val ids = if (fullscreen) dashTiles.take(style.cards) else autoTiles
-    val cards = remember(ids, live, tick, fullscreen, style) { vm.previewCards(ids, live) }
-
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(
-            if (live) t("Live – exactly what the car screen shows") else t("Example values – connect to the car to see your own"),
-            Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = if (live) Palette.Ok else Palette.TextDim,
-        )
-        ChoiceChip(t("Standard"), !wide) { wide = false }
-        Spacer(Modifier.width(6.dp))
-        ChoiceChip(t("Wide"), wide) { wide = true }
-    }
-    Spacer(Modifier.height(8.dp))
-    androidx.compose.foundation.Canvas(
-        Modifier
-            .fillMaxWidth()
-            .aspectRatio(if (wide) 2.6f else 2f)
-            .clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
-            .border(1.dp, Palette.Outline, androidx.compose.foundation.shape.RoundedCornerShape(12.dp)),
-    ) {
-        drawIntoCanvas { cv ->
-            val area = android.graphics.RectF(0f, 0f, size.width, size.height)
-            if (fullscreen) com.dashwise.auto.DashRenderer.draw(cv.nativeCanvas, area, style, cards.map { it.first })
-            else com.dashwise.auto.DashRenderer.drawClassic(cv.nativeCanvas, area, cards)
-        }
-    }
+    val tiles = remember(autoTiles, live, tick) { vm.previewTiles(autoTiles) }
     Text(
-        when {
-            !fullscreen -> t("Classic grid: Android Auto arranges these cards itself – an approximation.")
-            wide -> t("Wide: head units with a long, low screen.")
-            else -> t("Standard: most head units (and the test head unit).")
-        },
-        style = MaterialTheme.typography.bodySmall, color = Palette.TextFaint,
+        if (live) t("Live – what the car screen shows") else t("Connect to the car to see your own values"),
+        style = MaterialTheme.typography.labelMedium, color = if (live) Palette.Ok else Palette.TextDim,
     )
-}
-
-/** The eight values of the full-screen dashboard. */
-@Composable
-private fun DashTilesSetting(vm: DriveViewModel, enabled: Boolean) {
-    val tiles by vm.dashTiles.collectAsStateWithLifecycle()
-    val catalog by vm.catalog.collectAsStateWithLifecycle()
-    var editing by remember { mutableStateOf<Int?>(null) }
-    val labels = catalog.associate { it.id to it.label } +
-        mapOf(com.dashwise.Prefs.TILE_TRIP to "Trip", com.dashwise.Prefs.TILE_CHECK to t("Car check"))
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(t("Dashboard values"), Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
-        SmallTextButton(t("Default"), vm::resetDashTiles, color = Palette.TextDim, enabled = enabled)
-    }
-    Spacer(Modifier.height(6.dp))
-    tiles.chunked(4).forEachIndexed { row, chunk ->
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(bottom = 8.dp).horizontalScroll(rememberScrollState())) {
-            chunk.forEachIndexed { col, id ->
-                val index = row * 4 + col
-                ChoiceChip("${index + 1}. ${labels[id] ?: id}", false, enabled = enabled) { editing = index }
+    Spacer(Modifier.height(8.dp))
+    tiles.chunked(3).forEach { row ->
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
+            row.forEach { tile ->
+                androidx.compose.foundation.layout.Column(
+                    Modifier
+                        .weight(1f)
+                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(10.dp))
+                        .border(1.dp, Palette.Outline, androidx.compose.foundation.shape.RoundedCornerShape(10.dp))
+                        .padding(10.dp),
+                ) {
+                    Text(tile.title, style = MaterialTheme.typography.titleMedium, color = if (tile.supported) Palette.Text else Palette.TextFaint, maxLines = 1)
+                    Text(
+                        if (tile.supported) tile.label else t("Not supported by this car"),
+                        style = MaterialTheme.typography.bodySmall, color = Palette.TextDim, maxLines = 2,
+                    )
+                }
             }
         }
     }
-    editing?.let { index ->
-        val entries = remember(catalog, tiles) {
-            listOf(
-                com.dashwise.ui.live.PickEntry(com.dashwise.Prefs.TILE_TRIP, t("Trip (distance · time)"), t("special card"), true, com.dashwise.Prefs.TILE_TRIP in tiles),
-                com.dashwise.ui.live.PickEntry(com.dashwise.Prefs.TILE_CHECK, t("Car check"), t("special card · battery + trouble codes at start"), true, com.dashwise.Prefs.TILE_CHECK in tiles),
-            ) + com.dashwise.ui.live.pickEntries(catalog, vm::isSupported, tiles.toSet())
-        }
-        AlertDialog(
-            onDismissRequest = { editing = null },
-            title = { Text(t("Dashboard value %1\$s", index + 1)) },
-            text = { com.dashwise.ui.live.SignalPicker(entries, tiles[index], { id -> vm.setDashTile(index, id); editing = null }) },
-            confirmButton = { SmallTextButton(t("Close"), { editing = null }) },
-            containerColor = Palette.CardHigh,
-        )
-    }
 }
 
-/** Which six tiles the Android Auto status screen shows. */
+/** Which six values the Android Auto grid shows. */
 @Composable
 private fun AutoTilesSetting(vm: DriveViewModel, enabled: Boolean) {
     val tiles by vm.autoTiles.collectAsStateWithLifecycle()
     val catalog by vm.catalog.collectAsStateWithLifecycle()
     val supported by vm.supported.collectAsStateWithLifecycle()
     var editing by remember { mutableStateOf<Int?>(null) }
-    val labels = catalog.associate { it.id to it.label } +
-        mapOf(com.dashwise.Prefs.TILE_TRIP to t("Trip (distance · time)"), com.dashwise.Prefs.TILE_CHECK to t("Car check"))
+    val labels = catalog.associate { it.id to it.label }
 
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(t("Android Auto tiles"), Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
@@ -696,12 +601,7 @@ private fun AutoTilesSetting(vm: DriveViewModel, enabled: Boolean) {
     }
 
     editing?.let { index ->
-        val entries = remember(catalog, supported, tiles) {
-            listOf(
-                com.dashwise.ui.live.PickEntry(com.dashwise.Prefs.TILE_TRIP, t("Trip (distance · time)"), t("special tile · opens trip details"), true, com.dashwise.Prefs.TILE_TRIP in tiles),
-                com.dashwise.ui.live.PickEntry(com.dashwise.Prefs.TILE_CHECK, t("Car check"), t("special tile · battery + trouble codes at start"), true, com.dashwise.Prefs.TILE_CHECK in tiles),
-            ) + com.dashwise.ui.live.pickEntries(catalog, vm::isSupported, tiles.toSet())
-        }
+        val entries = remember(catalog, supported, tiles) { com.dashwise.ui.live.pickEntries(catalog, vm::isSupported, tiles.toSet()) }
         AlertDialog(
             onDismissRequest = { editing = null },
             title = { Text(t("Tile %1\$s on the car screen", index + 1)) },
