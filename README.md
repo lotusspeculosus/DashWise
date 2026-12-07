@@ -25,7 +25,13 @@ language.
   from the car itself.
 - **Performance**: 0–100 km/h, 80–120 km/h and 1/4-mile timers, plus a G-force meter.
 - **Android Auto** (optional build flag): six large live values in Android Auto's own grid, with
-  Log and Codes buttons, built so it can't crash Android Auto.
+  Log and Codes buttons, built so it can't crash Android Auto. A three-step setup card in the app gets a
+  sideloaded build onto the car screen.
+- **Compatibility report**: made automatically on the first connection. It shows exactly which live
+  values your car supports. Suzuki-only features switch themselves off on other makes.
+- **Help add your car**: a read-only deep scan finds where your car keeps its own values, with an
+  optional cold-start recording to tell them apart. Once a make's values are named, every car of that
+  make gets them through a downloaded brand profile.
 - **Engine oil temperature on Suzuki engines**, read from the engine's own data block
   (`21 00`), which standard OBD doesn't offer. See [docs/ENGINE_BLOCK.md](docs/ENGINE_BLOCK.md).
 - **Logger**: CSV with one row per poll cycle (the raw engine data block included). Share or delete files.
@@ -52,6 +58,7 @@ language.
 | [docs/SAFETY.md](docs/SAFETY.md) | Exactly what may be sent to the car, and how that is enforced |
 | [docs/ENGINE_BLOCK.md](docs/ENGINE_BLOCK.md) | The Suzuki engine data block (21 00): oil temperature and more |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the code is organised |
+| [CHANGELOG.md](CHANGELOG.md) | What changed in each version |
 
 ## Building
 
@@ -77,6 +84,8 @@ The app can work with your **own** server for these features:
 - anonymous feedback
 - shared community decodes
 - app updates
+- anonymous compatibility reports and deep scans (only after the user agrees), and the brand profiles
+  made from them
 
 The server is **not part of this repository**. Without it the app works fully offline and these cards
 stay inactive. To point a build at your server, put its address in `local.properties` (never
@@ -92,17 +101,24 @@ plain HTTP to 127.0.0.1 only; use `adb reverse tcp:8099 tcp:8099`.
 
 ### Installing a sideloaded build so Android Auto shows it
 
-Android Auto hides apps that weren't installed from Google Play. For your own builds, install through
-adb with Play as the installer of record:
+Android Auto hides apps that don't come from Google Play unless *Unknown sources* is on in Android
+Auto's developer settings. The app's **Set up Android Auto** card (Settings → Android Auto) walks
+through it:
+
+1. Install Android Auto.
+2. Turn on *Unknown sources* in Android Auto's developer settings.
+3. Open DashWise on the car screen.
+
+With *Unknown sources* on, a plain install was enough in testing (DHU 2.1, Android 17).
+
+If an Android Auto version still hides the app, install with Play as the installer of record, or use a
+tool such as UnknownAuto (via Shizuku) on the phone:
 
 ```bash
 adb install -r -i com.android.vending app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Alternatively, use a tool such as UnknownAuto (via Shizuku), which does the same on the phone. Also turn
-on *Unknown sources* in Android Auto's developer settings. A normal `adb install` resets the installer
-and Android Auto hides the app again. An update installed from inside the app also changes the
-installer, so the app reminds you of this. Details: [docs/ANDROID_AUTO.md](docs/ANDROID_AUTO.md).
+Details: [docs/ANDROID_AUTO.md](docs/ANDROID_AUTO.md).
 
 ## Tests
 
@@ -116,7 +132,9 @@ installer, so the app reminds you of this. Details: [docs/ANDROID_AUTO.md](docs/
 - fuel calculation and the performance timers
 - the garage (VIN recognition) and community decodes
 - update answers from the server
-- privacy scrubbing of uploaded logs
+- privacy scrubbing of uploaded logs, and that the full VIN is never stored
+- the compatibility report JSON
+- the deep scan (which control units it asks, plan coverage, guard, VIN filtering, resume state)
 - every translation file, and that every label shown on screen has a translation
 - the Android Auto screens (template rules, the six values, the 1.5 s update limit, error handling).
 

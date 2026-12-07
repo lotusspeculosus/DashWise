@@ -33,7 +33,7 @@ android {
         // Every build gets a higher number (minutes since 2026-01-01 UTC), so the in-app updater
         // always sees a newly uploaded build as newer. Fits an Int until the year 6000.
         versionCode = buildNumber
-        versionName = "1.1"
+        versionName = "1.2"
         buildConfigField("String", "SERVER_URL", "\"" + serverUrl + "\"")
         buildConfigField("boolean", "ENABLE_ANDROID_AUTO", enableAndroidAuto.toString())
         buildConfigField("String", "CONTRIB_TOKEN", "\"" + contribToken.filter { it.isLetterOrDigit() || it == '_' } + "\"")
