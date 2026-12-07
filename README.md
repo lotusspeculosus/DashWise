@@ -9,6 +9,18 @@ BLE, and works with most cars whose OBD2 port uses CAN 11-bit at 500 kbit/s (rou
 diesel car from about 2008 on). The app speaks the 24 official EU languages and follows the phone's
 language.
 
+## Download
+
+**[⬇ Download the latest APK](https://github.com/lotusspeculosus/DashWise/releases/latest)** (Android 8.0+)
+
+1. Open the downloaded `DashWise-<version>.apk` on your phone and allow installing from your browser or
+   file manager when Android asks.
+2. Open DashWise, then Settings → Connection to pair your OBD2 adapter.
+3. For Android Auto: Settings → Android Auto → **Set up Android Auto** walks you through the three steps.
+
+Later versions arrive through the app itself (Settings → About → App updates). What changed in each
+version: [CHANGELOG.md](CHANGELOG.md).
+
 ## Highlights
 
 - **Live gauges**: round, bar or big-number tiles with sparklines, your own limits
