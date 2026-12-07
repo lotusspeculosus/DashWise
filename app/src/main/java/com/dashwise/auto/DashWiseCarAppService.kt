@@ -115,6 +115,7 @@ class DashWiseSession : Session() {
             override fun onCreate(owner: LifecycleOwner) {
                 AutoLauncher.sessionOpen = true
                 carLog("car session created")
+                carGuard("remember the car screen", {}) { (carContext.applicationContext as ObdApp).container.prefs.autoSeenAt = System.currentTimeMillis() }
             }
             override fun onStart(owner: LifecycleOwner) = carLog("car session visible")
             override fun onStop(owner: LifecycleOwner) = carLog("car session hidden")

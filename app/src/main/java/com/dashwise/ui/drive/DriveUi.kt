@@ -102,6 +102,7 @@ class DriveViewModel(app: Application) : AndroidViewModel(app) {
     val warmUpOn = drive.warmUpOn
     val lockOn = drive.lockOn
     val swiftFeatures = c.swiftFeatures
+    val prefs = c.prefs
     val cloudItems = c.cloud.items
     val autoTiles = c.layouts.autoTiles
     val catalog = c.live.catalog
@@ -523,6 +524,7 @@ fun DisplaySettingsCard(vm: DriveViewModel) {
 @Composable
 fun AutoTilesCard(vm: DriveViewModel) {
     val locked = LocalDriving.current
+    AutoSetupCard(vm.prefs)
     SectionCard(
         title = t("Android Auto"),
         subtitle = t("Six large values in Android Auto's own grid, with Log and Codes buttons. Changes show up on the car screen straight away."),

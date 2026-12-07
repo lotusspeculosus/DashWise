@@ -251,6 +251,16 @@ class Prefs(context: Context) {
         set(v) = sp.edit().putFloat("fuelPrice", v.toFloat()).apply()
 
     /** When Android Auto starts and DashWise isn't open on the car screen: show a "tap to open" pop-up there. */
+    /** Set up Android Auto: the user said they ticked "Unknown sources" in Android Auto's developer settings. */
+    var autoUnknownSourcesDone: Boolean
+        get() = sp.getBoolean("autoUnknownSources", false)
+        set(v) = sp.edit().putBoolean("autoUnknownSources", v).apply()
+
+    /** When the car screen last opened DashWise (0 = never): proves the Android Auto setup works. */
+    var autoSeenAt: Long
+        get() = sp.getLong("autoSeenAt", 0L)
+        set(v) = sp.edit().putLong("autoSeenAt", v).apply()
+
     var autoOpen: Boolean
         get() = sp.getBoolean("autoOpen", true)
         set(v) = sp.edit().putBoolean("autoOpen", v).apply()

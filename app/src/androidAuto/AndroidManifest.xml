@@ -4,6 +4,11 @@
      car service at all, so Android Auto never lists or starts DashWise. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Settings → Android Auto → "Set up Android Auto" checks whether Android Auto is installed. -->
+    <queries>
+        <package android:name="com.google.android.projection.gearhead" />
+    </queries>
+
     <application>
         <!-- Android Auto: a plain template app (GridTemplate / PaneTemplate / MessageTemplate) in the
              IOT category. Not a navigation app: no drawing surface, no navigation permissions. -->

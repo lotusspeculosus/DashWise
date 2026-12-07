@@ -68,6 +68,12 @@ desktop-head-unit.exe -c config/default_720p.ini  # 1280 × 720
 
 ## Installing your own build so Android Auto lists it
 
+**In the app:** Settings → Android Auto → *Set up Android Auto* walks through the four steps below
+with one **Do it now** button for the next one. It checks what an app can check (Android Auto
+installed, DashWise installed "from Google Play", the car has opened DashWise before) and opens
+Android Auto's settings for the developer switch, which no other app can read or set.
+
+
 Android Auto only shows apps it trusts – normally apps from Google Play. For a sideloaded build:
 
 ```bash
