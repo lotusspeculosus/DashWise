@@ -100,7 +100,8 @@ class ElmLink(private val transport: BleTransport) {
             traffic?.invoke("< (timeout)")
             throw ElmTimeoutException(cmd)
         }
-        traffic?.invoke("< " + ElmParser.oneLine(text))
+        // The VIN reply (09 02) is never written to the traffic / debug log: only that it arrived.
+        traffic?.invoke("< " + if (cmd.startsWith("0902")) "(VIN reply, ${text.length} characters, not logged)" else ElmParser.oneLine(text))
         text
     }
 }

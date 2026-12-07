@@ -83,6 +83,9 @@ class DriveMonitor(
     fun setAutoTrips(v: Boolean) { prefs.autoTrips = v; _autoTrips.value = v }
     fun setCooldownOn(v: Boolean) { prefs.cooldownTimer = v; _cooldownOn.value = v; if (!v) _cooldown.value = Cooldown() }
     fun setWarmUpOn(v: Boolean) { prefs.warmUpGuide = v; _warmUpOn.value = v }
+
+    /** Warm-up rpm limit and turbo cool-down are Swift (Suzuki K14C) features; false for other makes. */
+    @Volatile var swiftFeatures: () -> Boolean = { true }
     fun setLockOn(v: Boolean) { prefs.lockWhileDriving = v; _lockOn.value = v }
 
     /** Trip in progress (accumulators). */
@@ -191,7 +194,7 @@ class DriveMonitor(
     }
 
     private fun updateWarmUp(now: Long) {
-        if (!_warmUpOn.value) {
+        if (!_warmUpOn.value || !swiftFeatures()) {
             _warmUp.value = WarmUp()
             setLimits(null)
             return
@@ -403,7 +406,7 @@ class DriveMonitor(
 
         stoppedSince = if (running && speed != null && speed < 1) (stoppedSince ?: now) else null
         if (stoppedSince == null && (speed ?: 0.0) > 3) cooldownHandledForStop = false
-        if (!_cooldownOn.value) return
+        if (!_cooldownOn.value || !swiftFeatures()) return
 
         val cd = _cooldown.value
         val since = stoppedSince

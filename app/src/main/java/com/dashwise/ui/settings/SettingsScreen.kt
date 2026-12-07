@@ -71,6 +71,7 @@ enum class SettingsPage(val title: String, val subtitle: String, val inList: Boo
     ABOUT("About", t("Version, what you need, safety, legal")),
     SCANNER("Scanner", t("Mode 22 DID scanner"), inList = false),
     DECODE("Decode", t("Find what manufacturer values and engine data bytes mean"), inList = false),
+    COMPAT(t("Compatibility report"), t("What this car supports"), inList = false),
 }
 
 class SettingsViewModel(app: Application) : AndroidViewModel(app) {
@@ -154,7 +155,13 @@ private fun BackBar(title: String, onBack: () -> Unit) {
 private fun PageContent(page: SettingsPage, onPage: (SettingsPage?) -> Unit) {
     val driveVm: DriveViewModel = viewModel()
     when (page) {
-        SettingsPage.CONNECTION -> ConnectionSettings()
+        SettingsPage.CONNECTION -> {
+            ConnectionSettings()
+            SectionCard(title = t("This car")) {
+                ToolRow(t("Compatibility report"), t("What this car reports and which values work. Made automatically on the first connection")) { onPage(SettingsPage.COMPAT) }
+            }
+        }
+        SettingsPage.COMPAT -> com.dashwise.ui.compat.CompatCard()
         SettingsPage.CLOUD -> CloudCard()
         SettingsPage.DRIVING -> DrivingSettingsCard(driveVm)
         SettingsPage.ANDROID_AUTO -> AutoTilesCard(driveVm)
@@ -252,6 +259,13 @@ private fun PrivacyCard(vm: SettingsViewModel = viewModel()) {
         Text(
             t("Feedback (Settings → Feedback & ideas) is sent anonymously: your message, its type, the app and Android version, ") +
                 t("your e-mail only if you fill it in, and a scrubbed debug log only if you tick it."),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        Spacer(Modifier.height(10.dp))
+        Text(t("Compatibility reports"), style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
+        Text(
+            t("Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, ") +
+                t("the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location."),
             style = MaterialTheme.typography.bodyMedium,
         )
         Spacer(Modifier.height(10.dp))

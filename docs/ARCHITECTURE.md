@@ -25,7 +25,9 @@ Bluetooth      →  ELM327 link  →  OBD session  →  LiveEngine (polling)  �
 | `auto/` | Android Auto (only with `-PenableAndroidAuto=true`): template car app in the IOT category, 6-tile grid (`CarTiles` text, `ValueArt` big numbers), throttled updates, codes and cool-down screens, auto-open. Logs with tag `DashWiseCar` |
 | `cloud/` | Optional link to your own server: Google sign-in, upload queue, feedback, community decodes, update check/download |
 | `update/` | App updates: `Updater` (check, resumable download, SHA-256 / package / build number / signing-key checks, install via Android's installer), `UpdateJobService` (JobScheduler, every 6 h) |
-| `garage/` | Several cars (`GarageStore`, recognised by VIN), maintenance reminders, odometer |
+| `garage/` | Several cars (`GarageStore`, recognised by a salted VIN hash – the VIN is never stored), maintenance reminders, odometer |
+| `compat/` | Compatibility reports (`CompatManager`, `CompatReport`): made on the first connection to a new car, kept in `files/compat`, uploaded only after consent |
+| `contrib/` | `Outbox`: file-backed queue for contributions to the server (compatibility reports, deep scans), retry with backoff, `OutboxJobService` sends after the app was closed |
 | `community/` | Shared decodes: car family from the VIN (no serial number), always shown as guesses |
 | `i18n/` | `t("English text")` lookups in `assets/i18n/<lang>.tsv` (24 EU languages, placeholders checked when loading) |
 | `sim/` | Simulator: a pretend car for debug builds (also answers the engine data block) |
@@ -40,7 +42,11 @@ Bluetooth      →  ELM327 link  →  OBD session  →  LiveEngine (polling)  �
   update every 1.5 s, and every template, click and coroutine is wrapped and logged (`DashWiseCar`).
 - **Guesses stay guesses.** Decode suggestions never become gauges without the user's confirmation;
   the DID database ships empty.
-- **Privacy.** No GPS. Uploads are optional and opt-in; debug logs are scrubbed before upload.
+- **Privacy.** No GPS. Uploads are optional and opt-in; debug logs are scrubbed before upload. The VIN
+  is only held in memory while connected: cars are recognised by a salted hash, reports keep the
+  maker code and model year, and `09 02` replies are not written to the traffic log.
+- **Make-specific requests stay on that make.** `21 00` and the Swift features only run when the VIN
+  says Suzuki (or there is no VIN).
 - **Translations.** Texts are looked up by their English wording. A translation whose placeholders
   don't match the English text is ignored when the file is loaded, so a translation mistake can never
   crash a screen. Unknown languages fall back to English.

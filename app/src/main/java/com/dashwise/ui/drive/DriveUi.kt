@@ -101,6 +101,7 @@ class DriveViewModel(app: Application) : AndroidViewModel(app) {
     val cooldownOn = drive.cooldownOn
     val warmUpOn = drive.warmUpOn
     val lockOn = drive.lockOn
+    val swiftFeatures = c.swiftFeatures
     val cloudItems = c.cloud.items
     val autoTiles = c.layouts.autoTiles
     val catalog = c.live.catalog
@@ -439,10 +440,15 @@ fun DrivingSettingsCard(vm: DriveViewModel) {
     val cooldownOn by vm.cooldownOn.collectAsStateWithLifecycle()
     val warmUpOn by vm.warmUpOn.collectAsStateWithLifecycle()
     val lockOn by vm.lockOn.collectAsStateWithLifecycle()
+    val swift by vm.swiftFeatures.collectAsStateWithLifecycle()
     SectionCard(title = t("Driving"), subtitle = if (locked) t("Locked while driving") else t("Automatic features for long rides")) {
         Toggle(t("Record trips automatically (engine on → log, off → save & upload)"), autoTrips, !locked, vm.drive::setAutoTrips)
-        Toggle(t("Turbo cool-down timer after hard driving"), cooldownOn, !locked, vm.drive::setCooldownOn)
-        Toggle(t("Warm-up guide (lower rev limit while cold)"), warmUpOn, !locked, vm.drive::setWarmUpOn)
+        // Tuned for the Swift's K14C engine: only for Suzuki (and while the make is unknown).
+        Toggle(t("Turbo cool-down timer after hard driving"), cooldownOn && swift, !locked && swift, vm.drive::setCooldownOn)
+        Toggle(t("Warm-up guide (lower rev limit while cold)"), warmUpOn && swift, !locked && swift, vm.drive::setWarmUpOn)
+        if (!swift) {
+            Text(t("Not available for this car: these two are tuned for Suzuki engines."), style = MaterialTheme.typography.bodySmall, color = Palette.TextFaint)
+        }
         Toggle(t("Lock settings and editing while driving"), lockOn, !locked, vm.drive::setLockOn)
     }
     FuelSettingsCard(vm, !locked)

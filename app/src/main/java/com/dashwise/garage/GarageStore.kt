@@ -55,9 +55,14 @@ class GarageStore(private val context: Context, private val prefs: Prefs, privat
             // First start (or after an update from a version without cars): one car with today's fuel settings.
             listOf(Car.new(t("My car")).copy(fuelType = prefs.fuelType, fuelPrice = prefs.fuelPrice))
         }
-        _cars.value = cars
-        _activeId.value = cars.firstOrNull { it.id == active }?.id ?: cars.first().id
-        if (loaded.isEmpty()) save()
+        // Older versions kept the full VIN in garage.json: keep only the hash, maker code and year.
+        val migrated = cars.map { c -> c.legacyVin?.let { v -> if (Vin.plausible(v)) c.withVin(v, prefs.vinSalt) else c.copy(legacyVin = null) } ?: c }
+        _cars.value = migrated
+        _activeId.value = migrated.firstOrNull { it.id == active }?.id ?: migrated.first().id
+        if (loaded.isEmpty() || migrated != cars) {
+            if (migrated != cars) DebugLog.log("GARAGE", "removed stored VINs (kept a hash, maker code and model year)")
+            save()
+        }
     }
 
     val activeCar: StateFlow<Car> = combine(_cars, _activeId) { list, id -> list.firstOrNull { it.id == id } ?: list.first() }
@@ -91,7 +96,8 @@ class GarageStore(private val context: Context, private val prefs: Prefs, privat
     }
 
     fun add(name: String, vin: String? = null): Car {
-        val car = Car.new(name.trim().ifBlank { t("Car %1\$s", _cars.value.size + 1) }, vin)
+        val base = Car.new(name.trim().ifBlank { t("Car %1\$s", _cars.value.size + 1) })
+        val car = if (vin != null && Vin.plausible(vin)) base.withVin(vin, prefs.vinSalt) else base
         synchronized(lock) { _cars.value = _cars.value + car }
         select(car.id)
         return car
@@ -138,16 +144,17 @@ class GarageStore(private val context: Context, private val prefs: Prefs, privat
      */
     fun onVin(vin: String?) {
         if (!Vin.plausible(vin)) return
-        val known = _cars.value.firstOrNull { it.vin == vin }
+        val key = Vin.key(vin!!, prefs.vinSalt)
+        val known = _cars.value.firstOrNull { it.vinKey == key }
         when {
             known != null -> if (known.id != _activeId.value) {
                 select(known.id)
                 _events.tryEmit(t("Recognised %1\$s", known.name))
                 DebugLog.log("GARAGE", "recognised car ${known.name} by VIN")
             }
-            active.vin == null -> {
-                updateActive { it.copy(vin = vin) }
-                DebugLog.log("GARAGE", "VIN stored for ${active.name}")
+            active.vinKey == null -> {
+                updateActive { it.withVin(vin, prefs.vinSalt) }
+                DebugLog.log("GARAGE", "car recognition set up for ${active.name} (VIN hash only)")
             }
             else -> {
                 val car = add(Vin.defaultName(vin), vin)

@@ -446,7 +446,7 @@ private fun StatusCard(link: BleTransport.LinkState, session: ObdSession.State, 
         if (link is BleTransport.LinkState.Ready && session is ObdSession.State.Ready) {
             Spacer(Modifier.height(16.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(32.dp)) {
-                Stat("VIN", session.vin ?: "—")
+                Stat("VIN", com.dashwise.garage.Vin.masked(session.vin))
                 Stat(if (link.mtu > 0) "MTU" else "Link", if (link.mtu > 0) "${link.mtu}" else "Classic")
                 Stat(t("Adapter"), com.dashwise.ble.AdapterNames.display(link.name) ?: "—")
             }

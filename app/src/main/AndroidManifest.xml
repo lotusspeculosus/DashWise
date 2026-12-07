@@ -60,6 +60,11 @@
             android:name=".update.UpdateJobService"
             android:exported="false"
             android:permission="android.permission.BIND_JOB_SERVICE" />
+        <!-- Sends queued compatibility reports / deep-scan chunks when the phone is online. -->
+        <service
+            android:name=".contrib.OutboxJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

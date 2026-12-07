@@ -1,4 +1,4 @@
-# DashWise hu – generated, 711/723 strings. Native review welcome.
+# DashWise hu – generated, 713/725 strings. Native review welcome.
 No stored trouble codes.	Nincs tárolt hibakód.
 Could not read codes: %1$s	A kódok olvasása sikertelen: %1$s
 Your car	Az autód
@@ -710,3 +710,5 @@ Advanced	Speciális
 About	Névjegy
 Scanner	Szkenner
 Decode	Dekódolás
+Compatibility report	Kompatibilitási jelentés
+What this car supports	Mit támogat ez az autó

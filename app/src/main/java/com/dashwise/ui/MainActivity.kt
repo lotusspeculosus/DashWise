@@ -129,6 +129,9 @@ data class AppStatus(
 class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val c = container
     val garageEvents = c.garage.events
+    val askCompatConsent = c.compat.askConsent
+    fun answerCompat(yes: Boolean, nick: String) = c.compat.answerConsent(yes, nick)
+    fun laterCompat() = c.compat.dismissConsent()
     val status: StateFlow<AppStatus> = combine(
         c.transport.state, c.session.state, c.live.readings, c.logger.state,
         combine(c.recorder.state, c.scanner.progress) { r, s -> r to s },
@@ -151,7 +154,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             logging = log.recording,
             decodeRecording = rec.recording,
             scanPercent = if (scan.running) (scan.fraction * 100).toInt() else null,
-            vin = (session as? ObdSession.State.Ready)?.vin,
+            vin = (session as? ObdSession.State.Ready)?.vin?.let { com.dashwise.garage.Vin.masked(it) },
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AppStatus())
 }
@@ -182,6 +185,15 @@ fun AppRoot(vm: MainViewModel = viewModel()) {
     val context = androidx.compose.ui.platform.LocalContext.current
     LaunchedEffect(Unit) {
         vm.garageEvents.collect { android.widget.Toast.makeText(context, it, android.widget.Toast.LENGTH_LONG).show() }
+    }
+
+    // One-time question after the first compatibility report: may it be uploaded?
+    val askCompat by vm.askCompatConsent.collectAsStateWithLifecycle()
+    if (askCompat) {
+        com.dashwise.ui.compat.CompatConsentDialog(
+            onAnswer = { yes, nick -> vm.answerCompat(yes, nick) },
+            onLater = vm::laterCompat,
+        )
     }
 
     // First time the ECU is ready, jump to the Live screen.

@@ -100,7 +100,7 @@ fun CarsCard(vm: GarageViewModel = viewModel()) {
                     )
                     Text(
                         listOfNotNull(
-                            car.vin?.let { "VIN …" + it.takeLast(6) } ?: t("VIN not read yet"),
+                            car.vinLabel ?: t("VIN not read yet"),
                             car.odometerKm?.let { km(it) },
                             t(com.dashwise.obd.FuelType.of(car.fuelType).label),
                         ).joinToString(" · "),

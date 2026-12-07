@@ -191,9 +191,17 @@ class LiveEngine(private val session: ObdSession, scope: CoroutineScope) {
         return localBlock(header, lid)
     }
 
+    /** Whether the Suzuki engine data block may be asked for at all (only Suzuki, or an unknown make). */
+    @Volatile var localBlocksAllowed: () -> Boolean = { true }
+
     private suspend fun localBlock(header: String, lid: Int): IntArray? = localMutex.withLock {
         val key = "$header:$lid"
         if (localSupported[key] == false) return@withLock null
+        if (!localBlocksAllowed()) { // another make: never send 21 00 there
+            localSupported[key] = false
+            rebuildAvailable()
+            return@withLock null
+        }
         if (session.bus != com.dashwise.elm.BusMode.CAN11) { // the Suzuki block lives on 11-bit CAN only
             localSupported[key] = false
             rebuildAvailable()

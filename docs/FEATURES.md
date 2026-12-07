@@ -47,12 +47,12 @@ STFT stay as they are.
 
 | Page | What it does |
 |---|---|
-| Connection | Bluetooth permission, scan for Bluetooth LE adapters, paired classic-Bluetooth adapters, known adapters, auto-connect, connection details. Debug builds add a **simulator** (a pretend car with moving values) |
+| Connection | Bluetooth permission, scan for Bluetooth LE adapters, paired classic-Bluetooth adapters, known adapters, auto-connect, connection details. Debug builds add a **simulator** (a pretend car with moving values). **This car → Compatibility report** (see below) |
 | Cloud backup | Optional uploads to your own server: Sign in with Google, last-drive upload status, auto-upload, Wi-Fi only, download or delete all your data |
 | Driving | Automatic trips, turbo cool-down timer, warm-up guide, lock settings while driving |
 | Android Auto | Only in builds with Android Auto. The six values on the car screen, a preview, open DashWise when Android Auto starts ([ANDROID_AUTO.md](ANDROID_AUTO.md)) |
 | Display | Night mode (auto / day / night), dim at night, metric or imperial for every gauge in one tap |
-| Cars | Several cars, each with its own trips, fuel type, fuel price and maintenance. Recognised by the VIN when you connect ("new car" / "recognised your other car") |
+| Cars | Several cars, each with its own trips, fuel type, fuel price and maintenance. Recognised when you connect ("new car" / "recognised your other car") by a salted hash of the VIN – the VIN itself is never stored, only the maker code (VIN 1–3) and model year |
 | Maintenance | Oil-change and service reminders by distance and/or months, service history, odometer (from the car via PID A6 when it has one, otherwise entered once and counted up by trips) |
 | Your car | Which standard values your engine reports, mode 22 / data block status |
 | Diagnosis | Stored trouble codes explained in plain words with a severity (generic SAE codes), emission readiness monitors. Freeze frames are prepared but stay off until mode 02 is on the whitelist ([SAFETY.md](SAFETY.md)) |
@@ -61,6 +61,24 @@ STFT stay as they are.
 | Advanced | **Scanner** (mode 22 DID sweep), **Decode**, adapter traffic log, debug log |
 | Feedback & ideas | Send an idea, a problem or a question to the developer – anonymously (message, type, app/Android version; an e-mail only if you want a reply; a scrubbed debug log only if ticked). Needs a build with a server set up |
 | About | Version, **app updates**, what you need, safety, legal |
+
+## Compatibility report (Settings → Connection → This car)
+
+Made automatically the first time DashWise connects to a car it hasn't seen (also: **Run again**).
+It asks the adapter and the car with read-only requests only: `ATI`, `ATDPN`, the broadcast `01 00`
+(every control unit that answers, by its ID), the supported-PID bitmaps `01 00 … 01 C0`, and the VIN
+(`09 02`) – of which only the maker code (VIN 1–3) and the model year are kept.
+
+- Every standard live value in green (supported) or grey, with a summary such as *"29 of 62 live values supported"*.
+- Live tiles for values the car doesn't report are greyed out with *"Not supported by this car"*.
+- **Swift features** (Suzuki engine data block / oil temperature, warm-up rpm limit, turbo cool-down)
+  only run when the make is Suzuki (or unknown because the car gives no VIN); otherwise they show
+  *"Not available for this car"* and the Suzuki-only request `21 00` is never sent.
+- **Share report**: readable text plus the JSON file.
+- **Share with the developer**: asked once after the first report. When allowed, the report is uploaded
+  anonymously (report, app and Android version, adapter name, a random tester id, an optional
+  nickname) through a queue that retries until the server has it – also after the app was closed.
+  Never the full VIN, never a location. The simulator's reports are never uploaded.
 
 ## App updates (Settings → About)
 

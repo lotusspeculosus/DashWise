@@ -14,7 +14,18 @@ import java.util.UUID
 data class Car(
     val id: String,
     val name: String,
-    val vin: String? = null,
+    /**
+     * The VIN is never stored. [vinKey] is a salted hash (salt per install) that only serves to
+     * recognise the car again; [wmi] (maker code, VIN 1–3) and [modelYear] are what is kept in clear.
+     */
+    val vinKey: String? = null,
+    val wmi: String? = null,
+    val modelYear: Int? = null,
+    /** Community "family" (hash of VIN 1–8 + 10, see Community.family) and its label. */
+    val familyKey: String? = null,
+    val familyLabel: String? = null,
+    /** Only while reading an old garage.json that still held the full VIN; converted at once, never written. */
+    val legacyVin: String? = null,
     val fuelType: String = "PETROL",
     val fuelPrice: Double = 0.0,
     val trackedKm: Double = 0.0,
@@ -24,6 +35,20 @@ data class Car(
     val services: List<ServiceEntry> = emptyList(),
     val created: Long = 0,
 ) {
+    val hasVin: Boolean get() = vinKey != null
+
+    /** "VIN TSM… · 2020": what the app shows instead of the VIN. */
+    val vinLabel: String? get() = wmi?.let { w -> "VIN $w…" + (modelYear?.let { " · $it" } ?: "") }
+
+    /** This car with what is kept from [vin] (salted hash, maker code, model year, family); never the VIN. */
+    fun withVin(vin: String, salt: String): Car {
+        val fam = com.dashwise.community.Community.family(vin)
+        return copy(
+            vinKey = Vin.key(vin, salt), wmi = vin.take(3), modelYear = Vin.modelYear(vin),
+            familyKey = fam?.key, familyLabel = fam?.label, legacyVin = null,
+        )
+    }
+
     /** The real odometer, if known. */
     val odometerKm: Double? get() = odoOffset?.let { trackedKm + it }
 
@@ -32,7 +57,9 @@ data class Car(
     fun toOdometer(tracked: Double): Double? = odoOffset?.let { tracked + it }
 
     fun toJson(): JSONObject = JSONObject()
-        .put("id", id).put("name", name).put("vin", vin ?: JSONObject.NULL)
+        .put("id", id).put("name", name)
+        .put("vinKey", vinKey ?: JSONObject.NULL).put("wmi", wmi ?: JSONObject.NULL).put("modelYear", modelYear ?: JSONObject.NULL)
+        .put("familyKey", familyKey ?: JSONObject.NULL).put("familyLabel", familyLabel ?: JSONObject.NULL)
         .put("fuelType", fuelType).put("fuelPrice", fuelPrice)
         .put("trackedKm", trackedKm).put("odoOffset", odoOffset ?: JSONObject.NULL).put("odoFromCar", odoFromCar)
         .put("items", JSONArray(items.map { it.toJson() }))
@@ -40,14 +67,19 @@ data class Car(
         .put("created", created)
 
     companion object {
-        fun new(name: String, vin: String? = null, now: Long = System.currentTimeMillis()) =
-            Car(UUID.randomUUID().toString(), name, vin, created = now)
+        fun new(name: String, now: Long = System.currentTimeMillis()) =
+            Car(UUID.randomUUID().toString(), name, created = now)
 
         fun fromJson(o: JSONObject): Car? = runCatching {
             Car(
                 id = o.getString("id"),
                 name = o.optString("name", "Car").ifBlank { "Car" },
-                vin = o.str("vin"),
+                vinKey = o.str("vinKey"),
+                wmi = o.str("wmi")?.take(3),
+                modelYear = o.num("modelYear")?.toInt(),
+                familyKey = o.str("familyKey"),
+                familyLabel = o.str("familyLabel"),
+                legacyVin = o.str("vin"),
                 fuelType = o.optString("fuelType", "PETROL"),
                 fuelPrice = o.optDouble("fuelPrice", 0.0).finite(0.0),
                 trackedKm = o.optDouble("trackedKm", 0.0).finite(0.0),
@@ -240,7 +272,16 @@ object Vin {
         "LRW" to "Tesla", "5YJ" to "Tesla", "XP7" to "Tesla", "LVS" to "Ford", "1G1" to "Chevrolet", "1C4" to "Jeep",
     )
 
-    fun maker(vin: String): String? = makers[vin.take(3)] ?: makers[vin.take(2)]
+    /** The maker from a VIN or just its first 3 characters (WMI). */
+    fun maker(vin: String): String? = makers[vin.take(3).uppercase()] ?: makers[vin.take(2).uppercase()]
+
+    /** Salted hash to recognise a car without keeping its VIN. */
+    fun key(vin: String, salt: String): String =
+        java.security.MessageDigest.getInstance("SHA-256").digest("dashwise-vin|$salt|$vin".toByteArray())
+            .joinToString("") { "%02x".format(it) }.take(32)
+
+    /** For the screen: maker code only, e.g. "TSM…". */
+    fun masked(vin: String?): String = if (vin == null) "—" else vin.take(3) + "…"
 
     /** Model year from position 10 (30-year cycle): the most recent year not after next year. */
     fun modelYear(vin: String, thisYear: Int = Calendar.getInstance().get(Calendar.YEAR)): Int? {

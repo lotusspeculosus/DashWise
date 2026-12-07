@@ -23,6 +23,7 @@ import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -71,6 +72,25 @@ class AppContainer(val app: Application) {
     val drive = com.dashwise.drive.DriveMonitor(app, prefs, session, live, logger, cloud, scope)
 
     val garage = com.dashwise.garage.GarageStore(app, prefs, scope)
+    val outbox = com.dashwise.contrib.Outbox(app, cloud, scope)
+    val compat = com.dashwise.compat.CompatManager(app, prefs, session, live, cloud, outbox, scope)
+
+    /**
+     * The make of the connected car (from the VIN's maker code), or of the car used last. Null when
+     * no VIN is known: then nothing is switched off.
+     */
+    val carBrand: StateFlow<String?> = kotlinx.coroutines.flow.combine(session.state, garage.activeCar) { st, car ->
+        val vin = (st as? ObdSession.State.Ready)?.vin?.takeIf { com.dashwise.garage.Vin.plausible(it) }
+        (vin ?: car.wmi)?.let { com.dashwise.garage.Vin.maker(it) ?: com.dashwise.compat.CompatReport.OTHER }
+    }.stateIn(scope, kotlinx.coroutines.flow.SharingStarted.Eagerly, null)
+
+    /**
+     * Swift features (Suzuki engine data block 21 00 / oil temperature, warm-up rpm limit, turbo
+     * cool-down): on for Suzuki, and while the make is unknown; "Not available for this car" for
+     * any other make.
+     */
+    val swiftFeatures: StateFlow<Boolean> = carBrand.map { it == null || it == "Suzuki" }
+        .stateIn(scope, kotlinx.coroutines.flow.SharingStarted.Eagerly, true)
     val updater = com.dashwise.update.Updater(app, prefs, cloud, scope)
     /** Trips of the car that is selected now. */
     val activeTrips = kotlinx.coroutines.flow.combine(drive.trips, garage.activeId) { t, id -> garage.tripsFor(id, t) }
@@ -78,6 +98,9 @@ class AppContainer(val app: Application) {
 
     init {
         live.fuelType = { com.dashwise.obd.FuelType.of(prefs.fuelType) }
+        live.localBlocksAllowed = { swiftFeatures.value }
+        drive.swiftFeatures = { swiftFeatures.value }
+        outbox.kick() // anything left from last time
         drive.carId = { garage.activeId.value }
         drive.onTripSaved = { garage.onTrip(it) }
         garage.checkDates()

@@ -91,6 +91,25 @@ class Prefs(context: Context) {
         get() = sp.getString("lastName", null)
         set(v) = sp.edit().putString("lastName", v).apply()
 
+    /** Random per install: salt for the VIN hash that recognises cars (the VIN itself is never stored). */
+    val vinSalt: String
+        get() = sp.getString("vinSalt", null) ?: java.util.UUID.randomUUID().toString().also { sp.edit().putString("vinSalt", it).apply() }
+
+    /** Random anonymous tester id for compatibility reports and deep scans, made once per install. */
+    val testerId: String
+        get() = sp.getString("testerId", null) ?: ("t-" + java.util.UUID.randomUUID().toString().replace("-", "").take(16))
+            .also { sp.edit().putString("testerId", it).apply() }
+
+    /** Upload compatibility reports: null = not asked yet, true/false = the answer (asked once). */
+    var compatUpload: Boolean?
+        get() = if (sp.contains("compatUpload")) sp.getBoolean("compatUpload", false) else null
+        set(v) = sp.edit().apply { if (v == null) remove("compatUpload") else putBoolean("compatUpload", v) }.apply()
+
+    /** Optional nickname / car description sent with compatibility reports. */
+    var testerNickname: String
+        get() = sp.getString("testerNickname", "") ?: ""
+        set(v) = sp.edit().putString("testerNickname", v.take(60)).apply()
+
     var autoConnect: Boolean
         get() = sp.getBoolean("autoConnect", true)
         set(v) = sp.edit().putBoolean("autoConnect", v).apply()

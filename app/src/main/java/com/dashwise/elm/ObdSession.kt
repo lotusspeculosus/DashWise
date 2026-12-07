@@ -27,7 +27,10 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope) {
     sealed interface State {
         data object Offline : State
         data class Initializing(val step: String) : State
-        data class Ready(val adapter: String, val vin: String?) : State
+        data class Ready(val adapter: String, val vin: String?) : State {
+            /** Logged as state changes: never with the full VIN (only the maker code). */
+            override fun toString() = "Ready(adapter=$adapter, vin=${vin?.let { it.take(3) + "…" } ?: "none"})"
+        }
         data class InitFailed(val message: String, val attempt: Int) : State
     }
 

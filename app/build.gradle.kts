@@ -9,6 +9,8 @@ val localProps = Properties().apply {
 }
 // A test build can point somewhere else with -Pdashwise.serverUrl=… (e.g. a local PHP server).
 val serverUrl: String = (findProperty("dashwise.serverUrl") as String?) ?: localProps.getProperty("dashwise.serverUrl", "")
+// Token for compatibility reports / deep scans (sent as X-App-Token; same as contrib_token on the server).
+val contribToken: String = (findProperty("dashwise.contribToken") as String?) ?: localProps.getProperty("dashwise.contribToken", "")
 // Android Auto is off unless the build runs with -PenableAndroidAuto=true (or enableAndroidAuto=true in
 // gradle.properties). Off = the car service, its receiver and metadata are not in the manifest at all.
 val enableAndroidAuto: Boolean = (findProperty("enableAndroidAuto") as String?)?.trim()?.toBoolean() ?: false
@@ -34,6 +36,7 @@ android {
         versionName = "1.1"
         buildConfigField("String", "SERVER_URL", "\"" + serverUrl + "\"")
         buildConfigField("boolean", "ENABLE_ANDROID_AUTO", enableAndroidAuto.toString())
+        buildConfigField("String", "CONTRIB_TOKEN", "\"" + contribToken.filter { it.isLetterOrDigit() || it == '_' } + "\"")
     }
 
     buildTypes {

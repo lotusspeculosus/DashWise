@@ -44,6 +44,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
@@ -248,6 +249,7 @@ fun LiveScreen(vm: LiveViewModel = viewModel()) {
                 val data = GaugeData.of(signal, item.settings, readings[signal.id], history[signal.id].orEmpty(), extremes[signal.id], now)
                 GaugeTile(
                     data, item, editing, isFirst = index == 0, isLast = index == items.lastIndex, height = if (compact) 190.dp else 250.dp,
+                    unsupported = supportedPids != null && vm.isSupported(signal) == false,
                     modifier = Modifier.animateItem(),
                     onOpen = if (locked) null else ({ openGauge = item.signalId }),
                     onMove = { vm.move(item.signalId, it) },
@@ -333,6 +335,7 @@ private fun GaugeTile(
     isFirst: Boolean,
     isLast: Boolean,
     height: androidx.compose.ui.unit.Dp,
+    unsupported: Boolean,
     modifier: Modifier,
     onOpen: (() -> Unit)?,
     onMove: (Int) -> Unit,
@@ -352,7 +355,15 @@ private fun GaugeTile(
                 else Modifier,
             ),
     ) {
-        Gauge(data, item.style, Modifier.fillMaxSize())
+        // A value this car doesn't report: greyed out, with the reason (compatibility report).
+        Gauge(data, item.style, Modifier.fillMaxSize().then(if (unsupported) Modifier.alpha(0.3f) else Modifier))
+        if (unsupported && !editing) {
+            Text(
+                t("Not supported by this car"),
+                Modifier.align(Alignment.Center).background(Palette.Card.copy(alpha = 0.85f), RoundedCornerShape(10.dp)).padding(horizontal = 10.dp, vertical = 6.dp),
+                style = MaterialTheme.typography.labelLarge, color = Palette.TextDim,
+            )
+        }
         AnimatedVisibility(editing, modifier = Modifier.align(Alignment.BottomCenter), enter = fadeIn(), exit = fadeOut()) {
             Row(
                 Modifier

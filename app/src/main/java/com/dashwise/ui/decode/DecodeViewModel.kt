@@ -147,7 +147,9 @@ class DecodeViewModel(app: Application) : AndroidViewModel(app) {
     val community: StateFlow<CommunityState> = _community.asStateFlow()
 
     /** The car family of the car in use (null until its VIN has been read once). */
-    val family: com.dashwise.community.Community.Family? get() = com.dashwise.community.Community.family(c.garage.active.vin)
+    val family: com.dashwise.community.Community.Family? get() = c.garage.active.let { car ->
+        car.familyKey?.let { com.dashwise.community.Community.Family(it, car.familyLabel ?: "Car") }
+    }
     val serverAvailable: Boolean get() = c.cloud.canSendFeedback
 
     fun setCommunityShare(on: Boolean) {

@@ -121,6 +121,28 @@ class CloudClient(private val config: () -> CloudConfig) {
         }
     }
 
+    /**
+     * Compatibility reports and deep-scan chunks: no sign-in, authorised with the build's
+     * contribution token in X-App-Token. Returns the server's answer.
+     */
+    suspend fun postContribution(action: String, body: JSONObject, token: String): JSONObject =
+        withContext(Dispatchers.IO) {
+            val conn = open(action, "POST", auth = false)
+            conn.doOutput = true
+            conn.setRequestProperty("Content-Type", "application/json")
+            conn.setRequestProperty("X-App-Token", token)
+            try {
+                conn.outputStream.use { it.write(body.toString().toByteArray()) }
+                readJson(conn)
+            } catch (e: IOException) {
+                throw CloudException("No connection to the server: ${e.message}", retryable = true)
+            } catch (e: JSONException) {
+                throw CloudException(UNEXPECTED)
+            } finally {
+                conn.disconnect()
+            }
+        }
+
     private fun account(a: JSONObject) = AccountInfo(
         email = a.optString("email"),
         files = a.optInt("files"),

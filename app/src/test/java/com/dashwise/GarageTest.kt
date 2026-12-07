@@ -79,7 +79,7 @@ class GarageTest {
     @Test
     fun jsonRoundTripAndDamagedData() {
         val c = Maintenance.logService(
-            Car("c", "Swift", vin = "TSMAZC53S00123456", fuelType = "E10", fuelPrice = 1.9, trackedKm = 1234.5, odoOffset = 50_000.0, created = 5),
+            Car("c", "Swift", vinKey = "abc123", wmi = "TSM", modelYear = 2020, fuelType = "E10", fuelPrice = 1.9, trackedKm = 1234.5, odoOffset = 50_000.0, created = 5),
             ServiceEntry("s", t0, 1_000.0, listOf("oil"), "5W-30", 89.0),
         )
         val (list, active) = Car.listFromJson(Car.listToJson(listOf(c), "c"))
@@ -105,5 +105,24 @@ class GarageTest {
         assertEquals(2026, Vin.modelYear("TSMAZC53ST0123456", thisYear = 2026))
         assertEquals("Suzuki (2020)", Vin.defaultName("TSMAZC53SL0123456").replace(Regex("\\(\\d+\\)"), "(2020)"))
         assertEquals("Car", Vin.defaultName("garbage"))
+    }
+
+    @Test
+    fun vinIsNeverStored() {
+        val vin = "TSMAZC53SL0123456"
+        // A car saved by an older version still has the VIN: it is read once and replaced by the hash.
+        val old = Car.fromJson(org.json.JSONObject().put("id", "c").put("name", "Swift").put("vin", vin))!!
+        assertEquals(vin, old.legacyVin)
+        val migrated = old.withVin(old.legacyVin!!, "salt-1")
+        val json = migrated.toJson().toString()
+        assertFalse(json.contains(vin))
+        assertFalse(json.contains("\"vin\""))
+        assertEquals("TSM", migrated.wmi)
+        assertEquals(Vin.key(vin, "salt-1"), migrated.vinKey)
+        assertTrue(migrated.hasVin)
+        // same car, other install: other key
+        assertFalse(Vin.key(vin, "salt-1") == Vin.key(vin, "salt-2"))
+        assertEquals("TSM…", Vin.masked(vin))
+        assertEquals(null, Car.fromJson(org.json.JSONObject(json))!!.legacyVin)
     }
 }
