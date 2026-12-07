@@ -9,6 +9,9 @@ val localProps = Properties().apply {
 }
 // A test build can point somewhere else with -Pdashwise.serverUrl=… (e.g. a local PHP server).
 val serverUrl: String = (findProperty("dashwise.serverUrl") as String?) ?: localProps.getProperty("dashwise.serverUrl", "")
+// Android Auto is off unless the build runs with -PenableAndroidAuto=true (or enableAndroidAuto=true in
+// gradle.properties). Off = the car service, its receiver and metadata are not in the manifest at all.
+val enableAndroidAuto: Boolean = (findProperty("enableAndroidAuto") as String?)?.trim()?.toBoolean() ?: false
 val buildNumber: Int = ((System.currentTimeMillis() / 60_000L) - 29_453_760L).toInt().coerceAtLeast(2)
 
 plugins {
@@ -30,6 +33,7 @@ android {
         versionCode = buildNumber
         versionName = "1.1"
         buildConfigField("String", "SERVER_URL", "\"" + serverUrl + "\"")
+        buildConfigField("boolean", "ENABLE_ANDROID_AUTO", enableAndroidAuto.toString())
     }
 
     buildTypes {
@@ -50,6 +54,14 @@ android {
 
     testOptions {
         unitTests.isIncludeAndroidResources = true // Robolectric (Android Auto screen tests)
+    }
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.sources.manifests.addStaticManifestFile(
+            if (enableAndroidAuto) "src/androidAuto/AndroidManifest.xml" else "src/noAndroidAuto/AndroidManifest.xml"
+        )
     }
 }
 

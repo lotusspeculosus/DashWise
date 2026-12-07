@@ -37,7 +37,8 @@ class ObdApp : Application() {
         DebugLog.init(this)
         com.dashwise.i18n.I18n.init(this)
         container = AppContainer(this)
-        com.dashwise.auto.AutoLauncher.start(this, container)
+        if (com.dashwise.BuildConfig.ENABLE_ANDROID_AUTO) com.dashwise.auto.AutoLauncher.start(this, container)
+        DebugLog.log("App", "Android Auto " + if (com.dashwise.BuildConfig.ENABLE_ANDROID_AUTO) "enabled in this build" else "not in this build")
         if (container.updater.available && container.prefs.autoUpdate) {
             com.dashwise.update.UpdateJobService.schedule(this)
             container.updater.checkSoon() // at most every few hours, see Updater

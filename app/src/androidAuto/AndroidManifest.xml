@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android Auto parts of the app. Merged into the app only when the build runs with
+     -PenableAndroidAuto=true (see app/build.gradle.kts). Without it the phone/tablet app has no
+     car service at all, so Android Auto never lists or starts DashWise. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Android Auto full-screen dashboard: draw on the car display (navigation-category apps only). -->
+    <uses-permission android:name="androidx.car.app.ACCESS_SURFACE" />
+    <uses-permission android:name="androidx.car.app.NAVIGATION_TEMPLATES" />
+
+    <application>
+        <!-- Android Auto. NAVIGATION gives the app a drawing surface for the full-screen dashboard
+             (personal use: Android Auto only allows that for trusted apps, e.g. via UnknownAuto).
+             IOT keeps the classic template grid working. -->
+        <service
+            android:name=".auto.DashWiseCarAppService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="androidx.car.app.CarAppService" />
+                <category android:name="androidx.car.app.category.NAVIGATION" />
+                <category android:name="androidx.car.app.category.IOT" />
+            </intent-filter>
+        </service>
+        <!-- Wakes the app when Bluetooth connects (wireless Android Auto) so it can offer to open on the car screen. -->
+        <receiver
+            android:name=".auto.BluetoothWakeReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.bluetooth.device.action.ACL_CONNECTED" />
+            </intent-filter>
+        </receiver>
+        <meta-data
+            android:name="androidx.car.app.minCarApiLevel"
+            android:value="1" />
+        <meta-data
+            android:name="com.google.android.gms.car.application"
+            android:resource="@xml/automotive_app_desc" />
+    </application>
+</manifest>

@@ -1,5 +1,20 @@
 # Android Auto
 
+## Switched off by default
+
+Android Auto is **not in a normal build**. The car service, its Bluetooth wake-up receiver and the
+Android Auto metadata only get into the app when you build with the Gradle property
+`enableAndroidAuto=true`:
+
+```bash
+./gradlew installDebug -PenableAndroidAuto=true
+```
+
+Without it (the default in `gradle.properties`), `src/noAndroidAuto/AndroidManifest.xml` also removes
+the helper components the Car App Library adds by itself. Android Auto then never lists or starts
+DashWise, and Settings has no Android Auto page. The phone/tablet app works the same either way.
+`BuildConfig.ENABLE_ANDROID_AUTO` tells the code which build it is.
+
 DashWise shows live engine data on the car screen in two ways, switchable on the phone in
 **Settings → Android Auto** (the car screen changes straight away):
 

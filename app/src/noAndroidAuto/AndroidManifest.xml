@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Merged in when Android Auto is OFF (the default). Removes the helper components the Car App
+     Library adds by itself, so a phone/tablet build has nothing Android Auto could bind to. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <service
+            android:name="androidx.car.app.CarAppMetadataHolderService"
+            tools:node="remove" />
+        <activity
+            android:name="androidx.car.app.CarAppPermissionActivity"
+            tools:node="remove" />
+        <receiver
+            android:name="androidx.car.app.notification.CarAppNotificationBroadcastReceiver"
+            tools:node="remove" />
+    </application>
+</manifest>

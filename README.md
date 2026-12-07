@@ -64,6 +64,9 @@ Requirements: Android Studio (or its bundled JDK) and the Android SDK, platform 
 # APK: app/build/outputs/apk/debug/app-debug.apk
 ```
 
+Android Auto is off by default. Add `-PenableAndroidAuto=true` to build it in
+([docs/ANDROID_AUTO.md](docs/ANDROID_AUTO.md)).
+
 The build uses AGP 9, Kotlin 2.3 with Jetpack Compose, Room, and the Android for Cars App Library 1.7.
 Every build gets a higher `versionCode` (minutes since 2026-01-01 UTC), so a newer build always counts
 as an update.

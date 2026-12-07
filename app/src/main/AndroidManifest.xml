@@ -23,9 +23,6 @@
 
     <!-- Uploads to your own API (server/public/obd/api.php) -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- Android Auto full-screen dashboard: draw on the car display (navigation-category apps only). -->
-    <uses-permission android:name="androidx.car.app.ACCESS_SURFACE" />
-    <uses-permission android:name="androidx.car.app.NAVIGATION_TEMPLATES" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- App updates from your own server: Android's install screen (always asks first) and a
          periodic check that survives a reboot. -->
@@ -56,32 +53,8 @@
             android:exported="false"
             android:foregroundServiceType="connectedDevice" />
 
-        <!-- Android Auto. NAVIGATION gives the app a drawing surface for the full-screen dashboard
-             (personal use: Android Auto only allows that for trusted apps, e.g. via UnknownAuto).
-             IOT keeps the classic template grid working. -->
-        <service
-            android:name=".auto.DashWiseCarAppService"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="androidx.car.app.CarAppService" />
-                <category android:name="androidx.car.app.category.NAVIGATION" />
-                <category android:name="androidx.car.app.category.IOT" />
-            </intent-filter>
-        </service>
-        <!-- Wakes the app when Bluetooth connects (wireless Android Auto) so it can offer to open on the car screen. -->
-        <receiver
-            android:name=".auto.BluetoothWakeReceiver"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.bluetooth.device.action.ACL_CONNECTED" />
-            </intent-filter>
-        </receiver>
-        <meta-data
-            android:name="androidx.car.app.minCarApiLevel"
-            android:value="1" />
-        <meta-data
-            android:name="com.google.android.gms.car.application"
-            android:resource="@xml/automotive_app_desc" />
+        <!-- Android Auto lives in src/androidAuto/AndroidManifest.xml and is only merged in with
+             -PenableAndroidAuto=true. -->
 
         <service
             android:name=".update.UpdateJobService"
