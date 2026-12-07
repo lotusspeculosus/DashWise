@@ -80,6 +80,29 @@ It asks the adapter and the car with read-only requests only: `ATI`, `ATDPN`, th
   nickname) through a queue that retries until the server has it – also after the app was closed.
   Never the full VIN, never a location. The simulator's reports are never uploaded.
 
+## Help add your car (Settings → Connection → This car)
+
+A read-only **deep scan** that finds where a car keeps its own (manufacturer) values, so they can be
+named once and added for everyone with the same make. Offered once for a new car whose make has no
+DashWise profile yet; the answer is remembered for that car.
+
+- Only service `22` (read data by identifier), only to the control units that answered `01 00` on
+  CAN `7E0`–`7E7` – engine (`7E0`) and gearbox (`7E1`) first. Airbag, ABS and body units are never
+  asked. The VIN and serial-number DIDs (`F190`, `F18C`, `F1A0`–`F1A2`) are skipped, and any reply
+  that contains the VIN or looks like one is dropped on the phone.
+- **Phase A**: the common DID areas (about 5,000 per control unit, a few minutes). **Phase B**
+  (optional): everything else in `0000`–`FFFF` (about an hour).
+- Progress, values found and time left; **Pause / Continue**. It keeps running with the screen off
+  (the connection notification shows the progress), survives the app being closed, and **pauses by
+  itself** when the car moves or the battery drops below 12 V – park and keep the engine idling.
+  Finding which values exist gains nothing from driving and would slow down the live values.
+- **Cold-start recording** (optional, 15 minutes, driving allowed): the values found next to coolant,
+  rpm, speed and the other standard values – that is what shows which number is which.
+- Uploaded in parts through the same retrying queue, then *"Uploaded, thank you!"* with the **scan
+  ID** (send it via Feedback to have the scan deleted). The simulator never uploads.
+- Published profiles: when the developer has labelled a make's values, the app downloads that
+  make's profile on start and uses it like the built-in DID database.
+
 ## App updates (Settings → About)
 
 Only in builds with your own server. The app asks the server every few hours (and at start-up) whether

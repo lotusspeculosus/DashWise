@@ -68,10 +68,13 @@ desktop-head-unit.exe -c config/default_720p.ini  # 1280 × 720
 
 ## Installing your own build so Android Auto lists it
 
-**In the app:** Settings → Android Auto → *Set up Android Auto* walks through the four steps below
-with one **Do it now** button for the next one. It checks what an app can check (Android Auto
-installed, DashWise installed "from Google Play", the car has opened DashWise before) and opens
-Android Auto's settings for the developer switch, which no other app can read or set.
+**In the app:** Settings → Android Auto → *Set up Android Auto* – three steps with one **Do it now**
+button for the next one: install Android Auto (opens the Play Store), turn on *Unknown sources* in
+Android Auto's developer settings (opens Android Auto's settings and says what to tap), open DashWise
+on the car screen (ticks itself once the car has opened it). Tested with the DHU: with *Unknown
+sources* on, Android Auto lists DashWise even when it was installed from a browser download
+(installer "none"), so the Google Play installer trick below is only a last resort – the card shows it
+under *Still not on the car screen?*.
 
 
 Android Auto only shows apps it trusts – normally apps from Google Play. For a sideloaded build:

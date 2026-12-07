@@ -72,6 +72,7 @@ enum class SettingsPage(val title: String, val subtitle: String, val inList: Boo
     SCANNER("Scanner", t("Mode 22 DID scanner"), inList = false),
     DECODE("Decode", t("Find what manufacturer values and engine data bytes mean"), inList = false),
     COMPAT(t("Compatibility report"), t("What this car supports"), inList = false),
+    DEEP_SCAN(t("Help add your car"), t("Find your car's own values"), inList = false),
 }
 
 class SettingsViewModel(app: Application) : AndroidViewModel(app) {
@@ -159,9 +160,11 @@ private fun PageContent(page: SettingsPage, onPage: (SettingsPage?) -> Unit) {
             ConnectionSettings()
             SectionCard(title = t("This car")) {
                 ToolRow(t("Compatibility report"), t("What this car reports and which values work. Made automatically on the first connection")) { onPage(SettingsPage.COMPAT) }
+                ToolRow(t("Help add your car"), t("A read-only deep scan that finds your car's own values, so they can be added for your make")) { onPage(SettingsPage.DEEP_SCAN) }
             }
         }
-        SettingsPage.COMPAT -> com.dashwise.ui.compat.CompatCard()
+        SettingsPage.COMPAT -> com.dashwise.ui.compat.CompatCard(onHelpAddCar = { onPage(SettingsPage.DEEP_SCAN) })
+        SettingsPage.DEEP_SCAN -> com.dashwise.ui.deepscan.DeepScanCard()
         SettingsPage.CLOUD -> CloudCard()
         SettingsPage.DRIVING -> DrivingSettingsCard(driveVm)
         SettingsPage.ANDROID_AUTO -> AutoTilesCard(driveVm)

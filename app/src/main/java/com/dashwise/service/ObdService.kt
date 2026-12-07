@@ -74,7 +74,8 @@ class ObdService : Service() {
         }
         if (observer == null) {
             observer = scope.launch {
-                combine(c.transport.state, c.session.state, c.logger.state, c.scanner.progress, c.recorder.state) { link, s, log, scan, rec ->
+                combine(c.transport.state, c.session.state, c.logger.state, combine(c.scanner.progress, c.deepScan.state) { a, b -> a to b }, c.recorder.state) { link, s, log, scans, rec ->
+                    val (scan, deep) = scans
                     buildString {
                         append(
                             when (link) {
@@ -92,6 +93,13 @@ class ObdService : Service() {
                         if (log.recording) append(" · " + t("logging %1\$s rows", log.rows))
                         if (rec.recording) append(" · " + t("decode recording"))
                         if (scan.running) append(" · " + t("scan %1\$s", "${(scan.fraction * 100).toInt()} %"))
+                        // "Help add your car" keeps going with the screen off; show where it is.
+                        when {
+                            deep?.recording?.running == true -> append(" · " + t("recording for your make"))
+                            deep?.status == com.dashwise.deepscan.DeepScanState.Status.RUNNING ->
+                                append(" · " + t("deep scan %1\$s", "${(deep.fraction * 100).toInt()} %"))
+                            deep?.status == com.dashwise.deepscan.DeepScanState.Status.WAITING -> append(" · " + t("deep scan waits (park, engine idling)"))
+                        }
                     }
                 }.distinctUntilChanged().collect { text ->
                     getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID, notification(text))

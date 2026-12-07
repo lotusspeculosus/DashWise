@@ -120,6 +120,8 @@ class CloudSync(private val context: Context, private val prefs: Prefs, private 
     suspend fun shareDecodes(family: String, label: String, installId: String, decodes: List<com.dashwise.community.Community.Decode>): Int =
         client.shareDecodes(family, label, installId, decodes)
 
+    suspend fun brandProfile(brand: String): org.json.JSONObject = client.brandProfile(brand)
+
     suspend fun communityDecodes(family: String): List<com.dashwise.community.Community.Decode> = client.communityDecodes(family)
 
     suspend fun updateCheck(currentCode: Int): com.dashwise.update.Release? = client.updateCheck(currentCode)

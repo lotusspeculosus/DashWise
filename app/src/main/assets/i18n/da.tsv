@@ -1,4 +1,4 @@
-# DashWise da – generated, 713/725 strings. Native review welcome.
+# DashWise da – generated, 845/857 strings. Native review welcome.
 No stored trouble codes.	Ingen gemte fejlkoder.
 Could not read codes: %1$s	Kunne ikke læse koder: %1$s
 Your car	Din bil
@@ -712,3 +712,135 @@ Scanner	Scanner
 Decode	Afkod
 Compatibility report	Kompatibilitetsrapport
 What this car supports	Hvad denne bil understøtter
+Help add your car	Hjælp med at tilføje din bil
+Find your car's own values	Find bilens egne værdier
+Tap to open DashWise	Tryk for at åbne DashWise
+Something went wrong on the car screen. Open DashWise on the phone.	Noget gik galt på bilens skærm. Åbn DashWise på telefonen.
+Connecting…	Forbinder…
+Not supported by this car	Understøttes ikke af denne bil
+Stop log	Stop log
+Log	Log
+Log saved	Log gemt
+Logging started	Logning startet
+OK	OK
+Not connected to the car.	Ikke forbundet til bilen.
+%1$s of %2$s live values supported	%1$s af %2$s live-værdier understøttet
+DashWise compatibility report	DashWise-kompatibilitetsrapport
+Car: %1$s	Bil: %1$s
+unknown (no VIN)	ukendt (intet stelnummer)
+Adapter: %1$s	Adapter: %1$s
+Protocol: %1$s	Protokol: %1$s
+Control units that answered: %1$s	Styreenheder, der svarede: %1$s
+recording for your make	optagelse for dit mærke
+deep scan %1$s	dybdescanning %1$s
+deep scan waits (park, engine idling)	dybdescanningen venter (parkér, motoren i tomgang)
+Made automatically the first time DashWise connects to a car. Shows what this car reports and what works.	Laves automatisk første gang DashWise forbinder til en bil. Viser, hvad bilen rapporterer, og hvad der virker.
+Asking the car… (a few seconds)	Spørger bilen… (et par sekunder)
+Not made yet for this car.	Endnu ikke lavet for denne bil.
+Connect to a car to make one.	Forbind til en bil for at lave en.
+Share report	Del rapport
+Make report	Lav rapport
+Run again	Kør igen
+Swift features	Swift-funktioner
+Suzuki engine data (oil temperature), warm-up rpm limit, turbo cool-down	Suzuki-motordata (olietemperatur), omdrejningsgrænse under opvarmning, turbo-afkøling
+Available for this car	Tilgængelig for denne bil
+Not available for this car	Ikke tilgængelig for denne bil
+The make is unknown (no VIN), so they stay on. They only answer on Suzuki engines.	Mærket er ukendt (intet stelnummer), så de forbliver slået til. De svarer kun på Suzuki-motorer.
+Help add your car ›	Hjælp med at tilføje din bil ›
+Live values	Live-værdier
+Unknown make	Ukendt mærke
+Maker code (VIN 1–3)	Producentkode (VIN 1–3)
+no VIN	intet stelnummer
+Protocol	Protokol
+Control units that answered	Styreenheder, der svarede
+Made	Lavet
+Share with the developer	Del med udvikleren
+Anonymous: the report above, app and Android version, adapter name and a random tester id. Never the full VIN, never your location.	Anonymt: rapporten ovenfor, app- og Android-version, adapternavn og et tilfældigt tester-id. Aldrig det fulde stelnummer, aldrig din placering.
+Upload compatibility reports	Upload kompatibilitetsrapporter
+Nickname or car description (optional)	Kaldenavn eller beskrivelse af bilen (valgfrit)
+Waiting to upload (%1$s) – sent when the phone is online	Venter på upload (%1$s) – sendes, når telefonen er online
+Uploaded, thank you!	Uploadet, tak!
+Tester id: %1$s	Tester-id: %1$s
+Save & upload	Gem og upload
+Share this compatibility report?	Del denne kompatibilitetsrapport?
+DashWise made a report of what this car supports. Sharing it helps make DashWise work on more cars.	DashWise har lavet en rapport over, hvad denne bil understøtter. At dele den hjælper DashWise med at virke på flere biler.
+Sent anonymously: the report (maker code, model year, protocol, supported values), app and Android version, adapter name and a random tester id. Never the full VIN, never your location. Asked once; change it any time under Settings → Connection.	Sendes anonymt: rapporten (producentkode, modelår, protokol, understøttede værdier), app- og Android-version, adapternavn og et tilfældigt tester-id. Aldrig det fulde stelnummer, aldrig din placering. Spørges én gang; kan altid ændres under Indstillinger → Forbindelse.
+No thanks	Nej tak
+DashWise reads more than the standard values only on cars it knows. A deep scan finds where your car keeps its own values, so they can be added for everyone with the same make.	DashWise læser kun mere end standardværdierne på biler, den kender. En dybdescanning finder, hvor din bil gemmer sine egne værdier, så de kan tilføjes for alle med samme mærke.
+A DashWise profile for %1$s is in use (%2$s values).	En DashWise-profil for %1$s er i brug (%2$s værdier).
+How it works	Sådan virker det
+Park the car and keep the engine idling (the battery must stay above 12 V). The scan only reads – it asks the engine and gearbox control units which data they have, one number at a time. It pauses by itself when the car moves or the battery gets low, and continues where it was, even after the app was closed.	Parkér bilen og lad motoren gå i tomgang (batteriet skal holde sig over 12 V). Scanningen læser kun – den spørger motorens og gearkassens styreenheder, hvilke data de har, ét nummer ad gangen. Den holder pause af sig selv, når bilen kører, eller batteriet bliver lavt, og fortsætter, hvor den var, også efter at appen er lukket.
+Start the scan (a few minutes)	Start scanningen (et par minutter)
+Connect to the car first.	Forbind til bilen først.
+Common areas	Almindelige områder
+Everything (0000–FFFF)	Alt (0000–FFFF)
+Scan ID: %1$s	Scannings-id: %1$s
+Scanning %1$s – %2$s	Scanner %1$s – %2$s
+Paused	På pause
+Common areas done	Almindelige områder færdige
+Full scan done	Fuld scanning færdig
+%1$s values found	%1$s værdier fundet
+about %1$s left	ca. %1$s tilbage
+no service 22: %1$s	ingen tjeneste 22: %1$s
+Pause	Pause
+Continue	Fortsæt
+Scan everything (about an hour)	Scan alt (cirka en time)
+Optional: cold-start recording	Valgfrit: koldstartsoptagelse
+Recording – %1$s left. You may drive normally.	Optager – %1$s tilbage. Du må køre som normalt.
+Stop recording	Stop optagelse
+Recording done.	Optagelse færdig.
+Start this with a cold engine (parked overnight). For 15 minutes DashWise reads the values found above next to coolant temperature, rpm and speed – that shows which number is which. You may drive while it records.	Start dette med kold motor (parkeret natten over). I 15 minutter læser DashWise værdierne fundet ovenfor ved siden af kølevæsketemperatur, omdrejninger og hastighed – det viser, hvilket tal der er hvad. Du må køre, mens den optager.
+Record a cold start (15 min)	Optag en koldstart (15 min)
+Simulator: nothing is uploaded.	Simulator: intet uploades.
+Uploaded, thank you! Scan ID %1$s	Uploadet, tak! Scannings-id %1$s
+Forget this scan on the phone	Glem denne scanning på telefonen
+What is sent	Hvad der sendes
+Only after the scan, and only what the control units answered: the number of each value and its raw bytes, the maker code (VIN 1–3), model year, protocol, which control units answered, app and Android version, adapter name, a random tester id and your nickname if you gave one. With the optional recording also coolant temperature, rpm, speed and the other standard values recorded at the same time.	Kun efter scanningen, og kun hvad styreenhederne svarede: nummeret på hver værdi og dens rå bytes, producentkoden (VIN 1–3), modelår, protokol, hvilke styreenheder der svarede, app- og Android-version, adapternavn, et tilfældigt tester-id og dit kaldenavn, hvis du har angivet et. Med den valgfrie optagelse også kølevæsketemperatur, omdrejninger, hastighed og de andre standardværdier, der blev optaget samtidig.
+Never the full VIN, never your location. Anything that looks like a VIN or a serial number is dropped on the phone. Want something removed? Send the scan ID through Feedback and it is deleted.	Aldrig det fulde stelnummer, aldrig din placering. Alt, der ligner et stelnummer eller et serienummer, smides væk på telefonen. Vil du have noget fjernet? Send scannings-id'et via Feedback, så bliver det slettet.
+Help add your car?	Hjælp med at tilføje din bil?
+DashWise doesn't know the extra values of %1$s cars yet.	DashWise kender endnu ikke de ekstra værdier for %1$s-biler.
+DashWise doesn't know the extra values of this car yet.	DashWise kender endnu ikke de ekstra værdier for denne bil.
+A deep scan (a few minutes, parked with the engine idling) finds them. After that the values can be named and added for everyone with this make. Read-only – nothing in the car is changed.	En dybdescanning (et par minutter, parkeret med motoren i tomgang) finder dem. Derefter kan værdierne navngives og tilføjes for alle med dette mærke. Kun læsning – intet i bilen ændres.
+Never the full VIN, never your location. Asked once for this car.	Aldrig det fulde stelnummer, aldrig din placering. Spørges én gang for denne bil.
+Yes, show me	Ja, vis mig
+%1$s h %2$s min	%1$s t %2$s min
+%1$s min	%1$s min
+%1$s s	%1$s s
+The car is moving – the scan continues by itself once you are parked.	Bilen kører – scanningen fortsætter af sig selv, når du holder parkeret.
+Battery below 12 V – start the engine and let it idle; the scan continues by itself.	Batteri under 12 V – start motoren og lad den gå i tomgang; scanningen fortsætter af sig selv.
+Connection to the adapter lost – waiting for it to come back.	Forbindelsen til adapteren er tabt – venter på, at den kommer tilbage.
+The app was closed. Connect to the same car and tap Continue.	Appen blev lukket. Forbind til den samme bil og tryk på Fortsæt.
+This scan belongs to another car. Connect to that car, or forget the scan.	Denne scanning hører til en anden bil. Forbind til den bil, eller glem scanningen.
+No engine or gearbox control unit answered on CAN 7E0–7E7, so there is nothing to scan.	Ingen styreenhed for motor eller gearkasse svarede på CAN 7E0–7E7, så der er intet at scanne.
+Set up Android Auto	Konfigurer Android Auto
+DashWise isn't from the Play Store, so Android Auto needs one switch before it shows DashWise. Three steps – DashWise checks what it can.	DashWise kommer ikke fra Play Butik, så Android Auto har brug for én indstilling, før den viser DashWise. Tre trin – DashWise tjekker, hvad den kan.
+All set – DashWise is on your car screen.	Klar – DashWise er på din bils skærm.
+Do it now: %1$s	Gør det nu: %1$s
+Still not on the car screen?	Stadig ikke på bilens skærm?
+Open Play Store	Åbn Play Butik
+I did it	Det er gjort
+Open Android Auto	Åbn Android Auto
+Android Auto is not installed	Android Auto er ikke installeret
+1. Disconnect the phone from the car and connect again – Android Auto reads the switch when it starts.\n2. Check that Unknown sources is still ticked in Android Auto's developer settings.\n3. Last resort: some Android Auto versions only show apps that look like they came from Google Play. On a computer, install DashWise with:	1. Afbryd telefonen fra bilen og forbind igen – Android Auto læser indstillingen, når den starter.\n2. Tjek, at Ukendte kilder stadig er markeret i Android Autos udviklerindstillinger.\n3. Sidste udvej: nogle versioner af Android Auto viser kun apps, der ser ud til at komme fra Google Play. Installer DashWise fra en computer med:
+or use an app such as UnknownAuto (with Shizuku) on the phone. Installed now by: %1$s	eller brug en app som UnknownAuto (med Shizuku) på telefonen. Installeret nu af: %1$s
+unknown	ukendt
+Copy command	Kopiér kommando
+Copied	Kopieret
+Install Android Auto	Installer Android Auto
+Turn on unknown sources in Android Auto	Slå ukendte kilder til i Android Auto
+Open DashWise on the car screen	Åbn DashWise på bilens skærm
+Android Auto comes from the Google Play Store. Install it, then come back here.	Android Auto findes i Google Play Butik. Installer den, og kom så tilbage hertil.
+1. Tap Open Android Auto.\n2. Scroll to the bottom and tap Version about 10 times, then OK (this switches on Android Auto's developer settings).\n3. Tap ⋮ (top right) → Developer settings.\n4. Tick Unknown sources.\n5. Come back and tap I did it.	1. Tryk på Åbn Android Auto.\n2. Rul helt ned og tryk på Version cirka 10 gange, derefter OK (det slår Android Autos udviklerindstillinger til).\n3. Tryk på ⋮ (øverst til højre) → Udviklerindstillinger.\n4. Markér Ukendte kilder.\n5. Kom tilbage og tryk på Det er gjort.
+Connect the phone to the car (cable or wireless). Tap the app list on the car screen and open DashWise. This step ticks itself once the car has opened DashWise.	Forbind telefonen til bilen (kabel eller trådløst). Tryk på app-listen på bilens skærm og åbn DashWise. Dette trin krydses af af sig selv, når bilen har åbnet DashWise.
+How?	Hvordan?
+Not available for this car: these two are tuned for Suzuki engines.	Ikke tilgængelig for denne bil: disse to er tilpasset Suzuki-motorer.
+Six large values in Android Auto's own grid, with Log and Codes buttons. Changes show up on the car screen straight away.	Seks store værdier i Android Autos eget gitter med knapperne Log og Koder. Ændringer vises med det samme på bilens skærm.
+If DashWise isn't on the car screen when Android Auto starts, the car screen shows "Tap to open DashWise".	Hvis DashWise ikke er på bilens skærm, når Android Auto starter, viser skærmen "Tryk for at åbne DashWise".
+Live – what the car screen shows	Live – hvad bilens skærm viser
+Connect to the car to see your own values	Forbind til bilen for at se dine egne værdier
+This car	Denne bil
+What this car reports and which values work. Made automatically on the first connection	Hvad bilen rapporterer, og hvilke værdier der virker. Laves automatisk ved første forbindelse
+A read-only deep scan that finds your car's own values, so they can be added for your make	En dybdescanning, der kun læser og finder bilens egne værdier, så de kan tilføjes for dit mærke
+Compatibility reports	Kompatibilitetsrapporter
+Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Uploades kun, hvis du siger ja (spørges én gang): hvilke standardværdier bilen understøtter, protokollen, producentkoden (VIN 1–3) og modelåret, 
+the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	app- og Android-versionen, adapternavnet, et tilfældigt tester-id og et kaldenavn, hvis du angiver et. Aldrig det fulde stelnummer, aldrig din placering.

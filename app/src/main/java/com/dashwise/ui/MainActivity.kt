@@ -132,6 +132,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     val askCompatConsent = c.compat.askConsent
     fun answerCompat(yes: Boolean, nick: String) = c.compat.answerConsent(yes, nick)
     fun laterCompat() = c.compat.dismissConsent()
+    val askDeepScan = c.deepScan.askConsent
+    fun answerDeepScan(help: Boolean) = c.deepScan.answerConsent(help)
     val status: StateFlow<AppStatus> = combine(
         c.transport.state, c.session.state, c.live.readings, c.logger.state,
         combine(c.recorder.state, c.scanner.progress) { r, s -> r to s },
@@ -172,6 +174,7 @@ fun AppRoot(vm: MainViewModel = viewModel()) {
         val page = when (pending) {
             "maintenance" -> SettingsPage.MAINTENANCE
             "about" -> SettingsPage.ABOUT // update notification
+            "deepscan" -> SettingsPage.DEEP_SCAN // "Help add your car?" → Yes
             else -> null
         }
         if (page != null) {
@@ -193,6 +196,16 @@ fun AppRoot(vm: MainViewModel = viewModel()) {
         com.dashwise.ui.compat.CompatConsentDialog(
             onAnswer = { yes, nick -> vm.answerCompat(yes, nick) },
             onLater = vm::laterCompat,
+        )
+    }
+
+    // One-time question for a new car whose make has no DashWise profile (after the compat question).
+    val askDeep by vm.askDeepScan.collectAsStateWithLifecycle()
+    askDeep?.takeIf { !askCompat }?.let { r ->
+        com.dashwise.ui.deepscan.DeepScanConsentDialog(
+            brand = r.brand,
+            onHelp = { vm.answerDeepScan(true); MainActivity.pendingPage.value = "deepscan" },
+            onNo = { vm.answerDeepScan(false) },
         )
     }
 

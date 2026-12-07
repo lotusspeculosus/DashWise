@@ -107,7 +107,7 @@ fun CompatCard(vm: CompatViewModel = viewModel(), onHelpAddCar: (() -> Unit)? = 
             if (!r.isSuzuki && swift) {
                 Text(t("The make is unknown (no VIN), so they stay on. They only answer on Suzuki engines."), style = MaterialTheme.typography.bodySmall, color = Palette.TextDim)
             }
-            if (onHelpAddCar != null && !r.isSuzuki) {
+            if (onHelpAddCar != null) {
                 Spacer(Modifier.height(8.dp))
                 SmallTextButton(t("Help add your car ›"), onHelpAddCar)
             }

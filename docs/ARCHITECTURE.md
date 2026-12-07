@@ -27,6 +27,7 @@ Bluetooth      →  ELM327 link  →  OBD session  →  LiveEngine (polling)  �
 | `update/` | App updates: `Updater` (check, resumable download, SHA-256 / package / build number / signing-key checks, install via Android's installer), `UpdateJobService` (JobScheduler, every 6 h) |
 | `garage/` | Several cars (`GarageStore`, recognised by a salted VIN hash – the VIN is never stored), maintenance reminders, odometer |
 | `compat/` | Compatibility reports (`CompatManager`, `CompatReport`): made on the first connection to a new car, kept in `files/compat`, uploaded only after consent |
+| `deepscan/` | "Help add your car": `DeepScanPlan` (targets, DID ranges, VIN filter), `DeepScanManager` (resumable scan with auto-pause, cold-start recording, chunked upload), `ProfileStore` (published brand profiles merged into the DID database) |
 | `contrib/` | `Outbox`: file-backed queue for contributions to the server (compatibility reports, deep scans), retry with backoff, `OutboxJobService` sends after the app was closed |
 | `community/` | Shared decodes: car family from the VIN (no serial number), always shown as guesses |
 | `i18n/` | `t("English text")` lookups in `assets/i18n/<lang>.tsv` (24 EU languages, placeholders checked when loading) |

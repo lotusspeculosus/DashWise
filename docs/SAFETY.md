@@ -19,6 +19,16 @@ adapter traffic log.
 2 seconds. If an engine doesn't answer it (other makes), the app stops asking for the rest of the
 connection. Every other `21 xx` is rejected.
 
+### Automatic requests
+
+- **Compatibility report** (first connection to a new car): `ATI`, `ATDPN`, the broadcast `01 00`,
+  `01 00 … 01 C0` and `09 02` – nothing else.
+- **Help add your car** (deep scan): only `22 xxxx`, only to `7E0`–`7E7` and only to control units
+  that answered `01 00` (engine and gearbox – airbag, ABS and body units don't). It pauses by itself
+  while the car moves (checked with `01 0D`) or the battery is below 12 V (`ATRV`), never asks the
+  VIN / serial-number DIDs, and stops asking a control unit that refuses service 22 altogether.
+- `21 00` and the other Suzuki-only features run only when the VIN says Suzuki (or there is no VIN).
+
 ## Blocked
 
 Everything else, including `04` (clear codes), `10` (diagnostic session control), `11` (reset), `14`,
@@ -45,3 +55,5 @@ guard allows those commands, and it doesn't. Turning them on means changing `Com
 
 `CommandGuardTest` checks the allowed shapes, every blocked service, malformed input, adapter commands
 outside the list, the single allowed `21 00`, and that the internal engine-block name is rejected.
+`DeepScanTest` checks that every deep-scan request passes the guard, that write / reset / session /
+security requests can't, which control units are scanned, and that VIN-like replies are dropped.

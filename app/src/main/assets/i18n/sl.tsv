@@ -1,4 +1,4 @@
-# DashWise sl – generated, 713/725 strings. Native review welcome.
+# DashWise sl – generated, 845/857 strings. Native review welcome.
 No stored trouble codes.	Ni shranjenih kod napak.
 Could not read codes: %1$s	Branje kod ni uspelo: %1$s
 Your car	Vaš avto
@@ -712,3 +712,135 @@ Scanner	Skener
 Decode	Dekodiranje
 Compatibility report	Poročilo o združljivosti
 What this car supports	Kaj ta avto podpira
+Help add your car	Pomagajte dodati svoj avto
+Find your car's own values	Poiščite lastne vrednosti svojega avta
+Tap to open DashWise	Tapnite za odpiranje DashWise
+Something went wrong on the car screen. Open DashWise on the phone.	Na zaslonu avtomobila je šlo nekaj narobe. Odprite DashWise na telefonu.
+Connecting…	Povezovanje…
+Not supported by this car	Ta avto ne podpira
+Stop log	Ustavi dnevnik
+Log	Dnevnik
+Log saved	Dnevnik shranjen
+Logging started	Beleženje se je začelo
+OK	V redu
+Not connected to the car.	Ni povezave z avtomobilom.
+%1$s of %2$s live values supported	Podprtih %1$s od %2$s vrednosti v živo
+DashWise compatibility report	Poročilo o združljivosti DashWise
+Car: %1$s	Avto: %1$s
+unknown (no VIN)	neznano (brez VIN)
+Adapter: %1$s	Vmesnik: %1$s
+Protocol: %1$s	Protokol: %1$s
+Control units that answered: %1$s	Krmilne enote, ki so odgovorile: %1$s
+recording for your make	snemanje za vašo znamko
+deep scan %1$s	globinsko skeniranje %1$s
+deep scan waits (park, engine idling)	globinsko skeniranje čaka (parkirajte, motor v prostem teku)
+Made automatically the first time DashWise connects to a car. Shows what this car reports and what works.	Ustvari se samodejno, ko se DashWise prvič poveže z avtomobilom. Prikaže, kaj ta avto sporoča in kaj deluje.
+Asking the car… (a few seconds)	Sprašujem avto… (nekaj sekund)
+Not made yet for this car.	Za ta avto še ni ustvarjeno.
+Connect to a car to make one.	Povežite se z avtomobilom, da ga ustvarite.
+Share report	Deli poročilo
+Make report	Ustvari poročilo
+Run again	Zaženi znova
+Swift features	Funkcije Swifta
+Suzuki engine data (oil temperature), warm-up rpm limit, turbo cool-down	Podatki motorja Suzuki (temperatura olja), omejitev vrtljajev med ogrevanjem, ohlajanje turbine
+Available for this car	Na voljo za ta avto
+Not available for this car	Ni na voljo za ta avto
+The make is unknown (no VIN), so they stay on. They only answer on Suzuki engines.	Znamka je neznana (brez VIN), zato ostanejo vklopljene. Odgovarjajo samo pri motorjih Suzuki.
+Help add your car ›	Pomagajte dodati svoj avto ›
+Live values	Vrednosti v živo
+Unknown make	Neznana znamka
+Maker code (VIN 1–3)	Koda proizvajalca (VIN 1–3)
+no VIN	brez VIN
+Protocol	Protokol
+Control units that answered	Krmilne enote, ki so odgovorile
+Made	Ustvarjeno
+Share with the developer	Deli z razvijalcem
+Anonymous: the report above, app and Android version, adapter name and a random tester id. Never the full VIN, never your location.	Anonimno: zgornje poročilo, različica aplikacije in Androida, ime vmesnika in naključni ID preizkuševalca. Nikoli celotna VIN, nikoli vaša lokacija.
+Upload compatibility reports	Nalagaj poročila o združljivosti
+Nickname or car description (optional)	Vzdevek ali opis avtomobila (neobvezno)
+Waiting to upload (%1$s) – sent when the phone is online	Čaka na nalaganje (%1$s) – poslano, ko bo telefon na spletu
+Uploaded, thank you!	Naloženo, hvala!
+Tester id: %1$s	ID preizkuševalca: %1$s
+Save & upload	Shrani in naloži
+Share this compatibility report?	Želite deliti to poročilo o združljivosti?
+DashWise made a report of what this car supports. Sharing it helps make DashWise work on more cars.	DashWise je ustvaril poročilo o tem, kaj ta avto podpira. Deljenje pomaga, da DashWise deluje v več avtomobilih.
+Sent anonymously: the report (maker code, model year, protocol, supported values), app and Android version, adapter name and a random tester id. Never the full VIN, never your location. Asked once; change it any time under Settings → Connection.	Poslano anonimno: poročilo (koda proizvajalca, letnik modela, protokol, podprte vrednosti), različica aplikacije in Androida, ime vmesnika in naključni ID preizkuševalca. Nikoli celotna VIN, nikoli vaša lokacija. Vprašamo enkrat; kadar koli spremenite v Nastavitve → Povezava.
+No thanks	Ne, hvala
+DashWise reads more than the standard values only on cars it knows. A deep scan finds where your car keeps its own values, so they can be added for everyone with the same make.	DashWise bere več kot standardne vrednosti samo pri avtomobilih, ki jih pozna. Globinsko skeniranje najde, kje vaš avto hrani svoje vrednosti, da jih je mogoče dodati za vse z isto znamko.
+A DashWise profile for %1$s is in use (%2$s values).	V uporabi je profil DashWise za %1$s (%2$s vrednosti).
+How it works	Kako deluje
+Park the car and keep the engine idling (the battery must stay above 12 V). The scan only reads – it asks the engine and gearbox control units which data they have, one number at a time. It pauses by itself when the car moves or the battery gets low, and continues where it was, even after the app was closed.	Parkirajte avto in pustite motor v prostem teku (akumulator mora ostati nad 12 V). Skeniranje samo bere – krmilne enote motorja in menjalnika vpraša, katere podatke imajo, eno številko naenkrat. Samo se ustavi, ko se avto premika ali akumulator oslabi, in nadaljuje tam, kjer je bilo, tudi po zaprtju aplikacije.
+Start the scan (a few minutes)	Začni skeniranje (nekaj minut)
+Connect to the car first.	Najprej se povežite z avtomobilom.
+Common areas	Pogosta področja
+Everything (0000–FFFF)	Vse (0000–FFFF)
+Scan ID: %1$s	ID skeniranja: %1$s
+Scanning %1$s – %2$s	Skeniranje %1$s – %2$s
+Paused	Začasno ustavljeno
+Common areas done	Pogosta področja končana
+Full scan done	Celotno skeniranje končano
+%1$s values found	Najdenih vrednosti: %1$s
+about %1$s left	še približno %1$s
+no service 22: %1$s	brez storitve 22: %1$s
+Pause	Premor
+Continue	Nadaljuj
+Scan everything (about an hour)	Skeniraj vse (približno eno uro)
+Optional: cold-start recording	Neobvezno: snemanje hladnega zagona
+Recording – %1$s left. You may drive normally.	Snemanje – še %1$s. Lahko normalno vozite.
+Stop recording	Ustavi snemanje
+Recording done.	Snemanje končano.
+Start this with a cold engine (parked overnight). For 15 minutes DashWise reads the values found above next to coolant temperature, rpm and speed – that shows which number is which. You may drive while it records.	To zaženite s hladnim motorjem (avto je stal čez noč). 15 minut DashWise bere zgoraj najdene vrednosti poleg temperature hladilne tekočine, vrtljajev in hitrosti – tako se pokaže, katera številka je katera. Med snemanjem lahko vozite.
+Record a cold start (15 min)	Posnemi hladni zagon (15 min)
+Simulator: nothing is uploaded.	Simulator: nič se ne naloži.
+Uploaded, thank you! Scan ID %1$s	Naloženo, hvala! ID skeniranja %1$s
+Forget this scan on the phone	Pozabi to skeniranje na telefonu
+What is sent	Kaj se pošlje
+Only after the scan, and only what the control units answered: the number of each value and its raw bytes, the maker code (VIN 1–3), model year, protocol, which control units answered, app and Android version, adapter name, a random tester id and your nickname if you gave one. With the optional recording also coolant temperature, rpm, speed and the other standard values recorded at the same time.	Šele po skeniranju in samo to, kar so krmilne enote odgovorile: številka vsake vrednosti in njeni surovi bajti, koda proizvajalca (VIN 1–3), letnik modela, protokol, katere krmilne enote so odgovorile, različica aplikacije in Androida, ime vmesnika, naključni ID preizkuševalca in vaš vzdevek, če ste ga vnesli. Z neobveznim snemanjem tudi temperatura hladilne tekočine, vrtljaji, hitrost in druge standardne vrednosti, posnete hkrati.
+Never the full VIN, never your location. Anything that looks like a VIN or a serial number is dropped on the phone. Want something removed? Send the scan ID through Feedback and it is deleted.	Nikoli celotna VIN, nikoli vaša lokacija. Vse, kar je videti kot VIN ali serijska številka, se na telefonu zavrže. Želite, da se kaj odstrani? Pošljite ID skeniranja prek Povratnih informacij in bo izbrisano.
+Help add your car?	Pomagate dodati svoj avto?
+DashWise doesn't know the extra values of %1$s cars yet.	DashWise še ne pozna dodatnih vrednosti avtomobilov %1$s.
+DashWise doesn't know the extra values of this car yet.	DashWise še ne pozna dodatnih vrednosti tega avtomobila.
+A deep scan (a few minutes, parked with the engine idling) finds them. After that the values can be named and added for everyone with this make. Read-only – nothing in the car is changed.	Globinsko skeniranje (nekaj minut, parkirano z motorjem v prostem teku) jih najde. Nato je vrednosti mogoče poimenovati in dodati za vse s to znamko. Samo branje – v avtomobilu se nič ne spremeni.
+Never the full VIN, never your location. Asked once for this car.	Nikoli celotna VIN, nikoli vaša lokacija. Za ta avto vprašamo enkrat.
+Yes, show me	Da, pokaži
+%1$s h %2$s min	%1$s h %2$s min
+%1$s min	%1$s min
+%1$s s	%1$s s
+The car is moving – the scan continues by itself once you are parked.	Avto se premika – skeniranje se samo nadaljuje, ko parkirate.
+Battery below 12 V – start the engine and let it idle; the scan continues by itself.	Akumulator pod 12 V – zaženite motor in ga pustite v prostem teku; skeniranje se samo nadaljuje.
+Connection to the adapter lost – waiting for it to come back.	Povezava z vmesnikom prekinjena – čakam, da se vrne.
+The app was closed. Connect to the same car and tap Continue.	Aplikacija je bila zaprta. Povežite se z istim avtomobilom in tapnite Nadaljuj.
+This scan belongs to another car. Connect to that car, or forget the scan.	To skeniranje pripada drugemu avtomobilu. Povežite se s tem avtomobilom ali pozabite skeniranje.
+No engine or gearbox control unit answered on CAN 7E0–7E7, so there is nothing to scan.	Nobena krmilna enota motorja ali menjalnika ni odgovorila na CAN 7E0–7E7, zato ni česa skenirati.
+Set up Android Auto	Nastavi Android Auto
+DashWise isn't from the Play Store, so Android Auto needs one switch before it shows DashWise. Three steps – DashWise checks what it can.	DashWise ni iz Trgovine Play, zato Android Auto potrebuje eno stikalo, preden prikaže DashWise. Trije koraki – DashWise preveri, kar lahko.
+All set – DashWise is on your car screen.	Vse pripravljeno – DashWise je na zaslonu vašega avtomobila.
+Do it now: %1$s	Naredi zdaj: %1$s
+Still not on the car screen?	Še vedno ni na zaslonu avtomobila?
+Open Play Store	Odpri Trgovino Play
+I did it	Opravljeno
+Open Android Auto	Odpri Android Auto
+Android Auto is not installed	Android Auto ni nameščen
+1. Disconnect the phone from the car and connect again – Android Auto reads the switch when it starts.\n2. Check that Unknown sources is still ticked in Android Auto's developer settings.\n3. Last resort: some Android Auto versions only show apps that look like they came from Google Play. On a computer, install DashWise with:	1. Telefon odklopite od avtomobila in ga znova povežite – Android Auto prebere stikalo ob zagonu.\n2. Preverite, ali so Neznani viri v nastavitvah za razvijalce Android Auto še vedno označeni.\n3. Zadnja možnost: nekatere različice Android Auto prikažejo samo aplikacije, ki so videti, kot da so iz Google Play. Na računalniku namestite DashWise z ukazom:
+or use an app such as UnknownAuto (with Shizuku) on the phone. Installed now by: %1$s	ali na telefonu uporabite aplikacijo, kot je UnknownAuto (s Shizuku). Trenutno namestil: %1$s
+unknown	neznano
+Copy command	Kopiraj ukaz
+Copied	Kopirano
+Install Android Auto	Namesti Android Auto
+Turn on unknown sources in Android Auto	Vklopi neznane vire v Android Auto
+Open DashWise on the car screen	Odpri DashWise na zaslonu avtomobila
+Android Auto comes from the Google Play Store. Install it, then come back here.	Android Auto je v Trgovini Google Play. Namestite ga in se nato vrnite sem.
+1. Tap Open Android Auto.\n2. Scroll to the bottom and tap Version about 10 times, then OK (this switches on Android Auto's developer settings).\n3. Tap ⋮ (top right) → Developer settings.\n4. Tick Unknown sources.\n5. Come back and tap I did it.	1. Tapnite Odpri Android Auto.\n2. Pomaknite se čisto na dno in približno 10-krat tapnite Različica, nato V redu (s tem vklopite nastavitve za razvijalce Android Auto).\n3. Tapnite ⋮ (zgoraj desno) → Nastavitve za razvijalce.\n4. Označite Neznani viri.\n5. Vrnite se in tapnite Opravljeno.
+Connect the phone to the car (cable or wireless). Tap the app list on the car screen and open DashWise. This step ticks itself once the car has opened DashWise.	Povežite telefon z avtomobilom (s kablom ali brezžično). Na zaslonu avtomobila tapnite seznam aplikacij in odprite DashWise. Ta korak se sam označi, ko avto odpre DashWise.
+How?	Kako?
+Not available for this car: these two are tuned for Suzuki engines.	Ni na voljo za ta avto: ti dve sta prilagojeni motorjem Suzuki.
+Six large values in Android Auto's own grid, with Log and Codes buttons. Changes show up on the car screen straight away.	Šest velikih vrednosti v lastni mreži Android Auto z gumboma Dnevnik in Kode. Spremembe se takoj prikažejo na zaslonu avtomobila.
+If DashWise isn't on the car screen when Android Auto starts, the car screen shows "Tap to open DashWise".	Če DashWise ni na zaslonu avtomobila, ko se Android Auto zažene, zaslon prikaže »Tapnite za odpiranje DashWise«.
+Live – what the car screen shows	V živo – kaj prikazuje zaslon avtomobila
+Connect to the car to see your own values	Povežite se z avtomobilom, da vidite svoje vrednosti
+This car	Ta avto
+What this car reports and which values work. Made automatically on the first connection	Kaj ta avto sporoča in katere vrednosti delujejo. Ustvari se samodejno ob prvi povezavi
+A read-only deep scan that finds your car's own values, so they can be added for your make	Globinsko skeniranje samo za branje, ki najde lastne vrednosti vašega avtomobila, da jih je mogoče dodati za vašo znamko
+Compatibility reports	Poročila o združljivosti
+Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Naloženo samo z vašim soglasjem (vprašamo enkrat): katere standardne vrednosti avto podpira, protokol, koda proizvajalca (VIN 1–3) in letnik modela, 
+the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	različica aplikacije in Androida, ime vmesnika, naključni ID preizkuševalca in vzdevek, če ga vnesete. Nikoli celotna VIN, nikoli vaša lokacija.

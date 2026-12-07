@@ -106,6 +106,11 @@ class Prefs(context: Context) {
         set(v) = sp.edit().apply { if (v == null) remove("compatUpload") else putBoolean("compatUpload", v) }.apply()
 
     /** Optional nickname / car description sent with compatibility reports. */
+    /** Cars (salted key) already asked "Help add your car" – never asked again, whatever the answer. */
+    var deepScanAnswered: Set<String>
+        get() = sp.getStringSet("deepScanAnswered", emptySet()).orEmpty().toSet()
+        set(v) = sp.edit().putStringSet("deepScanAnswered", v.toList().takeLast(200).toSet()).apply()
+
     var testerNickname: String
         get() = sp.getString("testerNickname", "") ?: ""
         set(v) = sp.edit().putString("testerNickname", v.take(60)).apply()

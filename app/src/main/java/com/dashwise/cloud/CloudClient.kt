@@ -194,6 +194,10 @@ class CloudClient(private val config: () -> CloudConfig) {
             auth = false,
         ) { it.optInt("stored") }
 
+    /** The published DID profile for one make (public, no token): the raw JSON. */
+    suspend fun brandProfile(brand: String): JSONObject =
+        call("profiles", "GET", "&brand=" + java.net.URLEncoder.encode(brand, "UTF-8"), auth = false) { it }
+
     suspend fun communityDecodes(family: String): List<com.dashwise.community.Community.Decode> =
         call("community_list", "GET", "&family=" + java.net.URLEncoder.encode(family, "UTF-8"), auth = false) {
             com.dashwise.community.Community.parseList(it)

@@ -1,4 +1,4 @@
-# DashWise pt – generated, 713/725 strings. Native review welcome.
+# DashWise pt – generated, 845/857 strings. Native review welcome.
 No stored trouble codes.	Não há códigos de avaria guardados.
 Could not read codes: %1$s	Não foi possível ler os códigos: %1$s
 Your car	O seu carro
@@ -712,3 +712,135 @@ Scanner	Scanner
 Decode	Descodificar
 Compatibility report	Relatório de compatibilidade
 What this car supports	O que este carro suporta
+Help add your car	Ajude a adicionar o seu carro
+Find your car's own values	Encontrar os valores próprios do seu carro
+Tap to open DashWise	Toque para abrir o DashWise
+Something went wrong on the car screen. Open DashWise on the phone.	Algo correu mal no ecrã do carro. Abra o DashWise no telemóvel.
+Connecting…	A ligar…
+Not supported by this car	Não suportado por este carro
+Stop log	Parar registo
+Log	Registo
+Log saved	Registo guardado
+Logging started	Registo iniciado
+OK	OK
+Not connected to the car.	Sem ligação ao carro.
+%1$s of %2$s live values supported	%1$s de %2$s valores em direto suportados
+DashWise compatibility report	Relatório de compatibilidade DashWise
+Car: %1$s	Carro: %1$s
+unknown (no VIN)	desconhecido (sem VIN)
+Adapter: %1$s	Adaptador: %1$s
+Protocol: %1$s	Protocolo: %1$s
+Control units that answered: %1$s	Centralinas que responderam: %1$s
+recording for your make	gravação para a sua marca
+deep scan %1$s	análise profunda %1$s
+deep scan waits (park, engine idling)	a análise profunda aguarda (estacione, motor ao ralenti)
+Made automatically the first time DashWise connects to a car. Shows what this car reports and what works.	Criado automaticamente na primeira vez que o DashWise se liga a um carro. Mostra o que este carro comunica e o que funciona.
+Asking the car… (a few seconds)	A perguntar ao carro… (alguns segundos)
+Not made yet for this car.	Ainda não criado para este carro.
+Connect to a car to make one.	Ligue-se a um carro para criar um.
+Share report	Partilhar relatório
+Make report	Criar relatório
+Run again	Repetir
+Swift features	Funções do Swift
+Suzuki engine data (oil temperature), warm-up rpm limit, turbo cool-down	Dados do motor Suzuki (temperatura do óleo), limite de rpm a frio, arrefecimento do turbo
+Available for this car	Disponível para este carro
+Not available for this car	Não disponível para este carro
+The make is unknown (no VIN), so they stay on. They only answer on Suzuki engines.	A marca é desconhecida (sem VIN), por isso continuam ativas. Só respondem em motores Suzuki.
+Help add your car ›	Ajude a adicionar o seu carro ›
+Live values	Valores em direto
+Unknown make	Marca desconhecida
+Maker code (VIN 1–3)	Código do fabricante (VIN 1–3)
+no VIN	sem VIN
+Protocol	Protocolo
+Control units that answered	Centralinas que responderam
+Made	Criado
+Share with the developer	Partilhar com o programador
+Anonymous: the report above, app and Android version, adapter name and a random tester id. Never the full VIN, never your location.	Anónimo: o relatório acima, a versão da app e do Android, o nome do adaptador e um ID de testador aleatório. Nunca o VIN completo, nunca a sua localização.
+Upload compatibility reports	Enviar relatórios de compatibilidade
+Nickname or car description (optional)	Alcunha ou descrição do carro (opcional)
+Waiting to upload (%1$s) – sent when the phone is online	A aguardar envio (%1$s) – enviado quando o telemóvel estiver online
+Uploaded, thank you!	Enviado, obrigado!
+Tester id: %1$s	ID de testador: %1$s
+Save & upload	Guardar e enviar
+Share this compatibility report?	Partilhar este relatório de compatibilidade?
+DashWise made a report of what this car supports. Sharing it helps make DashWise work on more cars.	O DashWise criou um relatório do que este carro suporta. Partilhá-lo ajuda o DashWise a funcionar em mais carros.
+Sent anonymously: the report (maker code, model year, protocol, supported values), app and Android version, adapter name and a random tester id. Never the full VIN, never your location. Asked once; change it any time under Settings → Connection.	Enviado anonimamente: o relatório (código do fabricante, ano do modelo, protocolo, valores suportados), a versão da app e do Android, o nome do adaptador e um ID de testador aleatório. Nunca o VIN completo, nunca a sua localização. Perguntado uma vez; altere quando quiser em Definições → Ligação.
+No thanks	Não, obrigado
+DashWise reads more than the standard values only on cars it knows. A deep scan finds where your car keeps its own values, so they can be added for everyone with the same make.	O DashWise só lê mais do que os valores padrão nos carros que conhece. Uma análise profunda descobre onde o seu carro guarda os seus próprios valores, para que possam ser adicionados para todos com a mesma marca.
+A DashWise profile for %1$s is in use (%2$s values).	Está a ser usado um perfil DashWise para %1$s (%2$s valores).
+How it works	Como funciona
+Park the car and keep the engine idling (the battery must stay above 12 V). The scan only reads – it asks the engine and gearbox control units which data they have, one number at a time. It pauses by itself when the car moves or the battery gets low, and continues where it was, even after the app was closed.	Estacione o carro e mantenha o motor ao ralenti (a bateria tem de ficar acima de 12 V). A análise só lê – pergunta às centralinas do motor e da caixa de velocidades que dados têm, um número de cada vez. Pausa sozinha quando o carro anda ou a bateria fica fraca, e continua onde estava, mesmo depois de a app ter sido fechada.
+Start the scan (a few minutes)	Iniciar a análise (alguns minutos)
+Connect to the car first.	Ligue-se primeiro ao carro.
+Common areas	Áreas comuns
+Everything (0000–FFFF)	Tudo (0000–FFFF)
+Scan ID: %1$s	ID da análise: %1$s
+Scanning %1$s – %2$s	A analisar %1$s – %2$s
+Paused	Em pausa
+Common areas done	Áreas comuns concluídas
+Full scan done	Análise completa concluída
+%1$s values found	%1$s valores encontrados
+about %1$s left	faltam cerca de %1$s
+no service 22: %1$s	sem serviço 22: %1$s
+Pause	Pausa
+Continue	Continuar
+Scan everything (about an hour)	Analisar tudo (cerca de uma hora)
+Optional: cold-start recording	Opcional: gravação de arranque a frio
+Recording – %1$s left. You may drive normally.	A gravar – faltam %1$s. Pode conduzir normalmente.
+Stop recording	Parar gravação
+Recording done.	Gravação concluída.
+Start this with a cold engine (parked overnight). For 15 minutes DashWise reads the values found above next to coolant temperature, rpm and speed – that shows which number is which. You may drive while it records.	Inicie com o motor frio (estacionado durante a noite). Durante 15 minutos o DashWise lê os valores encontrados acima ao lado da temperatura do líquido de arrefecimento, rpm e velocidade – isso mostra que número é qual. Pode conduzir enquanto grava.
+Record a cold start (15 min)	Gravar um arranque a frio (15 min)
+Simulator: nothing is uploaded.	Simulador: nada é enviado.
+Uploaded, thank you! Scan ID %1$s	Enviado, obrigado! ID da análise %1$s
+Forget this scan on the phone	Esquecer esta análise no telemóvel
+What is sent	O que é enviado
+Only after the scan, and only what the control units answered: the number of each value and its raw bytes, the maker code (VIN 1–3), model year, protocol, which control units answered, app and Android version, adapter name, a random tester id and your nickname if you gave one. With the optional recording also coolant temperature, rpm, speed and the other standard values recorded at the same time.	Só depois da análise, e só o que as centralinas responderam: o número de cada valor e os seus bytes em bruto, o código do fabricante (VIN 1–3), ano do modelo, protocolo, que centralinas responderam, versão da app e do Android, nome do adaptador, um ID de testador aleatório e a sua alcunha, se indicou uma. Com a gravação opcional também a temperatura do líquido de arrefecimento, rpm, velocidade e os outros valores padrão gravados ao mesmo tempo.
+Never the full VIN, never your location. Anything that looks like a VIN or a serial number is dropped on the phone. Want something removed? Send the scan ID through Feedback and it is deleted.	Nunca o VIN completo, nunca a sua localização. Tudo o que pareça um VIN ou um número de série é descartado no telemóvel. Quer que algo seja removido? Envie o ID da análise através de Feedback e será apagado.
+Help add your car?	Ajudar a adicionar o seu carro?
+DashWise doesn't know the extra values of %1$s cars yet.	O DashWise ainda não conhece os valores extra dos carros %1$s.
+DashWise doesn't know the extra values of this car yet.	O DashWise ainda não conhece os valores extra deste carro.
+A deep scan (a few minutes, parked with the engine idling) finds them. After that the values can be named and added for everyone with this make. Read-only – nothing in the car is changed.	Uma análise profunda (alguns minutos, estacionado com o motor ao ralenti) encontra-os. Depois disso os valores podem ser nomeados e adicionados para todos com esta marca. Só leitura – nada no carro é alterado.
+Never the full VIN, never your location. Asked once for this car.	Nunca o VIN completo, nunca a sua localização. Perguntado uma vez para este carro.
+Yes, show me	Sim, mostrar
+%1$s h %2$s min	%1$s h %2$s min
+%1$s min	%1$s min
+%1$s s	%1$s s
+The car is moving – the scan continues by itself once you are parked.	O carro está em movimento – a análise continua sozinha quando estacionar.
+Battery below 12 V – start the engine and let it idle; the scan continues by itself.	Bateria abaixo de 12 V – ligue o motor e deixe-o ao ralenti; a análise continua sozinha.
+Connection to the adapter lost – waiting for it to come back.	Ligação ao adaptador perdida – a aguardar que volte.
+The app was closed. Connect to the same car and tap Continue.	A app foi fechada. Ligue-se ao mesmo carro e toque em Continuar.
+This scan belongs to another car. Connect to that car, or forget the scan.	Esta análise pertence a outro carro. Ligue-se a esse carro ou esqueça a análise.
+No engine or gearbox control unit answered on CAN 7E0–7E7, so there is nothing to scan.	Nenhuma centralina do motor ou da caixa respondeu em CAN 7E0–7E7, por isso não há nada para analisar.
+Set up Android Auto	Configurar o Android Auto
+DashWise isn't from the Play Store, so Android Auto needs one switch before it shows DashWise. Three steps – DashWise checks what it can.	O DashWise não vem da Play Store, por isso o Android Auto precisa de uma definição antes de mostrar o DashWise. Três passos – o DashWise verifica o que consegue.
+All set – DashWise is on your car screen.	Tudo pronto – o DashWise está no ecrã do seu carro.
+Do it now: %1$s	Fazer agora: %1$s
+Still not on the car screen?	Continua sem aparecer no ecrã do carro?
+Open Play Store	Abrir a Play Store
+I did it	Já fiz
+Open Android Auto	Abrir o Android Auto
+Android Auto is not installed	O Android Auto não está instalado
+1. Disconnect the phone from the car and connect again – Android Auto reads the switch when it starts.\n2. Check that Unknown sources is still ticked in Android Auto's developer settings.\n3. Last resort: some Android Auto versions only show apps that look like they came from Google Play. On a computer, install DashWise with:	1. Desligue o telemóvel do carro e volte a ligar – o Android Auto lê a definição ao iniciar.\n2. Verifique se Fontes desconhecidas continua marcado nas definições de programador do Android Auto.\n3. Último recurso: algumas versões do Android Auto só mostram apps que parecem vir do Google Play. Num computador, instale o DashWise com:
+or use an app such as UnknownAuto (with Shizuku) on the phone. Installed now by: %1$s	ou use uma app como o UnknownAuto (com Shizuku) no telemóvel. Instalado agora por: %1$s
+unknown	desconhecido
+Copy command	Copiar comando
+Copied	Copiado
+Install Android Auto	Instalar o Android Auto
+Turn on unknown sources in Android Auto	Ativar fontes desconhecidas no Android Auto
+Open DashWise on the car screen	Abrir o DashWise no ecrã do carro
+Android Auto comes from the Google Play Store. Install it, then come back here.	O Android Auto está na Google Play Store. Instale-o e depois volte aqui.
+1. Tap Open Android Auto.\n2. Scroll to the bottom and tap Version about 10 times, then OK (this switches on Android Auto's developer settings).\n3. Tap ⋮ (top right) → Developer settings.\n4. Tick Unknown sources.\n5. Come back and tap I did it.	1. Toque em Abrir o Android Auto.\n2. Deslize até ao fim e toque em Versão cerca de 10 vezes, depois OK (isto ativa as definições de programador do Android Auto).\n3. Toque em ⋮ (canto superior direito) → Definições de programador.\n4. Marque Fontes desconhecidas.\n5. Volte e toque em Já fiz.
+Connect the phone to the car (cable or wireless). Tap the app list on the car screen and open DashWise. This step ticks itself once the car has opened DashWise.	Ligue o telemóvel ao carro (cabo ou sem fios). Toque na lista de apps no ecrã do carro e abra o DashWise. Este passo marca-se sozinho quando o carro tiver aberto o DashWise.
+How?	Como?
+Not available for this car: these two are tuned for Suzuki engines.	Não disponível para este carro: estas duas estão afinadas para motores Suzuki.
+Six large values in Android Auto's own grid, with Log and Codes buttons. Changes show up on the car screen straight away.	Seis valores grandes na grelha própria do Android Auto, com os botões Registo e Códigos. As alterações aparecem logo no ecrã do carro.
+If DashWise isn't on the car screen when Android Auto starts, the car screen shows "Tap to open DashWise".	Se o DashWise não estiver no ecrã do carro quando o Android Auto inicia, o ecrã mostra "Toque para abrir o DashWise".
+Live – what the car screen shows	Em direto – o que o ecrã do carro mostra
+Connect to the car to see your own values	Ligue-se ao carro para ver os seus próprios valores
+This car	Este carro
+What this car reports and which values work. Made automatically on the first connection	O que este carro comunica e que valores funcionam. Criado automaticamente na primeira ligação
+A read-only deep scan that finds your car's own values, so they can be added for your make	Uma análise profunda só de leitura que encontra os valores próprios do seu carro, para que possam ser adicionados para a sua marca
+Compatibility reports	Relatórios de compatibilidade
+Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Só enviado se concordar (perguntado uma vez): que valores padrão o carro suporta, o protocolo, o código do fabricante (VIN 1–3) e o ano do modelo, 
+the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	a versão da app e do Android, o nome do adaptador, um ID de testador aleatório e uma alcunha, se indicar uma. Nunca o VIN completo, nunca a sua localização.

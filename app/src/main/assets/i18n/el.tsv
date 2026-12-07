@@ -1,4 +1,4 @@
-# DashWise el – generated, 713/725 strings. Native review welcome.
+# DashWise el – generated, 845/857 strings. Native review welcome.
 No stored trouble codes.	Δεν υπάρχουν αποθηκευμένοι κωδικοί σφαλμάτων.
 Could not read codes: %1$s	Η ανάγνωση των κωδικών απέτυχε: %1$s
 Your car	Το αυτοκίνητό σας
@@ -712,3 +712,135 @@ Scanner	Σαρωτής
 Decode	Αποκωδικοποίηση
 Compatibility report	Αναφορά συμβατότητας
 What this car supports	Τι υποστηρίζει αυτό το αυτοκίνητο
+Help add your car	Βοηθήστε να προστεθεί το αυτοκίνητό σας
+Find your car's own values	Βρείτε τις δικές τιμές του αυτοκινήτου σας
+Tap to open DashWise	Πατήστε για να ανοίξει το DashWise
+Something went wrong on the car screen. Open DashWise on the phone.	Κάτι πήγε στραβά στην οθόνη του αυτοκινήτου. Ανοίξτε το DashWise στο τηλέφωνο.
+Connecting…	Σύνδεση…
+Not supported by this car	Δεν υποστηρίζεται από αυτό το αυτοκίνητο
+Stop log	Διακοπή καταγραφής
+Log	Καταγραφή
+Log saved	Η καταγραφή αποθηκεύτηκε
+Logging started	Η καταγραφή ξεκίνησε
+OK	OK
+Not connected to the car.	Δεν υπάρχει σύνδεση με το αυτοκίνητο.
+%1$s of %2$s live values supported	Υποστηρίζονται %1$s από %2$s ζωντανές τιμές
+DashWise compatibility report	Αναφορά συμβατότητας DashWise
+Car: %1$s	Αυτοκίνητο: %1$s
+unknown (no VIN)	άγνωστο (χωρίς VIN)
+Adapter: %1$s	Προσαρμογέας: %1$s
+Protocol: %1$s	Πρωτόκολλο: %1$s
+Control units that answered: %1$s	Μονάδες ελέγχου που απάντησαν: %1$s
+recording for your make	καταγραφή για τη μάρκα σας
+deep scan %1$s	βαθιά σάρωση %1$s
+deep scan waits (park, engine idling)	η βαθιά σάρωση περιμένει (σταθμεύστε, κινητήρας στο ρελαντί)
+Made automatically the first time DashWise connects to a car. Shows what this car reports and what works.	Δημιουργείται αυτόματα την πρώτη φορά που το DashWise συνδέεται σε ένα αυτοκίνητο. Δείχνει τι αναφέρει αυτό το αυτοκίνητο και τι λειτουργεί.
+Asking the car… (a few seconds)	Ερώτηση στο αυτοκίνητο… (λίγα δευτερόλεπτα)
+Not made yet for this car.	Δεν έχει δημιουργηθεί ακόμη για αυτό το αυτοκίνητο.
+Connect to a car to make one.	Συνδεθείτε σε ένα αυτοκίνητο για να δημιουργήσετε μία.
+Share report	Κοινοποίηση αναφοράς
+Make report	Δημιουργία αναφοράς
+Run again	Εκτέλεση ξανά
+Swift features	Λειτουργίες Swift
+Suzuki engine data (oil temperature), warm-up rpm limit, turbo cool-down	Δεδομένα κινητήρα Suzuki (θερμοκρασία λαδιού), όριο στροφών κατά το ζέσταμα, ψύξη turbo
+Available for this car	Διαθέσιμο για αυτό το αυτοκίνητο
+Not available for this car	Μη διαθέσιμο για αυτό το αυτοκίνητο
+The make is unknown (no VIN), so they stay on. They only answer on Suzuki engines.	Η μάρκα είναι άγνωστη (χωρίς VIN), οπότε μένουν ενεργές. Απαντούν μόνο σε κινητήρες Suzuki.
+Help add your car ›	Βοηθήστε να προστεθεί το αυτοκίνητό σας ›
+Live values	Ζωντανές τιμές
+Unknown make	Άγνωστη μάρκα
+Maker code (VIN 1–3)	Κωδικός κατασκευαστή (VIN 1–3)
+no VIN	χωρίς VIN
+Protocol	Πρωτόκολλο
+Control units that answered	Μονάδες ελέγχου που απάντησαν
+Made	Δημιουργήθηκε
+Share with the developer	Κοινοποίηση στον προγραμματιστή
+Anonymous: the report above, app and Android version, adapter name and a random tester id. Never the full VIN, never your location.	Ανώνυμα: η παραπάνω αναφορά, η έκδοση της εφαρμογής και του Android, το όνομα του προσαρμογέα και ένα τυχαίο αναγνωριστικό δοκιμαστή. Ποτέ ολόκληρο το VIN, ποτέ η τοποθεσία σας.
+Upload compatibility reports	Αποστολή αναφορών συμβατότητας
+Nickname or car description (optional)	Ψευδώνυμο ή περιγραφή αυτοκινήτου (προαιρετικό)
+Waiting to upload (%1$s) – sent when the phone is online	Αναμονή αποστολής (%1$s) – θα σταλεί όταν το τηλέφωνο είναι online
+Uploaded, thank you!	Στάλθηκε, ευχαριστούμε!
+Tester id: %1$s	ID δοκιμαστή: %1$s
+Save & upload	Αποθήκευση και αποστολή
+Share this compatibility report?	Κοινοποίηση αυτής της αναφοράς συμβατότητας;
+DashWise made a report of what this car supports. Sharing it helps make DashWise work on more cars.	Το DashWise δημιούργησε μια αναφορά για το τι υποστηρίζει αυτό το αυτοκίνητο. Η κοινοποίησή της βοηθά το DashWise να λειτουργεί σε περισσότερα αυτοκίνητα.
+Sent anonymously: the report (maker code, model year, protocol, supported values), app and Android version, adapter name and a random tester id. Never the full VIN, never your location. Asked once; change it any time under Settings → Connection.	Αποστέλλεται ανώνυμα: η αναφορά (κωδικός κατασκευαστή, έτος μοντέλου, πρωτόκολλο, υποστηριζόμενες τιμές), η έκδοση της εφαρμογής και του Android, το όνομα του προσαρμογέα και ένα τυχαίο αναγνωριστικό δοκιμαστή. Ποτέ ολόκληρο το VIN, ποτέ η τοποθεσία σας. Ρωτάμε μία φορά· αλλάξτε το οποτεδήποτε στις Ρυθμίσεις → Σύνδεση.
+No thanks	Όχι, ευχαριστώ
+DashWise reads more than the standard values only on cars it knows. A deep scan finds where your car keeps its own values, so they can be added for everyone with the same make.	Το DashWise διαβάζει περισσότερα από τις τυπικές τιμές μόνο σε αυτοκίνητα που γνωρίζει. Μια βαθιά σάρωση βρίσκει πού κρατά το αυτοκίνητό σας τις δικές του τιμές, ώστε να προστεθούν για όλους με την ίδια μάρκα.
+A DashWise profile for %1$s is in use (%2$s values).	Χρησιμοποιείται προφίλ DashWise για %1$s (%2$s τιμές).
+How it works	Πώς λειτουργεί
+Park the car and keep the engine idling (the battery must stay above 12 V). The scan only reads – it asks the engine and gearbox control units which data they have, one number at a time. It pauses by itself when the car moves or the battery gets low, and continues where it was, even after the app was closed.	Σταθμεύστε το αυτοκίνητο και αφήστε τον κινητήρα στο ρελαντί (η μπαταρία πρέπει να μένει πάνω από 12 V). Η σάρωση μόνο διαβάζει – ρωτά τις μονάδες ελέγχου κινητήρα και κιβωτίου ποια δεδομένα έχουν, έναν αριθμό τη φορά. Σταματά μόνη της όταν το αυτοκίνητο κινείται ή η μπαταρία πέφτει, και συνεχίζει από εκεί που ήταν, ακόμη και αφού κλείσει η εφαρμογή.
+Start the scan (a few minutes)	Έναρξη σάρωσης (λίγα λεπτά)
+Connect to the car first.	Συνδεθείτε πρώτα στο αυτοκίνητο.
+Common areas	Συνήθεις περιοχές
+Everything (0000–FFFF)	Όλα (0000–FFFF)
+Scan ID: %1$s	ID σάρωσης: %1$s
+Scanning %1$s – %2$s	Σάρωση %1$s – %2$s
+Paused	Σε παύση
+Common areas done	Οι συνήθεις περιοχές ολοκληρώθηκαν
+Full scan done	Η πλήρης σάρωση ολοκληρώθηκε
+%1$s values found	Βρέθηκαν %1$s τιμές
+about %1$s left	απομένουν περίπου %1$s
+no service 22: %1$s	χωρίς υπηρεσία 22: %1$s
+Pause	Παύση
+Continue	Συνέχεια
+Scan everything (about an hour)	Σάρωση όλων (περίπου μία ώρα)
+Optional: cold-start recording	Προαιρετικό: καταγραφή ψυχρής εκκίνησης
+Recording – %1$s left. You may drive normally.	Καταγραφή – απομένουν %1$s. Μπορείτε να οδηγείτε κανονικά.
+Stop recording	Διακοπή καταγραφής
+Recording done.	Η καταγραφή ολοκληρώθηκε.
+Start this with a cold engine (parked overnight). For 15 minutes DashWise reads the values found above next to coolant temperature, rpm and speed – that shows which number is which. You may drive while it records.	Ξεκινήστε το με κρύο κινητήρα (σταθμευμένο όλη τη νύχτα). Για 15 λεπτά το DashWise διαβάζει τις τιμές που βρέθηκαν παραπάνω δίπλα στη θερμοκρασία ψυκτικού, τις στροφές και την ταχύτητα – έτσι φαίνεται ποιος αριθμός είναι ποιος. Μπορείτε να οδηγείτε κατά την καταγραφή.
+Record a cold start (15 min)	Καταγραφή ψυχρής εκκίνησης (15 λεπτά)
+Simulator: nothing is uploaded.	Προσομοιωτής: δεν αποστέλλεται τίποτα.
+Uploaded, thank you! Scan ID %1$s	Στάλθηκε, ευχαριστούμε! ID σάρωσης %1$s
+Forget this scan on the phone	Διαγραφή αυτής της σάρωσης από το τηλέφωνο
+What is sent	Τι αποστέλλεται
+Only after the scan, and only what the control units answered: the number of each value and its raw bytes, the maker code (VIN 1–3), model year, protocol, which control units answered, app and Android version, adapter name, a random tester id and your nickname if you gave one. With the optional recording also coolant temperature, rpm, speed and the other standard values recorded at the same time.	Μόνο μετά τη σάρωση και μόνο ό,τι απάντησαν οι μονάδες ελέγχου: ο αριθμός κάθε τιμής και τα ακατέργαστα byte της, ο κωδικός κατασκευαστή (VIN 1–3), το έτος μοντέλου, το πρωτόκολλο, ποιες μονάδες ελέγχου απάντησαν, η έκδοση της εφαρμογής και του Android, το όνομα του προσαρμογέα, ένα τυχαίο αναγνωριστικό δοκιμαστή και το ψευδώνυμό σας αν δώσατε. Με την προαιρετική καταγραφή επίσης η θερμοκρασία ψυκτικού, οι στροφές, η ταχύτητα και οι άλλες τυπικές τιμές που καταγράφηκαν ταυτόχρονα.
+Never the full VIN, never your location. Anything that looks like a VIN or a serial number is dropped on the phone. Want something removed? Send the scan ID through Feedback and it is deleted.	Ποτέ ολόκληρο το VIN, ποτέ η τοποθεσία σας. Ό,τι μοιάζει με VIN ή σειριακό αριθμό απορρίπτεται στο τηλέφωνο. Θέλετε να αφαιρεθεί κάτι; Στείλτε το ID σάρωσης μέσω των Σχολίων και θα διαγραφεί.
+Help add your car?	Βοηθάτε να προστεθεί το αυτοκίνητό σας;
+DashWise doesn't know the extra values of %1$s cars yet.	Το DashWise δεν γνωρίζει ακόμη τις επιπλέον τιμές των αυτοκινήτων %1$s.
+DashWise doesn't know the extra values of this car yet.	Το DashWise δεν γνωρίζει ακόμη τις επιπλέον τιμές αυτού του αυτοκινήτου.
+A deep scan (a few minutes, parked with the engine idling) finds them. After that the values can be named and added for everyone with this make. Read-only – nothing in the car is changed.	Μια βαθιά σάρωση (λίγα λεπτά, σταθμευμένο με τον κινητήρα στο ρελαντί) τις βρίσκει. Μετά οι τιμές μπορούν να ονομαστούν και να προστεθούν για όλους με αυτή τη μάρκα. Μόνο ανάγνωση – τίποτα στο αυτοκίνητο δεν αλλάζει.
+Never the full VIN, never your location. Asked once for this car.	Ποτέ ολόκληρο το VIN, ποτέ η τοποθεσία σας. Ρωτάμε μία φορά για αυτό το αυτοκίνητο.
+Yes, show me	Ναι, δείξε μου
+%1$s h %2$s min	%1$s ώ %2$s λεπ
+%1$s min	%1$s λεπ
+%1$s s	%1$s δ
+The car is moving – the scan continues by itself once you are parked.	Το αυτοκίνητο κινείται – η σάρωση συνεχίζει μόνη της μόλις σταθμεύσετε.
+Battery below 12 V – start the engine and let it idle; the scan continues by itself.	Μπαταρία κάτω από 12 V – βάλτε μπρος τον κινητήρα και αφήστε τον στο ρελαντί· η σάρωση συνεχίζει μόνη της.
+Connection to the adapter lost – waiting for it to come back.	Η σύνδεση με τον προσαρμογέα χάθηκε – αναμονή για επανασύνδεση.
+The app was closed. Connect to the same car and tap Continue.	Η εφαρμογή έκλεισε. Συνδεθείτε στο ίδιο αυτοκίνητο και πατήστε Συνέχεια.
+This scan belongs to another car. Connect to that car, or forget the scan.	Αυτή η σάρωση ανήκει σε άλλο αυτοκίνητο. Συνδεθείτε σε εκείνο ή διαγράψτε τη σάρωση.
+No engine or gearbox control unit answered on CAN 7E0–7E7, so there is nothing to scan.	Καμία μονάδα ελέγχου κινητήρα ή κιβωτίου δεν απάντησε στο CAN 7E0–7E7, οπότε δεν υπάρχει τίποτα για σάρωση.
+Set up Android Auto	Ρύθμιση Android Auto
+DashWise isn't from the Play Store, so Android Auto needs one switch before it shows DashWise. Three steps – DashWise checks what it can.	Το DashWise δεν προέρχεται από το Play Store, οπότε το Android Auto χρειάζεται μία ρύθμιση πριν εμφανίσει το DashWise. Τρία βήματα – το DashWise ελέγχει ό,τι μπορεί.
+All set – DashWise is on your car screen.	Έτοιμο – το DashWise είναι στην οθόνη του αυτοκινήτου σας.
+Do it now: %1$s	Κάντε το τώρα: %1$s
+Still not on the car screen?	Ακόμη δεν εμφανίζεται στην οθόνη του αυτοκινήτου;
+Open Play Store	Άνοιγμα Play Store
+I did it	Το έκανα
+Open Android Auto	Άνοιγμα Android Auto
+Android Auto is not installed	Το Android Auto δεν είναι εγκατεστημένο
+1. Disconnect the phone from the car and connect again – Android Auto reads the switch when it starts.\n2. Check that Unknown sources is still ticked in Android Auto's developer settings.\n3. Last resort: some Android Auto versions only show apps that look like they came from Google Play. On a computer, install DashWise with:	1. Αποσυνδέστε το τηλέφωνο από το αυτοκίνητο και συνδέστε το ξανά – το Android Auto διαβάζει τη ρύθμιση κατά την εκκίνηση.\n2. Ελέγξτε ότι οι Άγνωστες πηγές είναι ακόμη επιλεγμένες στις ρυθμίσεις προγραμματιστή του Android Auto.\n3. Έσχατη λύση: ορισμένες εκδόσεις του Android Auto δείχνουν μόνο εφαρμογές που φαίνεται να προέρχονται από το Google Play. Σε υπολογιστή, εγκαταστήστε το DashWise με:
+or use an app such as UnknownAuto (with Shizuku) on the phone. Installed now by: %1$s	ή χρησιμοποιήστε στο τηλέφωνο μια εφαρμογή όπως το UnknownAuto (με Shizuku). Εγκαταστάθηκε τώρα από: %1$s
+unknown	άγνωστο
+Copy command	Αντιγραφή εντολής
+Copied	Αντιγράφηκε
+Install Android Auto	Εγκατάσταση Android Auto
+Turn on unknown sources in Android Auto	Ενεργοποίηση άγνωστων πηγών στο Android Auto
+Open DashWise on the car screen	Άνοιγμα DashWise στην οθόνη του αυτοκινήτου
+Android Auto comes from the Google Play Store. Install it, then come back here.	Το Android Auto βρίσκεται στο Google Play Store. Εγκαταστήστε το και επιστρέψτε εδώ.
+1. Tap Open Android Auto.\n2. Scroll to the bottom and tap Version about 10 times, then OK (this switches on Android Auto's developer settings).\n3. Tap ⋮ (top right) → Developer settings.\n4. Tick Unknown sources.\n5. Come back and tap I did it.	1. Πατήστε Άνοιγμα Android Auto.\n2. Κάντε κύλιση μέχρι κάτω και πατήστε Έκδοση περίπου 10 φορές, μετά OK (αυτό ενεργοποιεί τις ρυθμίσεις προγραμματιστή του Android Auto).\n3. Πατήστε ⋮ (πάνω δεξιά) → Ρυθμίσεις προγραμματιστή.\n4. Επιλέξτε Άγνωστες πηγές.\n5. Επιστρέψτε και πατήστε Το έκανα.
+Connect the phone to the car (cable or wireless). Tap the app list on the car screen and open DashWise. This step ticks itself once the car has opened DashWise.	Συνδέστε το τηλέφωνο στο αυτοκίνητο (με καλώδιο ή ασύρματα). Πατήστε τη λίστα εφαρμογών στην οθόνη του αυτοκινήτου και ανοίξτε το DashWise. Αυτό το βήμα τσεκάρεται μόνο του μόλις το αυτοκίνητο ανοίξει το DashWise.
+How?	Πώς;
+Not available for this car: these two are tuned for Suzuki engines.	Μη διαθέσιμο για αυτό το αυτοκίνητο: αυτές οι δύο είναι ρυθμισμένες για κινητήρες Suzuki.
+Six large values in Android Auto's own grid, with Log and Codes buttons. Changes show up on the car screen straight away.	Έξι μεγάλες τιμές στο πλέγμα του Android Auto, με κουμπιά Καταγραφή και Κωδικοί. Οι αλλαγές εμφανίζονται αμέσως στην οθόνη του αυτοκινήτου.
+If DashWise isn't on the car screen when Android Auto starts, the car screen shows "Tap to open DashWise".	Αν το DashWise δεν είναι στην οθόνη του αυτοκινήτου όταν ξεκινά το Android Auto, η οθόνη δείχνει «Πατήστε για να ανοίξει το DashWise».
+Live – what the car screen shows	Ζωντανά – τι δείχνει η οθόνη του αυτοκινήτου
+Connect to the car to see your own values	Συνδεθείτε στο αυτοκίνητο για να δείτε τις δικές σας τιμές
+This car	Αυτό το αυτοκίνητο
+What this car reports and which values work. Made automatically on the first connection	Τι αναφέρει αυτό το αυτοκίνητο και ποιες τιμές λειτουργούν. Δημιουργείται αυτόματα στην πρώτη σύνδεση
+A read-only deep scan that finds your car's own values, so they can be added for your make	Μια βαθιά σάρωση μόνο ανάγνωσης που βρίσκει τις δικές τιμές του αυτοκινήτου σας, ώστε να προστεθούν για τη μάρκα σας
+Compatibility reports	Αναφορές συμβατότητας
+Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Αποστέλλεται μόνο αν συμφωνήσετε (ρωτάμε μία φορά): ποιες τυπικές τιμές υποστηρίζει το αυτοκίνητο, το πρωτόκολλο, ο κωδικός κατασκευαστή (VIN 1–3) και το έτος μοντέλου, 
+the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	η έκδοση της εφαρμογής και του Android, το όνομα του προσαρμογέα, ένα τυχαίο αναγνωριστικό δοκιμαστή και ένα ψευδώνυμο αν δώσετε. Ποτέ ολόκληρο το VIN, ποτέ η τοποθεσία σας.

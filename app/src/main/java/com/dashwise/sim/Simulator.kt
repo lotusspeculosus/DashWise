@@ -68,9 +68,26 @@ object Simulator {
             }
             0x03 -> frame(0x43, 0x00) // no stored codes
             0x09 -> "NO DATA"         // like many cars, no VIN this way
-            0x22 -> if (header == "7DF") "NO DATA" else frame(0x7F, 0x22, 0x11)
+            0x22 -> if (header == "7E0" && cmd.length == 6) did(cmd.substring(2).toInt(16)) else if (header == "7DF") "NO DATA" else frame(0x7F, 0x22, 0x11)
             0x21 -> if (header == "7E0" && cmd == "2100") engineBlock() else "NO DATA"
             else -> "NO DATA"
+        }
+    }
+
+    /**
+     * A few pretend manufacturer DIDs on the engine ECU, so the deep scan and the Decode tool have
+     * something to find in a test build: coolant (A-40), rpm ((A*256+B)/4), a constant, speed via F40D.
+     * Everything else: "request out of range", like a real ECU.
+     */
+    private fun did(id: Int): String {
+        val hi = id shr 8
+        val lo = id and 0xFF
+        return when (id) {
+            0x1005 -> frame(0x62, hi, lo, (coolant() + 40).toInt().coerceIn(0, 255))
+            0x100C -> (rpm() * 4).toInt().let { frame(0x62, hi, lo, (it shr 8) and 0xFF, it and 0xFF) }
+            0x1100 -> frame(0x62, hi, lo, 0x12, 0x34)
+            0xF40D -> frame(0x62, hi, lo, speed().toInt().coerceIn(0, 255))
+            else -> frame(0x7F, 0x22, 0x31)
         }
     }
 

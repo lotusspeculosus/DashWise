@@ -1,4 +1,4 @@
-# DashWise hu – generated, 713/725 strings. Native review welcome.
+# DashWise hu – generated, 845/857 strings. Native review welcome.
 No stored trouble codes.	Nincs tárolt hibakód.
 Could not read codes: %1$s	A kódok olvasása sikertelen: %1$s
 Your car	Az autód
@@ -712,3 +712,135 @@ Scanner	Szkenner
 Decode	Dekódolás
 Compatibility report	Kompatibilitási jelentés
 What this car supports	Mit támogat ez az autó
+Help add your car	Segíts hozzáadni az autódat
+Find your car's own values	Az autód saját értékeinek megkeresése
+Tap to open DashWise	Koppintson a DashWise megnyitásához
+Something went wrong on the car screen. Open DashWise on the phone.	Hiba történt az autó kijelzőjén. Nyissa meg a DashWise-t a telefonon.
+Connecting…	Csatlakozás…
+Not supported by this car	Ez az autó nem támogatja
+Stop log	Napló leállítása
+Log	Napló
+Log saved	Napló mentve
+Logging started	Naplózás elindult
+OK	OK
+Not connected to the car.	Nincs kapcsolat az autóval.
+%1$s of %2$s live values supported	%2$s élő értékből %1$s támogatott
+DashWise compatibility report	DashWise kompatibilitási jelentés
+Car: %1$s	Autó: %1$s
+unknown (no VIN)	ismeretlen (nincs alvázszám)
+Adapter: %1$s	Adapter: %1$s
+Protocol: %1$s	Protokoll: %1$s
+Control units that answered: %1$s	Válaszoló vezérlőegységek: %1$s
+recording for your make	rögzítés a márkájához
+deep scan %1$s	mélyszkennelés %1$s
+deep scan waits (park, engine idling)	a mélyszkennelés vár (parkoljon le, motor alapjáraton)
+Made automatically the first time DashWise connects to a car. Shows what this car reports and what works.	Automatikusan készül, amikor a DashWise először csatlakozik egy autóhoz. Megmutatja, mit jelez ez az autó, és mi működik.
+Asking the car… (a few seconds)	Az autó lekérdezése… (néhány másodperc)
+Not made yet for this car.	Ehhez az autóhoz még nem készült.
+Connect to a car to make one.	Csatlakozzon egy autóhoz a létrehozásához.
+Share report	Jelentés megosztása
+Make report	Jelentés készítése
+Run again	Újrafuttatás
+Swift features	Swift funkciók
+Suzuki engine data (oil temperature), warm-up rpm limit, turbo cool-down	Suzuki motoradatok (olajhőmérséklet), bemelegítési fordulatszám-korlát, turbó utóhűtés
+Available for this car	Elérhető ehhez az autóhoz
+Not available for this car	Nem érhető el ehhez az autóhoz
+The make is unknown (no VIN), so they stay on. They only answer on Suzuki engines.	A márka ismeretlen (nincs alvázszám), ezért bekapcsolva maradnak. Csak Suzuki motoroknál válaszolnak.
+Help add your car ›	Segítsen hozzáadni az autóját ›
+Live values	Élő értékek
+Unknown make	Ismeretlen márka
+Maker code (VIN 1–3)	Gyártókód (VIN 1–3)
+no VIN	nincs alvázszám
+Protocol	Protokoll
+Control units that answered	Válaszoló vezérlőegységek
+Made	Készült
+Share with the developer	Megosztás a fejlesztővel
+Anonymous: the report above, app and Android version, adapter name and a random tester id. Never the full VIN, never your location.	Névtelenül: a fenti jelentés, az alkalmazás és az Android verziója, az adapter neve és egy véletlen tesztelőazonosító. Soha nem a teljes alvázszám, soha nem a tartózkodási helye.
+Upload compatibility reports	Kompatibilitási jelentések feltöltése
+Nickname or car description (optional)	Becenév vagy az autó leírása (nem kötelező)
+Waiting to upload (%1$s) – sent when the phone is online	Feltöltésre vár (%1$s) – elküldjük, amint a telefon online lesz
+Uploaded, thank you!	Feltöltve, köszönjük!
+Tester id: %1$s	Tesztelőazonosító: %1$s
+Save & upload	Mentés és feltöltés
+Share this compatibility report?	Megosztja ezt a kompatibilitási jelentést?
+DashWise made a report of what this car supports. Sharing it helps make DashWise work on more cars.	A DashWise jelentést készített arról, mit támogat ez az autó. A megosztás segít, hogy a DashWise több autón működjön.
+Sent anonymously: the report (maker code, model year, protocol, supported values), app and Android version, adapter name and a random tester id. Never the full VIN, never your location. Asked once; change it any time under Settings → Connection.	Névtelenül elküldve: a jelentés (gyártókód, modellév, protokoll, támogatott értékek), az alkalmazás és az Android verziója, az adapter neve és egy véletlen tesztelőazonosító. Soha nem a teljes alvázszám, soha nem a tartózkodási helye. Egyszer kérdezzük; bármikor módosítható a Beállítások → Kapcsolat menüben.
+No thanks	Nem, köszönöm
+DashWise reads more than the standard values only on cars it knows. A deep scan finds where your car keeps its own values, so they can be added for everyone with the same make.	A DashWise csak az általa ismert autóknál olvas többet a szabványos értékeknél. A mélyszkennelés megtalálja, hol tárolja az autója a saját értékeit, hogy mindenki számára hozzáadhatók legyenek, akinek ugyanilyen márkája van.
+A DashWise profile for %1$s is in use (%2$s values).	A(z) %1$s DashWise-profil használatban van (%2$s érték).
+How it works	Hogyan működik
+Park the car and keep the engine idling (the battery must stay above 12 V). The scan only reads – it asks the engine and gearbox control units which data they have, one number at a time. It pauses by itself when the car moves or the battery gets low, and continues where it was, even after the app was closed.	Parkolja le az autót, és hagyja alapjáraton járni a motort (az akkumulátornak 12 V felett kell maradnia). A szkennelés csak olvas – megkérdezi a motor és a sebességváltó vezérlőegységeit, milyen adataik vannak, egyszerre egy számot. Magától szünetel, ha az autó mozog vagy az akkumulátor gyengül, és ott folytatja, ahol abbahagyta, akkor is, ha az alkalmazást bezárták.
+Start the scan (a few minutes)	Szkennelés indítása (néhány perc)
+Connect to the car first.	Először csatlakozzon az autóhoz.
+Common areas	Gyakori tartományok
+Everything (0000–FFFF)	Minden (0000–FFFF)
+Scan ID: %1$s	Szkennelés azonosítója: %1$s
+Scanning %1$s – %2$s	Szkennelés: %1$s – %2$s
+Paused	Szüneteltetve
+Common areas done	Gyakori tartományok kész
+Full scan done	Teljes szkennelés kész
+%1$s values found	%1$s érték található
+about %1$s left	még kb. %1$s
+no service 22: %1$s	nincs 22-es szolgáltatás: %1$s
+Pause	Szünet
+Continue	Folytatás
+Scan everything (about an hour)	Minden szkennelése (kb. egy óra)
+Optional: cold-start recording	Opcionális: hidegindítás rögzítése
+Recording – %1$s left. You may drive normally.	Rögzítés – még %1$s. Nyugodtan vezethet.
+Stop recording	Rögzítés leállítása
+Recording done.	Rögzítés kész.
+Start this with a cold engine (parked overnight). For 15 minutes DashWise reads the values found above next to coolant temperature, rpm and speed – that shows which number is which. You may drive while it records.	Hideg motorral indítsa (egész éjjel parkolt autó). 15 percig a DashWise a fent talált értékeket olvassa a hűtőfolyadék-hőmérséklet, a fordulatszám és a sebesség mellett – így kiderül, melyik szám mi. Rögzítés közben vezethet.
+Record a cold start (15 min)	Hidegindítás rögzítése (15 perc)
+Simulator: nothing is uploaded.	Szimulátor: semmi nem kerül feltöltésre.
+Uploaded, thank you! Scan ID %1$s	Feltöltve, köszönjük! Szkennelés azonosítója: %1$s
+Forget this scan on the phone	A szkennelés elfelejtése a telefonon
+What is sent	Mit küldünk el
+Only after the scan, and only what the control units answered: the number of each value and its raw bytes, the maker code (VIN 1–3), model year, protocol, which control units answered, app and Android version, adapter name, a random tester id and your nickname if you gave one. With the optional recording also coolant temperature, rpm, speed and the other standard values recorded at the same time.	Csak a szkennelés után, és csak azt, amit a vezérlőegységek válaszoltak: minden érték számát és nyers bájtjait, a gyártókódot (VIN 1–3), a modellévet, a protokollt, hogy mely vezérlőegységek válaszoltak, az alkalmazás és az Android verzióját, az adapter nevét, egy véletlen tesztelőazonosítót és a becenevét, ha megadott egyet. Az opcionális rögzítéssel a hűtőfolyadék-hőmérsékletet, a fordulatszámot, a sebességet és az ugyanakkor rögzített többi szabványos értéket is.
+Never the full VIN, never your location. Anything that looks like a VIN or a serial number is dropped on the phone. Want something removed? Send the scan ID through Feedback and it is deleted.	Soha nem a teljes alvázszám, soha nem a tartózkodási helye. Minden, ami alvázszámnak vagy sorozatszámnak tűnik, a telefonon törlődik. Szeretne törölni valamit? Küldje el a szkennelés azonosítóját a Visszajelzés menüben, és töröljük.
+Help add your car?	Segít hozzáadni az autóját?
+DashWise doesn't know the extra values of %1$s cars yet.	A DashWise még nem ismeri a(z) %1$s autók további értékeit.
+DashWise doesn't know the extra values of this car yet.	A DashWise még nem ismeri ennek az autónak a további értékeit.
+A deep scan (a few minutes, parked with the engine idling) finds them. After that the values can be named and added for everyone with this make. Read-only – nothing in the car is changed.	Egy mélyszkennelés (néhány perc, parkolva, alapjáraton járó motorral) megtalálja őket. Ezután az értékek elnevezhetők és hozzáadhatók mindenkinek, akinek ilyen márkája van. Csak olvasás – az autóban semmi nem változik.
+Never the full VIN, never your location. Asked once for this car.	Soha nem a teljes alvázszám, soha nem a tartózkodási helye. Ehhez az autóhoz egyszer kérdezzük.
+Yes, show me	Igen, mutasd
+%1$s h %2$s min	%1$s ó %2$s perc
+%1$s min	%1$s perc
+%1$s s	%1$s mp
+The car is moving – the scan continues by itself once you are parked.	Az autó mozog – a szkennelés magától folytatódik, amint leparkol.
+Battery below 12 V – start the engine and let it idle; the scan continues by itself.	Az akkumulátor 12 V alatt van – indítsa be a motort és hagyja alapjáraton járni; a szkennelés magától folytatódik.
+Connection to the adapter lost – waiting for it to come back.	Megszakadt a kapcsolat az adapterrel – várakozás, hogy visszatérjen.
+The app was closed. Connect to the same car and tap Continue.	Az alkalmazást bezárták. Csatlakozzon ugyanahhoz az autóhoz, és koppintson a Folytatás gombra.
+This scan belongs to another car. Connect to that car, or forget the scan.	Ez a szkennelés egy másik autóhoz tartozik. Csatlakozzon ahhoz az autóhoz, vagy felejtse el a szkennelést.
+No engine or gearbox control unit answered on CAN 7E0–7E7, so there is nothing to scan.	Egyetlen motor- vagy sebességváltó-vezérlőegység sem válaszolt a CAN 7E0–7E7 címeken, így nincs mit szkennelni.
+Set up Android Auto	Android Auto beállítása
+DashWise isn't from the Play Store, so Android Auto needs one switch before it shows DashWise. Three steps – DashWise checks what it can.	A DashWise nem a Play Áruházból származik, ezért az Android Autónak egy kapcsolóra van szüksége, mielőtt megjeleníti a DashWise-t. Három lépés – a DashWise ellenőrzi, amit tud.
+All set – DashWise is on your car screen.	Kész – a DashWise ott van az autó kijelzőjén.
+Do it now: %1$s	Csinálja most: %1$s
+Still not on the car screen?	Még mindig nincs az autó kijelzőjén?
+Open Play Store	Play Áruház megnyitása
+I did it	Megcsináltam
+Open Android Auto	Android Auto megnyitása
+Android Auto is not installed	Az Android Auto nincs telepítve
+1. Disconnect the phone from the car and connect again – Android Auto reads the switch when it starts.\n2. Check that Unknown sources is still ticked in Android Auto's developer settings.\n3. Last resort: some Android Auto versions only show apps that look like they came from Google Play. On a computer, install DashWise with:	1. Válassza le a telefont az autóról, és csatlakoztassa újra – az Android Auto indításkor olvassa be a kapcsolót.\n2. Ellenőrizze, hogy az Ismeretlen források még be van-e jelölve az Android Auto fejlesztői beállításaiban.\n3. Végső megoldás: egyes Android Auto-verziók csak olyan alkalmazásokat mutatnak, amelyek látszólag a Google Playről származnak. Számítógépen telepítse a DashWise-t ezzel:
+or use an app such as UnknownAuto (with Shizuku) on the phone. Installed now by: %1$s	vagy használjon a telefonon egy alkalmazást, például az UnknownAutót (Shizukuval). Jelenleg telepítette: %1$s
+unknown	ismeretlen
+Copy command	Parancs másolása
+Copied	Másolva
+Install Android Auto	Android Auto telepítése
+Turn on unknown sources in Android Auto	Ismeretlen források bekapcsolása az Android Autóban
+Open DashWise on the car screen	DashWise megnyitása az autó kijelzőjén
+Android Auto comes from the Google Play Store. Install it, then come back here.	Az Android Auto a Google Play Áruházban érhető el. Telepítse, majd térjen vissza ide.
+1. Tap Open Android Auto.\n2. Scroll to the bottom and tap Version about 10 times, then OK (this switches on Android Auto's developer settings).\n3. Tap ⋮ (top right) → Developer settings.\n4. Tick Unknown sources.\n5. Come back and tap I did it.	1. Koppintson az Android Auto megnyitása gombra.\n2. Görgessen le az aljára, és koppintson kb. 10-szer a Verzió elemre, majd OK (ez bekapcsolja az Android Auto fejlesztői beállításait).\n3. Koppintson a ⋮ (jobb felül) → Fejlesztői beállítások elemre.\n4. Jelölje be az Ismeretlen források lehetőséget.\n5. Térjen vissza, és koppintson a Megcsináltam gombra.
+Connect the phone to the car (cable or wireless). Tap the app list on the car screen and open DashWise. This step ticks itself once the car has opened DashWise.	Csatlakoztassa a telefont az autóhoz (kábellel vagy vezeték nélkül). Koppintson az alkalmazáslistára az autó kijelzőjén, és nyissa meg a DashWise-t. Ez a lépés magától kipipálódik, amint az autó megnyitotta a DashWise-t.
+How?	Hogyan?
+Not available for this car: these two are tuned for Suzuki engines.	Nem érhető el ehhez az autóhoz: ez a kettő Suzuki motorokra van hangolva.
+Six large values in Android Auto's own grid, with Log and Codes buttons. Changes show up on the car screen straight away.	Hat nagy érték az Android Auto saját rácsában, Napló és Kódok gombokkal. A változások azonnal megjelennek az autó kijelzőjén.
+If DashWise isn't on the car screen when Android Auto starts, the car screen shows "Tap to open DashWise".	Ha a DashWise nincs az autó kijelzőjén, amikor az Android Auto elindul, a kijelzőn „Koppintson a DashWise megnyitásához” látható.
+Live – what the car screen shows	Élő – amit az autó kijelzője mutat
+Connect to the car to see your own values	Csatlakozzon az autóhoz a saját értékei megtekintéséhez
+This car	Ez az autó
+What this car reports and which values work. Made automatically on the first connection	Mit jelez ez az autó, és mely értékek működnek. Az első csatlakozáskor automatikusan készül
+A read-only deep scan that finds your car's own values, so they can be added for your make	Csak olvasó mélyszkennelés, amely megtalálja az autója saját értékeit, hogy hozzáadhatók legyenek a márkájához
+Compatibility reports	Kompatibilitási jelentések
+Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Csak az Ön hozzájárulásával töltjük fel (egyszer kérdezzük): mely szabványos értékeket támogatja az autó, a protokoll, a gyártókód (VIN 1–3) és a modellév, 
+the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	az alkalmazás és az Android verziója, az adapter neve, egy véletlen tesztelőazonosító és egy becenév, ha megad egyet. Soha nem a teljes alvázszám, soha nem a tartózkodási helye.

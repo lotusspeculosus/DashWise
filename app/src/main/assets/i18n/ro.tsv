@@ -1,4 +1,4 @@
-# DashWise ro – generated, 713/725 strings. Native review welcome.
+# DashWise ro – generated, 845/857 strings. Native review welcome.
 No stored trouble codes.	Niciun cod de eroare memorat.
 Could not read codes: %1$s	Citirea codurilor a eșuat: %1$s
 Your car	Mașina ta
@@ -712,3 +712,135 @@ Scanner	Scaner
 Decode	Decodare
 Compatibility report	Raport de compatibilitate
 What this car supports	Ce suportă această mașină
+Help add your car	Ajută la adăugarea mașinii tale
+Find your car's own values	Găsește valorile proprii ale mașinii tale
+Tap to open DashWise	Atingeți pentru a deschide DashWise
+Something went wrong on the car screen. Open DashWise on the phone.	Ceva nu a mers pe ecranul mașinii. Deschideți DashWise pe telefon.
+Connecting…	Se conectează…
+Not supported by this car	Nu este acceptat de această mașină
+Stop log	Oprește jurnalul
+Log	Jurnal
+Log saved	Jurnal salvat
+Logging started	Înregistrare pornită
+OK	OK
+Not connected to the car.	Neconectat la mașină.
+%1$s of %2$s live values supported	%1$s din %2$s valori live acceptate
+DashWise compatibility report	Raport de compatibilitate DashWise
+Car: %1$s	Mașină: %1$s
+unknown (no VIN)	necunoscut (fără VIN)
+Adapter: %1$s	Adaptor: %1$s
+Protocol: %1$s	Protocol: %1$s
+Control units that answered: %1$s	Unități de control care au răspuns: %1$s
+recording for your make	înregistrare pentru marca dvs.
+deep scan %1$s	scanare profundă %1$s
+deep scan waits (park, engine idling)	scanarea profundă așteaptă (parcați, motor la ralanti)
+Made automatically the first time DashWise connects to a car. Shows what this car reports and what works.	Creat automat prima dată când DashWise se conectează la o mașină. Arată ce raportează această mașină și ce funcționează.
+Asking the car… (a few seconds)	Se interoghează mașina… (câteva secunde)
+Not made yet for this car.	Încă nu a fost creat pentru această mașină.
+Connect to a car to make one.	Conectați-vă la o mașină pentru a crea unul.
+Share report	Partajează raportul
+Make report	Creează raportul
+Run again	Rulează din nou
+Swift features	Funcții Swift
+Suzuki engine data (oil temperature), warm-up rpm limit, turbo cool-down	Date motor Suzuki (temperatura uleiului), limită de turație la încălzire, răcire turbo
+Available for this car	Disponibil pentru această mașină
+Not available for this car	Indisponibil pentru această mașină
+The make is unknown (no VIN), so they stay on. They only answer on Suzuki engines.	Marca este necunoscută (fără VIN), deci rămân activate. Răspund doar pe motoarele Suzuki.
+Help add your car ›	Ajutați la adăugarea mașinii dvs. ›
+Live values	Valori live
+Unknown make	Marcă necunoscută
+Maker code (VIN 1–3)	Cod producător (VIN 1–3)
+no VIN	fără VIN
+Protocol	Protocol
+Control units that answered	Unități de control care au răspuns
+Made	Creat
+Share with the developer	Partajează cu dezvoltatorul
+Anonymous: the report above, app and Android version, adapter name and a random tester id. Never the full VIN, never your location.	Anonim: raportul de mai sus, versiunea aplicației și Android, numele adaptorului și un ID de tester aleatoriu. Niciodată VIN-ul complet, niciodată locația dvs.
+Upload compatibility reports	Încarcă rapoartele de compatibilitate
+Nickname or car description (optional)	Poreclă sau descrierea mașinii (opțional)
+Waiting to upload (%1$s) – sent when the phone is online	Așteaptă încărcarea (%1$s) – trimis când telefonul este online
+Uploaded, thank you!	Încărcat, mulțumim!
+Tester id: %1$s	ID tester: %1$s
+Save & upload	Salvează și încarcă
+Share this compatibility report?	Partajați acest raport de compatibilitate?
+DashWise made a report of what this car supports. Sharing it helps make DashWise work on more cars.	DashWise a creat un raport despre ce acceptă această mașină. Partajarea ajută DashWise să funcționeze pe mai multe mașini.
+Sent anonymously: the report (maker code, model year, protocol, supported values), app and Android version, adapter name and a random tester id. Never the full VIN, never your location. Asked once; change it any time under Settings → Connection.	Trimis anonim: raportul (cod producător, anul modelului, protocol, valori acceptate), versiunea aplicației și Android, numele adaptorului și un ID de tester aleatoriu. Niciodată VIN-ul complet, niciodată locația dvs. Întrebat o singură dată; modificați oricând în Setări → Conexiune.
+No thanks	Nu, mulțumesc
+DashWise reads more than the standard values only on cars it knows. A deep scan finds where your car keeps its own values, so they can be added for everyone with the same make.	DashWise citește mai mult decât valorile standard doar pe mașinile pe care le cunoaște. O scanare profundă găsește unde își păstrează mașina dvs. propriile valori, ca să poată fi adăugate pentru toți cei cu aceeași marcă.
+A DashWise profile for %1$s is in use (%2$s values).	Este folosit un profil DashWise pentru %1$s (%2$s valori).
+How it works	Cum funcționează
+Park the car and keep the engine idling (the battery must stay above 12 V). The scan only reads – it asks the engine and gearbox control units which data they have, one number at a time. It pauses by itself when the car moves or the battery gets low, and continues where it was, even after the app was closed.	Parcați mașina și lăsați motorul la ralanti (bateria trebuie să rămână peste 12 V). Scanarea doar citește – întreabă unitățile de control ale motorului și cutiei de viteze ce date au, câte un număr pe rând. Se oprește singură când mașina se mișcă sau bateria scade și continuă de unde a rămas, chiar și după ce aplicația a fost închisă.
+Start the scan (a few minutes)	Pornește scanarea (câteva minute)
+Connect to the car first.	Conectați-vă mai întâi la mașină.
+Common areas	Zone uzuale
+Everything (0000–FFFF)	Tot (0000–FFFF)
+Scan ID: %1$s	ID scanare: %1$s
+Scanning %1$s – %2$s	Se scanează %1$s – %2$s
+Paused	În pauză
+Common areas done	Zone uzuale gata
+Full scan done	Scanare completă gata
+%1$s values found	%1$s valori găsite
+about %1$s left	mai sunt aproximativ %1$s
+no service 22: %1$s	fără serviciul 22: %1$s
+Pause	Pauză
+Continue	Continuă
+Scan everything (about an hour)	Scanează tot (aproximativ o oră)
+Optional: cold-start recording	Opțional: înregistrare la pornirea la rece
+Recording – %1$s left. You may drive normally.	Înregistrare – mai sunt %1$s. Puteți conduce normal.
+Stop recording	Oprește înregistrarea
+Recording done.	Înregistrare gata.
+Start this with a cold engine (parked overnight). For 15 minutes DashWise reads the values found above next to coolant temperature, rpm and speed – that shows which number is which. You may drive while it records.	Porniți asta cu motorul rece (mașina parcată peste noapte). Timp de 15 minute DashWise citește valorile găsite mai sus alături de temperatura lichidului de răcire, turație și viteză – așa se vede care număr ce este. Puteți conduce în timpul înregistrării.
+Record a cold start (15 min)	Înregistrează o pornire la rece (15 min)
+Simulator: nothing is uploaded.	Simulator: nu se încarcă nimic.
+Uploaded, thank you! Scan ID %1$s	Încărcat, mulțumim! ID scanare %1$s
+Forget this scan on the phone	Uită această scanare pe telefon
+What is sent	Ce se trimite
+Only after the scan, and only what the control units answered: the number of each value and its raw bytes, the maker code (VIN 1–3), model year, protocol, which control units answered, app and Android version, adapter name, a random tester id and your nickname if you gave one. With the optional recording also coolant temperature, rpm, speed and the other standard values recorded at the same time.	Doar după scanare și doar ce au răspuns unitățile de control: numărul fiecărei valori și octeții ei bruți, codul producătorului (VIN 1–3), anul modelului, protocolul, ce unități de control au răspuns, versiunea aplicației și Android, numele adaptorului, un ID de tester aleatoriu și porecla dvs. dacă ați dat una. Cu înregistrarea opțională și temperatura lichidului de răcire, turația, viteza și celelalte valori standard înregistrate în același timp.
+Never the full VIN, never your location. Anything that looks like a VIN or a serial number is dropped on the phone. Want something removed? Send the scan ID through Feedback and it is deleted.	Niciodată VIN-ul complet, niciodată locația dvs. Tot ce arată ca un VIN sau un număr de serie este eliminat pe telefon. Vreți să fie șters ceva? Trimiteți ID-ul scanării prin Feedback și va fi șters.
+Help add your car?	Ajutați la adăugarea mașinii dvs.?
+DashWise doesn't know the extra values of %1$s cars yet.	DashWise nu cunoaște încă valorile suplimentare ale mașinilor %1$s.
+DashWise doesn't know the extra values of this car yet.	DashWise nu cunoaște încă valorile suplimentare ale acestei mașini.
+A deep scan (a few minutes, parked with the engine idling) finds them. After that the values can be named and added for everyone with this make. Read-only – nothing in the car is changed.	O scanare profundă (câteva minute, parcat cu motorul la ralanti) le găsește. După aceea valorile pot fi denumite și adăugate pentru toți cei cu această marcă. Doar citire – nimic din mașină nu se schimbă.
+Never the full VIN, never your location. Asked once for this car.	Niciodată VIN-ul complet, niciodată locația dvs. Întrebat o singură dată pentru această mașină.
+Yes, show me	Da, arată-mi
+%1$s h %2$s min	%1$s h %2$s min
+%1$s min	%1$s min
+%1$s s	%1$s s
+The car is moving – the scan continues by itself once you are parked.	Mașina se mișcă – scanarea continuă singură după ce parcați.
+Battery below 12 V – start the engine and let it idle; the scan continues by itself.	Baterie sub 12 V – porniți motorul și lăsați-l la ralanti; scanarea continuă singură.
+Connection to the adapter lost – waiting for it to come back.	Conexiunea cu adaptorul s-a pierdut – se așteaptă revenirea lui.
+The app was closed. Connect to the same car and tap Continue.	Aplicația a fost închisă. Conectați-vă la aceeași mașină și atingeți Continuă.
+This scan belongs to another car. Connect to that car, or forget the scan.	Această scanare aparține altei mașini. Conectați-vă la acea mașină sau uitați scanarea.
+No engine or gearbox control unit answered on CAN 7E0–7E7, so there is nothing to scan.	Nicio unitate de control a motorului sau a cutiei de viteze nu a răspuns pe CAN 7E0–7E7, deci nu este nimic de scanat.
+Set up Android Auto	Configurează Android Auto
+DashWise isn't from the Play Store, so Android Auto needs one switch before it shows DashWise. Three steps – DashWise checks what it can.	DashWise nu provine din Magazin Play, așa că Android Auto are nevoie de o setare înainte să afișeze DashWise. Trei pași – DashWise verifică ce poate.
+All set – DashWise is on your car screen.	Gata – DashWise este pe ecranul mașinii.
+Do it now: %1$s	Fă-o acum: %1$s
+Still not on the car screen?	Tot nu apare pe ecranul mașinii?
+Open Play Store	Deschide Magazin Play
+I did it	Am făcut-o
+Open Android Auto	Deschide Android Auto
+Android Auto is not installed	Android Auto nu este instalat
+1. Disconnect the phone from the car and connect again – Android Auto reads the switch when it starts.\n2. Check that Unknown sources is still ticked in Android Auto's developer settings.\n3. Last resort: some Android Auto versions only show apps that look like they came from Google Play. On a computer, install DashWise with:	1. Deconectați telefonul de la mașină și conectați-l din nou – Android Auto citește setarea la pornire.\n2. Verificați că Surse necunoscute este încă bifat în setările pentru dezvoltatori ale Android Auto.\n3. Ultima soluție: unele versiuni Android Auto arată doar aplicațiile care par să vină din Google Play. Pe un computer, instalați DashWise cu:
+or use an app such as UnknownAuto (with Shizuku) on the phone. Installed now by: %1$s	sau folosiți pe telefon o aplicație precum UnknownAuto (cu Shizuku). Instalat acum de: %1$s
+unknown	necunoscut
+Copy command	Copiază comanda
+Copied	Copiat
+Install Android Auto	Instalează Android Auto
+Turn on unknown sources in Android Auto	Activează sursele necunoscute în Android Auto
+Open DashWise on the car screen	Deschide DashWise pe ecranul mașinii
+Android Auto comes from the Google Play Store. Install it, then come back here.	Android Auto se găsește în Magazinul Google Play. Instalați-l, apoi reveniți aici.
+1. Tap Open Android Auto.\n2. Scroll to the bottom and tap Version about 10 times, then OK (this switches on Android Auto's developer settings).\n3. Tap ⋮ (top right) → Developer settings.\n4. Tick Unknown sources.\n5. Come back and tap I did it.	1. Atingeți Deschide Android Auto.\n2. Derulați până jos și atingeți Versiune de aproximativ 10 ori, apoi OK (asta activează setările pentru dezvoltatori ale Android Auto).\n3. Atingeți ⋮ (dreapta sus) → Setări pentru dezvoltatori.\n4. Bifați Surse necunoscute.\n5. Reveniți și atingeți Am făcut-o.
+Connect the phone to the car (cable or wireless). Tap the app list on the car screen and open DashWise. This step ticks itself once the car has opened DashWise.	Conectați telefonul la mașină (cablu sau wireless). Atingeți lista de aplicații de pe ecranul mașinii și deschideți DashWise. Acest pas se bifează singur după ce mașina a deschis DashWise.
+How?	Cum?
+Not available for this car: these two are tuned for Suzuki engines.	Indisponibil pentru această mașină: acestea două sunt reglate pentru motoarele Suzuki.
+Six large values in Android Auto's own grid, with Log and Codes buttons. Changes show up on the car screen straight away.	Șase valori mari în grila proprie a Android Auto, cu butoanele Jurnal și Coduri. Modificările apar imediat pe ecranul mașinii.
+If DashWise isn't on the car screen when Android Auto starts, the car screen shows "Tap to open DashWise".	Dacă DashWise nu este pe ecranul mașinii când pornește Android Auto, ecranul afișează „Atingeți pentru a deschide DashWise”.
+Live – what the car screen shows	Live – ce arată ecranul mașinii
+Connect to the car to see your own values	Conectați-vă la mașină pentru a vedea propriile valori
+This car	Această mașină
+What this car reports and which values work. Made automatically on the first connection	Ce raportează această mașină și ce valori funcționează. Creat automat la prima conectare
+A read-only deep scan that finds your car's own values, so they can be added for your make	O scanare profundă doar în citire care găsește valorile proprii ale mașinii dvs., ca să poată fi adăugate pentru marca dvs.
+Compatibility reports	Rapoarte de compatibilitate
+Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Încărcat doar dacă sunteți de acord (întrebat o dată): ce valori standard acceptă mașina, protocolul, codul producătorului (VIN 1–3) și anul modelului, 
+the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	versiunea aplicației și Android, numele adaptorului, un ID de tester aleatoriu și o poreclă dacă dați una. Niciodată VIN-ul complet, niciodată locația dvs.

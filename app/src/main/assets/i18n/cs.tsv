@@ -1,4 +1,4 @@
-# DashWise cs – generated, 713/725 strings. Native review welcome.
+# DashWise cs – generated, 845/857 strings. Native review welcome.
 No stored trouble codes.	Žádné uložené chybové kódy.
 Could not read codes: %1$s	Načtení kódů selhalo: %1$s
 Your car	Vaše auto
@@ -712,3 +712,135 @@ Scanner	Skener
 Decode	Dekódování
 Compatibility report	Zpráva o kompatibilitě
 What this car supports	Co toto auto podporuje
+Help add your car	Pomozte přidat své auto
+Find your car's own values	Najít vlastní hodnoty vašeho auta
+Tap to open DashWise	Klepnutím otevřete DashWise
+Something went wrong on the car screen. Open DashWise on the phone.	Na obrazovce auta se něco pokazilo. Otevřete DashWise v telefonu.
+Connecting…	Připojování…
+Not supported by this car	Toto auto nepodporuje
+Stop log	Zastavit log
+Log	Log
+Log saved	Log uložen
+Logging started	Záznam spuštěn
+OK	OK
+Not connected to the car.	Nepřipojeno k autu.
+%1$s of %2$s live values supported	Podporováno %1$s z %2$s živých hodnot
+DashWise compatibility report	Zpráva o kompatibilitě DashWise
+Car: %1$s	Auto: %1$s
+unknown (no VIN)	neznámé (bez VIN)
+Adapter: %1$s	Adaptér: %1$s
+Protocol: %1$s	Protokol: %1$s
+Control units that answered: %1$s	Řídicí jednotky, které odpověděly: %1$s
+recording for your make	záznam pro vaši značku
+deep scan %1$s	hloubkový sken %1$s
+deep scan waits (park, engine idling)	hloubkový sken čeká (zaparkujte, motor na volnoběh)
+Made automatically the first time DashWise connects to a car. Shows what this car reports and what works.	Vytvoří se automaticky při prvním připojení DashWise k autu. Ukazuje, co toto auto hlásí a co funguje.
+Asking the car… (a few seconds)	Ptám se auta… (pár sekund)
+Not made yet for this car.	Pro toto auto zatím nevytvořeno.
+Connect to a car to make one.	Připojte se k autu a vytvořte ji.
+Share report	Sdílet zprávu
+Make report	Vytvořit zprávu
+Run again	Spustit znovu
+Swift features	Funkce Swiftu
+Suzuki engine data (oil temperature), warm-up rpm limit, turbo cool-down	Data motoru Suzuki (teplota oleje), omezení otáček při zahřívání, dochlazení turba
+Available for this car	Dostupné pro toto auto
+Not available for this car	Nedostupné pro toto auto
+The make is unknown (no VIN), so they stay on. They only answer on Suzuki engines.	Značka je neznámá (bez VIN), takže zůstávají zapnuté. Odpovídají jen u motorů Suzuki.
+Help add your car ›	Pomozte přidat své auto ›
+Live values	Živé hodnoty
+Unknown make	Neznámá značka
+Maker code (VIN 1–3)	Kód výrobce (VIN 1–3)
+no VIN	bez VIN
+Protocol	Protokol
+Control units that answered	Řídicí jednotky, které odpověděly
+Made	Vytvořeno
+Share with the developer	Sdílet s vývojářem
+Anonymous: the report above, app and Android version, adapter name and a random tester id. Never the full VIN, never your location.	Anonymně: zpráva výše, verze aplikace a Androidu, název adaptéru a náhodné ID testera. Nikdy celý VIN, nikdy vaše poloha.
+Upload compatibility reports	Nahrávat zprávy o kompatibilitě
+Nickname or car description (optional)	Přezdívka nebo popis auta (volitelné)
+Waiting to upload (%1$s) – sent when the phone is online	Čeká na nahrání (%1$s) – odešle se, až bude telefon online
+Uploaded, thank you!	Nahráno, děkujeme!
+Tester id: %1$s	ID testera: %1$s
+Save & upload	Uložit a nahrát
+Share this compatibility report?	Sdílet tuto zprávu o kompatibilitě?
+DashWise made a report of what this car supports. Sharing it helps make DashWise work on more cars.	DashWise vytvořil zprávu o tom, co toto auto podporuje. Sdílení pomáhá, aby DashWise fungoval ve více autech.
+Sent anonymously: the report (maker code, model year, protocol, supported values), app and Android version, adapter name and a random tester id. Never the full VIN, never your location. Asked once; change it any time under Settings → Connection.	Odesláno anonymně: zpráva (kód výrobce, modelový rok, protokol, podporované hodnoty), verze aplikace a Androidu, název adaptéru a náhodné ID testera. Nikdy celý VIN, nikdy vaše poloha. Ptáme se jednou; změnit to můžete kdykoli v Nastavení → Připojení.
+No thanks	Ne, děkuji
+DashWise reads more than the standard values only on cars it knows. A deep scan finds where your car keeps its own values, so they can be added for everyone with the same make.	DashWise čte víc než standardní hodnoty jen u aut, která zná. Hloubkový sken najde, kde vaše auto uchovává vlastní hodnoty, aby je bylo možné přidat pro všechny se stejnou značkou.
+A DashWise profile for %1$s is in use (%2$s values).	Používá se profil DashWise pro %1$s (%2$s hodnot).
+How it works	Jak to funguje
+Park the car and keep the engine idling (the battery must stay above 12 V). The scan only reads – it asks the engine and gearbox control units which data they have, one number at a time. It pauses by itself when the car moves or the battery gets low, and continues where it was, even after the app was closed.	Zaparkujte auto a nechte motor běžet na volnoběh (baterie musí zůstat nad 12 V). Sken pouze čte – ptá se řídicích jednotek motoru a převodovky, jaká data mají, jedno číslo po druhém. Sám se pozastaví, když se auto rozjede nebo baterie slábne, a pokračuje tam, kde skončil, i po zavření aplikace.
+Start the scan (a few minutes)	Spustit sken (pár minut)
+Connect to the car first.	Nejprve se připojte k autu.
+Common areas	Běžné oblasti
+Everything (0000–FFFF)	Vše (0000–FFFF)
+Scan ID: %1$s	ID skenu: %1$s
+Scanning %1$s – %2$s	Skenování %1$s – %2$s
+Paused	Pozastaveno
+Common areas done	Běžné oblasti hotové
+Full scan done	Úplný sken hotový
+%1$s values found	Nalezeno hodnot: %1$s
+about %1$s left	zbývá asi %1$s
+no service 22: %1$s	bez služby 22: %1$s
+Pause	Pozastavit
+Continue	Pokračovat
+Scan everything (about an hour)	Skenovat vše (asi hodinu)
+Optional: cold-start recording	Volitelné: záznam studeného startu
+Recording – %1$s left. You may drive normally.	Záznam – zbývá %1$s. Můžete normálně jet.
+Stop recording	Zastavit záznam
+Recording done.	Záznam hotový.
+Start this with a cold engine (parked overnight). For 15 minutes DashWise reads the values found above next to coolant temperature, rpm and speed – that shows which number is which. You may drive while it records.	Spusťte to se studeným motorem (auto stálo přes noc). Po dobu 15 minut čte DashWise hodnoty nalezené výše vedle teploty chladicí kapaliny, otáček a rychlosti – tak se ukáže, které číslo je které. Během záznamu můžete jet.
+Record a cold start (15 min)	Zaznamenat studený start (15 min)
+Simulator: nothing is uploaded.	Simulátor: nic se nenahrává.
+Uploaded, thank you! Scan ID %1$s	Nahráno, děkujeme! ID skenu %1$s
+Forget this scan on the phone	Zapomenout tento sken v telefonu
+What is sent	Co se odesílá
+Only after the scan, and only what the control units answered: the number of each value and its raw bytes, the maker code (VIN 1–3), model year, protocol, which control units answered, app and Android version, adapter name, a random tester id and your nickname if you gave one. With the optional recording also coolant temperature, rpm, speed and the other standard values recorded at the same time.	Až po skenu a jen to, co řídicí jednotky odpověděly: číslo každé hodnoty a její surové bajty, kód výrobce (VIN 1–3), modelový rok, protokol, které řídicí jednotky odpověděly, verze aplikace a Androidu, název adaptéru, náhodné ID testera a vaše přezdívka, pokud jste ji zadali. S volitelným záznamem také teplota chladicí kapaliny, otáčky, rychlost a další standardní hodnoty zaznamenané ve stejnou dobu.
+Never the full VIN, never your location. Anything that looks like a VIN or a serial number is dropped on the phone. Want something removed? Send the scan ID through Feedback and it is deleted.	Nikdy celý VIN, nikdy vaše poloha. Vše, co vypadá jako VIN nebo sériové číslo, se v telefonu zahodí. Chcete něco odstranit? Pošlete ID skenu přes Zpětnou vazbu a bude smazáno.
+Help add your car?	Pomůžete přidat své auto?
+DashWise doesn't know the extra values of %1$s cars yet.	DashWise zatím nezná doplňkové hodnoty aut %1$s.
+DashWise doesn't know the extra values of this car yet.	DashWise zatím nezná doplňkové hodnoty tohoto auta.
+A deep scan (a few minutes, parked with the engine idling) finds them. After that the values can be named and added for everyone with this make. Read-only – nothing in the car is changed.	Hloubkový sken (pár minut, zaparkováno s motorem na volnoběh) je najde. Potom lze hodnoty pojmenovat a přidat pro všechny s touto značkou. Pouze čtení – v autě se nic nemění.
+Never the full VIN, never your location. Asked once for this car.	Nikdy celý VIN, nikdy vaše poloha. Ptáme se jednou pro toto auto.
+Yes, show me	Ano, ukázat
+%1$s h %2$s min	%1$s h %2$s min
+%1$s min	%1$s min
+%1$s s	%1$s s
+The car is moving – the scan continues by itself once you are parked.	Auto jede – sken bude pokračovat sám, jakmile zaparkujete.
+Battery below 12 V – start the engine and let it idle; the scan continues by itself.	Baterie pod 12 V – nastartujte a nechte motor běžet na volnoběh; sken bude pokračovat sám.
+Connection to the adapter lost – waiting for it to come back.	Spojení s adaptérem ztraceno – čekám, až se vrátí.
+The app was closed. Connect to the same car and tap Continue.	Aplikace byla zavřena. Připojte se ke stejnému autu a klepněte na Pokračovat.
+This scan belongs to another car. Connect to that car, or forget the scan.	Tento sken patří k jinému autu. Připojte se k tomu autu nebo sken zapomeňte.
+No engine or gearbox control unit answered on CAN 7E0–7E7, so there is nothing to scan.	Žádná řídicí jednotka motoru ani převodovky neodpověděla na CAN 7E0–7E7, takže není co skenovat.
+Set up Android Auto	Nastavit Android Auto
+DashWise isn't from the Play Store, so Android Auto needs one switch before it shows DashWise. Three steps – DashWise checks what it can.	DashWise není z Obchodu Play, takže Android Auto potřebuje jeden přepínač, než DashWise zobrazí. Tři kroky – DashWise zkontroluje, co může.
+All set – DashWise is on your car screen.	Hotovo – DashWise je na obrazovce vašeho auta.
+Do it now: %1$s	Udělat teď: %1$s
+Still not on the car screen?	Pořád ne na obrazovce auta?
+Open Play Store	Otevřít Obchod Play
+I did it	Hotovo, udělal(a) jsem to
+Open Android Auto	Otevřít Android Auto
+Android Auto is not installed	Android Auto není nainstalováno
+1. Disconnect the phone from the car and connect again – Android Auto reads the switch when it starts.\n2. Check that Unknown sources is still ticked in Android Auto's developer settings.\n3. Last resort: some Android Auto versions only show apps that look like they came from Google Play. On a computer, install DashWise with:	1. Odpojte telefon od auta a znovu ho připojte – Android Auto čte přepínač při spuštění.\n2. Zkontrolujte, že Neznámé zdroje jsou v nastavení pro vývojáře Android Auto stále zaškrtnuté.\n3. Poslední možnost: některé verze Android Auto zobrazují jen aplikace, které vypadají, že pocházejí z Google Play. Na počítači nainstalujte DashWise příkazem:
+or use an app such as UnknownAuto (with Shizuku) on the phone. Installed now by: %1$s	nebo v telefonu použijte aplikaci jako UnknownAuto (se Shizuku). Nyní nainstalováno z: %1$s
+unknown	neznámé
+Copy command	Kopírovat příkaz
+Copied	Zkopírováno
+Install Android Auto	Nainstalovat Android Auto
+Turn on unknown sources in Android Auto	Zapnout neznámé zdroje v Android Auto
+Open DashWise on the car screen	Otevřít DashWise na obrazovce auta
+Android Auto comes from the Google Play Store. Install it, then come back here.	Android Auto je v Obchodě Google Play. Nainstalujte ho a pak se sem vraťte.
+1. Tap Open Android Auto.\n2. Scroll to the bottom and tap Version about 10 times, then OK (this switches on Android Auto's developer settings).\n3. Tap ⋮ (top right) → Developer settings.\n4. Tick Unknown sources.\n5. Come back and tap I did it.	1. Klepněte na Otevřít Android Auto.\n2. Posuňte se úplně dolů a asi 10× klepněte na Verze, pak OK (tím se zapne nastavení pro vývojáře Android Auto).\n3. Klepněte na ⋮ (vpravo nahoře) → Nastavení pro vývojáře.\n4. Zaškrtněte Neznámé zdroje.\n5. Vraťte se a klepněte na Hotovo, udělal(a) jsem to.
+Connect the phone to the car (cable or wireless). Tap the app list on the car screen and open DashWise. This step ticks itself once the car has opened DashWise.	Připojte telefon k autu (kabelem nebo bezdrátově). Klepněte na seznam aplikací na obrazovce auta a otevřete DashWise. Tento krok se sám odškrtne, jakmile auto DashWise otevře.
+How?	Jak?
+Not available for this car: these two are tuned for Suzuki engines.	Nedostupné pro toto auto: tyto dvě funkce jsou vyladěné pro motory Suzuki.
+Six large values in Android Auto's own grid, with Log and Codes buttons. Changes show up on the car screen straight away.	Šest velkých hodnot ve vlastní mřížce Android Auto s tlačítky Log a Kódy. Změny se hned zobrazí na obrazovce auta.
+If DashWise isn't on the car screen when Android Auto starts, the car screen shows "Tap to open DashWise".	Pokud DashWise není na obrazovce auta, když se Android Auto spustí, obrazovka ukáže „Klepnutím otevřete DashWise“.
+Live – what the car screen shows	Živě – co ukazuje obrazovka auta
+Connect to the car to see your own values	Připojte se k autu a uvidíte své vlastní hodnoty
+This car	Toto auto
+What this car reports and which values work. Made automatically on the first connection	Co toto auto hlásí a které hodnoty fungují. Vytvoří se automaticky při prvním připojení
+A read-only deep scan that finds your car's own values, so they can be added for your make	Hloubkový sken pouze pro čtení, který najde vlastní hodnoty vašeho auta, aby je bylo možné přidat pro vaši značku
+Compatibility reports	Zprávy o kompatibilitě
+Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Nahrává se jen s vaším souhlasem (ptáme se jednou): které standardní hodnoty auto podporuje, protokol, kód výrobce (VIN 1–3) a modelový rok, 
+the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	verze aplikace a Androidu, název adaptéru, náhodné ID testera a přezdívka, pokud ji zadáte. Nikdy celý VIN, nikdy vaše poloha.

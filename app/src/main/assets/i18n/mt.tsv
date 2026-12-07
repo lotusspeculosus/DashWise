@@ -1,4 +1,4 @@
-# DashWise mt – generated, 713/725 strings. Native review welcome.
+# DashWise mt – generated, 845/857 strings. Native review welcome.
 No stored trouble codes.	M’hemm l-ebda kodiċi tal-iżbalji maħżun.
 Could not read codes: %1$s	Il-qari tal-kodiċijiet falla: %1$s
 Your car	Il-karozza tiegħek
@@ -712,3 +712,135 @@ Scanner	Skaner
 Decode	Dekodifika
 Compatibility report	Rapport ta' kompatibbiltà
 What this car supports	X'tappoġġja din il-karozza
+Help add your car	Għin biex tiżdied il-karozza tiegħek
+Find your car's own values	Sib il-valuri proprji tal-karozza tiegħek
+Tap to open DashWise	Agħfas biex tiftaħ DashWise
+Something went wrong on the car screen. Open DashWise on the phone.	Xi ħaġa marret ħażin fuq l-iskrin tal-karozza. Iftaħ DashWise fuq it-telefon.
+Connecting…	Qed jikkonnettja…
+Not supported by this car	Mhux appoġġjat minn din il-karozza
+Stop log	Waqqaf il-log
+Log	Log
+Log saved	Log issejvjat
+Logging started	Il-logging beda
+OK	OK
+Not connected to the car.	Mhux konness mal-karozza.
+%1$s of %2$s live values supported	%1$s minn %2$s valuri diretti appoġġjati
+DashWise compatibility report	Rapport ta' kompatibbiltà DashWise
+Car: %1$s	Karozza: %1$s
+unknown (no VIN)	mhux magħruf (l-ebda VIN)
+Adapter: %1$s	Adapter: %1$s
+Protocol: %1$s	Protokoll: %1$s
+Control units that answered: %1$s	Unitajiet tal-kontroll li wieġbu: %1$s
+recording for your make	reġistrazzjoni għall-marka tiegħek
+deep scan %1$s	skan fil-fond %1$s
+deep scan waits (park, engine idling)	l-iskan fil-fond qed jistenna (ipparkja, magna fl-idle)
+Made automatically the first time DashWise connects to a car. Shows what this car reports and what works.	Isir awtomatikament l-ewwel darba li DashWise jikkonnettja ma' karozza. Juri x'tirrapporta din il-karozza u x'jaħdem.
+Asking the car… (a few seconds)	Qed nistaqsi lill-karozza… (ftit sekondi)
+Not made yet for this car.	Għadu ma sarx għal din il-karozza.
+Connect to a car to make one.	Ikkonnettja ma' karozza biex tagħmel wieħed.
+Share report	Aqsam ir-rapport
+Make report	Agħmel rapport
+Run again	Erġa' ħaddem
+Swift features	Funzjonijiet tas-Swift
+Suzuki engine data (oil temperature), warm-up rpm limit, turbo cool-down	Data tal-magna Suzuki (temperatura taż-żejt), limitu tar-rpm waqt it-tisħin, tkessiħ tat-turbo
+Available for this car	Disponibbli għal din il-karozza
+Not available for this car	Mhux disponibbli għal din il-karozza
+The make is unknown (no VIN), so they stay on. They only answer on Suzuki engines.	Il-marka mhix magħrufa (l-ebda VIN), għalhekk jibqgħu mixgħula. Iwieġbu biss fuq magni Suzuki.
+Help add your car ›	Għin biex iżżid il-karozza tiegħek ›
+Live values	Valuri diretti
+Unknown make	Marka mhux magħrufa
+Maker code (VIN 1–3)	Kodiċi tal-manifattur (VIN 1–3)
+no VIN	l-ebda VIN
+Protocol	Protokoll
+Control units that answered	Unitajiet tal-kontroll li wieġbu
+Made	Magħmul
+Share with the developer	Aqsam mal-iżviluppatur
+Anonymous: the report above, app and Android version, adapter name and a random tester id. Never the full VIN, never your location.	Anonimu: ir-rapport ta' hawn fuq, il-verżjoni tal-app u ta' Android, l-isem tal-adapter u ID każwali tat-tester. Qatt il-VIN sħiħ, qatt il-post tiegħek.
+Upload compatibility reports	Tella' r-rapporti ta' kompatibbiltà
+Nickname or car description (optional)	Laqam jew deskrizzjoni tal-karozza (mhux obbligatorju)
+Waiting to upload (%1$s) – sent when the phone is online	Qed jistenna biex jittella' (%1$s) – jintbagħat meta t-telefon ikun online
+Uploaded, thank you!	Ittella', grazzi!
+Tester id: %1$s	ID tat-tester: %1$s
+Save & upload	Issejvja u tella'
+Share this compatibility report?	Taqsam dan ir-rapport ta' kompatibbiltà?
+DashWise made a report of what this car supports. Sharing it helps make DashWise work on more cars.	DashWise għamel rapport ta' dak li tappoġġja din il-karozza. Li taqsmu jgħin lil DashWise jaħdem fuq aktar karozzi.
+Sent anonymously: the report (maker code, model year, protocol, supported values), app and Android version, adapter name and a random tester id. Never the full VIN, never your location. Asked once; change it any time under Settings → Connection.	Mibgħut b'mod anonimu: ir-rapport (kodiċi tal-manifattur, sena tal-mudell, protokoll, valuri appoġġjati), il-verżjoni tal-app u ta' Android, l-isem tal-adapter u ID każwali tat-tester. Qatt il-VIN sħiħ, qatt il-post tiegħek. Mistoqsi darba; ibdlu meta trid f'Settings → Konnessjoni.
+No thanks	Le, grazzi
+DashWise reads more than the standard values only on cars it knows. A deep scan finds where your car keeps its own values, so they can be added for everyone with the same make.	DashWise jaqra aktar mill-valuri standard biss fuq karozzi li jaf. Skan fil-fond isib fejn il-karozza tiegħek iżżomm il-valuri tagħha stess, biex ikunu jistgħu jiżdiedu għal kulħadd bl-istess marka.
+A DashWise profile for %1$s is in use (%2$s values).	Profil DashWise għal %1$s qed jintuża (%2$s valuri).
+How it works	Kif jaħdem
+Park the car and keep the engine idling (the battery must stay above 12 V). The scan only reads – it asks the engine and gearbox control units which data they have, one number at a time. It pauses by itself when the car moves or the battery gets low, and continues where it was, even after the app was closed.	Ipparkja l-karozza u ħalli l-magna fl-idle (il-batterija trid tibqa' 'l fuq minn 12 V). L-iskan jaqra biss – jistaqsi lill-unitajiet tal-kontroll tal-magna u tal-gearbox liema data għandhom, numru wieħed kull darba. Jieqaf waħdu meta l-karozza timxi jew il-batterija tonqos, u jkompli minn fejn kien, anke wara li l-app tkun ingħalqet.
+Start the scan (a few minutes)	Ibda l-iskan (ftit minuti)
+Connect to the car first.	Ikkonnettja mal-karozza l-ewwel.
+Common areas	Żoni komuni
+Everything (0000–FFFF)	Kollox (0000–FFFF)
+Scan ID: %1$s	ID tal-iskan: %1$s
+Scanning %1$s – %2$s	Qed jiskennja %1$s – %2$s
+Paused	Imwaqqaf
+Common areas done	Żoni komuni lesti
+Full scan done	Skan sħiħ lest
+%1$s values found	Instabu %1$s valuri
+about %1$s left	fadal madwar %1$s
+no service 22: %1$s	l-ebda servizz 22: %1$s
+Pause	Pawża
+Continue	Kompli
+Scan everything (about an hour)	Skennja kollox (madwar siegħa)
+Optional: cold-start recording	Mhux obbligatorju: reġistrazzjoni tal-bidu kiesaħ
+Recording – %1$s left. You may drive normally.	Qed jirreġistra – fadal %1$s. Tista' ssuq normali.
+Stop recording	Waqqaf ir-reġistrazzjoni
+Recording done.	Ir-reġistrazzjoni lesta.
+Start this with a cold engine (parked overnight). For 15 minutes DashWise reads the values found above next to coolant temperature, rpm and speed – that shows which number is which. You may drive while it records.	Ibda dan b'magna kiesħa (ipparkjata matul il-lejl). Għal 15-il minuta DashWise jaqra l-valuri misjuba hawn fuq flimkien mat-temperatura tal-coolant, ir-rpm u l-veloċità – hekk jidher liema numru huwa liema. Tista' ssuq waqt li jirreġistra.
+Record a cold start (15 min)	Irreġistra bidu kiesaħ (15 min)
+Simulator: nothing is uploaded.	Simulatur: xejn ma jittella'.
+Uploaded, thank you! Scan ID %1$s	Ittella', grazzi! ID tal-iskan %1$s
+Forget this scan on the phone	Insa dan l-iskan fuq it-telefon
+What is sent	X'jintbagħat
+Only after the scan, and only what the control units answered: the number of each value and its raw bytes, the maker code (VIN 1–3), model year, protocol, which control units answered, app and Android version, adapter name, a random tester id and your nickname if you gave one. With the optional recording also coolant temperature, rpm, speed and the other standard values recorded at the same time.	Biss wara l-iskan, u biss dak li wieġbu l-unitajiet tal-kontroll: in-numru ta' kull valur u l-bytes mhux ipproċessati tiegħu, il-kodiċi tal-manifattur (VIN 1–3), is-sena tal-mudell, il-protokoll, liema unitajiet tal-kontroll wieġbu, il-verżjoni tal-app u ta' Android, l-isem tal-adapter, ID każwali tat-tester u l-laqam tiegħek jekk tajt wieħed. Bir-reġistrazzjoni mhux obbligatorja wkoll it-temperatura tal-coolant, ir-rpm, il-veloċità u l-valuri standard l-oħra rreġistrati fl-istess ħin.
+Never the full VIN, never your location. Anything that looks like a VIN or a serial number is dropped on the phone. Want something removed? Send the scan ID through Feedback and it is deleted.	Qatt il-VIN sħiħ, qatt il-post tiegħek. Kull ma jidher qisu VIN jew numru serjali jintrema fuq it-telefon. Trid li xi ħaġa titneħħa? Ibgħat l-ID tal-iskan permezz ta' Feedback u jitħassar.
+Help add your car?	Tgħin biex iżżid il-karozza tiegħek?
+DashWise doesn't know the extra values of %1$s cars yet.	DashWise għadu ma jafx il-valuri żejda tal-karozzi %1$s.
+DashWise doesn't know the extra values of this car yet.	DashWise għadu ma jafx il-valuri żejda ta' din il-karozza.
+A deep scan (a few minutes, parked with the engine idling) finds them. After that the values can be named and added for everyone with this make. Read-only – nothing in the car is changed.	Skan fil-fond (ftit minuti, ipparkjata bil-magna fl-idle) isibhom. Wara dan il-valuri jistgħu jingħataw isem u jiżdiedu għal kulħadd b'din il-marka. Qari biss – xejn fil-karozza ma jinbidel.
+Never the full VIN, never your location. Asked once for this car.	Qatt il-VIN sħiħ, qatt il-post tiegħek. Mistoqsi darba għal din il-karozza.
+Yes, show me	Iva, urini
+%1$s h %2$s min	%1$s siegħa %2$s min
+%1$s min	%1$s min
+%1$s s	%1$s s
+The car is moving – the scan continues by itself once you are parked.	Il-karozza qed timxi – l-iskan ikompli waħdu ladarba tkun ipparkjat.
+Battery below 12 V – start the engine and let it idle; the scan continues by itself.	Batterija taħt 12 V – ixgħel il-magna u ħalliha fl-idle; l-iskan ikompli waħdu.
+Connection to the adapter lost – waiting for it to come back.	Il-konnessjoni mal-adapter intilfet – qed nistenna li terġa' lura.
+The app was closed. Connect to the same car and tap Continue.	L-app ingħalqet. Ikkonnettja mal-istess karozza u agħfas Kompli.
+This scan belongs to another car. Connect to that car, or forget the scan.	Dan l-iskan jappartjeni għal karozza oħra. Ikkonnettja ma' dik il-karozza, jew insa l-iskan.
+No engine or gearbox control unit answered on CAN 7E0–7E7, so there is nothing to scan.	L-ebda unità tal-kontroll tal-magna jew tal-gearbox ma wieġbet fuq CAN 7E0–7E7, għalhekk m'hemm xejn x'tiskennja.
+Set up Android Auto	Issettja Android Auto
+DashWise isn't from the Play Store, so Android Auto needs one switch before it shows DashWise. Three steps – DashWise checks what it can.	DashWise mhux mill-Play Store, għalhekk Android Auto jeħtieġ swiċċ wieħed qabel ma juri DashWise. Tliet passi – DashWise jiċċekkja dak li jista'.
+All set – DashWise is on your car screen.	Kollox lest – DashWise jinsab fuq l-iskrin tal-karozza tiegħek.
+Do it now: %1$s	Agħmlu issa: %1$s
+Still not on the car screen?	Għadu mhux fuq l-iskrin tal-karozza?
+Open Play Store	Iftaħ il-Play Store
+I did it	Għamiltu
+Open Android Auto	Iftaħ Android Auto
+Android Auto is not installed	Android Auto mhux installat
+1. Disconnect the phone from the car and connect again – Android Auto reads the switch when it starts.\n2. Check that Unknown sources is still ticked in Android Auto's developer settings.\n3. Last resort: some Android Auto versions only show apps that look like they came from Google Play. On a computer, install DashWise with:	1. Skonnettja t-telefon mill-karozza u erġa' kkonnettja – Android Auto jaqra s-swiċċ meta jibda.\n2. Iċċekkja li Unknown sources għadu mmarkat fis-settings tal-iżviluppatur ta' Android Auto.\n3. L-aħħar soluzzjoni: xi verżjonijiet ta' Android Auto juru biss apps li jidhru li ġew minn Google Play. Fuq kompjuter, installa DashWise b':
+or use an app such as UnknownAuto (with Shizuku) on the phone. Installed now by: %1$s	jew uża app bħal UnknownAuto (ma' Shizuku) fuq it-telefon. Installat issa minn: %1$s
+unknown	mhux magħruf
+Copy command	Ikkopja l-kmand
+Copied	Ikkopjat
+Install Android Auto	Installa Android Auto
+Turn on unknown sources in Android Auto	Ixgħel unknown sources f'Android Auto
+Open DashWise on the car screen	Iftaħ DashWise fuq l-iskrin tal-karozza
+Android Auto comes from the Google Play Store. Install it, then come back here.	Android Auto jinsab fil-Google Play Store. Installah, imbagħad erġa' lura hawn.
+1. Tap Open Android Auto.\n2. Scroll to the bottom and tap Version about 10 times, then OK (this switches on Android Auto's developer settings).\n3. Tap ⋮ (top right) → Developer settings.\n4. Tick Unknown sources.\n5. Come back and tap I did it.	1. Agħfas Iftaħ Android Auto.\n2. Skrollja sal-qiegħ u agħfas Version madwar 10 darbiet, imbagħad OK (dan jixgħel is-settings tal-iżviluppatur ta' Android Auto).\n3. Agħfas ⋮ (fuq il-lemin) → Developer settings.\n4. Immarka Unknown sources.\n5. Erġa' lura u agħfas Għamiltu.
+Connect the phone to the car (cable or wireless). Tap the app list on the car screen and open DashWise. This step ticks itself once the car has opened DashWise.	Ikkonnettja t-telefon mal-karozza (kejbil jew wireless). Agħfas il-lista tal-apps fuq l-iskrin tal-karozza u iftaħ DashWise. Dan il-pass jimmarka ruħu waħdu ladarba l-karozza tkun fetħet DashWise.
+How?	Kif?
+Not available for this car: these two are tuned for Suzuki engines.	Mhux disponibbli għal din il-karozza: dawn it-tnejn huma aġġustati għal magni Suzuki.
+Six large values in Android Auto's own grid, with Log and Codes buttons. Changes show up on the car screen straight away.	Sitt valuri kbar fil-grilja ta' Android Auto stess, bil-buttuni Log u Kodiċijiet. Il-bidliet jidhru minnufih fuq l-iskrin tal-karozza.
+If DashWise isn't on the car screen when Android Auto starts, the car screen shows "Tap to open DashWise".	Jekk DashWise mhux fuq l-iskrin tal-karozza meta Android Auto jibda, l-iskrin juri "Agħfas biex tiftaħ DashWise".
+Live – what the car screen shows	Dirett – x'juri l-iskrin tal-karozza
+Connect to the car to see your own values	Ikkonnettja mal-karozza biex tara l-valuri tiegħek
+This car	Din il-karozza
+What this car reports and which values work. Made automatically on the first connection	X'tirrapporta din il-karozza u liema valuri jaħdmu. Isir awtomatikament mal-ewwel konnessjoni
+A read-only deep scan that finds your car's own values, so they can be added for your make	Skan fil-fond ta' qari biss li jsib il-valuri proprji tal-karozza tiegħek, biex ikunu jistgħu jiżdiedu għall-marka tiegħek
+Compatibility reports	Rapporti ta' kompatibbiltà
+Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Jittella' biss jekk taqbel (mistoqsi darba): liema valuri standard tappoġġja l-karozza, il-protokoll, il-kodiċi tal-manifattur (VIN 1–3) u s-sena tal-mudell, 
+the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	il-verżjoni tal-app u ta' Android, l-isem tal-adapter, ID każwali tat-tester u laqam jekk tagħti wieħed. Qatt il-VIN sħiħ, qatt il-post tiegħek.

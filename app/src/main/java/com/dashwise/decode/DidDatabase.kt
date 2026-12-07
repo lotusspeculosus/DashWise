@@ -24,10 +24,18 @@ class DidDatabase(private val context: Context) {
     var loadErrors: List<String> = emptyList()
         private set
 
-    val entries: List<KnownDid> by lazy { load() }
+    private val assetEntries: List<KnownDid> by lazy { load() }
+
+    /** Entries from a downloaded DashWise brand profile (see [com.dashwise.deepscan.ProfileStore]). */
+    @Volatile
+    var profileEntries: List<KnownDid> = emptyList()
+
+    /** The shipped file first, then the downloaded profile for the current make. */
+    val entries: List<KnownDid> get() = assetEntries + profileEntries
 
     fun find(header: String, did: Int): KnownDid? =
-        entries.firstOrNull { it.header == header && it.did == did }
+        assetEntries.firstOrNull { it.header == header && it.did == did }
+            ?: profileEntries.firstOrNull { it.header == header && it.did == did }
 
     private fun load(): List<KnownDid> {
         val errors = mutableListOf<String>()
@@ -70,5 +78,19 @@ class DidDatabase(private val context: Context) {
 
     companion object {
         const val FILE = "did_database.json"
+
+        /** Reads the "entries" of a profile in the same format as the shipped file; bad entries are skipped. */
+        fun parseEntries(o: JSONObject, source: String): List<KnownDid> {
+            val arr = o.optJSONArray("entries") ?: return emptyList()
+            return (0 until arr.length()).mapNotNull { i ->
+                val e = arr.optJSONObject(i) ?: return@mapNotNull null
+                val header = e.optString("header").uppercase(Locale.ROOT)
+                val did = e.optString("did").toIntOrNull(16) ?: return@mapNotNull null
+                val formula = e.optString("formula")
+                if (!header.matches(Regex("7E[0-7]")) || did !in 0..0xFFFF || Formula.tryParse(formula) == null) return@mapNotNull null
+                val name = e.optString("name").take(60).ifBlank { return@mapNotNull null }
+                KnownDid(header, did, name, e.optString("unit").take(12), formula, source, e.optString("notes").take(200).ifEmpty { null })
+            }
+        }
     }
 }

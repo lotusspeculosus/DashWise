@@ -1,4 +1,4 @@
-# DashWise fi – generated, 713/725 strings. Native review welcome.
+# DashWise fi – generated, 845/857 strings. Native review welcome.
 No stored trouble codes.	Ei tallennettuja vikakoodeja.
 Could not read codes: %1$s	Koodien lukeminen epäonnistui: %1$s
 Your car	Autosi
@@ -712,3 +712,135 @@ Scanner	Skanneri
 Decode	Dekoodaus
 Compatibility report	Yhteensopivuusraportti
 What this car supports	Mitä tämä auto tukee
+Help add your car	Auta lisäämään autosi
+Find your car's own values	Etsi autosi omat arvot
+Tap to open DashWise	Avaa DashWise napauttamalla
+Something went wrong on the car screen. Open DashWise on the phone.	Auton näytöllä tapahtui virhe. Avaa DashWise puhelimessa.
+Connecting…	Yhdistetään…
+Not supported by this car	Tämä auto ei tue
+Stop log	Lopeta loki
+Log	Loki
+Log saved	Loki tallennettu
+Logging started	Lokitus aloitettu
+OK	OK
+Not connected to the car.	Ei yhteyttä autoon.
+%1$s of %2$s live values supported	%1$s / %2$s reaaliaikaista arvoa tuettu
+DashWise compatibility report	DashWise-yhteensopivuusraportti
+Car: %1$s	Auto: %1$s
+unknown (no VIN)	tuntematon (ei VIN-koodia)
+Adapter: %1$s	Sovitin: %1$s
+Protocol: %1$s	Protokolla: %1$s
+Control units that answered: %1$s	Vastanneet ohjainlaitteet: %1$s
+recording for your make	tallennus merkillesi
+deep scan %1$s	syväskannaus %1$s
+deep scan waits (park, engine idling)	syväskannaus odottaa (pysäköi, moottori tyhjäkäynnillä)
+Made automatically the first time DashWise connects to a car. Shows what this car reports and what works.	Luodaan automaattisesti, kun DashWise yhdistää autoon ensimmäisen kerran. Näyttää, mitä auto ilmoittaa ja mikä toimii.
+Asking the car… (a few seconds)	Kysytään autolta… (muutama sekunti)
+Not made yet for this car.	Ei vielä luotu tälle autolle.
+Connect to a car to make one.	Yhdistä autoon luodaksesi sellaisen.
+Share report	Jaa raportti
+Make report	Luo raportti
+Run again	Suorita uudelleen
+Swift features	Swift-toiminnot
+Suzuki engine data (oil temperature), warm-up rpm limit, turbo cool-down	Suzukin moottoritiedot (öljyn lämpötila), lämpenemisen kierrosraja, turbon jäähdytys
+Available for this car	Saatavilla tälle autolle
+Not available for this car	Ei saatavilla tälle autolle
+The make is unknown (no VIN), so they stay on. They only answer on Suzuki engines.	Merkki on tuntematon (ei VIN-koodia), joten ne pysyvät päällä. Ne vastaavat vain Suzukin moottoreissa.
+Help add your car ›	Auta lisäämään autosi ›
+Live values	Reaaliaikaiset arvot
+Unknown make	Tuntematon merkki
+Maker code (VIN 1–3)	Valmistajakoodi (VIN 1–3)
+no VIN	ei VIN-koodia
+Protocol	Protokolla
+Control units that answered	Vastanneet ohjainlaitteet
+Made	Luotu
+Share with the developer	Jaa kehittäjälle
+Anonymous: the report above, app and Android version, adapter name and a random tester id. Never the full VIN, never your location.	Nimettömästi: yllä oleva raportti, sovelluksen ja Androidin versio, sovittimen nimi ja satunnainen testaajatunnus. Ei koskaan koko VIN-koodia, ei koskaan sijaintiasi.
+Upload compatibility reports	Lähetä yhteensopivuusraportit
+Nickname or car description (optional)	Lempinimi tai auton kuvaus (valinnainen)
+Waiting to upload (%1$s) – sent when the phone is online	Odottaa lähetystä (%1$s) – lähetetään, kun puhelin on verkossa
+Uploaded, thank you!	Lähetetty, kiitos!
+Tester id: %1$s	Testaajatunnus: %1$s
+Save & upload	Tallenna ja lähetä
+Share this compatibility report?	Jaetaanko tämä yhteensopivuusraportti?
+DashWise made a report of what this car supports. Sharing it helps make DashWise work on more cars.	DashWise loi raportin siitä, mitä tämä auto tukee. Jakaminen auttaa DashWisea toimimaan useammissa autoissa.
+Sent anonymously: the report (maker code, model year, protocol, supported values), app and Android version, adapter name and a random tester id. Never the full VIN, never your location. Asked once; change it any time under Settings → Connection.	Lähetetään nimettömästi: raportti (valmistajakoodi, vuosimalli, protokolla, tuetut arvot), sovelluksen ja Androidin versio, sovittimen nimi ja satunnainen testaajatunnus. Ei koskaan koko VIN-koodia, ei koskaan sijaintiasi. Kysytään kerran; voit muuttaa sen milloin tahansa kohdassa Asetukset → Yhteys.
+No thanks	Ei kiitos
+DashWise reads more than the standard values only on cars it knows. A deep scan finds where your car keeps its own values, so they can be added for everyone with the same make.	DashWise lukee vakioarvoja enemmän vain autoista, jotka se tuntee. Syväskannaus löytää, mihin autosi tallentaa omat arvonsa, jotta ne voidaan lisätä kaikille saman merkin omistajille.
+A DashWise profile for %1$s is in use (%2$s values).	DashWise-profiili merkille %1$s on käytössä (%2$s arvoa).
+How it works	Näin se toimii
+Park the car and keep the engine idling (the battery must stay above 12 V). The scan only reads – it asks the engine and gearbox control units which data they have, one number at a time. It pauses by itself when the car moves or the battery gets low, and continues where it was, even after the app was closed.	Pysäköi auto ja anna moottorin käydä tyhjäkäynnillä (akun on pysyttävä yli 12 V:n). Skannaus vain lukee – se kysyy moottorin ja vaihteiston ohjainlaitteilta, mitä tietoja niillä on, yksi numero kerrallaan. Se pysähtyy itsestään, kun auto liikkuu tai akku heikkenee, ja jatkaa siitä mihin jäi, myös sovelluksen sulkemisen jälkeen.
+Start the scan (a few minutes)	Aloita skannaus (muutama minuutti)
+Connect to the car first.	Yhdistä ensin autoon.
+Common areas	Yleiset alueet
+Everything (0000–FFFF)	Kaikki (0000–FFFF)
+Scan ID: %1$s	Skannauksen tunnus: %1$s
+Scanning %1$s – %2$s	Skannataan %1$s – %2$s
+Paused	Keskeytetty
+Common areas done	Yleiset alueet valmiit
+Full scan done	Täysi skannaus valmis
+%1$s values found	%1$s arvoa löydetty
+about %1$s left	noin %1$s jäljellä
+no service 22: %1$s	ei palvelua 22: %1$s
+Pause	Keskeytä
+Continue	Jatka
+Scan everything (about an hour)	Skannaa kaikki (noin tunti)
+Optional: cold-start recording	Valinnainen: kylmäkäynnistyksen tallennus
+Recording – %1$s left. You may drive normally.	Tallennetaan – %1$s jäljellä. Voit ajaa normaalisti.
+Stop recording	Lopeta tallennus
+Recording done.	Tallennus valmis.
+Start this with a cold engine (parked overnight). For 15 minutes DashWise reads the values found above next to coolant temperature, rpm and speed – that shows which number is which. You may drive while it records.	Aloita tämä kylmällä moottorilla (auto seissyt yön yli). 15 minuutin ajan DashWise lukee yllä löydetyt arvot jäähdytysnesteen lämpötilan, kierrosten ja nopeuden rinnalla – siitä näkee, mikä numero on mikäkin. Voit ajaa tallennuksen aikana.
+Record a cold start (15 min)	Tallenna kylmäkäynnistys (15 min)
+Simulator: nothing is uploaded.	Simulaattori: mitään ei lähetetä.
+Uploaded, thank you! Scan ID %1$s	Lähetetty, kiitos! Skannauksen tunnus %1$s
+Forget this scan on the phone	Unohda tämä skannaus puhelimessa
+What is sent	Mitä lähetetään
+Only after the scan, and only what the control units answered: the number of each value and its raw bytes, the maker code (VIN 1–3), model year, protocol, which control units answered, app and Android version, adapter name, a random tester id and your nickname if you gave one. With the optional recording also coolant temperature, rpm, speed and the other standard values recorded at the same time.	Vain skannauksen jälkeen ja vain se, mitä ohjainlaitteet vastasivat: kunkin arvon numero ja sen raakatavut, valmistajakoodi (VIN 1–3), vuosimalli, protokolla, mitkä ohjainlaitteet vastasivat, sovelluksen ja Androidin versio, sovittimen nimi, satunnainen testaajatunnus ja lempinimesi, jos annoit sellaisen. Valinnaisen tallennuksen kanssa myös jäähdytysnesteen lämpötila, kierrokset, nopeus ja muut samaan aikaan tallennetut vakioarvot.
+Never the full VIN, never your location. Anything that looks like a VIN or a serial number is dropped on the phone. Want something removed? Send the scan ID through Feedback and it is deleted.	Ei koskaan koko VIN-koodia, ei koskaan sijaintiasi. Kaikki, mikä näyttää VIN-koodilta tai sarjanumerolta, hylätään puhelimessa. Haluatko poistattaa jotain? Lähetä skannauksen tunnus Palautteen kautta, niin se poistetaan.
+Help add your car?	Autatko lisäämään autosi?
+DashWise doesn't know the extra values of %1$s cars yet.	DashWise ei vielä tunne %1$s-autojen lisäarvoja.
+DashWise doesn't know the extra values of this car yet.	DashWise ei vielä tunne tämän auton lisäarvoja.
+A deep scan (a few minutes, parked with the engine idling) finds them. After that the values can be named and added for everyone with this make. Read-only – nothing in the car is changed.	Syväskannaus (muutama minuutti, pysäköitynä moottori tyhjäkäynnillä) löytää ne. Sen jälkeen arvot voidaan nimetä ja lisätä kaikille tämän merkin omistajille. Vain luku – autossa ei muuteta mitään.
+Never the full VIN, never your location. Asked once for this car.	Ei koskaan koko VIN-koodia, ei koskaan sijaintiasi. Kysytään kerran tälle autolle.
+Yes, show me	Kyllä, näytä
+%1$s h %2$s min	%1$s h %2$s min
+%1$s min	%1$s min
+%1$s s	%1$s s
+The car is moving – the scan continues by itself once you are parked.	Auto liikkuu – skannaus jatkuu itsestään, kun olet pysäköinyt.
+Battery below 12 V – start the engine and let it idle; the scan continues by itself.	Akku alle 12 V – käynnistä moottori ja anna sen käydä tyhjäkäynnillä; skannaus jatkuu itsestään.
+Connection to the adapter lost – waiting for it to come back.	Yhteys sovittimeen katkesi – odotetaan, että se palaa.
+The app was closed. Connect to the same car and tap Continue.	Sovellus suljettiin. Yhdistä samaan autoon ja napauta Jatka.
+This scan belongs to another car. Connect to that car, or forget the scan.	Tämä skannaus kuuluu toiseen autoon. Yhdistä siihen autoon tai unohda skannaus.
+No engine or gearbox control unit answered on CAN 7E0–7E7, so there is nothing to scan.	Mikään moottorin tai vaihteiston ohjainlaite ei vastannut CAN-väylällä 7E0–7E7, joten skannattavaa ei ole.
+Set up Android Auto	Määritä Android Auto
+DashWise isn't from the Play Store, so Android Auto needs one switch before it shows DashWise. Three steps – DashWise checks what it can.	DashWise ei ole Play Kaupasta, joten Android Auto tarvitsee yhden asetuksen ennen kuin se näyttää DashWisen. Kolme vaihetta – DashWise tarkistaa sen, minkä voi.
+All set – DashWise is on your car screen.	Valmista – DashWise on auton näytöllä.
+Do it now: %1$s	Tee se nyt: %1$s
+Still not on the car screen?	Ei vieläkään auton näytöllä?
+Open Play Store	Avaa Play Kauppa
+I did it	Tein sen
+Open Android Auto	Avaa Android Auto
+Android Auto is not installed	Android Autoa ei ole asennettu
+1. Disconnect the phone from the car and connect again – Android Auto reads the switch when it starts.\n2. Check that Unknown sources is still ticked in Android Auto's developer settings.\n3. Last resort: some Android Auto versions only show apps that look like they came from Google Play. On a computer, install DashWise with:	1. Irrota puhelin autosta ja yhdistä uudelleen – Android Auto lukee asetuksen käynnistyessään.\n2. Tarkista, että Tuntemattomat lähteet on yhä valittuna Android Auton kehittäjäasetuksissa.\n3. Viimeinen keino: jotkin Android Auton versiot näyttävät vain sovellukset, jotka näyttävät tulleen Google Playsta. Asenna DashWise tietokoneelta komennolla:
+or use an app such as UnknownAuto (with Shizuku) on the phone. Installed now by: %1$s	tai käytä puhelimessa sovellusta kuten UnknownAuto (Shizukun kanssa). Nyt asentanut: %1$s
+unknown	tuntematon
+Copy command	Kopioi komento
+Copied	Kopioitu
+Install Android Auto	Asenna Android Auto
+Turn on unknown sources in Android Auto	Ota tuntemattomat lähteet käyttöön Android Autossa
+Open DashWise on the car screen	Avaa DashWise auton näytöllä
+Android Auto comes from the Google Play Store. Install it, then come back here.	Android Auto löytyy Google Play Kaupasta. Asenna se ja palaa sitten tänne.
+1. Tap Open Android Auto.\n2. Scroll to the bottom and tap Version about 10 times, then OK (this switches on Android Auto's developer settings).\n3. Tap ⋮ (top right) → Developer settings.\n4. Tick Unknown sources.\n5. Come back and tap I did it.	1. Napauta Avaa Android Auto.\n2. Vieritä alas ja napauta Versio noin 10 kertaa, sitten OK (tämä ottaa Android Auton kehittäjäasetukset käyttöön).\n3. Napauta ⋮ (oikealla ylhäällä) → Kehittäjäasetukset.\n4. Valitse Tuntemattomat lähteet.\n5. Palaa ja napauta Tein sen.
+Connect the phone to the car (cable or wireless). Tap the app list on the car screen and open DashWise. This step ticks itself once the car has opened DashWise.	Yhdistä puhelin autoon (kaapelilla tai langattomasti). Napauta sovellusluetteloa auton näytöllä ja avaa DashWise. Tämä vaihe kuittautuu itsestään, kun auto on avannut DashWisen.
+How?	Miten?
+Not available for this car: these two are tuned for Suzuki engines.	Ei saatavilla tälle autolle: nämä kaksi on viritetty Suzukin moottoreille.
+Six large values in Android Auto's own grid, with Log and Codes buttons. Changes show up on the car screen straight away.	Kuusi isoa arvoa Android Auton omassa ruudukossa, painikkeina Loki ja Koodit. Muutokset näkyvät heti auton näytöllä.
+If DashWise isn't on the car screen when Android Auto starts, the car screen shows "Tap to open DashWise".	Jos DashWise ei ole auton näytöllä Android Auton käynnistyessä, näytöllä lukee ”Avaa DashWise napauttamalla”.
+Live – what the car screen shows	Reaaliaikainen – mitä auton näyttö näyttää
+Connect to the car to see your own values	Yhdistä autoon nähdäksesi omat arvosi
+This car	Tämä auto
+What this car reports and which values work. Made automatically on the first connection	Mitä auto ilmoittaa ja mitkä arvot toimivat. Luodaan automaattisesti ensimmäisellä yhteydellä
+A read-only deep scan that finds your car's own values, so they can be added for your make	Vain lukeva syväskannaus, joka löytää autosi omat arvot, jotta ne voidaan lisätä merkillesi
+Compatibility reports	Yhteensopivuusraportit
+Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Lähetetään vain, jos hyväksyt (kysytään kerran): mitä vakioarvoja auto tukee, protokolla, valmistajakoodi (VIN 1–3) ja vuosimalli, 
+the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	sovelluksen ja Androidin versio, sovittimen nimi, satunnainen testaajatunnus ja lempinimi, jos annat sellaisen. Ei koskaan koko VIN-koodia, ei koskaan sijaintiasi.

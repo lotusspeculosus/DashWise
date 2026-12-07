@@ -1,4 +1,4 @@
-# DashWise lv – generated, 713/725 strings. Native review welcome.
+# DashWise lv – generated, 845/857 strings. Native review welcome.
 No stored trouble codes.	Nav saglabātu kļūdu kodu.
 Could not read codes: %1$s	Kodu nolasīšana neizdevās: %1$s
 Your car	Jūsu auto
@@ -712,3 +712,135 @@ Scanner	Skeneris
 Decode	Atšifrēšana
 Compatibility report	Saderības pārskats
 What this car supports	Ko šī automašīna atbalsta
+Help add your car	Palīdzi pievienot savu automašīnu
+Find your car's own values	Atrodi savas automašīnas vērtības
+Tap to open DashWise	Pieskarieties, lai atvērtu DashWise
+Something went wrong on the car screen. Open DashWise on the phone.	Automašīnas ekrānā kaut kas nogāja greizi. Atveriet DashWise tālrunī.
+Connecting…	Savieno…
+Not supported by this car	Šī automašīna neatbalsta
+Stop log	Apturēt žurnālu
+Log	Žurnāls
+Log saved	Žurnāls saglabāts
+Logging started	Žurnalēšana sākta
+OK	Labi
+Not connected to the car.	Nav savienojuma ar automašīnu.
+%1$s of %2$s live values supported	Atbalstītas %1$s no %2$s tiešsaistes vērtībām
+DashWise compatibility report	DashWise saderības atskaite
+Car: %1$s	Automašīna: %1$s
+unknown (no VIN)	nezināms (nav VIN)
+Adapter: %1$s	Adapteris: %1$s
+Protocol: %1$s	Protokols: %1$s
+Control units that answered: %1$s	Vadības bloki, kas atbildēja: %1$s
+recording for your make	ieraksts jūsu markai
+deep scan %1$s	dziļā skenēšana %1$s
+deep scan waits (park, engine idling)	dziļā skenēšana gaida (novietojiet, dzinējs tukšgaitā)
+Made automatically the first time DashWise connects to a car. Shows what this car reports and what works.	Tiek izveidota automātiski, kad DashWise pirmo reizi savienojas ar automašīnu. Parāda, ko šī automašīna ziņo un kas darbojas.
+Asking the car… (a few seconds)	Jautāju automašīnai… (dažas sekundes)
+Not made yet for this car.	Šai automašīnai vēl nav izveidota.
+Connect to a car to make one.	Savienojieties ar automašīnu, lai to izveidotu.
+Share report	Kopīgot atskaiti
+Make report	Izveidot atskaiti
+Run again	Palaist vēlreiz
+Swift features	Swift funkcijas
+Suzuki engine data (oil temperature), warm-up rpm limit, turbo cool-down	Suzuki dzinēja dati (eļļas temperatūra), apgriezienu ierobežojums iesilšanas laikā, turbo dzesēšana
+Available for this car	Pieejams šai automašīnai
+Not available for this car	Nav pieejams šai automašīnai
+The make is unknown (no VIN), so they stay on. They only answer on Suzuki engines.	Marka nav zināma (nav VIN), tāpēc tās paliek ieslēgtas. Tās atbild tikai Suzuki dzinējiem.
+Help add your car ›	Palīdziet pievienot savu automašīnu ›
+Live values	Tiešsaistes vērtības
+Unknown make	Nezināma marka
+Maker code (VIN 1–3)	Ražotāja kods (VIN 1–3)
+no VIN	nav VIN
+Protocol	Protokols
+Control units that answered	Vadības bloki, kas atbildēja
+Made	Izveidots
+Share with the developer	Kopīgot ar izstrādātāju
+Anonymous: the report above, app and Android version, adapter name and a random tester id. Never the full VIN, never your location.	Anonīmi: augstāk redzamā atskaite, lietotnes un Android versija, adaptera nosaukums un nejaušs testētāja ID. Nekad pilns VIN, nekad jūsu atrašanās vieta.
+Upload compatibility reports	Augšupielādēt saderības atskaites
+Nickname or car description (optional)	Segvārds vai automašīnas apraksts (neobligāti)
+Waiting to upload (%1$s) – sent when the phone is online	Gaida augšupielādi (%1$s) – tiks nosūtīts, kad tālrunis būs tiešsaistē
+Uploaded, thank you!	Augšupielādēts, paldies!
+Tester id: %1$s	Testētāja ID: %1$s
+Save & upload	Saglabāt un augšupielādēt
+Share this compatibility report?	Vai kopīgot šo saderības atskaiti?
+DashWise made a report of what this car supports. Sharing it helps make DashWise work on more cars.	DashWise izveidoja atskaiti par to, ko šī automašīna atbalsta. Kopīgošana palīdz DashWise darboties vairākās automašīnās.
+Sent anonymously: the report (maker code, model year, protocol, supported values), app and Android version, adapter name and a random tester id. Never the full VIN, never your location. Asked once; change it any time under Settings → Connection.	Nosūtīts anonīmi: atskaite (ražotāja kods, modeļa gads, protokols, atbalstītās vērtības), lietotnes un Android versija, adaptera nosaukums un nejaušs testētāja ID. Nekad pilns VIN, nekad jūsu atrašanās vieta. Jautā vienreiz; mainiet jebkurā laikā sadaļā Iestatījumi → Savienojums.
+No thanks	Nē, paldies
+DashWise reads more than the standard values only on cars it knows. A deep scan finds where your car keeps its own values, so they can be added for everyone with the same make.	DashWise nolasa vairāk par standarta vērtībām tikai automašīnām, kuras tas pazīst. Dziļā skenēšana atrod, kur jūsu automašīna glabā savas vērtības, lai tās varētu pievienot visiem ar to pašu marku.
+A DashWise profile for %1$s is in use (%2$s values).	Tiek izmantots DashWise profils markai %1$s (%2$s vērtības).
+How it works	Kā tas darbojas
+Park the car and keep the engine idling (the battery must stay above 12 V). The scan only reads – it asks the engine and gearbox control units which data they have, one number at a time. It pauses by itself when the car moves or the battery gets low, and continues where it was, even after the app was closed.	Novietojiet automašīnu un atstājiet dzinēju tukšgaitā (akumulatoram jāpaliek virs 12 V). Skenēšana tikai lasa – tā jautā dzinēja un ātrumkārbas vadības blokiem, kādi dati tiem ir, vienu numuru pēc otra. Tā pati apstājas, kad automašīna kustas vai akumulators kļūst vājš, un turpina no vietas, kur bija, pat pēc lietotnes aizvēršanas.
+Start the scan (a few minutes)	Sākt skenēšanu (dažas minūtes)
+Connect to the car first.	Vispirms savienojieties ar automašīnu.
+Common areas	Biežākie apgabali
+Everything (0000–FFFF)	Viss (0000–FFFF)
+Scan ID: %1$s	Skenēšanas ID: %1$s
+Scanning %1$s – %2$s	Skenē %1$s – %2$s
+Paused	Pauzēts
+Common areas done	Biežākie apgabali pabeigti
+Full scan done	Pilna skenēšana pabeigta
+%1$s values found	Atrastas vērtības: %1$s
+about %1$s left	atlicis aptuveni %1$s
+no service 22: %1$s	nav pakalpojuma 22: %1$s
+Pause	Pauze
+Continue	Turpināt
+Scan everything (about an hour)	Skenēt visu (aptuveni stundu)
+Optional: cold-start recording	Neobligāti: aukstās iedarbināšanas ieraksts
+Recording – %1$s left. You may drive normally.	Ieraksta – atlicis %1$s. Varat braukt kā parasti.
+Stop recording	Apturēt ierakstu
+Recording done.	Ieraksts pabeigts.
+Start this with a cold engine (parked overnight). For 15 minutes DashWise reads the values found above next to coolant temperature, rpm and speed – that shows which number is which. You may drive while it records.	Sāciet to ar aukstu dzinēju (automašīna stāvējusi pa nakti). 15 minūtes DashWise nolasa augstāk atrastās vērtības blakus dzesēšanas šķidruma temperatūrai, apgriezieniem un ātrumam – tā redzams, kurš skaitlis ir kurš. Ieraksta laikā varat braukt.
+Record a cold start (15 min)	Ierakstīt auksto iedarbināšanu (15 min)
+Simulator: nothing is uploaded.	Simulators: nekas netiek augšupielādēts.
+Uploaded, thank you! Scan ID %1$s	Augšupielādēts, paldies! Skenēšanas ID %1$s
+Forget this scan on the phone	Aizmirst šo skenēšanu tālrunī
+What is sent	Kas tiek nosūtīts
+Only after the scan, and only what the control units answered: the number of each value and its raw bytes, the maker code (VIN 1–3), model year, protocol, which control units answered, app and Android version, adapter name, a random tester id and your nickname if you gave one. With the optional recording also coolant temperature, rpm, speed and the other standard values recorded at the same time.	Tikai pēc skenēšanas un tikai tas, ko vadības bloki atbildēja: katras vērtības numurs un tās neapstrādātie baiti, ražotāja kods (VIN 1–3), modeļa gads, protokols, kuri vadības bloki atbildēja, lietotnes un Android versija, adaptera nosaukums, nejaušs testētāja ID un jūsu segvārds, ja to norādījāt. Ar neobligāto ierakstu arī dzesēšanas šķidruma temperatūra, apgriezieni, ātrums un citas tajā pašā laikā ierakstītās standarta vērtības.
+Never the full VIN, never your location. Anything that looks like a VIN or a serial number is dropped on the phone. Want something removed? Send the scan ID through Feedback and it is deleted.	Nekad pilns VIN, nekad jūsu atrašanās vieta. Viss, kas izskatās pēc VIN vai sērijas numura, tālrunī tiek izmests. Vēlaties kaut ko dzēst? Nosūtiet skenēšanas ID caur Atsauksmēm, un tas tiks izdzēsts.
+Help add your car?	Palīdzēt pievienot savu automašīnu?
+DashWise doesn't know the extra values of %1$s cars yet.	DashWise vēl nepazīst %1$s automašīnu papildu vērtības.
+DashWise doesn't know the extra values of this car yet.	DashWise vēl nepazīst šīs automašīnas papildu vērtības.
+A deep scan (a few minutes, parked with the engine idling) finds them. After that the values can be named and added for everyone with this make. Read-only – nothing in the car is changed.	Dziļā skenēšana (dažas minūtes, novietota ar dzinēju tukšgaitā) tās atrod. Pēc tam vērtības var nosaukt un pievienot visiem ar šo marku. Tikai lasīšana – automašīnā nekas netiek mainīts.
+Never the full VIN, never your location. Asked once for this car.	Nekad pilns VIN, nekad jūsu atrašanās vieta. Šai automašīnai jautā vienreiz.
+Yes, show me	Jā, parādiet
+%1$s h %2$s min	%1$s h %2$s min
+%1$s min	%1$s min
+%1$s s	%1$s s
+The car is moving – the scan continues by itself once you are parked.	Automašīna kustas – skenēšana turpināsies pati, kad būsiet novietojis.
+Battery below 12 V – start the engine and let it idle; the scan continues by itself.	Akumulators zem 12 V – iedarbiniet dzinēju un atstājiet tukšgaitā; skenēšana turpināsies pati.
+Connection to the adapter lost – waiting for it to come back.	Savienojums ar adapteri zudis – gaida, kad tas atgriezīsies.
+The app was closed. Connect to the same car and tap Continue.	Lietotne tika aizvērta. Savienojieties ar to pašu automašīnu un pieskarieties Turpināt.
+This scan belongs to another car. Connect to that car, or forget the scan.	Šī skenēšana pieder citai automašīnai. Savienojieties ar to vai aizmirstiet skenēšanu.
+No engine or gearbox control unit answered on CAN 7E0–7E7, so there is nothing to scan.	Neviens dzinēja vai ātrumkārbas vadības bloks neatbildēja CAN 7E0–7E7, tāpēc nav ko skenēt.
+Set up Android Auto	Iestatīt Android Auto
+DashWise isn't from the Play Store, so Android Auto needs one switch before it shows DashWise. Three steps – DashWise checks what it can.	DashWise nav no Play veikala, tāpēc Android Auto vajag vienu slēdzi, pirms tas parāda DashWise. Trīs soļi – DashWise pārbauda, ko var.
+All set – DashWise is on your car screen.	Gatavs – DashWise ir jūsu automašīnas ekrānā.
+Do it now: %1$s	Dariet to tagad: %1$s
+Still not on the car screen?	Joprojām nav automašīnas ekrānā?
+Open Play Store	Atvērt Play veikalu
+I did it	Izdarīju
+Open Android Auto	Atvērt Android Auto
+Android Auto is not installed	Android Auto nav instalēts
+1. Disconnect the phone from the car and connect again – Android Auto reads the switch when it starts.\n2. Check that Unknown sources is still ticked in Android Auto's developer settings.\n3. Last resort: some Android Auto versions only show apps that look like they came from Google Play. On a computer, install DashWise with:	1. Atvienojiet tālruni no automašīnas un savienojiet vēlreiz – Android Auto nolasa slēdzi, kad startē.\n2. Pārbaudiet, vai Nezināmi avoti joprojām ir atzīmēti Android Auto izstrādātāju iestatījumos.\n3. Pēdējā iespēja: dažas Android Auto versijas rāda tikai lietotnes, kas izskatās nākušas no Google Play. Datorā instalējiet DashWise ar:
+or use an app such as UnknownAuto (with Shizuku) on the phone. Installed now by: %1$s	vai izmantojiet tālrunī lietotni, piemēram, UnknownAuto (ar Shizuku). Pašlaik instalēja: %1$s
+unknown	nezināms
+Copy command	Kopēt komandu
+Copied	Nokopēts
+Install Android Auto	Instalēt Android Auto
+Turn on unknown sources in Android Auto	Ieslēgt nezināmus avotus Android Auto
+Open DashWise on the car screen	Atvērt DashWise automašīnas ekrānā
+Android Auto comes from the Google Play Store. Install it, then come back here.	Android Auto ir pieejams Google Play veikalā. Instalējiet to un tad atgriezieties šeit.
+1. Tap Open Android Auto.\n2. Scroll to the bottom and tap Version about 10 times, then OK (this switches on Android Auto's developer settings).\n3. Tap ⋮ (top right) → Developer settings.\n4. Tick Unknown sources.\n5. Come back and tap I did it.	1. Pieskarieties Atvērt Android Auto.\n2. Ritiniet līdz apakšai un pieskarieties Versija aptuveni 10 reizes, tad Labi (tas ieslēdz Android Auto izstrādātāju iestatījumus).\n3. Pieskarieties ⋮ (augšā pa labi) → Izstrādātāju iestatījumi.\n4. Atzīmējiet Nezināmi avoti.\n5. Atgriezieties un pieskarieties Izdarīju.
+Connect the phone to the car (cable or wireless). Tap the app list on the car screen and open DashWise. This step ticks itself once the car has opened DashWise.	Savienojiet tālruni ar automašīnu (ar kabeli vai bezvadu). Pieskarieties lietotņu sarakstam automašīnas ekrānā un atveriet DashWise. Šis solis atzīmēsies pats, tiklīdz automašīna būs atvērusi DashWise.
+How?	Kā?
+Not available for this car: these two are tuned for Suzuki engines.	Nav pieejams šai automašīnai: šīs divas ir pielāgotas Suzuki dzinējiem.
+Six large values in Android Auto's own grid, with Log and Codes buttons. Changes show up on the car screen straight away.	Sešas lielas vērtības Android Auto paša režģī ar pogām Žurnāls un Kodi. Izmaiņas uzreiz parādās automašīnas ekrānā.
+If DashWise isn't on the car screen when Android Auto starts, the car screen shows "Tap to open DashWise".	Ja DashWise nav automašīnas ekrānā, kad Android Auto startē, ekrānā redzams “Pieskarieties, lai atvērtu DashWise”.
+Live – what the car screen shows	Tiešsaistē – ko rāda automašīnas ekrāns
+Connect to the car to see your own values	Savienojieties ar automašīnu, lai redzētu savas vērtības
+This car	Šī automašīna
+What this car reports and which values work. Made automatically on the first connection	Ko šī automašīna ziņo un kuras vērtības darbojas. Tiek izveidota automātiski pirmajā savienojumā
+A read-only deep scan that finds your car's own values, so they can be added for your make	Tikai lasoša dziļā skenēšana, kas atrod jūsu automašīnas pašas vērtības, lai tās varētu pievienot jūsu markai
+Compatibility reports	Saderības atskaites
+Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Augšupielādē tikai ar jūsu piekrišanu (jautā vienreiz): kuras standarta vērtības automašīna atbalsta, protokols, ražotāja kods (VIN 1–3) un modeļa gads, 
+the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	lietotnes un Android versija, adaptera nosaukums, nejaušs testētāja ID un segvārds, ja to norādāt. Nekad pilns VIN, nekad jūsu atrašanās vieta.

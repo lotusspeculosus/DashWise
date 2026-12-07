@@ -91,6 +91,8 @@ class AppContainer(val app: Application) {
      */
     val swiftFeatures: StateFlow<Boolean> = carBrand.map { it == null || it == "Suzuki" }
         .stateIn(scope, kotlinx.coroutines.flow.SharingStarted.Eagerly, true)
+    val profiles = com.dashwise.deepscan.ProfileStore(app, cloud, didDatabase, scope)
+    val deepScan = com.dashwise.deepscan.DeepScanManager(app, prefs, session, live, cloud, outbox, compat, profiles, scope)
     val updater = com.dashwise.update.Updater(app, prefs, cloud, scope)
     /** Trips of the car that is selected now. */
     val activeTrips = kotlinx.coroutines.flow.combine(drive.trips, garage.activeId) { t, id -> garage.tripsFor(id, t) }
@@ -101,6 +103,8 @@ class AppContainer(val app: Application) {
         live.localBlocksAllowed = { swiftFeatures.value }
         drive.swiftFeatures = { swiftFeatures.value }
         outbox.kick() // anything left from last time
+        // The published DID profile of the current make: downloaded on start and when the car changes.
+        scope.launch { carBrand.collect { profiles.use(it) } }
         drive.carId = { garage.activeId.value }
         drive.onTripSaved = { garage.onTrip(it) }
         garage.checkDates()

@@ -1,4 +1,4 @@
-# DashWise et – generated, 713/725 strings. Native review welcome.
+# DashWise et – generated, 845/857 strings. Native review welcome.
 No stored trouble codes.	Salvestatud veakoode pole.
 Could not read codes: %1$s	Koodide lugemine ebaõnnestus: %1$s
 Your car	Sinu auto
@@ -712,3 +712,135 @@ Scanner	Skanner
 Decode	Dekodeerimine
 Compatibility report	Ühilduvusaruanne
 What this car supports	Mida see auto toetab
+Help add your car	Aita oma auto lisada
+Find your car's own values	Leia oma auto enda väärtused
+Tap to open DashWise	Puuduta DashWise'i avamiseks
+Something went wrong on the car screen. Open DashWise on the phone.	Auto ekraanil läks midagi valesti. Ava DashWise telefonis.
+Connecting…	Ühendamine…
+Not supported by this car	See auto ei toeta
+Stop log	Peata logi
+Log	Logi
+Log saved	Logi salvestatud
+Logging started	Logimine alustatud
+OK	OK
+Not connected to the car.	Autoga pole ühendust.
+%1$s of %2$s live values supported	Toetatud %1$s / %2$s reaalajas väärtust
+DashWise compatibility report	DashWise'i ühilduvusaruanne
+Car: %1$s	Auto: %1$s
+unknown (no VIN)	teadmata (VIN puudub)
+Adapter: %1$s	Adapter: %1$s
+Protocol: %1$s	Protokoll: %1$s
+Control units that answered: %1$s	Vastanud juhtplokid: %1$s
+recording for your make	salvestus sinu margi jaoks
+deep scan %1$s	süvaskannimine %1$s
+deep scan waits (park, engine idling)	süvaskannimine ootab (pargi, mootor tühikäigul)
+Made automatically the first time DashWise connects to a car. Shows what this car reports and what works.	Luuakse automaatselt, kui DashWise esimest korda autoga ühendub. Näitab, mida see auto edastab ja mis töötab.
+Asking the car… (a few seconds)	Küsin autolt… (mõni sekund)
+Not made yet for this car.	Selle auto jaoks pole veel loodud.
+Connect to a car to make one.	Loomiseks ühenda autoga.
+Share report	Jaga aruannet
+Make report	Loo aruanne
+Run again	Käivita uuesti
+Swift features	Swifti funktsioonid
+Suzuki engine data (oil temperature), warm-up rpm limit, turbo cool-down	Suzuki mootori andmed (õli temperatuur), soojenemise pöörete piirang, turbo jahutus
+Available for this car	Saadaval selle auto jaoks
+Not available for this car	Pole selle auto jaoks saadaval
+The make is unknown (no VIN), so they stay on. They only answer on Suzuki engines.	Mark on teadmata (VIN puudub), seega jäävad need sisse. Need vastavad ainult Suzuki mootoritel.
+Help add your car ›	Aita oma auto lisada ›
+Live values	Reaalajas väärtused
+Unknown make	Teadmata mark
+Maker code (VIN 1–3)	Tootja kood (VIN 1–3)
+no VIN	VIN puudub
+Protocol	Protokoll
+Control units that answered	Vastanud juhtplokid
+Made	Loodud
+Share with the developer	Jaga arendajaga
+Anonymous: the report above, app and Android version, adapter name and a random tester id. Never the full VIN, never your location.	Anonüümselt: ülaltoodud aruanne, rakenduse ja Androidi versioon, adapteri nimi ja juhuslik testija ID. Mitte kunagi täielikku VIN-i, mitte kunagi sinu asukohta.
+Upload compatibility reports	Laadi ühilduvusaruanded üles
+Nickname or car description (optional)	Hüüdnimi või auto kirjeldus (valikuline)
+Waiting to upload (%1$s) – sent when the phone is online	Ootab üleslaadimist (%1$s) – saadetakse, kui telefon on võrgus
+Uploaded, thank you!	Üles laaditud, aitäh!
+Tester id: %1$s	Testija ID: %1$s
+Save & upload	Salvesta ja laadi üles
+Share this compatibility report?	Kas jagada seda ühilduvusaruannet?
+DashWise made a report of what this car supports. Sharing it helps make DashWise work on more cars.	DashWise koostas aruande selle kohta, mida see auto toetab. Jagamine aitab DashWise'il töötada rohkemates autodes.
+Sent anonymously: the report (maker code, model year, protocol, supported values), app and Android version, adapter name and a random tester id. Never the full VIN, never your location. Asked once; change it any time under Settings → Connection.	Saadetakse anonüümselt: aruanne (tootja kood, mudeliaasta, protokoll, toetatud väärtused), rakenduse ja Androidi versioon, adapteri nimi ja juhuslik testija ID. Mitte kunagi täielikku VIN-i, mitte kunagi sinu asukohta. Küsitakse üks kord; muuda igal ajal jaotises Seaded → Ühendus.
+No thanks	Ei, aitäh
+DashWise reads more than the standard values only on cars it knows. A deep scan finds where your car keeps its own values, so they can be added for everyone with the same make.	DashWise loeb standardväärtustest rohkem ainult autodel, mida ta tunneb. Süvaskannimine leiab, kus sinu auto oma väärtusi hoiab, et neid saaks lisada kõigile sama margi omanikele.
+A DashWise profile for %1$s is in use (%2$s values).	Kasutusel on DashWise'i profiil margile %1$s (%2$s väärtust).
+How it works	Kuidas see töötab
+Park the car and keep the engine idling (the battery must stay above 12 V). The scan only reads – it asks the engine and gearbox control units which data they have, one number at a time. It pauses by itself when the car moves or the battery gets low, and continues where it was, even after the app was closed.	Pargi auto ja jäta mootor tühikäigule (aku peab püsima üle 12 V). Skannimine ainult loeb – see küsib mootori ja käigukasti juhtplokkidelt, milliseid andmeid neil on, üks number korraga. See peatub ise, kui auto liigub või aku nõrgeneb, ja jätkab sealt, kus pooleli jäi, ka pärast rakenduse sulgemist.
+Start the scan (a few minutes)	Alusta skannimist (mõni minut)
+Connect to the car first.	Ühenda kõigepealt autoga.
+Common areas	Tavalised alad
+Everything (0000–FFFF)	Kõik (0000–FFFF)
+Scan ID: %1$s	Skannimise ID: %1$s
+Scanning %1$s – %2$s	Skannimine %1$s – %2$s
+Paused	Peatatud
+Common areas done	Tavalised alad valmis
+Full scan done	Täielik skannimine valmis
+%1$s values found	Leitud %1$s väärtust
+about %1$s left	jäänud umbes %1$s
+no service 22: %1$s	teenus 22 puudub: %1$s
+Pause	Peata
+Continue	Jätka
+Scan everything (about an hour)	Skanni kõik (umbes tund)
+Optional: cold-start recording	Valikuline: külmkäivituse salvestus
+Recording – %1$s left. You may drive normally.	Salvestamine – jäänud %1$s. Võid tavapäraselt sõita.
+Stop recording	Peata salvestamine
+Recording done.	Salvestamine valmis.
+Start this with a cold engine (parked overnight). For 15 minutes DashWise reads the values found above next to coolant temperature, rpm and speed – that shows which number is which. You may drive while it records.	Alusta seda külma mootoriga (auto seisis üleöö). 15 minuti jooksul loeb DashWise ülal leitud väärtusi koos jahutusvedeliku temperatuuri, pöörete ja kiirusega – nii selgub, milline number on mis. Salvestamise ajal võid sõita.
+Record a cold start (15 min)	Salvesta külmkäivitus (15 min)
+Simulator: nothing is uploaded.	Simulaator: midagi ei laadita üles.
+Uploaded, thank you! Scan ID %1$s	Üles laaditud, aitäh! Skannimise ID %1$s
+Forget this scan on the phone	Unusta see skannimine telefonis
+What is sent	Mida saadetakse
+Only after the scan, and only what the control units answered: the number of each value and its raw bytes, the maker code (VIN 1–3), model year, protocol, which control units answered, app and Android version, adapter name, a random tester id and your nickname if you gave one. With the optional recording also coolant temperature, rpm, speed and the other standard values recorded at the same time.	Ainult pärast skannimist ja ainult see, mida juhtplokid vastasid: iga väärtuse number ja selle toorbaidid, tootja kood (VIN 1–3), mudeliaasta, protokoll, millised juhtplokid vastasid, rakenduse ja Androidi versioon, adapteri nimi, juhuslik testija ID ja sinu hüüdnimi, kui selle andsid. Valikulise salvestusega ka jahutusvedeliku temperatuur, pöörded, kiirus ja muud samal ajal salvestatud standardväärtused.
+Never the full VIN, never your location. Anything that looks like a VIN or a serial number is dropped on the phone. Want something removed? Send the scan ID through Feedback and it is deleted.	Mitte kunagi täielikku VIN-i, mitte kunagi sinu asukohta. Kõik, mis näeb välja nagu VIN või seerianumber, visatakse telefonis ära. Tahad midagi eemaldada? Saada skannimise ID tagasiside kaudu ja see kustutatakse.
+Help add your car?	Kas aitad oma auto lisada?
+DashWise doesn't know the extra values of %1$s cars yet.	DashWise ei tunne veel %1$s autode lisaväärtusi.
+DashWise doesn't know the extra values of this car yet.	DashWise ei tunne veel selle auto lisaväärtusi.
+A deep scan (a few minutes, parked with the engine idling) finds them. After that the values can be named and added for everyone with this make. Read-only – nothing in the car is changed.	Süvaskannimine (mõni minut, pargitud, mootor tühikäigul) leiab need. Seejärel saab väärtustele nimed anda ja need kõigile selle margi omanikele lisada. Ainult lugemine – autos ei muudeta midagi.
+Never the full VIN, never your location. Asked once for this car.	Mitte kunagi täielikku VIN-i, mitte kunagi sinu asukohta. Selle auto kohta küsitakse üks kord.
+Yes, show me	Jah, näita
+%1$s h %2$s min	%1$s h %2$s min
+%1$s min	%1$s min
+%1$s s	%1$s s
+The car is moving – the scan continues by itself once you are parked.	Auto liigub – skannimine jätkub ise, kui oled parkinud.
+Battery below 12 V – start the engine and let it idle; the scan continues by itself.	Aku alla 12 V – käivita mootor ja jäta see tühikäigule; skannimine jätkub ise.
+Connection to the adapter lost – waiting for it to come back.	Ühendus adapteriga katkes – ootan, kuni see tagasi tuleb.
+The app was closed. Connect to the same car and tap Continue.	Rakendus suleti. Ühenda sama autoga ja puuduta Jätka.
+This scan belongs to another car. Connect to that car, or forget the scan.	See skannimine kuulub teisele autole. Ühenda selle autoga või unusta skannimine.
+No engine or gearbox control unit answered on CAN 7E0–7E7, so there is nothing to scan.	Ükski mootori ega käigukasti juhtplokk ei vastanud CAN 7E0–7E7 aadressidel, seega pole midagi skannida.
+Set up Android Auto	Seadista Android Auto
+DashWise isn't from the Play Store, so Android Auto needs one switch before it shows DashWise. Three steps – DashWise checks what it can.	DashWise ei ole Play poest, seega vajab Android Auto ühte lülitit, enne kui see DashWise'i näitab. Kolm sammu – DashWise kontrollib, mida saab.
+All set – DashWise is on your car screen.	Valmis – DashWise on sinu auto ekraanil.
+Do it now: %1$s	Tee kohe: %1$s
+Still not on the car screen?	Ikka pole auto ekraanil?
+Open Play Store	Ava Play pood
+I did it	Tegin ära
+Open Android Auto	Ava Android Auto
+Android Auto is not installed	Android Auto pole installitud
+1. Disconnect the phone from the car and connect again – Android Auto reads the switch when it starts.\n2. Check that Unknown sources is still ticked in Android Auto's developer settings.\n3. Last resort: some Android Auto versions only show apps that look like they came from Google Play. On a computer, install DashWise with:	1. Ühenda telefon autost lahti ja ühenda uuesti – Android Auto loeb lülitit käivitumisel.\n2. Kontrolli, et Tundmatud allikad oleks Android Auto arendaja seadetes endiselt märgitud.\n3. Viimane võimalus: mõned Android Auto versioonid näitavad ainult rakendusi, mis paistavad olevat Google Playst. Installi DashWise arvutist käsuga:
+or use an app such as UnknownAuto (with Shizuku) on the phone. Installed now by: %1$s	või kasuta telefonis rakendust nagu UnknownAuto (koos Shizukuga). Praegu installis: %1$s
+unknown	teadmata
+Copy command	Kopeeri käsk
+Copied	Kopeeritud
+Install Android Auto	Installi Android Auto
+Turn on unknown sources in Android Auto	Lülita Android Autos sisse tundmatud allikad
+Open DashWise on the car screen	Ava DashWise auto ekraanil
+Android Auto comes from the Google Play Store. Install it, then come back here.	Android Auto on saadaval Google Play poes. Installi see ja tule siis siia tagasi.
+1. Tap Open Android Auto.\n2. Scroll to the bottom and tap Version about 10 times, then OK (this switches on Android Auto's developer settings).\n3. Tap ⋮ (top right) → Developer settings.\n4. Tick Unknown sources.\n5. Come back and tap I did it.	1. Puuduta Ava Android Auto.\n2. Keri päris alla ja puuduta Versioon umbes 10 korda, siis OK (see lülitab sisse Android Auto arendaja seaded).\n3. Puuduta ⋮ (üleval paremal) → Arendaja seaded.\n4. Märgi Tundmatud allikad.\n5. Tule tagasi ja puuduta Tegin ära.
+Connect the phone to the car (cable or wireless). Tap the app list on the car screen and open DashWise. This step ticks itself once the car has opened DashWise.	Ühenda telefon autoga (kaabliga või juhtmeta). Puuduta auto ekraanil rakenduste loendit ja ava DashWise. See samm märgitakse ise, kui auto on DashWise'i avanud.
+How?	Kuidas?
+Not available for this car: these two are tuned for Suzuki engines.	Pole selle auto jaoks saadaval: need kaks on häälestatud Suzuki mootoritele.
+Six large values in Android Auto's own grid, with Log and Codes buttons. Changes show up on the car screen straight away.	Kuus suurt väärtust Android Auto enda ruudustikus, nuppudega Logi ja Koodid. Muudatused ilmuvad kohe auto ekraanile.
+If DashWise isn't on the car screen when Android Auto starts, the car screen shows "Tap to open DashWise".	Kui DashWise pole Android Auto käivitumisel auto ekraanil, näitab ekraan „Puuduta DashWise'i avamiseks“.
+Live – what the car screen shows	Reaalajas – mida auto ekraan näitab
+Connect to the car to see your own values	Ühenda autoga, et näha oma väärtusi
+This car	See auto
+What this car reports and which values work. Made automatically on the first connection	Mida see auto edastab ja millised väärtused töötavad. Luuakse esimesel ühendusel automaatselt
+A read-only deep scan that finds your car's own values, so they can be added for your make	Ainult lugev süvaskannimine, mis leiab sinu auto omaväärtused, et neid saaks sinu margile lisada
+Compatibility reports	Ühilduvusaruanded
+Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Laaditakse üles ainult sinu nõusolekul (küsitakse üks kord): milliseid standardväärtusi auto toetab, protokoll, tootja kood (VIN 1–3) ja mudeliaasta, 
+the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	rakenduse ja Androidi versioon, adapteri nimi, juhuslik testija ID ja hüüdnimi, kui selle annad. Mitte kunagi täielikku VIN-i, mitte kunagi sinu asukohta.

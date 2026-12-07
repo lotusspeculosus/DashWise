@@ -1,4 +1,4 @@
-# DashWise ga – generated, 713/725 strings. Native review welcome.
+# DashWise ga – generated, 845/857 strings. Native review welcome.
 No stored trouble codes.	Níl aon chóid earráide stóráilte.
 Could not read codes: %1$s	Theip ar léamh na gcód: %1$s
 Your car	Do charr
@@ -712,3 +712,135 @@ Scanner	Scanóir
 Decode	Díchódú
 Compatibility report	Tuairisc chomhoiriúnachta
 What this car supports	Cad a thacaíonn an carr seo leis
+Help add your car	Cabhraigh do charr a chur leis
+Find your car's own values	Aimsigh luachanna do chairr féin
+Tap to open DashWise	Tapáil chun DashWise a oscailt
+Something went wrong on the car screen. Open DashWise on the phone.	Chuaigh rud éigin mícheart ar scáileán an chairr. Oscail DashWise ar an bhfón.
+Connecting…	Ag ceangal…
+Not supported by this car	Ní thacaíonn an carr seo leis
+Stop log	Stop an loga
+Log	Loga
+Log saved	Loga sábháilte
+Logging started	Logáil tosaithe
+OK	OK
+Not connected to the car.	Níl ceangal leis an gcarr.
+%1$s of %2$s live values supported	%1$s as %2$s luach beo a dtacaítear leo
+DashWise compatibility report	Tuarascáil comhoiriúnachta DashWise
+Car: %1$s	Carr: %1$s
+unknown (no VIN)	anaithnid (gan VIN)
+Adapter: %1$s	Cuibheoir: %1$s
+Protocol: %1$s	Prótacal: %1$s
+Control units that answered: %1$s	Aonaid rialaithe a d'fhreagair: %1$s
+recording for your make	taifeadadh do do dhéantús
+deep scan %1$s	scanadh domhain %1$s
+deep scan waits (park, engine idling)	tá an scanadh domhain ag fanacht (páirceáil, inneall ar díomhaoin)
+Made automatically the first time DashWise connects to a car. Shows what this car reports and what works.	Déantar go huathoibríoch é an chéad uair a cheanglaíonn DashWise le carr. Taispeánann sé cad a thuairiscíonn an carr seo agus cad a oibríonn.
+Asking the car… (a few seconds)	Ag fiafraí den charr… (cúpla soicind)
+Not made yet for this car.	Níor déanadh fós don charr seo.
+Connect to a car to make one.	Ceangail le carr chun ceann a dhéanamh.
+Share report	Comhroinn an tuarascáil
+Make report	Déan tuarascáil
+Run again	Rith arís
+Swift features	Gnéithe Swift
+Suzuki engine data (oil temperature), warm-up rpm limit, turbo cool-down	Sonraí innill Suzuki (teocht ola), teorainn rpm le linn téimh, fuarú turbó
+Available for this car	Ar fáil don charr seo
+Not available for this car	Níl ar fáil don charr seo
+The make is unknown (no VIN), so they stay on. They only answer on Suzuki engines.	Tá an déantús anaithnid (gan VIN), mar sin fanann siad ar siúl. Ní fhreagraíonn siad ach ar innill Suzuki.
+Help add your car ›	Cabhraigh le do charr a chur leis ›
+Live values	Luachanna beo
+Unknown make	Déantús anaithnid
+Maker code (VIN 1–3)	Cód déantóra (VIN 1–3)
+no VIN	gan VIN
+Protocol	Prótacal
+Control units that answered	Aonaid rialaithe a d'fhreagair
+Made	Déanta
+Share with the developer	Comhroinn leis an bhforbróir
+Anonymous: the report above, app and Android version, adapter name and a random tester id. Never the full VIN, never your location.	Gan ainm: an tuarascáil thuas, leagan na haipe agus Android, ainm an chuibheora agus aitheantas tástálaí randamach. Riamh an VIN iomlán, riamh do shuíomh.
+Upload compatibility reports	Uaslódáil tuarascálacha comhoiriúnachta
+Nickname or car description (optional)	Leasainm nó cur síos ar an gcarr (roghnach)
+Waiting to upload (%1$s) – sent when the phone is online	Ag fanacht le huaslódáil (%1$s) – seolfar é nuair a bheidh an fón ar líne
+Uploaded, thank you!	Uaslódáilte, go raibh maith agat!
+Tester id: %1$s	Aitheantas tástálaí: %1$s
+Save & upload	Sábháil agus uaslódáil
+Share this compatibility report?	An bhfuil tú ag iarraidh an tuarascáil comhoiriúnachta seo a chomhroinnt?
+DashWise made a report of what this car supports. Sharing it helps make DashWise work on more cars.	Rinne DashWise tuarascáil ar a dtacaíonn an carr seo leis. Cabhraíonn comhroinnt le DashWise oibriú ar níos mó carranna.
+Sent anonymously: the report (maker code, model year, protocol, supported values), app and Android version, adapter name and a random tester id. Never the full VIN, never your location. Asked once; change it any time under Settings → Connection.	Seolta gan ainm: an tuarascáil (cód déantóra, bliain mhúnla, prótacal, luachanna a dtacaítear leo), leagan na haipe agus Android, ainm an chuibheora agus aitheantas tástálaí randamach. Riamh an VIN iomlán, riamh do shuíomh. Fiafraítear uair amháin; athraigh am ar bith faoi Socruithe → Ceangal.
+No thanks	Ní raibh, go raibh maith agat
+DashWise reads more than the standard values only on cars it knows. A deep scan finds where your car keeps its own values, so they can be added for everyone with the same make.	Ní léann DashWise níos mó ná na luachanna caighdeánacha ach ar charranna a bhfuil aithne aige orthu. Aimsíonn scanadh domhain an áit a gcoinníonn do charr a luachanna féin, ionas gur féidir iad a chur leis do gach duine leis an déantús céanna.
+A DashWise profile for %1$s is in use (%2$s values).	Tá próifíl DashWise do %1$s in úsáid (%2$s luach).
+How it works	Conas a oibríonn sé
+Park the car and keep the engine idling (the battery must stay above 12 V). The scan only reads – it asks the engine and gearbox control units which data they have, one number at a time. It pauses by itself when the car moves or the battery gets low, and continues where it was, even after the app was closed.	Páirceáil an carr agus fág an t-inneall ar díomhaoin (caithfidh an ceallra fanacht os cionn 12 V). Ní dhéanann an scanadh ach léamh – fiafraíonn sé d'aonaid rialaithe an innill agus an ghiarbhosca cé na sonraí atá acu, uimhir amháin ag an am. Stopann sé leis féin nuair a ghluaiseann an carr nó nuair a íslíonn an ceallra, agus leanann sé ar aghaidh ón áit a raibh sé, fiú tar éis don aip a bheith dúnta.
+Start the scan (a few minutes)	Tosaigh an scanadh (cúpla nóiméad)
+Connect to the car first.	Ceangail leis an gcarr ar dtús.
+Common areas	Limistéir choitianta
+Everything (0000–FFFF)	Gach rud (0000–FFFF)
+Scan ID: %1$s	Aitheantas scanta: %1$s
+Scanning %1$s – %2$s	Ag scanadh %1$s – %2$s
+Paused	Ar sos
+Common areas done	Limistéir choitianta críochnaithe
+Full scan done	Scanadh iomlán críochnaithe
+%1$s values found	Aimsíodh %1$s luach
+about %1$s left	thart ar %1$s fágtha
+no service 22: %1$s	gan seirbhís 22: %1$s
+Pause	Sos
+Continue	Lean ar aghaidh
+Scan everything (about an hour)	Scan gach rud (thart ar uair an chloig)
+Optional: cold-start recording	Roghnach: taifeadadh tosaithe fhuair
+Recording – %1$s left. You may drive normally.	Ag taifeadadh – %1$s fágtha. Is féidir leat tiomáint mar is gnáth.
+Stop recording	Stop an taifeadadh
+Recording done.	Taifeadadh críochnaithe.
+Start this with a cold engine (parked overnight). For 15 minutes DashWise reads the values found above next to coolant temperature, rpm and speed – that shows which number is which. You may drive while it records.	Tosaigh é seo le hinneall fuar (páirceáilte thar oíche). Ar feadh 15 nóiméad léann DashWise na luachanna a aimsíodh thuas taobh le teocht an chuisnithe, rpm agus luas – taispeánann sé sin cén uimhir atá cén ceann. Is féidir leat tiomáint le linn an taifeadta.
+Record a cold start (15 min)	Taifead tosú fuar (15 nóim)
+Simulator: nothing is uploaded.	Insamhlóir: ní uaslódáiltear aon rud.
+Uploaded, thank you! Scan ID %1$s	Uaslódáilte, go raibh maith agat! Aitheantas scanta %1$s
+Forget this scan on the phone	Déan dearmad ar an scanadh seo ar an bhfón
+What is sent	Cad a sheoltar
+Only after the scan, and only what the control units answered: the number of each value and its raw bytes, the maker code (VIN 1–3), model year, protocol, which control units answered, app and Android version, adapter name, a random tester id and your nickname if you gave one. With the optional recording also coolant temperature, rpm, speed and the other standard values recorded at the same time.	Tar éis an scanta amháin, agus an méid a d'fhreagair na haonaid rialaithe amháin: uimhir gach luacha agus a bearta amha, an cód déantóra (VIN 1–3), bliain mhúnla, prótacal, cé na haonaid rialaithe a d'fhreagair, leagan na haipe agus Android, ainm an chuibheora, aitheantas tástálaí randamach agus do leasainm má thug tú ceann. Leis an taifeadadh roghnach freisin teocht an chuisnithe, rpm, luas agus na luachanna caighdeánacha eile a taifeadadh ag an am céanna.
+Never the full VIN, never your location. Anything that looks like a VIN or a serial number is dropped on the phone. Want something removed? Send the scan ID through Feedback and it is deleted.	Riamh an VIN iomlán, riamh do shuíomh. Caitear amach ar an bhfón aon rud a bhfuil cuma VIN nó sraithuimhreach air. Ag iarraidh go mbainfí rud éigin? Seol an t-aitheantas scanta trí Aiseolas agus scriosfar é.
+Help add your car?	Cabhrú le do charr a chur leis?
+DashWise doesn't know the extra values of %1$s cars yet.	Níl luachanna breise charranna %1$s ar eolas ag DashWise fós.
+DashWise doesn't know the extra values of this car yet.	Níl luachanna breise an chairr seo ar eolas ag DashWise fós.
+A deep scan (a few minutes, parked with the engine idling) finds them. After that the values can be named and added for everyone with this make. Read-only – nothing in the car is changed.	Aimsíonn scanadh domhain (cúpla nóiméad, páirceáilte leis an inneall ar díomhaoin) iad. Ina dhiaidh sin is féidir ainmneacha a thabhairt ar na luachanna agus iad a chur leis do gach duine leis an déantús seo. Léamh amháin – ní athraítear aon rud sa charr.
+Never the full VIN, never your location. Asked once for this car.	Riamh an VIN iomlán, riamh do shuíomh. Fiafraítear uair amháin don charr seo.
+Yes, show me	Is ea, taispeáin dom
+%1$s h %2$s min	%1$s u %2$s nóim
+%1$s min	%1$s nóim
+%1$s s	%1$s s
+The car is moving – the scan continues by itself once you are parked.	Tá an carr ag gluaiseacht – leanfaidh an scanadh ar aghaidh leis féin nuair a bheidh tú páirceáilte.
+Battery below 12 V – start the engine and let it idle; the scan continues by itself.	Ceallra faoi 12 V – tosaigh an t-inneall agus fág ar díomhaoin é; leanfaidh an scanadh ar aghaidh leis féin.
+Connection to the adapter lost – waiting for it to come back.	Cailleadh an ceangal leis an gcuibheoir – ag fanacht go dtiocfaidh sé ar ais.
+The app was closed. Connect to the same car and tap Continue.	Dúnadh an aip. Ceangail leis an gcarr céanna agus tapáil Lean ar aghaidh.
+This scan belongs to another car. Connect to that car, or forget the scan.	Baineann an scanadh seo le carr eile. Ceangail leis an gcarr sin, nó déan dearmad ar an scanadh.
+No engine or gearbox control unit answered on CAN 7E0–7E7, so there is nothing to scan.	Níor fhreagair aon aonad rialaithe innill ná giarbhosca ar CAN 7E0–7E7, mar sin níl aon rud le scanadh.
+Set up Android Auto	Socraigh Android Auto
+DashWise isn't from the Play Store, so Android Auto needs one switch before it shows DashWise. Three steps – DashWise checks what it can.	Ní ón Play Store a thagann DashWise, mar sin teastaíonn lasc amháin ó Android Auto sula dtaispeánann sé DashWise. Trí chéim – seiceálann DashWise a bhfuil ar a chumas.
+All set – DashWise is on your car screen.	Gach rud réidh – tá DashWise ar scáileán do chairr.
+Do it now: %1$s	Déan anois é: %1$s
+Still not on the car screen?	Fós gan a bheith ar scáileán an chairr?
+Open Play Store	Oscail an Play Store
+I did it	Rinne mé é
+Open Android Auto	Oscail Android Auto
+Android Auto is not installed	Níl Android Auto suiteáilte
+1. Disconnect the phone from the car and connect again – Android Auto reads the switch when it starts.\n2. Check that Unknown sources is still ticked in Android Auto's developer settings.\n3. Last resort: some Android Auto versions only show apps that look like they came from Google Play. On a computer, install DashWise with:	1. Dícheangail an fón ón gcarr agus ceangail arís – léann Android Auto an lasc nuair a thosaíonn sé.\n2. Seiceáil go bhfuil Unknown sources fós ticeáilte i socruithe forbróra Android Auto.\n3. Rogha dheireanach: ní thaispeánann roinnt leaganacha de Android Auto ach aipeanna ar cosúil gur ó Google Play a tháinig siad. Ar ríomhaire, suiteáil DashWise le:
+or use an app such as UnknownAuto (with Shizuku) on the phone. Installed now by: %1$s	nó úsáid aip mar UnknownAuto (le Shizuku) ar an bhfón. Suiteáilte anois ag: %1$s
+unknown	anaithnid
+Copy command	Cóipeáil an t-ordú
+Copied	Cóipeáilte
+Install Android Auto	Suiteáil Android Auto
+Turn on unknown sources in Android Auto	Cas air unknown sources in Android Auto
+Open DashWise on the car screen	Oscail DashWise ar scáileán an chairr
+Android Auto comes from the Google Play Store. Install it, then come back here.	Tá Android Auto ar fáil sa Google Play Store. Suiteáil é, ansin tar ar ais anseo.
+1. Tap Open Android Auto.\n2. Scroll to the bottom and tap Version about 10 times, then OK (this switches on Android Auto's developer settings).\n3. Tap ⋮ (top right) → Developer settings.\n4. Tick Unknown sources.\n5. Come back and tap I did it.	1. Tapáil Oscail Android Auto.\n2. Scrollaigh go dtí an bun agus tapáil Version thart ar 10 n-uaire, ansin OK (casann sé seo socruithe forbróra Android Auto air).\n3. Tapáil ⋮ (barr ar dheis) → Developer settings.\n4. Ticeáil Unknown sources.\n5. Tar ar ais agus tapáil Rinne mé é.
+Connect the phone to the car (cable or wireless). Tap the app list on the car screen and open DashWise. This step ticks itself once the car has opened DashWise.	Ceangail an fón leis an gcarr (cábla nó gan sreang). Tapáil liosta na n-aipeanna ar scáileán an chairr agus oscail DashWise. Ticeálann an chéim seo í féin nuair a bheidh DashWise oscailte ag an gcarr.
+How?	Conas?
+Not available for this car: these two are tuned for Suzuki engines.	Níl ar fáil don charr seo: tá an dá cheann seo tiúnta d'innill Suzuki.
+Six large values in Android Auto's own grid, with Log and Codes buttons. Changes show up on the car screen straight away.	Sé luach mhóra i ngreille Android Auto féin, le cnaipí Loga agus Cóid. Taispeántar athruithe ar scáileán an chairr láithreach.
+If DashWise isn't on the car screen when Android Auto starts, the car screen shows "Tap to open DashWise".	Mura bhfuil DashWise ar scáileán an chairr nuair a thosaíonn Android Auto, taispeánann an scáileán "Tapáil chun DashWise a oscailt".
+Live – what the car screen shows	Beo – a dtaispeánann scáileán an chairr
+Connect to the car to see your own values	Ceangail leis an gcarr chun do luachanna féin a fheiceáil
+This car	An carr seo
+What this car reports and which values work. Made automatically on the first connection	Cad a thuairiscíonn an carr seo agus cé na luachanna a oibríonn. Déantar go huathoibríoch é ar an gcéad cheangal
+A read-only deep scan that finds your car's own values, so they can be added for your make	Scanadh domhain léimh amháin a aimsíonn luachanna do chairr féin, ionas gur féidir iad a chur leis do do dhéantús
+Compatibility reports	Tuarascálacha comhoiriúnachta
+Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Ní uaslódáiltear ach má aontaíonn tú (fiafraítear uair amháin): cé na luachanna caighdeánacha a dtacaíonn an carr leo, an prótacal, an cód déantóra (VIN 1–3) agus an bhliain mhúnla, 
+the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	leagan na haipe agus Android, ainm an chuibheora, aitheantas tástálaí randamach agus leasainm má thugann tú ceann. Riamh an VIN iomlán, riamh do shuíomh.

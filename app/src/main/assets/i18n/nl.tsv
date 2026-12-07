@@ -1,4 +1,4 @@
-# DashWise nl – generated, 713/725 strings. Native review welcome.
+# DashWise nl – generated, 845/857 strings. Native review welcome.
 No stored trouble codes.	Geen opgeslagen foutcodes.
 Could not read codes: %1$s	Kon codes niet lezen: %1$s
 Your car	Je auto
@@ -712,3 +712,135 @@ Scanner	Scanner
 Decode	Ontcijferen
 Compatibility report	Compatibiliteitsrapport
 What this car supports	Wat deze auto ondersteunt
+Help add your car	Help je auto toe te voegen
+Find your car's own values	De eigen waarden van je auto vinden
+Tap to open DashWise	Tik om DashWise te openen
+Something went wrong on the car screen. Open DashWise on the phone.	Er ging iets mis op het autoscherm. Open DashWise op de telefoon.
+Connecting…	Verbinden…
+Not supported by this car	Niet ondersteund door deze auto
+Stop log	Stop log
+Log	Log
+Log saved	Log opgeslagen
+Logging started	Loggen gestart
+OK	OK
+Not connected to the car.	Niet verbonden met de auto.
+%1$s of %2$s live values supported	%1$s van %2$s live waarden ondersteund
+DashWise compatibility report	DashWise-compatibiliteitsrapport
+Car: %1$s	Auto: %1$s
+unknown (no VIN)	onbekend (geen VIN)
+Adapter: %1$s	Adapter: %1$s
+Protocol: %1$s	Protocol: %1$s
+Control units that answered: %1$s	Regeleenheden die antwoordden: %1$s
+recording for your make	opname voor jouw merk
+deep scan %1$s	diepe scan %1$s
+deep scan waits (park, engine idling)	diepe scan wacht (parkeren, motor stationair)
+Made automatically the first time DashWise connects to a car. Shows what this car reports and what works.	Automatisch gemaakt de eerste keer dat DashWise met een auto verbindt. Laat zien wat deze auto doorgeeft en wat werkt.
+Asking the car… (a few seconds)	De auto vragen… (een paar seconden)
+Not made yet for this car.	Nog niet gemaakt voor deze auto.
+Connect to a car to make one.	Verbind met een auto om er een te maken.
+Share report	Rapport delen
+Make report	Rapport maken
+Run again	Opnieuw
+Swift features	Swift-functies
+Suzuki engine data (oil temperature), warm-up rpm limit, turbo cool-down	Suzuki-motordata (olietemperatuur), toerenlimiet tijdens warmdraaien, turbo-afkoeling
+Available for this car	Beschikbaar voor deze auto
+Not available for this car	Niet beschikbaar voor deze auto
+The make is unknown (no VIN), so they stay on. They only answer on Suzuki engines.	Het merk is onbekend (geen VIN), dus ze blijven aan. Ze werken alleen op Suzuki-motoren.
+Help add your car ›	Help je auto toe te voegen ›
+Live values	Live waarden
+Unknown make	Onbekend merk
+Maker code (VIN 1–3)	Fabrikantcode (VIN 1–3)
+no VIN	geen VIN
+Protocol	Protocol
+Control units that answered	Regeleenheden die antwoordden
+Made	Gemaakt
+Share with the developer	Delen met de ontwikkelaar
+Anonymous: the report above, app and Android version, adapter name and a random tester id. Never the full VIN, never your location.	Anoniem: het rapport hierboven, app- en Android-versie, adapternaam en een willekeurige tester-id. Nooit het volledige VIN, nooit je locatie.
+Upload compatibility reports	Compatibiliteitsrapporten uploaden
+Nickname or car description (optional)	Bijnaam of omschrijving van de auto (optioneel)
+Waiting to upload (%1$s) – sent when the phone is online	Wacht op upload (%1$s) – verstuurd zodra de telefoon online is
+Uploaded, thank you!	Geüpload, bedankt!
+Tester id: %1$s	Tester-id: %1$s
+Save & upload	Opslaan en uploaden
+Share this compatibility report?	Dit compatibiliteitsrapport delen?
+DashWise made a report of what this car supports. Sharing it helps make DashWise work on more cars.	DashWise heeft een rapport gemaakt van wat deze auto ondersteunt. Delen helpt DashWise op meer auto's te laten werken.
+Sent anonymously: the report (maker code, model year, protocol, supported values), app and Android version, adapter name and a random tester id. Never the full VIN, never your location. Asked once; change it any time under Settings → Connection.	Anoniem verstuurd: het rapport (fabrikantcode, bouwjaar, protocol, ondersteunde waarden), app- en Android-versie, adapternaam en een willekeurige tester-id. Nooit het volledige VIN, nooit je locatie. Eén keer gevraagd; altijd te wijzigen onder Instellingen → Verbinding.
+No thanks	Nee, bedankt
+DashWise reads more than the standard values only on cars it knows. A deep scan finds where your car keeps its own values, so they can be added for everyone with the same make.	DashWise leest alleen meer dan de standaardwaarden op auto's die het kent. Een diepe scan vindt waar je auto zijn eigen waarden bewaart, zodat ze voor iedereen met hetzelfde merk kunnen worden toegevoegd.
+A DashWise profile for %1$s is in use (%2$s values).	Er is een DashWise-profiel voor %1$s in gebruik (%2$s waarden).
+How it works	Zo werkt het
+Park the car and keep the engine idling (the battery must stay above 12 V). The scan only reads – it asks the engine and gearbox control units which data they have, one number at a time. It pauses by itself when the car moves or the battery gets low, and continues where it was, even after the app was closed.	Parkeer de auto en laat de motor stationair draaien (de accu moet boven 12 V blijven). De scan leest alleen – hij vraagt de regeleenheden van motor en versnellingsbak welke gegevens ze hebben, één nummer tegelijk. Hij pauzeert vanzelf als de auto rijdt of de accu te laag wordt, en gaat verder waar hij was, ook nadat de app was gesloten.
+Start the scan (a few minutes)	Scan starten (een paar minuten)
+Connect to the car first.	Verbind eerst met de auto.
+Common areas	Gangbare gebieden
+Everything (0000–FFFF)	Alles (0000–FFFF)
+Scan ID: %1$s	Scan-ID: %1$s
+Scanning %1$s – %2$s	Scannen %1$s – %2$s
+Paused	Gepauzeerd
+Common areas done	Gangbare gebieden klaar
+Full scan done	Volledige scan klaar
+%1$s values found	%1$s waarden gevonden
+about %1$s left	nog ongeveer %1$s
+no service 22: %1$s	geen service 22: %1$s
+Pause	Pauze
+Continue	Doorgaan
+Scan everything (about an hour)	Alles scannen (ongeveer een uur)
+Optional: cold-start recording	Optioneel: koude-startopname
+Recording – %1$s left. You may drive normally.	Opname – nog %1$s. Je mag gewoon rijden.
+Stop recording	Opname stoppen
+Recording done.	Opname klaar.
+Start this with a cold engine (parked overnight). For 15 minutes DashWise reads the values found above next to coolant temperature, rpm and speed – that shows which number is which. You may drive while it records.	Start dit met een koude motor (een nacht geparkeerd). 15 minuten lang leest DashWise de hierboven gevonden waarden naast koelvloeistoftemperatuur, toerental en snelheid – zo blijkt welk getal wat is. Je mag rijden tijdens de opname.
+Record a cold start (15 min)	Koude start opnemen (15 min)
+Simulator: nothing is uploaded.	Simulator: er wordt niets geüpload.
+Uploaded, thank you! Scan ID %1$s	Geüpload, bedankt! Scan-ID %1$s
+Forget this scan on the phone	Deze scan op de telefoon vergeten
+What is sent	Wat er wordt verstuurd
+Only after the scan, and only what the control units answered: the number of each value and its raw bytes, the maker code (VIN 1–3), model year, protocol, which control units answered, app and Android version, adapter name, a random tester id and your nickname if you gave one. With the optional recording also coolant temperature, rpm, speed and the other standard values recorded at the same time.	Alleen na de scan, en alleen wat de regeleenheden antwoordden: het nummer van elke waarde en de ruwe bytes, de fabrikantcode (VIN 1–3), bouwjaar, protocol, welke regeleenheden antwoordden, app- en Android-versie, adapternaam, een willekeurige tester-id en je bijnaam als je die opgaf. Met de optionele opname ook koelvloeistoftemperatuur, toerental, snelheid en de andere standaardwaarden die tegelijk zijn opgenomen.
+Never the full VIN, never your location. Anything that looks like a VIN or a serial number is dropped on the phone. Want something removed? Send the scan ID through Feedback and it is deleted.	Nooit het volledige VIN, nooit je locatie. Alles wat op een VIN of serienummer lijkt, wordt op de telefoon weggegooid. Iets laten verwijderen? Stuur de scan-ID via Feedback en het wordt verwijderd.
+Help add your car?	Help je auto toe te voegen?
+DashWise doesn't know the extra values of %1$s cars yet.	DashWise kent de extra waarden van %1$s-auto's nog niet.
+DashWise doesn't know the extra values of this car yet.	DashWise kent de extra waarden van deze auto nog niet.
+A deep scan (a few minutes, parked with the engine idling) finds them. After that the values can be named and added for everyone with this make. Read-only – nothing in the car is changed.	Een diepe scan (een paar minuten, geparkeerd met stationair draaiende motor) vindt ze. Daarna kunnen de waarden een naam krijgen en voor iedereen met dit merk worden toegevoegd. Alleen lezen – er verandert niets in de auto.
+Never the full VIN, never your location. Asked once for this car.	Nooit het volledige VIN, nooit je locatie. Eén keer gevraagd voor deze auto.
+Yes, show me	Ja, laat zien
+%1$s h %2$s min	%1$s u %2$s min
+%1$s min	%1$s min
+%1$s s	%1$s s
+The car is moving – the scan continues by itself once you are parked.	De auto rijdt – de scan gaat vanzelf verder zodra je geparkeerd staat.
+Battery below 12 V – start the engine and let it idle; the scan continues by itself.	Accu onder 12 V – start de motor en laat hem stationair draaien; de scan gaat vanzelf verder.
+Connection to the adapter lost – waiting for it to come back.	Verbinding met de adapter verbroken – wachten tot die terugkomt.
+The app was closed. Connect to the same car and tap Continue.	De app was gesloten. Verbind met dezelfde auto en tik op Doorgaan.
+This scan belongs to another car. Connect to that car, or forget the scan.	Deze scan hoort bij een andere auto. Verbind met die auto, of vergeet de scan.
+No engine or gearbox control unit answered on CAN 7E0–7E7, so there is nothing to scan.	Geen regeleenheid van motor of versnellingsbak antwoordde op CAN 7E0–7E7, dus er valt niets te scannen.
+Set up Android Auto	Android Auto instellen
+DashWise isn't from the Play Store, so Android Auto needs one switch before it shows DashWise. Three steps – DashWise checks what it can.	DashWise komt niet uit de Play Store, dus Android Auto heeft één schakelaar nodig voordat het DashWise toont. Drie stappen – DashWise controleert wat het kan.
+All set – DashWise is on your car screen.	Klaar – DashWise staat op je autoscherm.
+Do it now: %1$s	Doe het nu: %1$s
+Still not on the car screen?	Nog steeds niet op het autoscherm?
+Open Play Store	Play Store openen
+I did it	Gedaan
+Open Android Auto	Android Auto openen
+Android Auto is not installed	Android Auto is niet geïnstalleerd
+1. Disconnect the phone from the car and connect again – Android Auto reads the switch when it starts.\n2. Check that Unknown sources is still ticked in Android Auto's developer settings.\n3. Last resort: some Android Auto versions only show apps that look like they came from Google Play. On a computer, install DashWise with:	1. Koppel de telefoon los van de auto en verbind opnieuw – Android Auto leest de schakelaar bij het starten.\n2. Controleer of Onbekende bronnen nog aangevinkt is in de ontwikkelaarsinstellingen van Android Auto.\n3. Laatste redmiddel: sommige versies van Android Auto tonen alleen apps die uit Google Play lijken te komen. Installeer DashWise op een computer met:
+or use an app such as UnknownAuto (with Shizuku) on the phone. Installed now by: %1$s	of gebruik een app zoals UnknownAuto (met Shizuku) op de telefoon. Nu geïnstalleerd door: %1$s
+unknown	onbekend
+Copy command	Opdracht kopiëren
+Copied	Gekopieerd
+Install Android Auto	Android Auto installeren
+Turn on unknown sources in Android Auto	Onbekende bronnen aanzetten in Android Auto
+Open DashWise on the car screen	DashWise openen op het autoscherm
+Android Auto comes from the Google Play Store. Install it, then come back here.	Android Auto komt uit de Google Play Store. Installeer het en kom dan hier terug.
+1. Tap Open Android Auto.\n2. Scroll to the bottom and tap Version about 10 times, then OK (this switches on Android Auto's developer settings).\n3. Tap ⋮ (top right) → Developer settings.\n4. Tick Unknown sources.\n5. Come back and tap I did it.	1. Tik op Android Auto openen.\n2. Scroll naar beneden en tik ongeveer 10 keer op Versie, dan OK (dit zet de ontwikkelaarsinstellingen van Android Auto aan).\n3. Tik op ⋮ (rechtsboven) → Ontwikkelaarsinstellingen.\n4. Vink Onbekende bronnen aan.\n5. Kom terug en tik op Gedaan.
+Connect the phone to the car (cable or wireless). Tap the app list on the car screen and open DashWise. This step ticks itself once the car has opened DashWise.	Verbind de telefoon met de auto (kabel of draadloos). Tik op de app-lijst op het autoscherm en open DashWise. Deze stap vinkt zichzelf af zodra de auto DashWise heeft geopend.
+How?	Hoe?
+Not available for this car: these two are tuned for Suzuki engines.	Niet beschikbaar voor deze auto: deze twee zijn afgestemd op Suzuki-motoren.
+Six large values in Android Auto's own grid, with Log and Codes buttons. Changes show up on the car screen straight away.	Zes grote waarden in het eigen raster van Android Auto, met knoppen Log en Codes. Wijzigingen verschijnen direct op het autoscherm.
+If DashWise isn't on the car screen when Android Auto starts, the car screen shows "Tap to open DashWise".	Als DashWise niet op het autoscherm staat wanneer Android Auto start, toont het autoscherm "Tik om DashWise te openen".
+Live – what the car screen shows	Live – wat het autoscherm toont
+Connect to the car to see your own values	Verbind met de auto om je eigen waarden te zien
+This car	Deze auto
+What this car reports and which values work. Made automatically on the first connection	Wat deze auto doorgeeft en welke waarden werken. Automatisch gemaakt bij de eerste verbinding
+A read-only deep scan that finds your car's own values, so they can be added for your make	Een diepe scan die alleen leest en de eigen waarden van je auto vindt, zodat ze voor jouw merk kunnen worden toegevoegd
+Compatibility reports	Compatibiliteitsrapporten
+Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Alleen geüpload als je akkoord gaat (één keer gevraagd): welke standaardwaarden de auto ondersteunt, het protocol, de fabrikantcode (VIN 1–3) en het bouwjaar, 
+the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	de app- en Android-versie, de adapternaam, een willekeurige tester-id en een bijnaam als je die opgeeft. Nooit het volledige VIN, nooit je locatie.
