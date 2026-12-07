@@ -1,4 +1,4 @@
-# DashWise mt – generated, 845/857 strings. Native review welcome.
+# DashWise mt – generated, 846/858 strings. Native review welcome.
 No stored trouble codes.	M’hemm l-ebda kodiċi tal-iżbalji maħżun.
 Could not read codes: %1$s	Il-qari tal-kodiċijiet falla: %1$s
 Your car	Il-karozza tiegħek
@@ -844,3 +844,4 @@ A read-only deep scan that finds your car's own values, so they can be added for
 Compatibility reports	Rapporti ta' kompatibbiltà
 Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Jittella' biss jekk taqbel (mistoqsi darba): liema valuri standard tappoġġja l-karozza, il-protokoll, il-kodiċi tal-manifattur (VIN 1–3) u s-sena tal-mudell, 
 the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	il-verżjoni tal-app u ta' Android, l-isem tal-adapter, ID każwali tat-tester u laqam jekk tagħti wieħed. Qatt il-VIN sħiħ, qatt il-post tiegħek.
+The server is busy – DashWise tries again later.	Is-server okkupat – DashWise jerġa' jipprova aktar tard.

@@ -1,4 +1,4 @@
-# DashWise et – generated, 845/857 strings. Native review welcome.
+# DashWise et – generated, 846/858 strings. Native review welcome.
 No stored trouble codes.	Salvestatud veakoode pole.
 Could not read codes: %1$s	Koodide lugemine ebaõnnestus: %1$s
 Your car	Sinu auto
@@ -844,3 +844,4 @@ A read-only deep scan that finds your car's own values, so they can be added for
 Compatibility reports	Ühilduvusaruanded
 Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Laaditakse üles ainult sinu nõusolekul (küsitakse üks kord): milliseid standardväärtusi auto toetab, protokoll, tootja kood (VIN 1–3) ja mudeliaasta, 
 the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	rakenduse ja Androidi versioon, adapteri nimi, juhuslik testija ID ja hüüdnimi, kui selle annad. Mitte kunagi täielikku VIN-i, mitte kunagi sinu asukohta.
+The server is busy – DashWise tries again later.	Server on hõivatud – DashWise proovib hiljem uuesti.

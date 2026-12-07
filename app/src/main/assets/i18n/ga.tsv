@@ -1,4 +1,4 @@
-# DashWise ga – generated, 845/857 strings. Native review welcome.
+# DashWise ga – generated, 846/858 strings. Native review welcome.
 No stored trouble codes.	Níl aon chóid earráide stóráilte.
 Could not read codes: %1$s	Theip ar léamh na gcód: %1$s
 Your car	Do charr
@@ -844,3 +844,4 @@ A read-only deep scan that finds your car's own values, so they can be added for
 Compatibility reports	Tuarascálacha comhoiriúnachta
 Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Ní uaslódáiltear ach má aontaíonn tú (fiafraítear uair amháin): cé na luachanna caighdeánacha a dtacaíonn an carr leo, an prótacal, an cód déantóra (VIN 1–3) agus an bhliain mhúnla, 
 the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	leagan na haipe agus Android, ainm an chuibheora, aitheantas tástálaí randamach agus leasainm má thugann tú ceann. Riamh an VIN iomlán, riamh do shuíomh.
+The server is busy – DashWise tries again later.	Tá an freastalaí gnóthach – bainfidh DashWise triail eile as níos déanaí.

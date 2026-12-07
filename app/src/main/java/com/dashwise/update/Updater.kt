@@ -105,8 +105,14 @@ class Updater(
             val release = try {
                 cloud.updateCheck(currentCode)
             } catch (e: CloudException) {
-                if (manual) _state.value = State.Failed(t("Update check failed: %1\$s", e.message ?: ""))
-                DebugLog.log("UPDATE", "check failed: ${e.message}")
+                if (e.httpCode == 429) {
+                    // The server's request limit: don't ask again on every app start, wait the normal interval.
+                    prefs.updateLastCheck = now
+                    if (manual) _state.value = State.Failed(t("The server is busy – DashWise tries again later."))
+                } else if (manual) {
+                    _state.value = State.Failed(t("Update check failed: %1\$s", e.message ?: ""))
+                }
+                DebugLog.log("UPDATE", "check failed (HTTP ${e.httpCode}): ${e.message}")
                 return
             }
             prefs.updateLastCheck = now

@@ -1,4 +1,4 @@
-# DashWise lt – generated, 845/857 strings. Native review welcome.
+# DashWise lt – generated, 846/858 strings. Native review welcome.
 No stored trouble codes.	Išsaugotų klaidų kodų nėra.
 Could not read codes: %1$s	Nepavyko nuskaityti kodų: %1$s
 Your car	Jūsų automobilis
@@ -844,3 +844,4 @@ A read-only deep scan that finds your car's own values, so they can be added for
 Compatibility reports	Suderinamumo ataskaitos
 Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Įkeliama tik jums sutikus (klausiama vieną kartą): kurias standartines vertes automobilis palaiko, protokolas, gamintojo kodas (VIN 1–3) ir modelio metai, 
 the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	programėlės ir Android versija, adapterio pavadinimas, atsitiktinis testuotojo ID ir slapyvardis, jei jį nurodote. Niekada viso VIN, niekada jūsų buvimo vietos.
+The server is busy – DashWise tries again later.	Serveris užimtas – DashWise bandys dar kartą vėliau.

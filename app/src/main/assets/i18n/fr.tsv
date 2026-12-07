@@ -1,4 +1,4 @@
-# DashWise fr – generated, 845/857 strings. Native review welcome.
+# DashWise fr – generated, 846/858 strings. Native review welcome.
 No stored trouble codes.	Aucun code défaut enregistré.
 Could not read codes: %1$s	Impossible de lire les codes : %1$s
 Your car	Votre voiture
@@ -844,3 +844,4 @@ A read-only deep scan that finds your car's own values, so they can be added for
 Compatibility reports	Rapports de compatibilité
 Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Envoyé uniquement si vous êtes d'accord (demandé une fois) : les valeurs standard prises en charge par la voiture, le protocole, le code constructeur (VIN 1–3) et l'année modèle, 
 the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	la version de l'app et d'Android, le nom de l'adaptateur, un identifiant de testeur aléatoire et un surnom si vous en donnez un. Jamais le VIN complet, jamais votre position.
+The server is busy – DashWise tries again later.	Le serveur est occupé – DashWise réessaiera plus tard.

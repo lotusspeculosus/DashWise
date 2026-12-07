@@ -1,4 +1,4 @@
-# DashWise hr – generated, 845/857 strings. Native review welcome.
+# DashWise hr – generated, 846/858 strings. Native review welcome.
 No stored trouble codes.	Nema spremljenih kodova grešaka.
 Could not read codes: %1$s	Čitanje kodova nije uspjelo: %1$s
 Your car	Vaš automobil
@@ -844,3 +844,4 @@ A read-only deep scan that finds your car's own values, so they can be added for
 Compatibility reports	Izvješća o kompatibilnosti
 Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Prenosi se samo uz vaš pristanak (pita se jednom): koje standardne vrijednosti automobil podržava, protokol, kod proizvođača (VIN 1–3) i godina modela, 
 the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	verzija aplikacije i Androida, naziv adaptera, nasumični ID testera i nadimak ako ga unesete. Nikad cijeli VIN, nikad vaša lokacija.
+The server is busy – DashWise tries again later.	Poslužitelj je zauzet – DashWise će pokušati ponovno kasnije.

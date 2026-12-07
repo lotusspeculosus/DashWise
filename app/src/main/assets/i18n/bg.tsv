@@ -1,4 +1,4 @@
-# DashWise bg – generated, 845/857 strings. Native review welcome.
+# DashWise bg – generated, 846/858 strings. Native review welcome.
 No stored trouble codes.	Няма запаметени кодове за грешки.
 Could not read codes: %1$s	Неуспешно четене на кодовете: %1$s
 Your car	Вашата кола
@@ -844,3 +844,4 @@ A read-only deep scan that finds your car's own values, so they can be added for
 Compatibility reports	Доклади за съвместимост
 Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Качва се само ако сте съгласни (пита се веднъж): кои стандартни стойности поддържа колата, протоколът, кодът на производителя (VIN 1–3) и годината на модела, 
 the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	версията на приложението и Android, името на адаптера, случаен идентификатор на тестер и псевдоним, ако дадете такъв. Никога пълният VIN, никога местоположението ви.
+The server is busy – DashWise tries again later.	Сървърът е зает – DashWise ще опита отново по-късно.

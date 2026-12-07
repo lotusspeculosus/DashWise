@@ -1,4 +1,4 @@
-# DashWise da – generated, 845/857 strings. Native review welcome.
+# DashWise da – generated, 846/858 strings. Native review welcome.
 No stored trouble codes.	Ingen gemte fejlkoder.
 Could not read codes: %1$s	Kunne ikke læse koder: %1$s
 Your car	Din bil
@@ -844,3 +844,4 @@ A read-only deep scan that finds your car's own values, so they can be added for
 Compatibility reports	Kompatibilitetsrapporter
 Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Uploades kun, hvis du siger ja (spørges én gang): hvilke standardværdier bilen understøtter, protokollen, producentkoden (VIN 1–3) og modelåret, 
 the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	app- og Android-versionen, adapternavnet, et tilfældigt tester-id og et kaldenavn, hvis du angiver et. Aldrig det fulde stelnummer, aldrig din placering.
+The server is busy – DashWise tries again later.	Serveren har travlt – DashWise prøver igen senere.
