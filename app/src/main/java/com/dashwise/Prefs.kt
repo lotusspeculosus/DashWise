@@ -129,12 +129,12 @@ class Prefs(context: Context) {
 
     // ---- Cloud (your own API) ----------------------------------------------------------------
 
-    /** The server is built into the app (BuildConfig.SERVER_URL); it is never typed in or shown. */
+    /** The server is built into the app (BuiltIn.serverUrl); it is never typed in or shown. */
     var cloudUrl: String
-        get() = BuildConfig.SERVER_URL.ifBlank { sp.getString("cloudUrl", "") ?: "" }
+        get() = BuiltIn.serverUrl.ifBlank { sp.getString("cloudUrl", "") ?: "" }
         set(v) = sp.edit().putString("cloudUrl", v).apply()
 
-    val serverBuiltIn: Boolean get() = BuildConfig.SERVER_URL.isNotBlank()
+    val serverBuiltIn: Boolean get() = BuiltIn.serverUrl.isNotBlank()
 
     var cloudToken: String
         get() = sp.getString("cloudToken", "") ?: ""

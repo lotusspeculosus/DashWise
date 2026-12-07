@@ -1,5 +1,6 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.util.Properties
+import java.security.SecureRandom
 
 // The server address is baked into the app at build time. It lives in local.properties
 // (dashwise.serverUrl=...), which is never shared, so it isn't in the source files.
@@ -14,6 +15,18 @@ val contribToken: String = (findProperty("dashwise.contribToken") as String?) ?:
 // Android Auto is off unless the build runs with -PenableAndroidAuto=true (or enableAndroidAuto=true in
 // gradle.properties). Off = the car service, its receiver and metadata are not in the manifest at all.
 val enableAndroidAuto: Boolean = (findProperty("enableAndroidAuto") as String?)?.trim()?.toBoolean() ?: false
+
+// The server address and token are not stored as readable text in the APK: each is XOR-mixed with a
+// random key made fresh for every build and kept as number arrays (decoded by BuiltIn.kt when used).
+// This keeps them out of `strings`, scrapers and secret scanners. It is not encryption – the app has
+// to decode them, and the server's domain is visible on the network anyway.
+fun obscure(value: String): Pair<String, String> {
+    val data = value.toByteArray(Charsets.UTF_8)
+    val key = ByteArray(32).also { SecureRandom().nextBytes(it) }
+    val mixed = data.mapIndexed { i, b -> (b.toInt() xor key[i % key.size].toInt() xor ((i * 131 + 7) and 0xFF)) and 0xFF }
+    val arr = { l: List<Int> -> "new int[]{" + l.joinToString(",") + "}" }
+    return arr(mixed) to arr(key.map { it.toInt() and 0xFF })
+}
 val buildNumber: Int = ((System.currentTimeMillis() / 60_000L) - 29_453_760L).toInt().coerceAtLeast(2)
 
 plugins {
@@ -34,9 +47,13 @@ android {
         // always sees a newly uploaded build as newer. Fits an Int until the year 6000.
         versionCode = buildNumber
         versionName = "1.2"
-        buildConfigField("String", "SERVER_URL", "\"" + serverUrl + "\"")
+        val (urlData, urlKey) = obscure(serverUrl)
+        val (tokData, tokKey) = obscure(contribToken.filter { it.isLetterOrDigit() || it == '_' })
+        buildConfigField("int[]", "S1", urlData)
+        buildConfigField("int[]", "S2", urlKey)
+        buildConfigField("int[]", "T1", tokData)
+        buildConfigField("int[]", "T2", tokKey)
         buildConfigField("boolean", "ENABLE_ANDROID_AUTO", enableAndroidAuto.toString())
-        buildConfigField("String", "CONTRIB_TOKEN", "\"" + contribToken.filter { it.isLetterOrDigit() || it == '_' } + "\"")
     }
 
     buildTypes {

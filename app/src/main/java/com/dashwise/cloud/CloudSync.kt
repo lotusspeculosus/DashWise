@@ -107,11 +107,11 @@ class CloudSync(private val context: Context, private val prefs: Prefs, private 
     val canSendFeedback: Boolean get() = config().hasUrl
 
     /** Whether this build can send compatibility reports / deep scans (server address + contribution token). */
-    val canContribute: Boolean get() = config().hasUrl && com.dashwise.BuildConfig.CONTRIB_TOKEN.length >= 16
+    val canContribute: Boolean get() = config().hasUrl && com.dashwise.BuiltIn.contribToken.length >= 16
 
     /** One contribution (see [CloudClient.postContribution]). */
     suspend fun contribute(action: String, body: org.json.JSONObject): org.json.JSONObject =
-        client.postContribution(action, body, com.dashwise.BuildConfig.CONTRIB_TOKEN)
+        client.postContribution(action, body, com.dashwise.BuiltIn.contribToken)
 
     /** Sends feedback anonymously (see [CloudClient.sendFeedback]); returns the feedback number. */
     suspend fun sendFeedback(kind: String, message: String, contact: String?, log: String?, appVersion: String, android: String): Int =
