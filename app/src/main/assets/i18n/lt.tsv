@@ -1,4 +1,4 @@
-# DashWise lt – generated, 880/892 strings. Native review welcome.
+# DashWise lt – generated, 908/920 strings. Native review welcome.
 No stored trouble codes.	Išsaugotų klaidų kodų nėra.
 Could not read codes: %1$s	Nepavyko nuskaityti kodų: %1$s
 Your car	Jūsų automobilis
@@ -474,7 +474,7 @@ Reset peaks	Nustatyti pikus iš naujo
 Adapter, scanning, auto-connect, simulator	Adapteris, paieška, automatinis prisijungimas, simuliatorius
 Google sign-in, uploading, download or delete your data	Google prisijungimas, įkėlimas, duomenų atsisiuntimas ar ištrynimas
 Automatic trips, cool-down timer, warm-up guide, lock while driving	Automatinės kelionės, aušinimo laikmatis, įšilimo vadovas, užraktas vairuojant
-The six cards on the car screen	Šešios kortelės automobilio ekrane
+Car screen: tiles or list, warnings	Automobilio ekranas: plytelės arba sąrašas, įspėjimai
 Night mode, dimming, metric or imperial	Naktinis režimas, pritemdymas, metriniai ar imperiniai
 Several cars, each with its own trips and settings, recognised by VIN	Keli automobiliai, kiekvienas su savo kelionėmis ir nustatymais, atpažįstami pagal VIN
 Oil change and service reminders, odometer, service history	Alyvos keitimo ir serviso priminimai, rida, serviso istorija
@@ -576,7 +576,7 @@ DashWise · %1$s	DashWise · %1$s
 Codes	Kodai
 Trip	Kelionė
 OK to switch off	Galima išjungti
-\nYou drove hard just now. Let the engine idle before switching off.	\nKą tik važiavote aktyviai. Prieš išjungdami leiskite varikliui padirbėti tuščiąja eiga.
+\nLet the engine idle before switching off.	\nPrieš išjungdamas leisk varikliui veikti tuščiąja eiga.
 Clearing codes	Kodų trynimas
 Not possible: the app only reads (safety whitelist).	Neįmanoma: programėlė tik skaito (saugos sąrašas).
 This trip	Ši kelionė
@@ -879,3 +879,31 @@ UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (a
 Reinstall	Įdiegti iš naujo
 ignition on %.1f V	degimas įjungtas %.1f V
 Ignition on %.1f V	Degimas įjungtas %.1f V
+Lowest %1$s · highest %2$s	Mažiausia %1$s · didžiausia %2$s
+Ready at %1$s	Pasiruošęs ties %1$s
+Now	Dabar
+Coolant %1$s	Aušinimo skystis %1$s
+Engine running hot. Drive gently. If it keeps rising, stop safely and switch off.	Variklis karštas. Važiuok ramiai. Jei kyla, saugiai sustok ir išjunk.
+Oil %1$s	Alyva %1$s
+The oil is very hot. Drive gently for a few minutes so it can cool down.	Alyva labai karšta. Kelias minutes važiuok ramiai, kad ji atvėstų.
+Battery not charging	Akumuliatorius nesikrauna
+%1$s with the engine running: the alternator may not be charging. Get it checked.	%1$s veikiant varikliui: generatorius gali nekrauti. Patikrink.
+Voltage too high	Per didelė įtampa
+%1$s with the engine running. This can harm the battery. Get the charging checked.	%1$s veikiant varikliui. Kenkia akumuliatoriui. Patikrink įkrovimą.
+Show values	Rodyti reikšmes
+Normal	Normalu
+Attention	Dėmesio
+Warning	Įspėjimas
+Tap to read	Bakstelėk, kad nuskaitytum
+max %1$s	daugiausia %1$s
+warming up	šyla
+keep below %1$s rpm	neviršyk %1$s aps./min
+Engine	Variklis
+Electrical & codes	Elektra ir kodai
+Six values on the car screen, as tiles or as a list, with Log and Codes buttons. Tap a value on the car screen for its trip lowest and highest. Changes show up straight away.	Šešios reikšmės automobilio ekrane, plytelėmis arba sąrašu, su mygtukais Žurnalas ir Kodai. Automobilyje bakstelėk reikšmę, kad pamatytum kelionės mažiausią ir didžiausią. Pakeitimai matomi iškart.
+Car screen layout	Išdėstymas automobilio ekrane
+Tiles	Plytelės
+List	Sąrašas
+Warnings on the car screen	Įspėjimai automobilio ekrane
+A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	Viso ekrano įspėjimas, kai variklis perkaista arba akumuliatorius nustoja krautis. Kiekviena problema rodoma vieną kartą, kol bakstelėsi OK.
+cold	šaltas

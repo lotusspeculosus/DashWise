@@ -1,4 +1,4 @@
-# DashWise cs – generated, 880/892 strings. Native review welcome.
+# DashWise cs – generated, 908/920 strings. Native review welcome.
 No stored trouble codes.	Žádné uložené chybové kódy.
 Could not read codes: %1$s	Načtení kódů selhalo: %1$s
 Your car	Vaše auto
@@ -474,7 +474,7 @@ Reset peaks	Vynulovat špičky
 Adapter, scanning, auto-connect, simulator	Adaptér, hledání, automatické připojení, simulátor
 Google sign-in, uploading, download or delete your data	Přihlášení Google, nahrávání, stažení nebo smazání dat
 Automatic trips, cool-down timer, warm-up guide, lock while driving	Automatické jízdy, časovač chlazení, průvodce zahříváním, zámek během jízdy
-The six cards on the car screen	Šest karet na obrazovce auta
+Car screen: tiles or list, warnings	Displej auta: dlaždice nebo seznam, varování
 Night mode, dimming, metric or imperial	Noční režim, ztlumení, metrické nebo imperiální
 Several cars, each with its own trips and settings, recognised by VIN	Více aut, každé s vlastními jízdami a nastavením, rozpoznáno podle VIN
 Oil change and service reminders, odometer, service history	Připomínky výměny oleje a servisu, tachometr, servisní historie
@@ -576,7 +576,7 @@ DashWise · %1$s	DashWise · %1$s
 Codes	Kódy
 Trip	Jízda
 OK to switch off	Můžete vypnout
-\nYou drove hard just now. Let the engine idle before switching off.	\nPrávě jste jeli naplno. Nechte motor běžet na volnoběh, než ho vypnete.
+\nLet the engine idle before switching off.	\nPřed vypnutím nechte motor běžet na volnoběh.
 Clearing codes	Mazání kódů
 Not possible: the app only reads (safety whitelist).	Není možné: aplikace pouze čte (bezpečnostní seznam).
 This trip	Tato jízda
@@ -879,3 +879,31 @@ UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (a
 Reinstall	Přeinstalovat
 ignition on %.1f V	zapalování zapnuto %.1f V
 Ignition on %.1f V	Zapalování zapnuto %.1f V
+Lowest %1$s · highest %2$s	Nejnižší %1$s · nejvyšší %2$s
+Ready at %1$s	Připraveno při %1$s
+Now	Teď
+Coolant %1$s	Chladicí kapalina %1$s
+Engine running hot. Drive gently. If it keeps rising, stop safely and switch off.	Motor je horký. Jeďte klidně. Pokud stoupá, bezpečně zastavte a vypněte.
+Oil %1$s	Olej %1$s
+The oil is very hot. Drive gently for a few minutes so it can cool down.	Olej je velmi horký. Jeďte pár minut klidně, aby vychladl.
+Battery not charging	Baterie se nenabíjí
+%1$s with the engine running: the alternator may not be charging. Get it checked.	%1$s při běžícím motoru: alternátor možná nenabíjí. Nechte zkontrolovat.
+Voltage too high	Příliš vysoké napětí
+%1$s with the engine running. This can harm the battery. Get the charging checked.	%1$s při běžícím motoru. Škodí baterii. Nechte zkontrolovat nabíjení.
+Show values	Zobrazit hodnoty
+Normal	Normální
+Attention	Pozor
+Warning	Varování
+Tap to read	Klepnutím načíst
+max %1$s	max. %1$s
+warming up	zahřívá se
+keep below %1$s rpm	držte pod %1$s ot./min
+Engine	Motor
+Electrical & codes	Elektrika a kódy
+Six values on the car screen, as tiles or as a list, with Log and Codes buttons. Tap a value on the car screen for its trip lowest and highest. Changes show up straight away.	Šest hodnot na displeji auta, jako dlaždice nebo seznam, s tlačítky Log a Kódy. Klepněte v autě na hodnotu pro nejnižší a nejvyšší hodnotu jízdy. Změny se projeví hned.
+Car screen layout	Rozvržení na displeji auta
+Tiles	Dlaždice
+List	Seznam
+Warnings on the car screen	Varování na displeji auta
+A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	Varování přes celou obrazovku, když se motor přehřívá nebo se baterie přestane nabíjet. Každý problém se zobrazí jednou, dokud neklepnete na OK.
+cold	studený

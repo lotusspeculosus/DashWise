@@ -1,4 +1,4 @@
-# DashWise hu – generated, 880/892 strings. Native review welcome.
+# DashWise hu – generated, 908/920 strings. Native review welcome.
 No stored trouble codes.	Nincs tárolt hibakód.
 Could not read codes: %1$s	A kódok olvasása sikertelen: %1$s
 Your car	Az autód
@@ -474,7 +474,7 @@ Reset peaks	Csúcsok nullázása
 Adapter, scanning, auto-connect, simulator	Adapter, keresés, automatikus csatlakozás, szimulátor
 Google sign-in, uploading, download or delete your data	Google-bejelentkezés, feltöltés, adatok letöltése vagy törlése
 Automatic trips, cool-down timer, warm-up guide, lock while driving	Automatikus utak, hűtésidőzítő, bemelegedési útmutató, zárolás vezetés közben
-The six cards on the car screen	Hat kártya az autó kijelzőjén
+Car screen: tiles or list, warnings	Autó kijelzője: csempék vagy lista, figyelmeztetések
 Night mode, dimming, metric or imperial	Éjszakai mód, halványítás, metrikus vagy angolszász
 Several cars, each with its own trips and settings, recognised by VIN	Több autó, mindegyik saját utakkal és beállításokkal, VIN alapján felismerve
 Oil change and service reminders, odometer, service history	Olajcsere- és szervizemlékeztetők, kilométer-számláló, szervizelőzmények
@@ -576,7 +576,7 @@ DashWise · %1$s	DashWise · %1$s
 Codes	Kódok
 Trip	Út
 OK to switch off	Leállíthatod
-\nYou drove hard just now. Let the engine idle before switching off.	\nMost keményen hajtottál. Hagyd alapjáraton járni a motort leállítás előtt.
+\nLet the engine idle before switching off.	\nLeállítás előtt hagyd alapjáraton járni a motort.
 Clearing codes	Kódok törlése
 Not possible: the app only reads (safety whitelist).	Nem lehetséges: az alkalmazás csak olvas (biztonsági lista).
 This trip	Ez az út
@@ -879,3 +879,31 @@ UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (a
 Reinstall	Újratelepítés
 ignition on %.1f V	gyújtás bekapcsolva %.1f V
 Ignition on %.1f V	Gyújtás bekapcsolva %.1f V
+Lowest %1$s · highest %2$s	Legalacsonyabb %1$s · legmagasabb %2$s
+Ready at %1$s	Kész %1$s-nál
+Now	Most
+Coolant %1$s	Hűtőfolyadék %1$s
+Engine running hot. Drive gently. If it keeps rising, stop safely and switch off.	A motor forró. Vezess kíméletesen. Ha nő, állj meg biztonságosan, és állítsd le.
+Oil %1$s	Olaj %1$s
+The oil is very hot. Drive gently for a few minutes so it can cool down.	Az olaj nagyon forró. Vezess kíméletesen néhány percig, hogy lehűljön.
+Battery not charging	Az akkumulátor nem töltődik
+%1$s with the engine running: the alternator may not be charging. Get it checked.	%1$s járó motornál: a generátor talán nem tölt. Ellenőriztesd.
+Voltage too high	Túl magas feszültség
+%1$s with the engine running. This can harm the battery. Get the charging checked.	%1$s járó motornál. Árt az akkumulátornak. Ellenőriztesd a töltést.
+Show values	Értékek
+Normal	Normál
+Attention	Figyelem
+Warning	Figyelmeztetés
+Tap to read	Koppints az olvasáshoz
+max %1$s	max. %1$s
+warming up	melegszik
+keep below %1$s rpm	maradj %1$s/perc alatt
+Engine	Motor
+Electrical & codes	Elektromos rendszer és kódok
+Six values on the car screen, as tiles or as a list, with Log and Codes buttons. Tap a value on the car screen for its trip lowest and highest. Changes show up straight away.	Hat érték az autó kijelzőjén, csempékként vagy listaként, Napló és Kódok gombokkal. Koppints egy értékre az autóban az út legalacsonyabb és legmagasabb értékéért. A változások azonnal látszanak.
+Car screen layout	Elrendezés az autó kijelzőjén
+Tiles	Csempék
+List	Lista
+Warnings on the car screen	Figyelmeztetések az autó kijelzőjén
+A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	Teljes képernyős figyelmeztetés, ha a motor túlmelegszik vagy az akkumulátor nem töltődik tovább. Minden probléma egyszer jelenik meg, amíg az OK-ra nem koppintasz.
+cold	hideg

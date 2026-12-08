@@ -22,7 +22,7 @@ Bluetooth      →  ELM327 link  →  OBD session  →  LiveEngine (polling)  �
 | `log/` | `CsvLogger` (one row per poll cycle + raw engine block) |
 | `scan/` | Mode 22 scanner, DID poller for the Decode tool, the one-off service-21 test (debug builds) |
 | `decode/` | Recording format, `Analyzer` (correlates unknown bytes with standard values), formula language, DID database |
-| `auto/` | Android Auto (only with `-PenableAndroidAuto=true`): template car app in the IOT category, 6-tile grid (`CarTiles` text, `ValueArt` big numbers), throttled updates, codes and cool-down screens, auto-open. Logs with tag `DashWiseCar` |
+| `auto/` | Android Auto (only with `-PenableAndroidAuto=true`): template car app in the IOT category, tiles or status list (`CarTiles` text), details and warning screens (`CarAlerts`), throttled updates, codes and cool-down screens, auto-open. Logs with tag `DashWiseCar` |
 | `cloud/` | Optional link to your own server: Google sign-in, upload queue, feedback, community decodes, update check/download |
 | `update/` | App updates: `Updater` (check, resumable download, SHA-256 / package / build number / signing-key checks, install via Android's installer), `UpdateJobService` (JobScheduler, every 6 h) |
 | `garage/` | Several cars (`GarageStore`, recognised by a salted VIN hash – the VIN is never stored), maintenance reminders, odometer |

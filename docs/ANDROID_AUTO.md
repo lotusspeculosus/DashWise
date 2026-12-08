@@ -21,10 +21,25 @@ DashWise is a plain **template app** in Android Auto's IOT category. It is *not*
 it doesn't draw on the car's display surface and asks for no navigation permissions. (Earlier
 builds did, and that crashed Android Auto on a real head unit.)
 
-- **Six tiles with large values.** Default: RPM, speed, LTFT, coolant, oil temperature, boost.
-  Change them in Settings → Android Auto on the phone. The number is drawn as the tile's picture,
-  white when normal, yellow at a warning, red at an alarm, grey with *Not supported by this car*
-  when the engine doesn't report that value.
+- **Six values, as tiles or as a list** (Settings → Android Auto → *Car screen layout*). Default:
+  RPM, speed, LTFT, coolant, oil temperature, boost; change them on the same page.
+  - **Tiles**: Android Auto's own grid. The name is the tile's title, the value its second line,
+    and the icon is green / yellow / red with the value's status (grey with *Not supported by this
+    car* when the engine doesn't report it).
+  - **List**: rows in two fixed sections, *Engine* and *Electrical & codes*, with the value and a
+    coloured status word (*Normal* / *Attention* / *Warning*) and a *Trouble codes* row. If the car
+    allows only 6 rows, the codes row is left out (the Codes button stays in the header).
+- **Tap any value** for its details: now, and the lowest and highest of this trip.
+- **Warm-up** (cold engine, Suzuki features on): shown inside the main screen, never as an extra
+  screen. The temperature tile turns blue with *cold*, the RPM tile shows *max 3000*; in the
+  list a *Warming up* row comes first (*Coolant 41 °C · keep below 3000 rpm*). The header and
+  section names never change.
+- **Warnings** (Settings → Android Auto → *Warnings on the car screen*, on by default): a
+  full-screen message when coolant reaches 110 °C, oil 135 °C, the charging voltage stays low for a
+  minute (below 12.8 V at the ECU, 12.3 V at the adapter) or above 15.5 V for 30 s. Voltage only
+  counts while the engine runs and after the first 30 s. Each problem shows **once** and stays
+  until **OK** is tapped (no timer); it comes back only after the value was clearly normal again.
+  *Show values* opens the details.
 - **Log** (or **Stop log**) starts or stops a CSV log, the same as on the Logger tab.
 - **Codes** reads the stored trouble codes (mode 03, read-only).
 - **Not connected / Connecting… / ECU not answering**: a clear message with a **Connect** or
@@ -32,6 +47,8 @@ builds did, and that crashed Android Auto on a real head unit.)
 - After hard driving the **turbo cool-down** countdown pops up by itself.
 
 Android Auto lays out the grid itself; on an 800 × 480 screen all six tiles fit without scrolling.
+The car screen uses only icons and text (no pictures of numbers), and its accent colour comes from
+the car theme (`CarAppTheme`, amber).
 
 ### Staying under Android Auto's limits
 
@@ -41,6 +58,11 @@ Android Auto lays out the grid itself; on an 800 × 480 screen all six tiles fit
   car shows a short message instead of crashing Android Auto.
 
 ### Debugging
+
+Test builds: the simulator (Settings → Connection → *Simulator (demo car)*) starts with a cold
+engine, so warm-up mode shows for about a minute. To see the coolant warning, create the file
+`files/sim_hot` (`adb shell run-as com.dashwise touch files/sim_hot`) and reconnect the simulator:
+the coolant then climbs to 115 °C. Remove the file afterwards.
 
 Everything on the car side logs with the tag `DashWiseCar`:
 
@@ -107,7 +129,7 @@ Auto's developer settings. The app shows this hint on the update card.
 
 ## Known limits
 
-- Android Auto decides the tile size and the font of the names; only the big number is drawn by
-  DashWise. Very long names are cut off with "…".
+- Android Auto decides the tile size and the fonts. The value is the tile's second line, so it is
+  smaller than the name on some head units. Very long names are cut off with "…".
 - If the phone app is killed or reinstalled while Android Auto stays connected, Android Auto simply
   opens a new session (tested in the DHU).

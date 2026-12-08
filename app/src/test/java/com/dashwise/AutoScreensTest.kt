@@ -4,6 +4,12 @@ import androidx.car.app.model.GridItem
 import androidx.car.app.model.GridTemplate
 import androidx.car.app.model.MessageTemplate
 import androidx.car.app.model.PaneTemplate
+import androidx.car.app.model.ListTemplate
+import androidx.car.app.model.Row
+import com.dashwise.auto.AlertScreen
+import com.dashwise.auto.CarAlerts
+import com.dashwise.auto.DetailScreen
+import com.dashwise.drive.WarmUp
 import androidx.car.app.testing.TestCarContext
 import com.dashwise.auto.CodesScreen
 import com.dashwise.auto.CooldownScreen
@@ -75,20 +81,103 @@ class AutoScreensTest {
     }
 
     @Test
-    fun statusScreenShowsSixLargeTextValues() {
+    fun statusScreenShowsSixTilesWithNameAndValue() {
         connect()
+        app.container.layouts.setAutoLayout(Prefs.AUTO_LAYOUT_TILES)
         val t = StatusScreen(carContext, app.container).onGetTemplate() as GridTemplate
         val items = t.singleList!!.items.map { it as GridItem }
         assertEquals(6, items.size)
-        // Default tiles: RPM, speed, LTFT, coolant, oil temp, boost. Title = name, image = the big value.
+        // Default tiles: RPM, speed, LTFT, coolant, oil temp, boost. Title = name, second line = the value.
         val titles = items.map { it.title.toString() }
         assertEquals(listOf("Engine speed", "Speed", "LTFT", "Coolant", "Oil temp", "Boost"), titles)
-        assertTrue(items.all { it.image != null && it.imageType == GridItem.IMAGE_TYPE_LARGE })
+        assertEquals("3250 rpm", items[0].text.toString())
+        assertTrue(items[3].text.toString().startsWith("92"))
+        // An icon (not a picture of the number) and a tap action on every tile.
+        assertTrue(items.all { it.image != null && it.imageType == GridItem.IMAGE_TYPE_LARGE && it.onClickDelegate != null })
         val shown = (StatusScreen(carContext, app.container).snapshot() as StatusScreen.Shown.Live).tiles
         assertEquals(listOf("3250", "87", "+3.1", "92", "101", "0.42"), shown.map { it.value })
         assertEquals("rpm", shown[0].unit)
         val actions = t.header!!.endHeaderActions.map { it.title.toString() }
         assertEquals(listOf("Log", "Codes"), actions)
+    }
+
+    @Test
+    fun listLayoutShowsSectionsWithValueAndStatus() {
+        connect()
+        app.container.layouts.setAutoLayout(Prefs.AUTO_LAYOUT_LIST)
+        try {
+            val t = StatusScreen(carContext, app.container).onGetTemplate() as ListTemplate
+            assertEquals("DashWise", t.header!!.title.toString())
+            assertEquals(listOf("Log", "Codes"), t.header!!.endHeaderActions.map { it.title.toString() })
+            val sections = t.sectionedLists
+            // The "Trouble codes" row (and with it the second section) only when the car allows > 6 rows.
+            assertEquals(listOf("Engine", "Electrical & codes").take(sections.size), sections.map { it.header.toString() })
+            val engine = sections[0].itemList.items.map { it as Row }
+            assertEquals(6, engine.size)
+            assertEquals("Engine speed", engine[0].title.toString())
+            assertTrue(engine[0].texts.single().toString().startsWith("3250 rpm"))
+            val codes = sections.getOrNull(1)?.itemList?.items?.map { it as Row }.orEmpty()
+            codes.forEach { assertEquals("Trouble codes", it.title.toString()) }
+            assertTrue((engine + codes).all { it.onClickDelegate != null && it.image != null })
+        } finally {
+            app.container.layouts.setAutoLayout(Prefs.AUTO_LAYOUT_TILES)
+        }
+    }
+
+    @Test
+    fun warmUpShowsInsideTheMainScreenWithoutChangingTitles() {
+        connect()
+        setFlow(app.container.drive, "_warmUp", WarmUp(WarmUp.Level.COLD, 41.0, "coolant", 3000))
+        val grid = StatusScreen(carContext, app.container).onGetTemplate() as GridTemplate
+        val items = grid.singleList!!.items.map { it as GridItem }
+        assertEquals("DashWise", grid.header!!.title.toString())
+        assertEquals(listOf("Engine speed", "Speed", "LTFT", "Coolant", "Oil temp", "Boost"), items.map { it.title.toString() })
+        assertTrue(items[3].text.toString().endsWith("cold"))
+        assertTrue(items[0].text.toString().endsWith("max 3000"))
+
+        app.container.layouts.setAutoLayout(Prefs.AUTO_LAYOUT_LIST)
+        try {
+            val list = StatusScreen(carContext, app.container).onGetTemplate() as ListTemplate
+            assertEquals("Engine", list.sectionedLists[0].header.toString())
+            assertTrue("still within the car's row limit", list.sectionedLists.sumOf { it.itemList.items.size } <= 6 || list.sectionedLists.size == 2)
+            val first = list.sectionedLists[0].itemList.items.first() as Row
+            assertEquals("Warming up", first.title.toString())
+            assertEquals("Coolant 41 °C · keep below 3000 rpm", first.texts.single().toString())
+        } finally {
+            app.container.layouts.setAutoLayout(Prefs.AUTO_LAYOUT_TILES)
+            setFlow(app.container.drive, "_warmUp", WarmUp())
+        }
+    }
+
+    @Test
+    fun hotCoolantWarnsOnceAndTheWarningBuilds() {
+        connect()
+        val c = app.container
+        setFlow(c.live, "_readings", c.live.readings.value + ("coolant" to LiveEngine.Reading(112.0, System.currentTimeMillis())))
+        val screen = StatusScreen(carContext, c)
+        val first = screen.checkAlerts(1_000)
+        assertEquals(CarAlerts.Kind.COOLANT_HOT, first!!.kind)
+        assertEquals(null, screen.checkAlerts(2_000))
+        val t = AlertScreen(carContext, c, first).onGetTemplate() as MessageTemplate
+        assertEquals("Coolant 112 °C", t.header!!.title.toString())
+        assertEquals(listOf("OK", "Show values"), t.actions.map { it.title.toString() })
+
+        c.layouts.setAutoAlerts(false)
+        try {
+            assertEquals("switched off", null, StatusScreen(carContext, c).checkAlerts(1_000))
+        } finally {
+            c.layouts.setAutoAlerts(true)
+        }
+    }
+
+    @Test
+    fun detailScreenShowsNowAndTrip() {
+        connect()
+        val t = DetailScreen(carContext, app.container, "coolant").onGetTemplate() as PaneTemplate
+        assertEquals("Coolant", t.header!!.title.toString())
+        val rows = t.pane.rows.map { it.title.toString() }
+        assertEquals(listOf("Now", "This trip"), rows)
+        assertTrue(t.pane.rows[0].texts.single().toString().startsWith("92"))
     }
 
     @Test

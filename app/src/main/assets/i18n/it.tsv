@@ -1,4 +1,4 @@
-# DashWise it – generated, 880/892 strings. Native review welcome.
+# DashWise it – generated, 908/920 strings. Native review welcome.
 No stored trouble codes.	Nessun codice di errore memorizzato.
 Could not read codes: %1$s	Impossibile leggere i codici: %1$s
 Your car	La tua auto
@@ -474,7 +474,7 @@ Reset peaks	Azzera i picchi
 Adapter, scanning, auto-connect, simulator	Adattatore, ricerca, connessione automatica, simulatore
 Google sign-in, uploading, download or delete your data	Accesso Google, caricamento, scarica o elimina i tuoi dati
 Automatic trips, cool-down timer, warm-up guide, lock while driving	Viaggi automatici, raffreddamento turbo, guida al riscaldamento, blocco durante la guida
-The six cards on the car screen	Le sei schede sullo schermo dell'auto
+Car screen: tiles or list, warnings	Schermo dell'auto: riquadri o elenco, avvisi
 Night mode, dimming, metric or imperial	Modalità notte, luminosità, metrico o imperiale
 Several cars, each with its own trips and settings, recognised by VIN	Più auto, ognuna con i propri viaggi e impostazioni, riconosciute dal VIN
 Oil change and service reminders, odometer, service history	Promemoria cambio olio e manutenzione, contachilometri, storico
@@ -576,7 +576,7 @@ DashWise · %1$s	DashWise · %1$s
 Codes	Codici
 Trip	Viaggio
 OK to switch off	Puoi spegnere
-\nYou drove hard just now. Let the engine idle before switching off.	\nHai appena guidato in modo sportivo. Lascia il motore al minimo prima di spegnere.
+\nLet the engine idle before switching off.	\nLascia il motore al minimo prima di spegnere.
 Clearing codes	Cancellazione codici
 Not possible: the app only reads (safety whitelist).	Non possibile: l'app legge soltanto (whitelist di sicurezza).
 This trip	Questo viaggio
@@ -879,3 +879,31 @@ UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (a
 Reinstall	Reinstalla
 ignition on %.1f V	quadro acceso %.1f V
 Ignition on %.1f V	Quadro acceso %.1f V
+Lowest %1$s · highest %2$s	Minimo %1$s · massimo %2$s
+Ready at %1$s	Pronto a %1$s
+Now	Adesso
+Coolant %1$s	Refrigerante %1$s
+Engine running hot. Drive gently. If it keeps rising, stop safely and switch off.	Motore caldo. Guida con calma. Se sale ancora, fermati al sicuro e spegni.
+Oil %1$s	Olio %1$s
+The oil is very hot. Drive gently for a few minutes so it can cool down.	L'olio è molto caldo. Guida con calma per qualche minuto per farlo raffreddare.
+Battery not charging	La batteria non si carica
+%1$s with the engine running: the alternator may not be charging. Get it checked.	%1$s a motore acceso: l'alternatore forse non carica. Fallo controllare.
+Voltage too high	Tensione troppo alta
+%1$s with the engine running. This can harm the battery. Get the charging checked.	%1$s a motore acceso. Danneggia la batteria. Fai controllare la ricarica.
+Show values	Mostra valori
+Normal	Normale
+Attention	Attenzione
+Warning	Avviso
+Tap to read	Tocca per leggere
+max %1$s	max %1$s
+warming up	in riscaldamento
+keep below %1$s rpm	resta sotto %1$s giri/min
+Engine	Motore
+Electrical & codes	Impianto elettrico e codici
+Six values on the car screen, as tiles or as a list, with Log and Codes buttons. Tap a value on the car screen for its trip lowest and highest. Changes show up straight away.	Sei valori sullo schermo dell'auto, a riquadri o in elenco, con i pulsanti Log e Codici. Tocca un valore in auto per il minimo e il massimo del viaggio. Le modifiche appaiono subito.
+Car screen layout	Layout sullo schermo dell'auto
+Tiles	Riquadri
+List	Elenco
+Warnings on the car screen	Avvisi sullo schermo dell'auto
+A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	Un avviso a schermo intero quando il motore si surriscalda o la batteria smette di caricarsi. Ogni problema appare una volta, finché non tocchi OK.
+cold	freddo

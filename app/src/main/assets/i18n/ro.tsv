@@ -1,4 +1,4 @@
-# DashWise ro – generated, 880/892 strings. Native review welcome.
+# DashWise ro – generated, 908/920 strings. Native review welcome.
 No stored trouble codes.	Niciun cod de eroare memorat.
 Could not read codes: %1$s	Citirea codurilor a eșuat: %1$s
 Your car	Mașina ta
@@ -474,7 +474,7 @@ Reset peaks	Resetează vârfurile
 Adapter, scanning, auto-connect, simulator	Adaptor, căutare, conectare automată, simulator
 Google sign-in, uploading, download or delete your data	Autentificare Google, încărcare, descărcare sau ștergere date
 Automatic trips, cool-down timer, warm-up guide, lock while driving	Curse automate, temporizator de răcire, ghid de încălzire, blocare în timpul condusului
-The six cards on the car screen	Șase carduri pe ecranul mașinii
+Car screen: tiles or list, warnings	Ecranul mașinii: plăci sau listă, avertismente
 Night mode, dimming, metric or imperial	Mod de noapte, estompare, metric sau imperial
 Several cars, each with its own trips and settings, recognised by VIN	Mai multe mașini, fiecare cu propriile curse și setări, recunoscute după VIN
 Oil change and service reminders, odometer, service history	Mementouri de schimb de ulei și service, kilometraj, istoric service
@@ -576,7 +576,7 @@ DashWise · %1$s	DashWise · %1$s
 Codes	Coduri
 Trip	Cursă
 OK to switch off	Poți opri
-\nYou drove hard just now. Let the engine idle before switching off.	\nTocmai ai condus sportiv. Lasă motorul la ralanti înainte de a-l opri.
+\nLet the engine idle before switching off.	\nLasă motorul la ralanti înainte de oprire.
 Clearing codes	Ștergerea codurilor
 Not possible: the app only reads (safety whitelist).	Imposibil: aplicația doar citește (lista de siguranță).
 This trip	Această cursă
@@ -879,3 +879,31 @@ UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (a
 Reinstall	Reinstalează
 ignition on %.1f V	contact pus %.1f V
 Ignition on %.1f V	Contact pus %.1f V
+Lowest %1$s · highest %2$s	Minim %1$s · maxim %2$s
+Ready at %1$s	Gata la %1$s
+Now	Acum
+Coolant %1$s	Lichid de răcire %1$s
+Engine running hot. Drive gently. If it keeps rising, stop safely and switch off.	Motor fierbinte. Condu lin. Dacă tot crește, oprește în siguranță.
+Oil %1$s	Ulei %1$s
+The oil is very hot. Drive gently for a few minutes so it can cool down.	Uleiul este foarte fierbinte. Condu lin câteva minute ca să se răcească.
+Battery not charging	Bateria nu se încarcă
+%1$s with the engine running: the alternator may not be charging. Get it checked.	%1$s cu motorul pornit: alternatorul poate nu încarcă. Verifică-l.
+Voltage too high	Tensiune prea mare
+%1$s with the engine running. This can harm the battery. Get the charging checked.	%1$s cu motorul pornit. Dăunează bateriei. Verifică încărcarea.
+Show values	Arată valorile
+Normal	Normal
+Attention	Atenție
+Warning	Avertisment
+Tap to read	Atinge pentru citire
+max %1$s	max. %1$s
+warming up	se încălzește
+keep below %1$s rpm	rămâi sub %1$s rpm
+Engine	Motor
+Electrical & codes	Electric și coduri
+Six values on the car screen, as tiles or as a list, with Log and Codes buttons. Tap a value on the car screen for its trip lowest and highest. Changes show up straight away.	Șase valori pe ecranul mașinii, ca plăci sau ca listă, cu butoanele Jurnal și Coduri. Atinge o valoare în mașină pentru minimul și maximul călătoriei. Modificările apar imediat.
+Car screen layout	Aspect pe ecranul mașinii
+Tiles	Plăci
+List	Listă
+Warnings on the car screen	Avertismente pe ecranul mașinii
+A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	Un avertisment pe tot ecranul când motorul se încălzește prea tare sau bateria nu se mai încarcă. Fiecare problemă apare o dată, până atingi OK.
+cold	rece

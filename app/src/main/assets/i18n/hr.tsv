@@ -1,4 +1,4 @@
-# DashWise hr – generated, 880/892 strings. Native review welcome.
+# DashWise hr – generated, 908/920 strings. Native review welcome.
 No stored trouble codes.	Nema spremljenih kodova grešaka.
 Could not read codes: %1$s	Čitanje kodova nije uspjelo: %1$s
 Your car	Vaš automobil
@@ -474,7 +474,7 @@ Reset peaks	Poništi vršne vrijednosti
 Adapter, scanning, auto-connect, simulator	Adapter, traženje, automatsko povezivanje, simulator
 Google sign-in, uploading, download or delete your data	Google prijava, učitavanje, preuzimanje ili brisanje podataka
 Automatic trips, cool-down timer, warm-up guide, lock while driving	Automatske vožnje, mjerač hlađenja, vodič za zagrijavanje, zaključavanje tijekom vožnje
-The six cards on the car screen	Šest kartica na zaslonu automobila
+Car screen: tiles or list, warnings	Zaslon automobila: pločice ili popis, upozorenja
 Night mode, dimming, metric or imperial	Noćni način, zatamnjenje, metričke ili imperijalne
 Several cars, each with its own trips and settings, recognised by VIN	Više automobila, svaki s vlastitim vožnjama i postavkama, prepoznati po VIN-u
 Oil change and service reminders, odometer, service history	Podsjetnici za zamjenu ulja i servis, brojač, servisna povijest
@@ -576,7 +576,7 @@ DashWise · %1$s	DashWise · %1$s
 Codes	Kodovi
 Trip	Vožnja
 OK to switch off	Možete ugasiti
-\nYou drove hard just now. Let the engine idle before switching off.	\nUpravo ste vozili žustro. Pustite motor u praznom hodu prije gašenja.
+\nLet the engine idle before switching off.	\nPrije gašenja pustite motor u praznom hodu.
 Clearing codes	Brisanje kodova
 Not possible: the app only reads (safety whitelist).	Nije moguće: aplikacija samo čita (sigurnosni popis).
 This trip	Ova vožnja
@@ -879,3 +879,31 @@ UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (a
 Reinstall	Ponovno instaliraj
 ignition on %.1f V	kontakt uključen %.1f V
 Ignition on %.1f V	Kontakt uključen %.1f V
+Lowest %1$s · highest %2$s	Najniža %1$s · najviša %2$s
+Ready at %1$s	Spreman na %1$s
+Now	Sada
+Coolant %1$s	Rashladna tekućina %1$s
+Engine running hot. Drive gently. If it keeps rising, stop safely and switch off.	Motor je vruć. Vozite lagano. Ako raste, sigurno stanite i ugasite ga.
+Oil %1$s	Ulje %1$s
+The oil is very hot. Drive gently for a few minutes so it can cool down.	Ulje je vrlo vruće. Vozite lagano nekoliko minuta da se ohladi.
+Battery not charging	Akumulator se ne puni
+%1$s with the engine running: the alternator may not be charging. Get it checked.	%1$s uz upaljen motor: alternator možda ne puni. Dajte provjeriti.
+Voltage too high	Previsok napon
+%1$s with the engine running. This can harm the battery. Get the charging checked.	%1$s uz upaljen motor. Šteti akumulatoru. Dajte provjeriti punjenje.
+Show values	Prikaži vrijednosti
+Normal	Normalno
+Attention	Pažnja
+Warning	Upozorenje
+Tap to read	Dodirnite za čitanje
+max %1$s	najviše %1$s
+warming up	zagrijava se
+keep below %1$s rpm	ostanite ispod %1$s o/min
+Engine	Motor
+Electrical & codes	Elektrika i kodovi
+Six values on the car screen, as tiles or as a list, with Log and Codes buttons. Tap a value on the car screen for its trip lowest and highest. Changes show up straight away.	Šest vrijednosti na zaslonu automobila, kao pločice ili popis, s gumbima Zapis i Kodovi. Dodirnite vrijednost u autu za najnižu i najvišu na vožnji. Promjene se vide odmah.
+Car screen layout	Raspored na zaslonu automobila
+Tiles	Pločice
+List	Popis
+Warnings on the car screen	Upozorenja na zaslonu automobila
+A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	Upozorenje preko cijelog zaslona kad se motor pregrijava ili se akumulator prestane puniti. Svaki problem prikazuje se jednom, dok ne dodirnete OK.
+cold	hladan

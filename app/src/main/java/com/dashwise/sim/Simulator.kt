@@ -53,7 +53,11 @@ object Simulator {
         neverBroadcast = slowBroadcast && runCatching { mode.readText().trim() == "never" }.getOrDefault(false)
         adaptiveOff = false
         waitSt = 0x32
+        // Test mode "hot engine" (file files/sim_hot): coolant keeps rising to 115 °C, for the car-screen warning.
+        hot = java.io.File("/data/user/0/com.dashwise/files/sim_hot").exists()
     }
+
+    @Volatile private var hot = false
 
     fun takeExtraDelay(): Long = extraDelayMs.also { extraDelayMs = 0 }
 
@@ -157,7 +161,7 @@ object Simulator {
         return (v * ratio + 600 * pedal()).coerceIn(800.0, 6200.0)
     }
 
-    private fun coolant() = min(90.0, 7 + t() * 0.9)       // starts at 7 °C like the log, warm after ~90 s
+    private fun coolant() = min(if (hot) 115.0 else 90.0, 7 + t() * 0.9) // starts at 7 °C like the log, warm after ~90 s
     /** Calculated oil temperature: lags coolant while warming up, ends a few °C above it (like the real drive). */
     private fun oil() = min(95.0, 7 + max(0.0, t() - 15) * 0.6)
 

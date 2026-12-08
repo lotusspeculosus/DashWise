@@ -1,4 +1,4 @@
-# DashWise da – generated, 880/892 strings. Native review welcome.
+# DashWise da – generated, 908/920 strings. Native review welcome.
 No stored trouble codes.	Ingen gemte fejlkoder.
 Could not read codes: %1$s	Kunne ikke læse koder: %1$s
 Your car	Din bil
@@ -474,7 +474,7 @@ Reset peaks	Nulstil toppe
 Adapter, scanning, auto-connect, simulator	Adapter, søgning, automatisk forbindelse, simulator
 Google sign-in, uploading, download or delete your data	Google-login, upload, hent eller slet dine data
 Automatic trips, cool-down timer, warm-up guide, lock while driving	Automatiske ture, afkølingstimer, opvarmningsguide, lås under kørsel
-The six cards on the car screen	De seks kort på bilens skærm
+Car screen: tiles or list, warnings	Bilskærmen: felter eller liste, advarsler
 Night mode, dimming, metric or imperial	Nattilstand, dæmpning, metrisk eller imperial
 Several cars, each with its own trips and settings, recognised by VIN	Flere biler, hver med egne ture og indstillinger, genkendt via stelnummer
 Oil change and service reminders, odometer, service history	Påmindelser om olieskift og service, kilometertæller, servicehistorik
@@ -576,7 +576,7 @@ DashWise · %1$s	DashWise · %1$s
 Codes	Koder
 Trip	Tur
 OK to switch off	OK at slukke
-\nYou drove hard just now. Let the engine idle before switching off.	\nDu kørte hårdt lige før. Lad motoren gå i tomgang, før du slukker.
+\nLet the engine idle before switching off.	\nLad motoren gå i tomgang, før du slukker.
 Clearing codes	Sletning af koder
 Not possible: the app only reads (safety whitelist).	Ikke muligt: appen læser kun (sikkerhedsliste).
 This trip	Denne tur
@@ -879,3 +879,31 @@ UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (a
 Reinstall	Geninstaller
 ignition on %.1f V	tænding slået til %.1f V
 Ignition on %.1f V	Tænding slået til %.1f V
+Lowest %1$s · highest %2$s	Lavest %1$s · højest %2$s
+Ready at %1$s	Klar ved %1$s
+Now	Nu
+Coolant %1$s	Kølevæske %1$s
+Engine running hot. Drive gently. If it keeps rising, stop safely and switch off.	Motoren er for varm. Kør roligt. Stiger den, så stop sikkert og sluk.
+Oil %1$s	Olie %1$s
+The oil is very hot. Drive gently for a few minutes so it can cool down.	Olien er meget varm. Kør roligt i et par minutter, så den kan køle af.
+Battery not charging	Batteriet lader ikke
+%1$s with the engine running: the alternator may not be charging. Get it checked.	%1$s med motoren i gang: generatoren lader måske ikke. Få det tjekket.
+Voltage too high	For høj spænding
+%1$s with the engine running. This can harm the battery. Get the charging checked.	%1$s med motoren i gang. Skader batteriet. Få opladningen tjekket.
+Show values	Vis værdier
+Normal	Normal
+Attention	Bemærk
+Warning	Advarsel
+Tap to read	Tryk for at læse
+max %1$s	maks. %1$s
+warming up	varmer op
+keep below %1$s rpm	hold under %1$s o/min
+Engine	Motor
+Electrical & codes	El & koder
+Six values on the car screen, as tiles or as a list, with Log and Codes buttons. Tap a value on the car screen for its trip lowest and highest. Changes show up straight away.	Seks værdier på bilskærmen, som felter eller som liste, med knapperne Log og Koder. Tryk på en værdi i bilen for turens laveste og højeste. Ændringer vises med det samme.
+Car screen layout	Layout på bilskærmen
+Tiles	Felter
+List	Liste
+Warnings on the car screen	Advarsler på bilskærmen
+A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	En advarsel på hele skærmen, når motoren bliver for varm eller batteriet holder op med at lade. Hvert problem vises én gang, indtil du trykker OK.
+cold	kold

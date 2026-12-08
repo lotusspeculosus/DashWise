@@ -105,6 +105,10 @@ class DriveViewModel(app: Application) : AndroidViewModel(app) {
     val prefs = c.prefs
     val cloudItems = c.cloud.items
     val autoTiles = c.layouts.autoTiles
+    val autoLayout = c.layouts.autoLayout
+    val autoAlerts = c.layouts.autoAlerts
+    fun setAutoLayout(v: String) = c.layouts.setAutoLayout(v)
+    fun setAutoAlerts(v: Boolean) = c.layouts.setAutoAlerts(v)
     val catalog = c.live.catalog
     val supported = c.live.supported
 
@@ -527,16 +531,31 @@ fun AutoTilesCard(vm: DriveViewModel) {
     AutoSetupCard(vm.prefs)
     SectionCard(
         title = t("Android Auto"),
-        subtitle = t("Six large values in Android Auto's own grid, with Log and Codes buttons. Changes show up on the car screen straight away."),
+        subtitle = t("Six values on the car screen, as tiles or as a list, with Log and Codes buttons. Tap a value on the car screen for its trip lowest and highest. Changes show up straight away."),
     ) {
         val autoOpen by vm.autoOpen.collectAsStateWithLifecycle()
+        val layout by vm.autoLayout.collectAsStateWithLifecycle()
+        val alerts by vm.autoAlerts.collectAsStateWithLifecycle()
         Toggle(t("Open DashWise when Android Auto starts"), autoOpen, !locked) { vm.setAutoOpen(it) }
         Text(
             t("If DashWise isn't on the car screen when Android Auto starts, the car screen shows \"Tap to open DashWise\"."),
             style = MaterialTheme.typography.bodySmall, color = Palette.TextDim,
         )
         Spacer(Modifier.height(12.dp))
-        AutoPreview(vm)
+        Text(t("Car screen layout"), style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
+        Spacer(Modifier.height(6.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ChoiceChip(t("Tiles"), layout != com.dashwise.Prefs.AUTO_LAYOUT_LIST, enabled = !locked) { vm.setAutoLayout(com.dashwise.Prefs.AUTO_LAYOUT_TILES) }
+            ChoiceChip(t("List"), layout == com.dashwise.Prefs.AUTO_LAYOUT_LIST, enabled = !locked) { vm.setAutoLayout(com.dashwise.Prefs.AUTO_LAYOUT_LIST) }
+        }
+        Spacer(Modifier.height(8.dp))
+        Toggle(t("Warnings on the car screen"), alerts, !locked) { vm.setAutoAlerts(it) }
+        Text(
+            t("A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK."),
+            style = MaterialTheme.typography.bodySmall, color = Palette.TextDim,
+        )
+        Spacer(Modifier.height(12.dp))
+        AutoPreview(vm, list = layout == com.dashwise.Prefs.AUTO_LAYOUT_LIST)
         Spacer(Modifier.height(12.dp))
         AutoTilesSetting(vm, enabled = !locked)
     }
@@ -547,7 +566,7 @@ fun AutoTilesCard(vm: DriveViewModel) {
  * otherwise). Android Auto lays out the real grid itself.
  */
 @Composable
-private fun AutoPreview(vm: DriveViewModel) {
+private fun AutoPreview(vm: DriveViewModel, list: Boolean) {
     val session by vm.sessionState.collectAsStateWithLifecycle()
     val live = session is com.dashwise.elm.ObdSession.State.Ready
     val autoTiles by vm.autoTiles.collectAsStateWithLifecycle()
@@ -564,20 +583,42 @@ private fun AutoPreview(vm: DriveViewModel) {
         style = MaterialTheme.typography.labelMedium, color = if (live) Palette.Ok else Palette.TextDim,
     )
     Spacer(Modifier.height(8.dp))
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(10.dp)
+    fun statusColor(sev: Float?) = when (com.dashwise.auto.bucket(sev)) {
+        1 -> Palette.Ok
+        2 -> Palette.Warn
+        3 -> Palette.Alarm
+        else -> Palette.TextDim
+    }
+    if (list) {
+        androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().clip(shape).border(1.dp, Palette.Outline, shape).padding(horizontal = 12.dp, vertical = 4.dp)) {
+            tiles.forEach { tile ->
+                androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+                    Text(tile.label, style = MaterialTheme.typography.bodyLarge, color = if (tile.supported) Palette.Text else Palette.TextFaint, maxLines = 1)
+                    val word = com.dashwise.auto.statusWord(com.dashwise.auto.bucket(tile.severity))
+                    Row {
+                        Text(if (tile.supported) tile.title else t("Not supported by this car"), style = MaterialTheme.typography.bodySmall, color = Palette.TextDim)
+                        if (tile.supported && word != null) Text(" · $word", style = MaterialTheme.typography.bodySmall, color = statusColor(tile.severity))
+                    }
+                }
+            }
+        }
+        return
+    }
     tiles.chunked(3).forEach { row ->
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
             row.forEach { tile ->
                 androidx.compose.foundation.layout.Column(
                     Modifier
                         .weight(1f)
-                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(10.dp))
-                        .border(1.dp, Palette.Outline, androidx.compose.foundation.shape.RoundedCornerShape(10.dp))
+                        .clip(shape)
+                        .border(1.dp, Palette.Outline, shape)
                         .padding(10.dp),
                 ) {
-                    Text(tile.title, style = MaterialTheme.typography.titleMedium, color = if (tile.supported) Palette.Text else Palette.TextFaint, maxLines = 1)
+                    Text(tile.label, style = MaterialTheme.typography.titleSmall, color = if (tile.supported) Palette.Text else Palette.TextFaint, maxLines = 1)
                     Text(
-                        if (tile.supported) tile.label else t("Not supported by this car"),
-                        style = MaterialTheme.typography.bodySmall, color = Palette.TextDim, maxLines = 2,
+                        if (tile.supported) tile.title else t("Not supported by this car"),
+                        style = MaterialTheme.typography.bodyMedium, color = if (tile.supported) statusColor(tile.severity).takeIf { tile.severity != null } ?: Palette.TextDim else Palette.TextFaint, maxLines = 2,
                     )
                 }
             }

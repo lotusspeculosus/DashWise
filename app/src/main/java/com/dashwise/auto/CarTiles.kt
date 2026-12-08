@@ -50,22 +50,35 @@ object CarTiles {
         val r = c.live.readings.value[id]
         val maxAge = if (signal.fast) 5_000L else 20_000L
         val raw = r?.value?.takeIf { now - r.updatedAt <= maxAge && it.isFinite() }
-        val imp = settings.imperial && Units.convertible(signal.unit)
-        val decimals = settings.decimals ?: Units.decimals(signal.decimals, signal.unit, imp)
-        val signed = id == "ltft" || id == "stft"
-        val value = when {
-            raw == null -> if (supported) "—" else "n/a"
-            id == "rpm" -> raw.toInt().toString() // no thousands separator: a bigger number fits the tile
-            else -> String.format(Locale.ROOT, "%${if (signed) "+" else ""}.${decimals}f", Units.toDisplay(raw, signal.unit, imp))
-        }
+        val f = format(c, id, raw ?: 0.0)
         val severity = raw?.let { if (settings.hasLimits) settings.severity(it) else signal.gauge.severity?.invoke(it) }
         return CarTile(
             id = id,
             label = label(id, signal.label),
-            value = value,
-            unit = if (id == "rpm") "rpm" else Units.label(signal.unit, imp),
+            value = if (raw == null) (if (supported) "—" else "n/a") else f.first,
+            unit = f.second,
             severity = severity,
             supported = supported,
         )
     }
+
+    /**
+     * Any raw value of [id] as (number, unit), in that gauge's units and decimals. Also used for the
+     * trip lowest/highest on the details screen and for warnings.
+     */
+    fun format(c: AppContainer, id: String, raw: Double): Pair<String, String> {
+        val signal = c.live.catalog.value.firstOrNull { it.id == id } ?: return String.format(Locale.ROOT, "%.1f", raw) to ""
+        val settings = c.layouts.items().firstOrNull { it.signalId == id }?.settings ?: GaugeSettings()
+        val imp = settings.imperial && Units.convertible(signal.unit)
+        val decimals = settings.decimals ?: Units.decimals(signal.decimals, signal.unit, imp)
+        val signed = id == "ltft" || id == "stft"
+        val value = when (id) {
+            "rpm" -> raw.toInt().toString() // no thousands separator: a bigger number fits the tile
+            else -> String.format(Locale.ROOT, "%${if (signed) "+" else ""}.${decimals}f", Units.toDisplay(raw, signal.unit, imp))
+        }
+        return value to if (id == "rpm") "rpm" else Units.label(signal.unit, imp)
+    }
+
+    /** "92 °C", "14.1 V": [format] joined. */
+    fun text(c: AppContainer, id: String, raw: Double): String = format(c, id, raw).let { (v, u) -> if (u.isEmpty()) v else "$v $u" }
 }

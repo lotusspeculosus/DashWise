@@ -107,6 +107,23 @@ class LayoutStore(private val prefs: Prefs) {
         prefs.autoTiles = Prefs.DEFAULT_AUTO_TILES
     }
 
+    private val _autoLayout = MutableStateFlow(prefs.autoLayout)
+    /** "tiles" or "list" (see [Prefs.autoLayout]). */
+    val autoLayout: StateFlow<String> = _autoLayout.asStateFlow()
+
+    fun setAutoLayout(v: String) {
+        prefs.autoLayout = v
+        _autoLayout.value = prefs.autoLayout
+    }
+
+    private val _autoAlerts = MutableStateFlow(prefs.autoAlerts)
+    val autoAlerts: StateFlow<Boolean> = _autoAlerts.asStateFlow()
+
+    fun setAutoAlerts(v: Boolean) {
+        prefs.autoAlerts = v
+        _autoAlerts.value = v
+    }
+
     private fun persist() = prefs.saveLayouts(_layouts.value)
 
     companion object {

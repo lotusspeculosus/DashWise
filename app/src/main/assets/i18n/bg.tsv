@@ -1,4 +1,4 @@
-# DashWise bg – generated, 880/892 strings. Native review welcome.
+# DashWise bg – generated, 908/920 strings. Native review welcome.
 No stored trouble codes.	Няма запаметени кодове за грешки.
 Could not read codes: %1$s	Неуспешно четене на кодовете: %1$s
 Your car	Вашата кола
@@ -474,7 +474,7 @@ Reset peaks	Нулирай пиковете
 Adapter, scanning, auto-connect, simulator	Адаптер, търсене, автоматично свързване, симулатор
 Google sign-in, uploading, download or delete your data	Вход с Google, качване, изтегляне или изтриване на данни
 Automatic trips, cool-down timer, warm-up guide, lock while driving	Автоматични пътувания, таймер за охлаждане, помощник за загряване, заключване по време на шофиране
-The six cards on the car screen	Шест карти на екрана на колата
+Car screen: tiles or list, warnings	Екран на колата: плочки или списък, предупреждения
 Night mode, dimming, metric or imperial	Нощен режим, намаляване на яркостта, метрични или имперски
 Several cars, each with its own trips and settings, recognised by VIN	Няколко коли, всяка със свои пътувания и настройки, разпознати по VIN
 Oil change and service reminders, odometer, service history	Напомняния за смяна на масло и обслужване, километраж, сервизна история
@@ -576,7 +576,7 @@ DashWise · %1$s	DashWise · %1$s
 Codes	Кодове
 Trip	Пътуване
 OK to switch off	Може да изгасите
-\nYou drove hard just now. Let the engine idle before switching off.	\nТоку-що карахте динамично. Оставете двигателя на празен ход, преди да го изгасите.
+\nLet the engine idle before switching off.	\nОстави двигателя на празен ход, преди да го изключиш.
 Clearing codes	Изтриване на кодове
 Not possible: the app only reads (safety whitelist).	Невъзможно: приложението само чете (списък за безопасност).
 This trip	Това пътуване
@@ -879,3 +879,31 @@ UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (a
 Reinstall	Преинсталирай
 ignition on %.1f V	запалване включено %.1f V
 Ignition on %.1f V	Запалване включено %.1f V
+Lowest %1$s · highest %2$s	Най-ниска %1$s · най-висока %2$s
+Ready at %1$s	Готов при %1$s
+Now	Сега
+Coolant %1$s	Охладителна течност %1$s
+Engine running hot. Drive gently. If it keeps rising, stop safely and switch off.	Двигателят е горещ. Карай плавно. Ако расте, спри безопасно и го изключи.
+Oil %1$s	Масло %1$s
+The oil is very hot. Drive gently for a few minutes so it can cool down.	Маслото е много горещо. Карай плавно няколко минути, за да се охлади.
+Battery not charging	Акумулаторът не се зарежда
+%1$s with the engine running: the alternator may not be charging. Get it checked.	%1$s при работещ двигател: алтернаторът може да не зарежда. Провери го.
+Voltage too high	Твърде високо напрежение
+%1$s with the engine running. This can harm the battery. Get the charging checked.	%1$s при работещ двигател. Вреди на акумулатора. Провери зареждането.
+Show values	Покажи стойности
+Normal	Нормално
+Attention	Внимание
+Warning	Предупреждение
+Tap to read	Докосни за четене
+max %1$s	макс. %1$s
+warming up	загрява
+keep below %1$s rpm	дръж под %1$s об./мин
+Engine	Двигател
+Electrical & codes	Електрика и кодове
+Six values on the car screen, as tiles or as a list, with Log and Codes buttons. Tap a value on the car screen for its trip lowest and highest. Changes show up straight away.	Шест стойности на екрана на колата, като плочки или списък, с бутони Лог и Кодове. Докосни стойност в колата за най-ниската и най-високата за пътуването. Промените се виждат веднага.
+Car screen layout	Изглед на екрана на колата
+Tiles	Плочки
+List	Списък
+Warnings on the car screen	Предупреждения на екрана на колата
+A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	Предупреждение на цял екран, когато двигателят прегрява или акумулаторът спре да се зарежда. Всеки проблем се показва веднъж, докато докоснеш OK.
+cold	студен

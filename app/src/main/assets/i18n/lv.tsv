@@ -1,4 +1,4 @@
-# DashWise lv – generated, 880/892 strings. Native review welcome.
+# DashWise lv – generated, 908/920 strings. Native review welcome.
 No stored trouble codes.	Nav saglabātu kļūdu kodu.
 Could not read codes: %1$s	Kodu nolasīšana neizdevās: %1$s
 Your car	Jūsu auto
@@ -474,7 +474,7 @@ Reset peaks	Atiestatīt maksimumus
 Adapter, scanning, auto-connect, simulator	Adapteris, meklēšana, automātiska savienošana, simulators
 Google sign-in, uploading, download or delete your data	Google pierakstīšanās, augšupielāde, datu lejupielāde vai dzēšana
 Automatic trips, cool-down timer, warm-up guide, lock while driving	Automātiski braucieni, dzesēšanas taimeris, uzsilšanas ceļvedis, bloķēšana braukšanas laikā
-The six cards on the car screen	Sešas kartītes auto ekrānā
+Car screen: tiles or list, warnings	Auto ekrāns: flīzes vai saraksts, brīdinājumi
 Night mode, dimming, metric or imperial	Nakts režīms, aptumšošana, metriskās vai britu
 Several cars, each with its own trips and settings, recognised by VIN	Vairāki auto, katram savi braucieni un iestatījumi, atpazīti pēc VIN
 Oil change and service reminders, odometer, service history	Eļļas maiņas un servisa atgādinājumi, odometrs, servisa vēsture
@@ -576,7 +576,7 @@ DashWise · %1$s	DashWise · %1$s
 Codes	Kodi
 Trip	Brauciens
 OK to switch off	Var izslēgt
-\nYou drove hard just now. Let the engine idle before switching off.	\nJūs tikko braucāt aktīvi. Ļaujiet dzinējam darboties tukšgaitā pirms izslēgšanas.
+\nLet the engine idle before switching off.	\nPirms izslēgšanas ļauj dzinējam darboties tukšgaitā.
 Clearing codes	Kodu dzēšana
 Not possible: the app only reads (safety whitelist).	Nav iespējams: lietotne tikai lasa (drošības saraksts).
 This trip	Šis brauciens
@@ -879,3 +879,31 @@ UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (a
 Reinstall	Pārinstalēt
 ignition on %.1f V	aizdedze ieslēgta %.1f V
 Ignition on %.1f V	Aizdedze ieslēgta %.1f V
+Lowest %1$s · highest %2$s	Zemākā %1$s · augstākā %2$s
+Ready at %1$s	Gatavs pie %1$s
+Now	Tagad
+Coolant %1$s	Dzesēšanas šķidrums %1$s
+Engine running hot. Drive gently. If it keeps rising, stop safely and switch off.	Dzinējs ir karsts. Brauc mierīgi. Ja aug, droši apstājies un izslēdz.
+Oil %1$s	Eļļa %1$s
+The oil is very hot. Drive gently for a few minutes so it can cool down.	Eļļa ir ļoti karsta. Dažas minūtes brauc mierīgi, lai tā atdziest.
+Battery not charging	Akumulators neuzlādējas
+%1$s with the engine running: the alternator may not be charging. Get it checked.	%1$s ar ieslēgtu dzinēju: ģenerators var nelādēt. Pārbaudi.
+Voltage too high	Pārāk augsts spriegums
+%1$s with the engine running. This can harm the battery. Get the charging checked.	%1$s ar ieslēgtu dzinēju. Kaitē akumulatoram. Pārbaudi uzlādi.
+Show values	Rādīt vērtības
+Normal	Normāli
+Attention	Uzmanību
+Warning	Brīdinājums
+Tap to read	Pieskaries, lai nolasītu
+max %1$s	maks. %1$s
+warming up	sasilst
+keep below %1$s rpm	turies zem %1$s apgr./min
+Engine	Dzinējs
+Electrical & codes	Elektrība un kodi
+Six values on the car screen, as tiles or as a list, with Log and Codes buttons. Tap a value on the car screen for its trip lowest and highest. Changes show up straight away.	Sešas vērtības auto ekrānā, kā flīzes vai saraksts, ar pogām Žurnāls un Kodi. Auto pieskaries vērtībai, lai redzētu brauciena zemāko un augstāko. Izmaiņas redzamas uzreiz.
+Car screen layout	Izkārtojums auto ekrānā
+Tiles	Flīzes
+List	Saraksts
+Warnings on the car screen	Brīdinājumi auto ekrānā
+A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	Pilnekrāna brīdinājums, kad dzinējs pārkarst vai akumulators pārstāj uzlādēties. Katra problēma tiek parādīta vienreiz, līdz pieskaries OK.
+cold	auksts

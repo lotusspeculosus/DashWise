@@ -21,6 +21,30 @@ language.
 Later versions arrive through the app itself (Settings → About → App updates). What changed in each
 version: [CHANGELOG.md](CHANGELOG.md).
 
+## Screenshots
+
+Taken with the built-in simulator (a pretend car in test builds), so no real car data is shown.
+
+**On the phone**: live gauges, the logger, and the Android Auto settings with a live preview.
+
+<p>
+  <img src="docs/screenshots/app_live.png" width="260" alt="Live gauges with warm-up and turbo cool-down cards">
+  <img src="docs/screenshots/app_logger.png" width="260" alt="Logger recording a CSV log">
+  <img src="docs/screenshots/app_aa_settings.png" width="260" alt="Android Auto settings: tiles or list, warnings, live preview">
+</p>
+
+**On the car screen** (Android Auto): tiles, the status list while the engine warms up, a one-time
+warning, and the details of one value.
+
+<p>
+  <img src="docs/screenshots/car_tiles.png" width="400" alt="Car screen: six tiles with name, value and status icon">
+  <img src="docs/screenshots/car_list_warm.png" width="400" alt="Car screen: status list with the warm-up row">
+</p>
+<p>
+  <img src="docs/screenshots/car_warning.png" width="400" alt="Car screen: coolant warning with OK and Show values">
+  <img src="docs/screenshots/car_details.png" width="400" alt="Car screen: details with now and this trip's lowest and highest">
+</p>
+
 ## Highlights
 
 - **Live gauges**: round, bar or big-number tiles with sparklines, your own limits
@@ -36,8 +60,9 @@ version: [CHANGELOG.md](CHANGELOG.md).
 - **Maintenance**: oil-change and service reminders by distance or time, with an odometer that can come
   from the car itself.
 - **Performance**: 0–100 km/h, 80–120 km/h and 1/4-mile timers, plus a G-force meter.
-- **Android Auto** (optional build flag): six large live values in Android Auto's own grid, with
-  Log and Codes buttons, built so it can't crash Android Auto. A three-step setup card in the app gets a
+- **Android Auto** (optional build flag): six live values as tiles or a status list, with Log and
+  Codes buttons, a details screen per value, a warm-up hint and one-time warnings (engine hot, not
+  charging), built so it can't crash Android Auto. A three-step setup card in the app gets a
   sideloaded build onto the car screen.
 - **Compatibility report**: made automatically on the first connection. It shows exactly which live
   values your car supports. Suzuki-only features switch themselves off on other makes.

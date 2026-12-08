@@ -1,4 +1,4 @@
-# DashWise ga – generated, 880/892 strings. Native review welcome.
+# DashWise ga – generated, 908/920 strings. Native review welcome.
 No stored trouble codes.	Níl aon chóid earráide stóráilte.
 Could not read codes: %1$s	Theip ar léamh na gcód: %1$s
 Your car	Do charr
@@ -474,7 +474,7 @@ Reset peaks	Athshocraigh na buaicphointí
 Adapter, scanning, auto-connect, simulator	Oiriúnóir, cuardach, nascadh uathoibríoch, insamhlóir
 Google sign-in, uploading, download or delete your data	Síniú isteach Google, uaslódáil, íoslódáil nó scriosadh sonraí
 Automatic trips, cool-down timer, warm-up guide, lock while driving	Turais uathoibríocha, lasc ama fuaraithe, treoir téimh, glas le linn tiomána
-The six cards on the car screen	Sé chárta ar scáileán an chairr
+Car screen: tiles or list, warnings	Scáileán an chairr: tíleanna nó liosta, rabhaidh
 Night mode, dimming, metric or imperial	Mód oíche, maolú, méadrach nó impiriúil
 Several cars, each with its own trips and settings, recognised by VIN	Roinnt carranna, gach ceann lena thurais agus a shocruithe féin, aitheanta ón VIN
 Oil change and service reminders, odometer, service history	Meabhrúcháin athrú ola agus seirbhíse, odaiméadar, stair seirbhíse
@@ -576,7 +576,7 @@ DashWise · %1$s	DashWise · %1$s
 Codes	Cóid
 Trip	Turas
 OK to switch off	Is féidir é a mhúchadh
-\nYou drove hard just now. Let the engine idle before switching off.	\nThiomáin tú go crua díreach anois. Lig don inneall dul ar díomhaoin sula múchann tú é.
+\nLet the engine idle before switching off.	\nLig don inneall réchasadh sula múchann tú é.
 Clearing codes	Glanadh cód
 Not possible: the app only reads (safety whitelist).	Ní féidir: ní dhéanann an aip ach léamh (liosta sábháilteachta).
 This trip	An turas seo
@@ -879,3 +879,31 @@ UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (a
 Reinstall	Athshuiteáil
 ignition on %.1f V	adhaint ar siúl %.1f V
 Ignition on %.1f V	Adhaint ar siúl %.1f V
+Lowest %1$s · highest %2$s	Is ísle %1$s · is airde %2$s
+Ready at %1$s	Réidh ag %1$s
+Now	Anois
+Coolant %1$s	Fuarthán %1$s
+Engine running hot. Drive gently. If it keeps rising, stop safely and switch off.	Inneall ró-the. Tiomáin go réidh. Má ardaíonn sé, stad go sábháilte agus múch é.
+Oil %1$s	Ola %1$s
+The oil is very hot. Drive gently for a few minutes so it can cool down.	Tá an ola an-te. Tiomáin go réidh ar feadh cúpla nóiméad ionas go bhfuaraíonn sí.
+Battery not charging	Níl an ceallra ag luchtú
+%1$s with the engine running: the alternator may not be charging. Get it checked.	%1$s agus an t-inneall ag rith: b'fhéidir nach bhfuil sé ag luchtú. Seiceáil é.
+Voltage too high	Voltas ró-ard
+%1$s with the engine running. This can harm the battery. Get the charging checked.	%1$s agus an t-inneall ag rith. Déanann sé dochar don cheallra. Seiceáil an luchtú.
+Show values	Taispeáin luachanna
+Normal	Gnáth
+Attention	Aird
+Warning	Rabhadh
+Tap to read	Tapáil le léamh
+max %1$s	uas. %1$s
+warming up	ag téamh
+keep below %1$s rpm	fan faoi %1$s rpm
+Engine	Inneall
+Electrical & codes	Leictreachas & cóid
+Six values on the car screen, as tiles or as a list, with Log and Codes buttons. Tap a value on the car screen for its trip lowest and highest. Changes show up straight away.	Sé luach ar scáileán an chairr, mar thíleanna nó mar liosta, le cnaipí Logáil agus Cóid. Tapáil luach sa charr don luach is ísle agus is airde ar an turas. Feictear athruithe láithreach.
+Car screen layout	Leagan amach ar scáileán an chairr
+Tiles	Tíleanna
+List	Liosta
+Warnings on the car screen	Rabhaidh ar scáileán an chairr
+A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	Rabhadh lánscáileáin nuair a théann an t-inneall ró-the nó nuair a stopann an ceallra ag luchtú. Taispeántar gach fadhb uair amháin, go dtí go dtapálann tú OK.
+cold	fuar

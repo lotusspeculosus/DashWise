@@ -240,6 +240,16 @@ class Prefs(context: Context) {
         }
         set(v) = sp.edit().putString("carTiles", v.take(AUTO_TILE_COUNT).joinToString(",")).apply()
 
+    /** Car screen layout: "tiles" (grid with icons) or "list" (rows with a status word). */
+    var autoLayout: String
+        get() = sp.getString("carLayout", AUTO_LAYOUT_TILES)?.takeIf { it == AUTO_LAYOUT_TILES || it == AUTO_LAYOUT_LIST } ?: AUTO_LAYOUT_TILES
+        set(v) = sp.edit().putString("carLayout", v).apply()
+
+    /** Full-screen warnings on the car screen (engine hot, battery not charging). */
+    var autoAlerts: Boolean
+        get() = sp.getBoolean("carAlerts", true)
+        set(v) = sp.edit().putBoolean("carAlerts", v).apply()
+
     /** Performance timer results (JSON, newest first, see [com.dashwise.drive.PerformanceTimer]). */
     var perfResults: String?
         get() = sp.getString("perfResults", null)
@@ -321,6 +331,8 @@ class Prefs(context: Context) {
     companion object {
         const val DEFAULT_LAYOUT = "Default"
         const val AUTO_TILE_COUNT = com.dashwise.auto.CarTiles.COUNT
+        const val AUTO_LAYOUT_TILES = "tiles"
+        const val AUTO_LAYOUT_LIST = "list"
         val DEFAULT_AUTO_TILES = com.dashwise.auto.CarTiles.DEFAULT
     }
 }

@@ -1,4 +1,4 @@
-# DashWise mt – generated, 880/892 strings. Native review welcome.
+# DashWise mt – generated, 908/920 strings. Native review welcome.
 No stored trouble codes.	M’hemm l-ebda kodiċi tal-iżbalji maħżun.
 Could not read codes: %1$s	Il-qari tal-kodiċijiet falla: %1$s
 Your car	Il-karozza tiegħek
@@ -474,7 +474,7 @@ Reset peaks	Irrisettja l-quċċati
 Adapter, scanning, auto-connect, simulator	Adapter, tfittxija, konnessjoni awtomatika, simulatur
 Google sign-in, uploading, download or delete your data	Dħul b’Google, tlugħ, tniżżil jew tħassir tad-data
 Automatic trips, cool-down timer, warm-up guide, lock while driving	Vjaġġi awtomatiċi, timer tat-tkessiħ, gwida tat-tisħin, sakkar waqt is-sewqan
-The six cards on the car screen	Sitt kards fuq l-iskrin tal-karozza
+Car screen: tiles or list, warnings	Skrin tal-karozza: madum jew lista, twissijiet
 Night mode, dimming, metric or imperial	Mod tal-lejl, dimming, metriku jew imperjali
 Several cars, each with its own trips and settings, recognised by VIN	Diversi karozzi, kull waħda bil-vjaġġi u s-settings tagħha, rikonoxxuti mill-VIN
 Oil change and service reminders, odometer, service history	Tfakkiriet għall-bdil taż-żejt u s-servizz, odometru, storja tas-servizz
@@ -576,7 +576,7 @@ DashWise · %1$s	DashWise · %1$s
 Codes	Kodiċijiet
 Trip	Vjaġġ
 OK to switch off	Tista’ titfi
-\nYou drove hard just now. Let the engine idle before switching off.	\nGħadek kemm sewqt bis-sħiħ. Ħalli l-magna taħdem fl-idle qabel ma titfiha.
+\nLet the engine idle before switching off.	\nĦalli l-magna tidħol fl-idle qabel ma titfiha.
 Clearing codes	Tħassir tal-kodiċijiet
 Not possible: the app only reads (safety whitelist).	Mhux possibbli: l-app taqra biss (lista tas-sigurtà).
 This trip	Dan il-vjaġġ
@@ -879,3 +879,31 @@ UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (a
 Reinstall	Installa mill-ġdid
 ignition on %.1f V	ignition mixgħul %.1f V
 Ignition on %.1f V	Ignition mixgħul %.1f V
+Lowest %1$s · highest %2$s	L-iktar baxx %1$s · l-ogħla %2$s
+Ready at %1$s	Lest f'%1$s
+Now	Issa
+Coolant %1$s	Coolant %1$s
+Engine running hot. Drive gently. If it keeps rising, stop safely and switch off.	Il-magna sħuna. Suq bil-mod. Jekk togħla, ieqaf b'mod sigur u itfiha.
+Oil %1$s	Żejt %1$s
+The oil is very hot. Drive gently for a few minutes so it can cool down.	Iż-żejt sħun ħafna. Suq bil-mod għal ftit minuti biex jibred.
+Battery not charging	Il-batterija mhux qed tiċċarġja
+%1$s with the engine running: the alternator may not be charging. Get it checked.	%1$s bil-magna mixgħula: l-alternatur jista' ma jiċċarġjax. Ikkontrollah.
+Voltage too high	Vultaġġ għoli wisq
+%1$s with the engine running. This can harm the battery. Get the charging checked.	%1$s bil-magna mixgħula. Jagħmel ħsara lill-batterija. Ikkontrolla ċ-ċarġ.
+Show values	Uri l-valuri
+Normal	Normali
+Attention	Attenzjoni
+Warning	Twissija
+Tap to read	Agħfas biex taqra
+max %1$s	mass. %1$s
+warming up	qed tisħon
+keep below %1$s rpm	żomm taħt %1$s rpm
+Engine	Magna
+Electrical & codes	Elettriku u kodiċi
+Six values on the car screen, as tiles or as a list, with Log and Codes buttons. Tap a value on the car screen for its trip lowest and highest. Changes show up straight away.	Sitt valuri fuq l-iskrin tal-karozza, bħala madum jew lista, bil-buttuni Log u Kodiċi. Agħfas valur fil-karozza għall-iktar baxx u l-ogħla tal-vjaġġ. It-tibdil jidher mill-ewwel.
+Car screen layout	Tqassim fuq l-iskrin tal-karozza
+Tiles	Madum
+List	Lista
+Warnings on the car screen	Twissijiet fuq l-iskrin tal-karozza
+A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	Twissija fuq l-iskrin kollu meta l-magna tisħon iżżejjed jew il-batterija tieqaf tiċċarġja. Kull problema tidher darba, sakemm tagħfas OK.
+cold	kiesaħ

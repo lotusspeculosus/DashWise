@@ -1,4 +1,4 @@
-# DashWise nl – generated, 880/892 strings. Native review welcome.
+# DashWise nl – generated, 908/920 strings. Native review welcome.
 No stored trouble codes.	Geen opgeslagen foutcodes.
 Could not read codes: %1$s	Kon codes niet lezen: %1$s
 Your car	Je auto
@@ -474,7 +474,7 @@ Reset peaks	Pieken resetten
 Adapter, scanning, auto-connect, simulator	Adapter, zoeken, automatisch verbinden, simulator
 Google sign-in, uploading, download or delete your data	Inloggen met Google, uploaden, je gegevens downloaden of verwijderen
 Automatic trips, cool-down timer, warm-up guide, lock while driving	Automatische ritten, afkoeltimer, opwarmhulp, vergrendeling tijdens het rijden
-The six cards on the car screen	De zes kaarten op het autoscherm
+Car screen: tiles or list, warnings	Autoscherm: tegels of lijst, waarschuwingen
 Night mode, dimming, metric or imperial	Nachtmodus, dimmen, metrisch of imperiaal
 Several cars, each with its own trips and settings, recognised by VIN	Meerdere auto's, elk met eigen ritten en instellingen, herkend aan de VIN
 Oil change and service reminders, odometer, service history	Herinneringen voor olieverversing en onderhoud, kilometerstand, onderhoudshistorie
@@ -576,7 +576,7 @@ DashWise · %1$s	DashWise · %1$s
 Codes	Codes
 Trip	Rit
 OK to switch off	Uitzetten mag
-\nYou drove hard just now. Let the engine idle before switching off.	\nJe reed net stevig door. Laat de motor stationair draaien voordat je hem uitzet.
+\nLet the engine idle before switching off.	\nLaat de motor stationair draaien voor je hem uitzet.
 Clearing codes	Codes wissen
 Not possible: the app only reads (safety whitelist).	Niet mogelijk: de app leest alleen (veiligheids-whitelist).
 This trip	Deze rit
@@ -879,3 +879,31 @@ UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (a
 Reinstall	Opnieuw installeren
 ignition on %.1f V	contact aan %.1f V
 Ignition on %.1f V	Contact aan %.1f V
+Lowest %1$s · highest %2$s	Laagste %1$s · hoogste %2$s
+Ready at %1$s	Klaar bij %1$s
+Now	Nu
+Coolant %1$s	Koelvloeistof %1$s
+Engine running hot. Drive gently. If it keeps rising, stop safely and switch off.	Motor te heet. Rij rustig. Blijft het stijgen, stop veilig en zet hem uit.
+Oil %1$s	Olie %1$s
+The oil is very hot. Drive gently for a few minutes so it can cool down.	De olie is erg heet. Rij een paar minuten rustig zodat hij kan afkoelen.
+Battery not charging	Accu laadt niet
+%1$s with the engine running: the alternator may not be charging. Get it checked.	%1$s met draaiende motor: de dynamo laadt misschien niet. Laat het nakijken.
+Voltage too high	Spanning te hoog
+%1$s with the engine running. This can harm the battery. Get the charging checked.	%1$s met draaiende motor. Slecht voor de accu. Laat het laden nakijken.
+Show values	Waarden tonen
+Normal	Normaal
+Attention	Let op
+Warning	Waarschuwing
+Tap to read	Tik om te lezen
+max %1$s	max %1$s
+warming up	warmt op
+keep below %1$s rpm	blijf onder %1$s tpm
+Engine	Motor
+Electrical & codes	Elektrisch & codes
+Six values on the car screen, as tiles or as a list, with Log and Codes buttons. Tap a value on the car screen for its trip lowest and highest. Changes show up straight away.	Zes waarden op het autoscherm, als tegels of als lijst, met de knoppen Log en Codes. Tik in de auto op een waarde voor de laagste en hoogste van de rit. Wijzigingen zijn direct zichtbaar.
+Car screen layout	Indeling op het autoscherm
+Tiles	Tegels
+List	Lijst
+Warnings on the car screen	Waarschuwingen op het autoscherm
+A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	Een schermvullende waarschuwing als de motor te heet wordt of de accu niet meer laadt. Elk probleem verschijnt één keer, tot je op OK tikt.
+cold	koud

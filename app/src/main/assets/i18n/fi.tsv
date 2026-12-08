@@ -1,4 +1,4 @@
-# DashWise fi – generated, 880/892 strings. Native review welcome.
+# DashWise fi – generated, 908/920 strings. Native review welcome.
 No stored trouble codes.	Ei tallennettuja vikakoodeja.
 Could not read codes: %1$s	Koodien lukeminen epäonnistui: %1$s
 Your car	Autosi
@@ -474,7 +474,7 @@ Reset peaks	Nollaa huiput
 Adapter, scanning, auto-connect, simulator	Sovitin, haku, automaattinen yhdistäminen, simulaattori
 Google sign-in, uploading, download or delete your data	Google-kirjautuminen, lähetys, tietojen lataus tai poisto
 Automatic trips, cool-down timer, warm-up guide, lock while driving	Automaattiset ajot, jäähdytysajastin, lämpenemisopas, lukitus ajon aikana
-The six cards on the car screen	Kuusi korttia auton näytöllä
+Car screen: tiles or list, warnings	Auton näyttö: ruudut tai lista, varoitukset
 Night mode, dimming, metric or imperial	Yötila, himmennys, metrinen tai brittiläinen
 Several cars, each with its own trips and settings, recognised by VIN	Useita autoja, kullakin omat ajot ja asetukset, tunnistetaan VIN-koodista
 Oil change and service reminders, odometer, service history	Öljynvaihto- ja huoltomuistutukset, matkamittari, huoltohistoria
@@ -576,7 +576,7 @@ DashWise · %1$s	DashWise · %1$s
 Codes	Koodit
 Trip	Ajo
 OK to switch off	Saa sammuttaa
-\nYou drove hard just now. Let the engine idle before switching off.	\nAjoit juuri kovaa. Anna moottorin käydä tyhjäkäynnillä ennen sammuttamista.
+\nLet the engine idle before switching off.	\nAnna moottorin käydä tyhjäkäyntiä ennen sammutusta.
 Clearing codes	Koodien poisto
 Not possible: the app only reads (safety whitelist).	Ei mahdollista: sovellus vain lukee (turvallisuuslista).
 This trip	Tämä ajo
@@ -879,3 +879,31 @@ UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (a
 Reinstall	Asenna uudelleen
 ignition on %.1f V	virta päällä %.1f V
 Ignition on %.1f V	Virta päällä %.1f V
+Lowest %1$s · highest %2$s	Alin %1$s · ylin %2$s
+Ready at %1$s	Valmis %1$s
+Now	Nyt
+Coolant %1$s	Jäähdytysneste %1$s
+Engine running hot. Drive gently. If it keeps rising, stop safely and switch off.	Moottori kuuma. Aja rauhallisesti. Jos nousee, pysähdy turvallisesti ja sammuta.
+Oil %1$s	Öljy %1$s
+The oil is very hot. Drive gently for a few minutes so it can cool down.	Öljy on hyvin kuumaa. Aja rauhallisesti muutama minuutti, jotta se jäähtyy.
+Battery not charging	Akku ei lataudu
+%1$s with the engine running: the alternator may not be charging. Get it checked.	%1$s moottorin käydessä: laturi ei ehkä lataa. Tarkastuta.
+Voltage too high	Liian korkea jännite
+%1$s with the engine running. This can harm the battery. Get the charging checked.	%1$s moottorin käydessä. Vahingoittaa akkua. Tarkastuta lataus.
+Show values	Näytä arvot
+Normal	Normaali
+Attention	Huomio
+Warning	Varoitus
+Tap to read	Lue napauttamalla
+max %1$s	enint. %1$s
+warming up	lämpenee
+keep below %1$s rpm	pysy alle %1$s r/min
+Engine	Moottori
+Electrical & codes	Sähköt ja koodit
+Six values on the car screen, as tiles or as a list, with Log and Codes buttons. Tap a value on the car screen for its trip lowest and highest. Changes show up straight away.	Kuusi arvoa auton näytöllä, ruutuina tai listana, Loki- ja Koodit-painikkeilla. Napauta arvoa autossa nähdäksesi matkan alimman ja ylimmän. Muutokset näkyvät heti.
+Car screen layout	Auton näytön asettelu
+Tiles	Ruudut
+List	Lista
+Warnings on the car screen	Varoitukset auton näytöllä
+A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	Koko näytön varoitus, kun moottori kuumenee tai akku lakkaa latautumasta. Jokainen ongelma näytetään kerran, kunnes napautat OK.
+cold	kylmä

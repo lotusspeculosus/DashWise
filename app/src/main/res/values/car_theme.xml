@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android Auto: the app's accent on the car screen (buttons, app icon chip). Amber reads well
+         on the car's dark background (contrast > 4.5:1). Used only by the Android Auto build. -->
+    <style name="CarAppTheme">
+        <item name="carColorPrimary">#FF9A3C</item>
+        <item name="carColorPrimaryDark">#C46A14</item>
+        <item name="carColorSecondary">#3CC8FF</item>
+        <item name="carColorSecondaryDark">#1C8FBF</item>
+    </style>
+</resources>

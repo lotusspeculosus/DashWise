@@ -4,6 +4,24 @@ All notable changes to DashWise. Newest first.
 
 ## Unreleased
 
+### New
+- **New car screen** (Android Auto). Pick **Tiles** or **List** in Settings → Android Auto:
+  - Tiles: the name on top, the value below, and an icon coloured by status.
+  - List: two sections (Engine, Electrical & codes), each value with *Normal* / *Attention* /
+    *Warning* in colour, plus a Trouble codes row.
+  - Tap a value for details: now, and the lowest and highest of this trip.
+  - Warm-up mode inside the main screen: the temperature turns blue with *cold*, the RPM
+    shows the limit (*max 3000*).
+  - **Warnings on the car screen**: engine hot (coolant 110 °C, oil 135 °C), battery not charging,
+    voltage too high. Each problem shows once and stays until you tap OK. Can be switched off.
+  - Amber accent on the car screen.
+
+### Changed
+- The car screen no longer draws the numbers as pictures. It uses Android Auto's own text, which
+  follows Google's rules for car apps.
+- Car-screen tiles use Android Auto's default size, so both rows fit on an 800 × 480 screen.
+- The turbo cool-down text on the car screen is shorter, so it is no longer cut off.
+
 ### Fixed
 - **Battery false alarms in the car check** (found on real drives):
   - "Battery voltage … while driving" came from the last seconds of a trip after the engine had

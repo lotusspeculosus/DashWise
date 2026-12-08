@@ -1,4 +1,4 @@
-# DashWise sv – generated, 880/892 strings. Native review welcome.
+# DashWise sv – generated, 908/920 strings. Native review welcome.
 No stored trouble codes.	Inga sparade felkoder.
 Could not read codes: %1$s	Kunde inte läsa koder: %1$s
 Your car	Din bil
@@ -474,7 +474,7 @@ Reset peaks	Återställ toppar
 Adapter, scanning, auto-connect, simulator	Adapter, sökning, automatisk anslutning, simulator
 Google sign-in, uploading, download or delete your data	Google-inloggning, uppladdning, ladda ner eller radera dina data
 Automatic trips, cool-down timer, warm-up guide, lock while driving	Automatiska resor, nedkylningstimer, uppvärmningsguide, lås under körning
-The six cards on the car screen	De sex korten på bilskärmen
+Car screen: tiles or list, warnings	Bilskärmen: rutor eller lista, varningar
 Night mode, dimming, metric or imperial	Nattläge, dämpning, metriskt eller imperiskt
 Several cars, each with its own trips and settings, recognised by VIN	Flera bilar, var och en med egna resor och inställningar, igenkända via VIN
 Oil change and service reminders, odometer, service history	Påminnelser om oljebyte och service, mätarställning, servicehistorik
@@ -576,7 +576,7 @@ DashWise · %1$s	DashWise · %1$s
 Codes	Koder
 Trip	Resa
 OK to switch off	OK att stänga av
-\nYou drove hard just now. Let the engine idle before switching off.	\nDu körde hårt nyss. Låt motorn gå på tomgång innan du stänger av.
+\nLet the engine idle before switching off.	\nLåt motorn gå på tomgång innan du stänger av.
 Clearing codes	Radera koder
 Not possible: the app only reads (safety whitelist).	Inte möjligt: appen läser bara (säkerhetslista).
 This trip	Denna resa
@@ -879,3 +879,31 @@ UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (a
 Reinstall	Installera om
 ignition on %.1f V	tändning på %.1f V
 Ignition on %.1f V	Tändning på %.1f V
+Lowest %1$s · highest %2$s	Lägst %1$s · högst %2$s
+Ready at %1$s	Klar vid %1$s
+Now	Nu
+Coolant %1$s	Kylvätska %1$s
+Engine running hot. Drive gently. If it keeps rising, stop safely and switch off.	Motorn är för varm. Kör lugnt. Stiger det, stanna säkert och stäng av.
+Oil %1$s	Olja %1$s
+The oil is very hot. Drive gently for a few minutes so it can cool down.	Oljan är mycket varm. Kör lugnt några minuter så att den svalnar.
+Battery not charging	Batteriet laddas inte
+%1$s with the engine running: the alternator may not be charging. Get it checked.	%1$s med motorn igång: generatorn laddar kanske inte. Låt kontrollera.
+Voltage too high	För hög spänning
+%1$s with the engine running. This can harm the battery. Get the charging checked.	%1$s med motorn igång. Skadar batteriet. Låt kontrollera laddningen.
+Show values	Visa värden
+Normal	Normal
+Attention	Obs
+Warning	Varning
+Tap to read	Tryck för att läsa
+max %1$s	max %1$s
+warming up	värms upp
+keep below %1$s rpm	håll under %1$s varv/min
+Engine	Motor
+Electrical & codes	El & koder
+Six values on the car screen, as tiles or as a list, with Log and Codes buttons. Tap a value on the car screen for its trip lowest and highest. Changes show up straight away.	Sex värden på bilskärmen, som rutor eller lista, med knapparna Logg och Koder. Tryck på ett värde i bilen för resans lägsta och högsta. Ändringar syns direkt.
+Car screen layout	Layout på bilskärmen
+Tiles	Rutor
+List	Lista
+Warnings on the car screen	Varningar på bilskärmen
+A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	En helskärmsvarning när motorn går varm eller batteriet slutar laddas. Varje problem visas en gång, tills du trycker OK.
+cold	kall

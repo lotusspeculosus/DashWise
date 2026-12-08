@@ -1,4 +1,4 @@
-# DashWise el – generated, 880/892 strings. Native review welcome.
+# DashWise el – generated, 908/920 strings. Native review welcome.
 No stored trouble codes.	Δεν υπάρχουν αποθηκευμένοι κωδικοί σφαλμάτων.
 Could not read codes: %1$s	Η ανάγνωση των κωδικών απέτυχε: %1$s
 Your car	Το αυτοκίνητό σας
@@ -474,7 +474,7 @@ Reset peaks	Επαναφορά κορυφών
 Adapter, scanning, auto-connect, simulator	Προσαρμογέας, αναζήτηση, αυτόματη σύνδεση, προσομοιωτής
 Google sign-in, uploading, download or delete your data	Σύνδεση Google, μεταφόρτωση, λήψη ή διαγραφή δεδομένων
 Automatic trips, cool-down timer, warm-up guide, lock while driving	Αυτόματες διαδρομές, χρονόμετρο ψύξης, οδηγός προθέρμανσης, κλείδωμα κατά την οδήγηση
-The six cards on the car screen	Έξι κάρτες στην οθόνη του αυτοκινήτου
+Car screen: tiles or list, warnings	Οθόνη αυτοκινήτου: πλακίδια ή λίστα, προειδοποιήσεις
 Night mode, dimming, metric or imperial	Νυχτερινή λειτουργία, χαμήλωμα, μετρικό ή αγγλοσαξονικό
 Several cars, each with its own trips and settings, recognised by VIN	Πολλά αυτοκίνητα, το καθένα με δικές του διαδρομές και ρυθμίσεις, αναγνωρίζονται από το VIN
 Oil change and service reminders, odometer, service history	Υπενθυμίσεις αλλαγής λαδιού και σέρβις, χιλιομετρητής, ιστορικό σέρβις
@@ -576,7 +576,7 @@ DashWise · %1$s	DashWise · %1$s
 Codes	Κωδικοί
 Trip	Διαδρομή
 OK to switch off	Μπορείτε να σβήσετε
-\nYou drove hard just now. Let the engine idle before switching off.	\nΜόλις οδηγήσατε δυναμικά. Αφήστε τον κινητήρα στο ρελαντί πριν τον σβήσετε.
+\nLet the engine idle before switching off.	\nΆφησε τον κινητήρα στο ρελαντί πριν τον σβήσεις.
 Clearing codes	Διαγραφή κωδικών
 Not possible: the app only reads (safety whitelist).	Δεν είναι δυνατό: η εφαρμογή μόνο διαβάζει (λίστα ασφαλείας).
 This trip	Αυτή η διαδρομή
@@ -879,3 +879,31 @@ UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (a
 Reinstall	Επανεγκατάσταση
 ignition on %.1f V	μίζα ανοιχτή %.1f V
 Ignition on %.1f V	Μίζα ανοιχτή %.1f V
+Lowest %1$s · highest %2$s	Ελάχιστη %1$s · μέγιστη %2$s
+Ready at %1$s	Έτοιμο στους %1$s
+Now	Τώρα
+Coolant %1$s	Ψυκτικό %1$s
+Engine running hot. Drive gently. If it keeps rising, stop safely and switch off.	Ο κινητήρας ζεσταίνεται. Οδήγησε ήπια. Αν ανεβαίνει, σταμάτα με ασφάλεια και σβήσ' τον.
+Oil %1$s	Λάδι %1$s
+The oil is very hot. Drive gently for a few minutes so it can cool down.	Το λάδι είναι πολύ ζεστό. Οδήγησε ήπια για λίγα λεπτά ώστε να κρυώσει.
+Battery not charging	Η μπαταρία δεν φορτίζει
+%1$s with the engine running: the alternator may not be charging. Get it checked.	%1$s με αναμμένο κινητήρα: ο εναλλάκτης ίσως δεν φορτίζει. Έλεγξέ το.
+Voltage too high	Πολύ υψηλή τάση
+%1$s with the engine running. This can harm the battery. Get the charging checked.	%1$s με αναμμένο κινητήρα. Βλάπτει την μπαταρία. Έλεγξε τη φόρτιση.
+Show values	Εμφάνιση τιμών
+Normal	Κανονικό
+Attention	Προσοχή
+Warning	Προειδοποίηση
+Tap to read	Πάτησε για ανάγνωση
+max %1$s	μέγ. %1$s
+warming up	ζεσταίνεται
+keep below %1$s rpm	κάτω από %1$s σ.α.λ.
+Engine	Κινητήρας
+Electrical & codes	Ηλεκτρικά & κωδικοί
+Six values on the car screen, as tiles or as a list, with Log and Codes buttons. Tap a value on the car screen for its trip lowest and highest. Changes show up straight away.	Έξι τιμές στην οθόνη του αυτοκινήτου, ως πλακίδια ή ως λίστα, με τα κουμπιά Καταγραφή και Κωδικοί. Πάτησε μια τιμή στο αυτοκίνητο για την ελάχιστη και μέγιστη της διαδρομής. Οι αλλαγές φαίνονται αμέσως.
+Car screen layout	Διάταξη στην οθόνη του αυτοκινήτου
+Tiles	Πλακίδια
+List	Λίστα
+Warnings on the car screen	Προειδοποιήσεις στην οθόνη του αυτοκινήτου
+A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	Προειδοποίηση σε πλήρη οθόνη όταν ο κινητήρας υπερθερμαίνεται ή η μπαταρία σταματά να φορτίζει. Κάθε πρόβλημα εμφανίζεται μία φορά, μέχρι να πατήσεις OK.
+cold	κρύο

@@ -58,7 +58,7 @@ enum class SettingsPage(val title: String, val subtitle: String, val inList: Boo
     CONNECTION("Connection", t("Adapter, scanning, auto-connect, simulator")),
     CLOUD(t("Cloud backup"), t("Google sign-in, uploading, download or delete your data")),
     DRIVING("Driving", t("Automatic trips, cool-down timer, warm-up guide, lock while driving")),
-    ANDROID_AUTO(t("Android Auto"), t("The six cards on the car screen"), inList = com.dashwise.BuildConfig.ENABLE_ANDROID_AUTO),
+    ANDROID_AUTO(t("Android Auto"), t("Car screen: tiles or list, warnings"), inList = com.dashwise.BuildConfig.ENABLE_ANDROID_AUTO),
     DISPLAY("Display", t("Night mode, dimming, metric or imperial")),
     CARS("Cars", t("Several cars, each with its own trips and settings, recognised by VIN")),
     MAINTENANCE("Maintenance", t("Oil change and service reminders, odometer, service history")),

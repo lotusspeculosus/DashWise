@@ -1,4 +1,4 @@
-# DashWise et – generated, 880/892 strings. Native review welcome.
+# DashWise et – generated, 908/920 strings. Native review welcome.
 No stored trouble codes.	Salvestatud veakoode pole.
 Could not read codes: %1$s	Koodide lugemine ebaõnnestus: %1$s
 Your car	Sinu auto
@@ -474,7 +474,7 @@ Reset peaks	Lähtesta tipud
 Adapter, scanning, auto-connect, simulator	Adapter, otsing, automaatne ühendus, simulaator
 Google sign-in, uploading, download or delete your data	Google’i sisselogimine, üleslaadimine, andmete allalaadimine või kustutamine
 Automatic trips, cool-down timer, warm-up guide, lock while driving	Automaatsed sõidud, jahutustaimer, soojenemisjuhend, lukustus sõidu ajal
-The six cards on the car screen	Kuus kaarti auto ekraanil
+Car screen: tiles or list, warnings	Auto ekraan: ruudud või loend, hoiatused
 Night mode, dimming, metric or imperial	Öörežiim, tumendamine, meetriline või inglise
 Several cars, each with its own trips and settings, recognised by VIN	Mitu autot, igaühel oma sõidud ja seaded, tuvastatakse VIN-i järgi
 Oil change and service reminders, odometer, service history	Õlivahetuse ja hoolduse meeldetuletused, läbisõit, hooldusajalugu
@@ -576,7 +576,7 @@ DashWise · %1$s	DashWise · %1$s
 Codes	Koodid
 Trip	Sõit
 OK to switch off	Võib välja lülitada
-\nYou drove hard just now. Let the engine idle before switching off.	\nSõitsid just kiiresti. Lase mootoril enne väljalülitamist tühikäigul töötada.
+\nLet the engine idle before switching off.	\nLase mootoril enne väljalülitamist tühikäigul töötada.
 Clearing codes	Koodide kustutamine
 Not possible: the app only reads (safety whitelist).	Pole võimalik: rakendus ainult loeb (ohutusloend).
 This trip	See sõit
@@ -879,3 +879,31 @@ UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (a
 Reinstall	Paigalda uuesti
 ignition on %.1f V	süüde sees %.1f V
 Ignition on %.1f V	Süüde sees %.1f V
+Lowest %1$s · highest %2$s	Madalaim %1$s · kõrgeim %2$s
+Ready at %1$s	Valmis %1$s juures
+Now	Praegu
+Coolant %1$s	Jahutusvedelik %1$s
+Engine running hot. Drive gently. If it keeps rising, stop safely and switch off.	Mootor on kuum. Sõida rahulikult. Kui tõuseb, peatu ohutult ja lülita välja.
+Oil %1$s	Õli %1$s
+The oil is very hot. Drive gently for a few minutes so it can cool down.	Õli on väga kuum. Sõida mõni minut rahulikult, et see jahtuks.
+Battery not charging	Aku ei lae
+%1$s with the engine running: the alternator may not be charging. Get it checked.	%1$s töötava mootoriga: generaator ei pruugi laadida. Lase kontrollida.
+Voltage too high	Pinge liiga kõrge
+%1$s with the engine running. This can harm the battery. Get the charging checked.	%1$s töötava mootoriga. Kahjustab akut. Lase laadimist kontrollida.
+Show values	Näita väärtusi
+Normal	Normaalne
+Attention	Tähelepanu
+Warning	Hoiatus
+Tap to read	Puuduta lugemiseks
+max %1$s	max %1$s
+warming up	soojeneb
+keep below %1$s rpm	püsi alla %1$s p/min
+Engine	Mootor
+Electrical & codes	Elekter ja koodid
+Six values on the car screen, as tiles or as a list, with Log and Codes buttons. Tap a value on the car screen for its trip lowest and highest. Changes show up straight away.	Kuus väärtust auto ekraanil, ruutudena või loendina, nuppudega Logi ja Koodid. Puuduta autos väärtust, et näha sõidu madalaimat ja kõrgeimat. Muudatused ilmuvad kohe.
+Car screen layout	Paigutus auto ekraanil
+Tiles	Ruudud
+List	Loend
+Warnings on the car screen	Hoiatused auto ekraanil
+A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	Täisekraani hoiatus, kui mootor kuumeneb üle või aku lakkab laadimast. Iga probleem kuvatakse üks kord, kuni puudutad OK.
+cold	külm
