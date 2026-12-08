@@ -2,7 +2,7 @@
 
 All notable changes to DashWise. Newest first.
 
-## Unreleased
+## 1.2.1 – 2026-12-08
 
 ### New
 - **Send connection report.** When the engine won't answer, Settings → Connection has a button that
