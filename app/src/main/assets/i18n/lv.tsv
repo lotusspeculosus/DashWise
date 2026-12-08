@@ -1,4 +1,4 @@
-# DashWise lv – generated, 908/920 strings. Native review welcome.
+# DashWise lv – generated, 910/922 strings. Native review welcome.
 No stored trouble codes.	Nav saglabātu kļūdu kodu.
 Could not read codes: %1$s	Kodu nolasīšana neizdevās: %1$s
 Your car	Jūsu auto
@@ -907,3 +907,5 @@ List	Saraksts
 Warnings on the car screen	Brīdinājumi auto ekrānā
 A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	Pilnekrāna brīdinājums, kad dzinējs pārkarst vai akumulators pārstāj uzlādēties. Katra problēma tiek parādīta vienreiz, līdz pieskaries OK.
 cold	auksts
+Preview of the car screen	Auto ekrāna priekšskatījums
+Tap a value on the car screen for details. Each car draws the screen a little differently.	Auto pieskaries vērtībai, lai redzētu detaļas. Katrs auto zīmē ekrānu nedaudz citādi.

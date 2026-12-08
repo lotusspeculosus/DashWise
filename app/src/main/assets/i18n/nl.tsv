@@ -1,4 +1,4 @@
-# DashWise nl – generated, 908/920 strings. Native review welcome.
+# DashWise nl – generated, 910/922 strings. Native review welcome.
 No stored trouble codes.	Geen opgeslagen foutcodes.
 Could not read codes: %1$s	Kon codes niet lezen: %1$s
 Your car	Je auto
@@ -907,3 +907,5 @@ List	Lijst
 Warnings on the car screen	Waarschuwingen op het autoscherm
 A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	Een schermvullende waarschuwing als de motor te heet wordt of de accu niet meer laadt. Elk probleem verschijnt één keer, tot je op OK tikt.
 cold	koud
+Preview of the car screen	Voorbeeld van het autoscherm
+Tap a value on the car screen for details. Each car draws the screen a little differently.	Tik in de auto op een waarde voor details. Elke auto tekent het scherm net iets anders.

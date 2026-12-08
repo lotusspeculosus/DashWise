@@ -1,4 +1,4 @@
-# DashWise el – generated, 908/920 strings. Native review welcome.
+# DashWise el – generated, 910/922 strings. Native review welcome.
 No stored trouble codes.	Δεν υπάρχουν αποθηκευμένοι κωδικοί σφαλμάτων.
 Could not read codes: %1$s	Η ανάγνωση των κωδικών απέτυχε: %1$s
 Your car	Το αυτοκίνητό σας
@@ -907,3 +907,5 @@ List	Λίστα
 Warnings on the car screen	Προειδοποιήσεις στην οθόνη του αυτοκινήτου
 A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	Προειδοποίηση σε πλήρη οθόνη όταν ο κινητήρας υπερθερμαίνεται ή η μπαταρία σταματά να φορτίζει. Κάθε πρόβλημα εμφανίζεται μία φορά, μέχρι να πατήσεις OK.
 cold	κρύο
+Preview of the car screen	Προεπισκόπηση της οθόνης του αυτοκινήτου
+Tap a value on the car screen for details. Each car draws the screen a little differently.	Πάτησε μια τιμή στο αυτοκίνητο για λεπτομέρειες. Κάθε αυτοκίνητο σχεδιάζει την οθόνη λίγο διαφορετικά.

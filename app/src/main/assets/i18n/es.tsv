@@ -1,4 +1,4 @@
-# DashWise es – generated, 908/920 strings. Native review welcome.
+# DashWise es – generated, 910/922 strings. Native review welcome.
 No stored trouble codes.	No hay códigos de avería guardados.
 Could not read codes: %1$s	No se pudieron leer los códigos: %1$s
 Your car	Tu coche
@@ -907,3 +907,5 @@ List	Lista
 Warnings on the car screen	Avisos en la pantalla del coche
 A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	Un aviso a pantalla completa cuando el motor se calienta o la batería deja de cargar. Cada problema se muestra una vez, hasta que tocas OK.
 cold	frío
+Preview of the car screen	Vista previa de la pantalla del coche
+Tap a value on the car screen for details. Each car draws the screen a little differently.	Toca un valor en el coche para ver detalles. Cada coche dibuja la pantalla un poco distinta.

@@ -1,4 +1,4 @@
-# DashWise ro – generated, 908/920 strings. Native review welcome.
+# DashWise ro – generated, 910/922 strings. Native review welcome.
 No stored trouble codes.	Niciun cod de eroare memorat.
 Could not read codes: %1$s	Citirea codurilor a eșuat: %1$s
 Your car	Mașina ta
@@ -907,3 +907,5 @@ List	Listă
 Warnings on the car screen	Avertismente pe ecranul mașinii
 A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	Un avertisment pe tot ecranul când motorul se încălzește prea tare sau bateria nu se mai încarcă. Fiecare problemă apare o dată, până atingi OK.
 cold	rece
+Preview of the car screen	Previzualizarea ecranului mașinii
+Tap a value on the car screen for details. Each car draws the screen a little differently.	Atinge o valoare în mașină pentru detalii. Fiecare mașină desenează ecranul puțin diferit.

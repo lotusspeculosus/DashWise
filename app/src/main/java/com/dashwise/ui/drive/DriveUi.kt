@@ -115,8 +115,8 @@ class DriveViewModel(app: Application) : AndroidViewModel(app) {
     fun isSupported(s: com.dashwise.obd.Signal) = c.live.isSupported(s)
     val sessionState = c.session.state
 
-    /** The car-screen tiles with live values (same code as the car), for the preview. */
-    fun previewTiles(ids: List<String>): List<com.dashwise.auto.CarTile> = com.dashwise.auto.CarTiles.build(c, ids)
+    /** The main car screen as the car would get it now (for the preview in Settings → Android Auto). */
+    internal fun previewScreen(): com.dashwise.auto.StatusScreen.Shown.Live = com.dashwise.auto.CarScreenModel.live(c)
     fun setAutoTile(index: Int, id: String) = c.layouts.setAutoTile(index, id)
     fun resetAutoTiles() = c.layouts.resetAutoTiles()
     // Fuel settings belong to the active car (Settings → Cars).
@@ -562,14 +562,15 @@ fun AutoTilesCard(vm: DriveViewModel) {
 }
 
 /**
- * Rough preview of the car screen: the same six texts the car gets (live when connected, dashes
- * otherwise). Android Auto lays out the real grid itself.
+ * Preview of the car screen in the chosen layout, drawn from the same items the car gets (live values
+ * when connected, dashes otherwise). Android Auto lays out the real screen itself.
  */
 @Composable
 private fun AutoPreview(vm: DriveViewModel, list: Boolean) {
     val session by vm.sessionState.collectAsStateWithLifecycle()
     val live = session is com.dashwise.elm.ObdSession.State.Ready
     val autoTiles by vm.autoTiles.collectAsStateWithLifecycle()
+    val warm by vm.warmUp.collectAsStateWithLifecycle()
     var tick by remember { androidx.compose.runtime.mutableIntStateOf(0) }
     LaunchedEffect(live) {
         while (live) {
@@ -577,53 +578,18 @@ private fun AutoPreview(vm: DriveViewModel, list: Boolean) {
             tick++
         }
     }
-    val tiles = remember(autoTiles, live, tick) { vm.previewTiles(autoTiles) }
+    val shown = remember(autoTiles, live, tick, list, warm) { vm.previewScreen() }
     Text(
         if (live) t("Live – what the car screen shows") else t("Connect to the car to see your own values"),
         style = MaterialTheme.typography.labelMedium, color = if (live) Palette.Ok else Palette.TextDim,
     )
     Spacer(Modifier.height(8.dp))
-    val shape = androidx.compose.foundation.shape.RoundedCornerShape(10.dp)
-    fun statusColor(sev: Float?) = when (com.dashwise.auto.bucket(sev)) {
-        1 -> Palette.Ok
-        2 -> Palette.Warn
-        3 -> Palette.Alarm
-        else -> Palette.TextDim
-    }
-    if (list) {
-        androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().clip(shape).border(1.dp, Palette.Outline, shape).padding(horizontal = 12.dp, vertical = 4.dp)) {
-            tiles.forEach { tile ->
-                androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
-                    Text(tile.label, style = MaterialTheme.typography.bodyLarge, color = if (tile.supported) Palette.Text else Palette.TextFaint, maxLines = 1)
-                    val word = com.dashwise.auto.statusWord(com.dashwise.auto.bucket(tile.severity))
-                    Row {
-                        Text(if (tile.supported) tile.title else t("Not supported by this car"), style = MaterialTheme.typography.bodySmall, color = Palette.TextDim)
-                        if (tile.supported && word != null) Text(" · $word", style = MaterialTheme.typography.bodySmall, color = statusColor(tile.severity))
-                    }
-                }
-            }
-        }
-        return
-    }
-    tiles.chunked(3).forEach { row ->
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
-            row.forEach { tile ->
-                androidx.compose.foundation.layout.Column(
-                    Modifier
-                        .weight(1f)
-                        .clip(shape)
-                        .border(1.dp, Palette.Outline, shape)
-                        .padding(10.dp),
-                ) {
-                    Text(tile.label, style = MaterialTheme.typography.titleSmall, color = if (tile.supported) Palette.Text else Palette.TextFaint, maxLines = 1)
-                    Text(
-                        if (tile.supported) tile.title else t("Not supported by this car"),
-                        style = MaterialTheme.typography.bodyMedium, color = if (tile.supported) statusColor(tile.severity).takeIf { tile.severity != null } ?: Palette.TextDim else Palette.TextFaint, maxLines = 2,
-                    )
-                }
-            }
-        }
-    }
+    CarScreenPreview(shown)
+    Spacer(Modifier.height(4.dp))
+    Text(
+        t("Tap a value on the car screen for details. Each car draws the screen a little differently."),
+        style = MaterialTheme.typography.bodySmall, color = Palette.TextFaint,
+    )
 }
 
 /** Which six values the Android Auto grid shows. */

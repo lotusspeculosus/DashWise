@@ -1,4 +1,4 @@
-# DashWise et – generated, 908/920 strings. Native review welcome.
+# DashWise et – generated, 910/922 strings. Native review welcome.
 No stored trouble codes.	Salvestatud veakoode pole.
 Could not read codes: %1$s	Koodide lugemine ebaõnnestus: %1$s
 Your car	Sinu auto
@@ -907,3 +907,5 @@ List	Loend
 Warnings on the car screen	Hoiatused auto ekraanil
 A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	Täisekraani hoiatus, kui mootor kuumeneb üle või aku lakkab laadimast. Iga probleem kuvatakse üks kord, kuni puudutad OK.
 cold	külm
+Preview of the car screen	Auto ekraani eelvaade
+Tap a value on the car screen for details. Each car draws the screen a little differently.	Puuduta autos väärtust, et näha üksikasju. Iga auto joonistab ekraani veidi erinevalt.

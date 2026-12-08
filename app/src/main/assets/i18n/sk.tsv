@@ -1,4 +1,4 @@
-# DashWise sk – generated, 908/920 strings. Native review welcome.
+# DashWise sk – generated, 910/922 strings. Native review welcome.
 No stored trouble codes.	Žiadne uložené chybové kódy.
 Could not read codes: %1$s	Načítanie kódov zlyhalo: %1$s
 Your car	Vaše auto
@@ -907,3 +907,5 @@ List	Zoznam
 Warnings on the car screen	Varovania na displeji auta
 A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	Varovanie na celú obrazovku, keď sa motor prehrieva alebo sa batéria prestane nabíjať. Každý problém sa zobrazí raz, kým neťuknete na OK.
 cold	studený
+Preview of the car screen	Náhľad displeja auta
+Tap a value on the car screen for details. Each car draws the screen a little differently.	Ťuknite v aute na hodnotu pre podrobnosti. Každé auto kreslí obrazovku trochu inak.

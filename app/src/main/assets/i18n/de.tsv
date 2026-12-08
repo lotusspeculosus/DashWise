@@ -1,4 +1,4 @@
-# DashWise de – generated, 908/920 strings. Native review welcome.
+# DashWise de – generated, 910/922 strings. Native review welcome.
 No stored trouble codes.	Keine gespeicherten Fehlercodes.
 Could not read codes: %1$s	Codes konnten nicht gelesen werden: %1$s
 Your car	Dein Auto
@@ -907,3 +907,5 @@ List	Liste
 Warnings on the car screen	Warnungen auf dem Autodisplay
 A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	Eine Vollbild-Warnung, wenn der Motor zu heiß wird oder die Batterie nicht mehr lädt. Jedes Problem erscheint einmal, bis du auf OK tippst.
 cold	kalt
+Preview of the car screen	Vorschau des Autodisplays
+Tap a value on the car screen for details. Each car draws the screen a little differently.	Tippe im Auto auf einen Wert für Details. Jedes Auto zeichnet den Bildschirm etwas anders.

@@ -1,4 +1,4 @@
-# DashWise lt – generated, 908/920 strings. Native review welcome.
+# DashWise lt – generated, 910/922 strings. Native review welcome.
 No stored trouble codes.	Išsaugotų klaidų kodų nėra.
 Could not read codes: %1$s	Nepavyko nuskaityti kodų: %1$s
 Your car	Jūsų automobilis
@@ -907,3 +907,5 @@ List	Sąrašas
 Warnings on the car screen	Įspėjimai automobilio ekrane
 A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	Viso ekrano įspėjimas, kai variklis perkaista arba akumuliatorius nustoja krautis. Kiekviena problema rodoma vieną kartą, kol bakstelėsi OK.
 cold	šaltas
+Preview of the car screen	Automobilio ekrano peržiūra
+Tap a value on the car screen for details. Each car draws the screen a little differently.	Automobilyje bakstelėk reikšmę, kad pamatytum išsamiau. Kiekvienas automobilis ekraną piešia šiek tiek kitaip.

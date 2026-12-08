@@ -15,6 +15,9 @@ All notable changes to DashWise. Newest first.
   - **Warnings on the car screen**: engine hot (coolant 110 °C, oil 135 °C), battery not charging,
     voltage too high. Each problem shows once and stays until you tap OK. Can be switched off.
   - Amber accent on the car screen.
+  - **Car screen preview** in Settings → Android Auto: header with Log and Codes, the icons, colours
+    and warm-up state, in the chosen layout, with live values when connected. Drawn from the same
+    data as the car screen, so the two always match.
 
 ### Changed
 - The car screen no longer draws the numbers as pictures. It uses Android Auto's own text, which

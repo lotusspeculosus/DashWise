@@ -1,4 +1,4 @@
-# DashWise ga – generated, 908/920 strings. Native review welcome.
+# DashWise ga – generated, 910/922 strings. Native review welcome.
 No stored trouble codes.	Níl aon chóid earráide stóráilte.
 Could not read codes: %1$s	Theip ar léamh na gcód: %1$s
 Your car	Do charr
@@ -907,3 +907,5 @@ List	Liosta
 Warnings on the car screen	Rabhaidh ar scáileán an chairr
 A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	Rabhadh lánscáileáin nuair a théann an t-inneall ró-the nó nuair a stopann an ceallra ag luchtú. Taispeántar gach fadhb uair amháin, go dtí go dtapálann tú OK.
 cold	fuar
+Preview of the car screen	Réamhamharc ar scáileán an chairr
+Tap a value on the car screen for details. Each car draws the screen a little differently.	Tapáil luach sa charr le haghaidh sonraí. Tarraingíonn gach carr an scáileán beagán difriúil.

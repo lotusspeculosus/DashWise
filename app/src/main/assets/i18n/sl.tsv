@@ -1,4 +1,4 @@
-# DashWise sl – generated, 908/920 strings. Native review welcome.
+# DashWise sl – generated, 910/922 strings. Native review welcome.
 No stored trouble codes.	Ni shranjenih kod napak.
 Could not read codes: %1$s	Branje kod ni uspelo: %1$s
 Your car	Vaš avto
@@ -907,3 +907,5 @@ List	Seznam
 Warnings on the car screen	Opozorila na zaslonu avtomobila
 A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	Opozorilo čez cel zaslon, ko se motor pregreva ali se akumulator neha polniti. Vsaka težava se prikaže enkrat, dokler ne tapnete OK.
 cold	hladen
+Preview of the car screen	Predogled zaslona avtomobila
+Tap a value on the car screen for details. Each car draws the screen a little differently.	V avtu tapnite vrednost za podrobnosti. Vsak avto izriše zaslon malo drugače.

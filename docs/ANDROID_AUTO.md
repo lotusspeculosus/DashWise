@@ -29,6 +29,9 @@ builds did, and that crashed Android Auto on a real head unit.)
   - **List**: rows in two fixed sections, *Engine* and *Electrical & codes*, with the value and a
     coloured status word (*Normal* / *Attention* / *Warning*) and a *Trouble codes* row. If the car
     allows only 6 rows, the codes row is left out (the Codes button stays in the header).
+- **Preview on the phone** (Settings → Android Auto): a picture of the main car screen in the chosen
+  layout, drawn from the same items the car gets (`CarScreenModel`), live when connected. Tiles keep
+  the car's 800 × 440 shape; the list shows all rows (the car scrolls).
 - **Tap any value** for its details: now, and the lowest and highest of this trip.
 - **Warm-up** (cold engine, Suzuki features on): shown inside the main screen, never as an extra
   screen. The temperature tile turns blue with *cold*, the RPM tile shows *max 3000*; in the

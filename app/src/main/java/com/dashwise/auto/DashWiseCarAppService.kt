@@ -237,9 +237,6 @@ internal fun tileIcon(id: String): Int = when (id) {
     else -> R.drawable.ic_auto_gauge
 }
 
-/** Values that go into the "Electrical & codes" section of the list layout. */
-private val ELECTRICAL = setOf("battery", Signals.ECU_VOLTAGE_ID)
-
 /** How many items the car allows in a list / grid (at least 6 on every Android Auto head unit). */
 internal fun contentLimit(ctx: CarContext, type: Int): Int = carGuard("content limit", { 6 }) {
     if (ctx.carAppApiLevel < 2) 6 else ctx.getCarService(ConstraintManager::class.java).getContentLimit(type)
@@ -370,23 +367,7 @@ class StatusScreen(ctx: CarContext, private val c: AppContainer) : Screen(ctx) {
                 else -> Shown.Offline(t("Connecting…"), t("Looking for the OBD adapter."), idle = false)
             }
         }
-        val ids = c.layouts.autoTiles.value
-        val tiles = CarTiles.build(c, ids).map { Shown.TileView(it.id, it.value, it.unit, it.label, bucket(it.severity), it.supported) }
-        val w = c.drive.warmUp.value
-        val warm = if ((w.level == WarmUp.Level.COLD || w.level == WarmUp.Level.WARMING) && w.temperature != null) {
-            val sourceId = if (w.source == "oil") {
-                listOf(Signals.OIL.id, Signals.OIL_PID_ID).firstOrNull { it in ids || fresh(it) != null } ?: Signals.OIL.id
-            } else "coolant"
-            Shown.Warm(w.source, sourceId, String.format(Locale.ROOT, "%.0f °C", w.temperature), w.rpmLimit)
-        } else null
-        val h = c.drive.health.value
-        val codes = when {
-            h?.dtcs == null -> t("Tap to read")
-            h.dtcs.isEmpty() -> t("None stored")
-            else -> h.dtcs.joinToString(", ")
-        }
-        val list = c.layouts.autoLayout.value == Prefs.AUTO_LAYOUT_LIST
-        return Shown.Live(list, tiles, c.logger.state.value.recording, warm, codes)
+        return CarScreenModel.live(c)
     }
 
     override fun onGetTemplate(): Template = carGuard("building the car screen", ::carErrorTemplate) {
@@ -443,31 +424,30 @@ class StatusScreen(ctx: CarContext, private val c: AppContainer) : Screen(ctx) {
         screenManager.push(DetailScreen(carContext, c, id))
     }
 
-    /** Warm-up: is [tile] the temperature the warm-up follows? */
-    private fun isWarmSource(tile: Shown.TileView, w: Shown.Warm?) =
-        w != null && (tile.id == w.sourceId || (w.source == "oil" && tile.id in setOf(Signals.OIL.id, Signals.OIL_PID_ID)))
+    private fun color(t: CarScreenModel.Tint): CarColor = when (t) {
+        CarScreenModel.Tint.GREEN -> CarColor.GREEN
+        CarScreenModel.Tint.YELLOW -> CarColor.YELLOW
+        CarScreenModel.Tint.RED -> CarColor.RED
+        CarScreenModel.Tint.BLUE -> CarColor.BLUE
+        CarScreenModel.Tint.GREY -> GREY
+        CarScreenModel.Tint.DEFAULT -> CarColor.DEFAULT
+    }
 
-    private fun rpmLimitText(limit: Int) = t("max %1\$s", limit.toString()) // no separator, like the rpm value
+    private fun open(target: CarScreenModel.Target) = when (target) {
+        is CarScreenModel.Target.Details -> openDetails(target.id)
+        CarScreenModel.Target.Codes -> openCodes()
+    }
 
     /** A: tiles. Title = the name, second line = the value, icon coloured by status. Tap = details. */
     private fun grid(s: Shown.Live): Template {
         val items = ItemList.Builder()
-        val max = contentLimit(carContext, ConstraintManager.CONTENT_LIMIT_TYPE_GRID)
-        for (tile in s.tiles.take(max)) {
-            val warmSource = isWarmSource(tile, s.warm)
-            val text = when {
-                !tile.supported -> t("Not supported by this car")
-                warmSource -> tile.valueText + " · " + t("cold") // short: a tile's second line fits ~14 characters
-                tile.id == "rpm" && s.warm?.limit != null -> tile.valueText + " · " + rpmLimitText(s.warm.limit)
-                else -> tile.valueText
-            }
-            val tint = if (warmSource && tile.supported) CarColor.BLUE else bucketColor(tile.color, tile.supported)
+        for (item in CarScreenModel.gridItems(s, contentLimit(carContext, ConstraintManager.CONTENT_LIMIT_TYPE_GRID))) {
             items.addItem(
                 GridItem.Builder()
-                    .setTitle(tile.label)
-                    .setText(text)
-                    .setImage(icon(carContext, tileIcon(tile.id), tint), GridItem.IMAGE_TYPE_LARGE)
-                    .setOnClickListener(safeClick("tile ${tile.id}") { openDetails(tile.id) })
+                    .setTitle(item.title)
+                    .setText(item.text)
+                    .setImage(icon(carContext, item.icon, color(item.tint)), GridItem.IMAGE_TYPE_LARGE)
+                    .setOnClickListener(safeClick("tile ${item.key}") { open(item.target) })
                     .build(),
             )
         }
@@ -483,61 +463,33 @@ class StatusScreen(ctx: CarContext, private val c: AppContainer) : Screen(ctx) {
     }
 
     /** "87 km/h · Normal" with the status word coloured. */
-    private fun valueWithStatus(tile: Shown.TileView, warmSource: Boolean): CharSequence {
-        if (!tile.supported) return t("Not supported by this car")
-        if (warmSource && tile.value != "—") return tile.valueText + " · " + t("cold")
-        val word = statusWord(tile.color) ?: return tile.valueText
-        val text = SpannableString(tile.valueText + " · " + word)
-        text.setSpan(ForegroundCarColorSpan.create(bucketColor(tile.color, true)), text.length - word.length, text.length, Spanned.SPAN_INCLUSIVE_EXCLUSIVE)
+    private fun rowText(item: CarScreenModel.Item): CharSequence {
+        val word = item.status ?: return item.text
+        val text = SpannableString(item.text + " · " + word)
+        text.setSpan(ForegroundCarColorSpan.create(color(item.statusTint)), text.length - word.length, text.length, Spanned.SPAN_INCLUSIVE_EXCLUSIVE)
         return text
     }
 
     /** B: status list in two fixed sections. Warm-up adds one row on top; section names never change. */
     private fun list(s: Shown.Live): Template {
-        val max = contentLimit(carContext, ConstraintManager.CONTENT_LIMIT_TYPE_LIST)
-        val engine = mutableListOf<Row>()
-        val electrical = mutableListOf<Row>()
-        var budget = max
-        s.warm?.let { w ->
-            val what = if (w.source == "oil") t("Oil %1\$s", w.temp) else t("Coolant %1\$s", w.temp)
-            val text = if (w.limit != null) what + " · " + t("keep below %1\$s rpm", w.limit.toString()) else what
-            engine += Row.Builder()
-                .setTitle(t("Warming up"))
-                .addText(text)
-                .setImage(icon(carContext, R.drawable.ic_auto_warm, CarColor.BLUE))
-                .setOnClickListener(safeClick("warm-up row") { openDetails(w.sourceId) })
-                .build()
-            budget--
-        }
-        // Rows for the values, then the codes row if there is room left.
-        val shownTiles = s.tiles.take(minOf(s.tiles.size, budget))
-        val codesFits = budget - shownTiles.size >= 1
-        for (tile in shownTiles) {
-            val row = Row.Builder()
-                .setTitle(tile.label)
-                .addText(valueWithStatus(tile, isWarmSource(tile, s.warm)))
-                .setImage(icon(carContext, tileIcon(tile.id), if (isWarmSource(tile, s.warm) && tile.supported) CarColor.BLUE else bucketColor(tile.color, tile.supported)))
-                .setOnClickListener(safeClick("row ${tile.id}") { openDetails(tile.id) })
-                .build()
-            if (tile.id in ELECTRICAL) electrical += row else engine += row
-        }
-        if (codesFits) {
-            electrical += Row.Builder()
-                .setTitle(t("Trouble codes"))
-                .addText(s.codes)
-                .setImage(icon(carContext, R.drawable.ic_auto_check, CarColor.DEFAULT))
-                .setOnClickListener(safeClick("codes row") { openCodes() })
-                .build()
-        }
+        val items = CarScreenModel.listItems(s, contentLimit(carContext, ConstraintManager.CONTENT_LIMIT_TYPE_LIST))
         val b = ListTemplate.Builder().setHeader(header(s))
-        fun section(rows: List<Row>, name: String) {
-            if (rows.isEmpty()) return
+        CarScreenModel.sectionNames.forEachIndexed { index, name ->
+            val rows = items.filter { it.section == index }
+            if (rows.isEmpty()) return@forEachIndexed
             val il = ItemList.Builder()
-            rows.forEach { il.addItem(it) }
+            for (item in rows) {
+                il.addItem(
+                    Row.Builder()
+                        .setTitle(item.title)
+                        .addText(rowText(item))
+                        .setImage(icon(carContext, item.icon, color(item.tint)))
+                        .setOnClickListener(safeClick("row ${item.key}") { open(item.target) })
+                        .build(),
+                )
+            }
             b.addSectionedList(SectionedItemList.create(il.build(), name))
         }
-        section(engine, t("Engine"))
-        section(electrical, t("Electrical & codes"))
         return b.build()
     }
 

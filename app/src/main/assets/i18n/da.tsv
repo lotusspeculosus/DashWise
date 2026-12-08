@@ -1,4 +1,4 @@
-# DashWise da – generated, 908/920 strings. Native review welcome.
+# DashWise da – generated, 910/922 strings. Native review welcome.
 No stored trouble codes.	Ingen gemte fejlkoder.
 Could not read codes: %1$s	Kunne ikke læse koder: %1$s
 Your car	Din bil
@@ -907,3 +907,5 @@ List	Liste
 Warnings on the car screen	Advarsler på bilskærmen
 A full-screen warning when the engine runs hot or the battery stops charging. Each problem shows once, until you tap OK.	En advarsel på hele skærmen, når motoren bliver for varm eller batteriet holder op med at lade. Hvert problem vises én gang, indtil du trykker OK.
 cold	kold
+Preview of the car screen	Eksempel på bilskærmen
+Tap a value on the car screen for details. Each car draws the screen a little differently.	Tryk på en værdi i bilen for detaljer. Hver bil tegner skærmen lidt forskelligt.
