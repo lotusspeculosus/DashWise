@@ -398,7 +398,7 @@ class LiveEngine(private val session: ObdSession, scope: CoroutineScope) {
         const val HISTORY = 90
 
         /** Always read while polling: trips, warm-up guide, cool-down timer and car check use them. */
-        val ESSENTIALS = setOf("rpm", "speed", "coolant", "iat", "boost", "map", "baro", "stft", "ltft", "battery", Signals.OIL_PID_ID, Signals.OIL.id, "fuel_lh")
+        val ESSENTIALS = setOf("rpm", "speed", "coolant", "iat", "boost", "map", "baro", "stft", "ltft", "battery", Signals.ECU_VOLTAGE_ID, Signals.OIL_PID_ID, Signals.OIL.id, "fuel_lh")
 
         /** How often the 21 00 engine block is read (oil temperature changes ≤ 1 °C per 2 s). */
         const val LOCAL_INTERVAL_MS = 2_000L

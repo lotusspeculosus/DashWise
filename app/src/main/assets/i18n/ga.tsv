@@ -1,4 +1,4 @@
-# DashWise ga – generated, 878/890 strings. Native review welcome.
+# DashWise ga – generated, 880/892 strings. Native review welcome.
 No stored trouble codes.	Níl aon chóid earráide stóráilte.
 Could not read codes: %1$s	Theip ar léamh na gcód: %1$s
 Your car	Do charr
@@ -877,3 +877,5 @@ The downloaded file did not match – nothing was installed.	Níor mheaitseáil 
 Reinstall DashWise	Athshuiteáil DashWise
 UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (allow it to install apps if Android asks). If it says Shizuku is not running, do step 2 again. Then connect the phone to the car again.	Osclaíonn UnknownAuto le DashWise luchtaithe: tapáil "Install DashWise for Android Auto" (ceadaigh an tsuiteáil má fhiafraíonn Android). Má deir sé nach bhfuil Shizuku ag rith, déan céim 2 arís. Ansin ceangail an fón leis an gcarr arís.
 Reinstall	Athshuiteáil
+ignition on %.1f V	adhaint ar siúl %.1f V
+Ignition on %.1f V	Adhaint ar siúl %.1f V

@@ -1,4 +1,4 @@
-# DashWise hr – generated, 878/890 strings. Native review welcome.
+# DashWise hr – generated, 880/892 strings. Native review welcome.
 No stored trouble codes.	Nema spremljenih kodova grešaka.
 Could not read codes: %1$s	Čitanje kodova nije uspjelo: %1$s
 Your car	Vaš automobil
@@ -877,3 +877,5 @@ The downloaded file did not match – nothing was installed.	Preuzeta datoteka s
 Reinstall DashWise	Ponovno instaliraj DashWise
 UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (allow it to install apps if Android asks). If it says Shizuku is not running, do step 2 again. Then connect the phone to the car again.	UnknownAuto se otvara s učitanim DashWiseom: dodirnite "Install DashWise for Android Auto" (dopustite instalaciju ako Android pita). Ako javi da Shizuku ne radi, ponovite korak 2. Zatim ponovno spojite telefon s autom.
 Reinstall	Ponovno instaliraj
+ignition on %.1f V	kontakt uključen %.1f V
+Ignition on %.1f V	Kontakt uključen %.1f V

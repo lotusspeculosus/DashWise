@@ -1,4 +1,4 @@
-# DashWise et – generated, 878/890 strings. Native review welcome.
+# DashWise et – generated, 880/892 strings. Native review welcome.
 No stored trouble codes.	Salvestatud veakoode pole.
 Could not read codes: %1$s	Koodide lugemine ebaõnnestus: %1$s
 Your car	Sinu auto
@@ -877,3 +877,5 @@ The downloaded file did not match – nothing was installed.	Allalaaditud fail e
 Reinstall DashWise	Paigalda DashWise uuesti
 UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (allow it to install apps if Android asks). If it says Shizuku is not running, do step 2 again. Then connect the phone to the car again.	UnknownAuto avaneb DashWise'iga: puuduta "Install DashWise for Android Auto" (luba paigaldamine, kui Android küsib). Kui see ütleb, et Shizuku ei tööta, tee samm 2 uuesti. Seejärel ühenda telefon uuesti autoga.
 Reinstall	Paigalda uuesti
+ignition on %.1f V	süüde sees %.1f V
+Ignition on %.1f V	Süüde sees %.1f V

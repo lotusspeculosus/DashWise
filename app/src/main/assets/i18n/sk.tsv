@@ -1,4 +1,4 @@
-# DashWise sk – generated, 878/890 strings. Native review welcome.
+# DashWise sk – generated, 880/892 strings. Native review welcome.
 No stored trouble codes.	Žiadne uložené chybové kódy.
 Could not read codes: %1$s	Načítanie kódov zlyhalo: %1$s
 Your car	Vaše auto
@@ -877,3 +877,5 @@ The downloaded file did not match – nothing was installed.	Stiahnutý súbor n
 Reinstall DashWise	Preinštalovať DashWise
 UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (allow it to install apps if Android asks). If it says Shizuku is not running, do step 2 again. Then connect the phone to the car again.	UnknownAuto sa otvorí s načítaným DashWise: ťuknite na "Install DashWise for Android Auto" (povoľte inštaláciu, ak sa Android opýta). Ak hlási, že Shizuku nebeží, zopakujte krok 2. Potom telefón znova pripojte k autu.
 Reinstall	Preinštalovať
+ignition on %.1f V	zapaľovanie zapnuté %.1f V
+Ignition on %.1f V	Zapaľovanie zapnuté %.1f V

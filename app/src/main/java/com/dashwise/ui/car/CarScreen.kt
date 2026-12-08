@@ -245,16 +245,18 @@ private fun HealthCard(vm: CarHomeViewModel, onOpenSettings: (SettingsPage) -> U
 
     SectionCard(title = t("Car health"), subtitle = if (liveHealth != null) t("From this engine start") else if (health != null) t("From your last drive") else t("Measured every time the engine starts")) {
         // Battery: from this start, else from the most recent drive that measured it.
-        val liveV = readings["battery"]?.takeIf { now - it.updatedAt < 20_000 }?.value
+        // The ECU's own voltage (PID 42) when the car has it – the adapter's reading is lower under load.
+        val liveV = (readings[com.dashwise.obd.Signals.ECU_VOLTAGE_ID] ?: readings["battery"])?.takeIf { now - it.updatedAt < 20_000 }?.value
         val measured = trips.firstOrNull { it.health.restV != null || it.health.crankV != null }
         val bat: Health? = liveHealth?.takeIf { it.restV != null || it.crankV != null } ?: measured?.health
         val batteryText = buildList {
             liveV?.let { add(String.format(Locale.ROOT, t("%.1f V now"), it)) }
-            bat?.restV?.let { add(String.format(Locale.ROOT, t("rest %.1f V"), it)) }
+            bat?.let { b -> b.restV?.let { add(String.format(Locale.ROOT, if (b.restIgnitionOn) t("ignition on %.1f V") else t("rest %.1f V"), it)) } }
             bat?.crankV?.let { add(String.format(Locale.ROOT, t("cranking %.1f V"), it)) }
         }.joinToString(" · ").ifEmpty { "—" } +
             if (bat != null && bat !== liveHealth && measured != null) " · " + DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(measured.start)) else ""
-        val batteryWeak = (bat?.restV?.let { it < 12.2 } == true) || (bat?.crankV?.let { it < 9.6 } == true)
+        val batteryWeak = (bat?.restV?.let { com.dashwise.drive.BatteryCheck.restWeak(it, bat.restIgnitionOn) } == true) ||
+            (bat?.crankV?.let { it < 9.6 } == true)
         HealthRow(
             "Battery", batteryText,
             when {

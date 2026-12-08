@@ -306,7 +306,7 @@ private fun CooldownBanner(c: Cooldown) {
 private fun HealthBanner(h: Health) {
     if (h.ok) {
         val parts = listOfNotNull(
-            h.restV?.let { String.format(Locale.ROOT, t("rest %.1f V"), it) },
+            h.restV?.let { String.format(Locale.ROOT, if (h.restIgnitionOn) t("ignition on %.1f V") else t("rest %.1f V"), it) },
             h.crankV?.let { String.format(Locale.ROOT, t("cranking %.1f V"), it) },
             h.runV?.let { String.format(Locale.ROOT, t("charging %.1f V"), it) },
             h.dtcs?.let { if (it.isEmpty()) t("no trouble codes") else null },
@@ -355,7 +355,7 @@ fun TripSummaryDialog(t: TripSummary, uploaded: Boolean?, onDismiss: () -> Unit,
                 if (t.health.ok) {
                     Text(
                         listOfNotNull(
-                            t.health.restV?.let { String.format(Locale.ROOT, t("Rest %.1f V"), it) },
+                            t.health.restV?.let { String.format(Locale.ROOT, if (t.health.restIgnitionOn) t("Ignition on %.1f V") else t("Rest %.1f V"), it) },
                             t.health.crankV?.let { String.format(Locale.ROOT, t("Cranking %.1f V"), it) },
                             t.health.runV?.let { String.format(Locale.ROOT, t("Charging %.1f V"), it) },
                             t.health.dtcs?.let { if (it.isEmpty()) t("No trouble codes") else null },

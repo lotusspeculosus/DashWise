@@ -26,6 +26,10 @@ data class Health(
     val restV: Double? = null,
     val crankV: Double? = null,
     val runV: Double? = null,
+    /** False when the resting value was read before the ignition came on (a true rest). */
+    val restIgnitionOn: Boolean = true,
+    /** True = charging judged on the ECU's voltage (PID 42), false = the adapter's reading. */
+    val runFromEcu: Boolean? = null,
     val dtcs: List<String>? = null,
     val mil: Boolean? = null,
     val problems: List<String> = emptyList(),
@@ -93,6 +97,8 @@ data class TripSummary(
         .put("battery_rest_v", health.restV.json())
         .put("battery_crank_v", health.crankV.json())
         .put("battery_run_v", health.runV.json())
+        .put("battery_rest_ign_on", health.restIgnitionOn)
+        .put("battery_run_ecu", health.runFromEcu ?: JSONObject.NULL)
         .put("dtcs", health.dtcs?.let { JSONArray(it) } ?: JSONObject.NULL)
         .put("mil", health.mil ?: JSONObject.NULL)
         .put("health_problems", JSONArray(health.problems))
@@ -120,6 +126,9 @@ data class TripSummary(
                 warmUpS = if (o.isNull("warmup_s")) null else o.optLong("warmup_s"),
                 health = Health(
                     restV = d("battery_rest_v"), crankV = d("battery_crank_v"), runV = d("battery_run_v"),
+                    // older trips only measured with the ignition on
+                    restIgnitionOn = o.optBoolean("battery_rest_ign_on", true),
+                    runFromEcu = if (o.isNull("battery_run_ecu") || !o.has("battery_run_ecu")) null else o.optBoolean("battery_run_ecu"),
                     dtcs = if (o.isNull("dtcs")) null else strings("dtcs"),
                     mil = if (o.isNull("mil")) null else o.optBoolean("mil"),
                     problems = strings("health_problems"),

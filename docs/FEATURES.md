@@ -13,8 +13,14 @@ STFT stay as they are.
   <your adapter>*, *Find your adapter*, *Stop*, or *Open Live* + *Disconnect*. The app reconnects to the
   last adapter by itself.
 - **Car health**
-  - *Battery*: live voltage, or the rest and cranking voltage of the last drive that measured it.
-    "Weak – have it tested" when rest < 12.2 V or cranking < 9.6 V. No verdict without a measurement.
+  - *Battery*: live voltage (the ECU's own reading, PID 42, when the car has it), or the rest and
+    cranking voltage of the last drive that measured it. The resting value is read before the ignition
+    comes on when the adapter is already awake; otherwise it is shown as *ignition on* (fuel pump and
+    ECU running make it read lower). "Weak – have it tested" when rest < 12.2 V (ignition on: < 11.8 V)
+    or cranking < 9.6 V. No verdict without a measurement.
+  - *Charging*: judged only while the engine runs, not in the first 30 s after each start, on the ECU
+    voltage (13.2–15.0 V). Cars without PID 42 use the adapter's reading with wider limits
+    (12.5–15.0 V), because it reads about 0.7 V low under load.
   - *Trouble codes*: stored codes (mode 03), read at every engine start or on demand.
   - *Long-term fuel trim*: average over the last warm trips, with "slightly high" / "high" hints.
 - **Last drive** – distance, time, average speed, max coolant, max oil, max boost and warnings. Tap for

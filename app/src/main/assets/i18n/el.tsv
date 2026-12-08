@@ -1,4 +1,4 @@
-# DashWise el – generated, 878/890 strings. Native review welcome.
+# DashWise el – generated, 880/892 strings. Native review welcome.
 No stored trouble codes.	Δεν υπάρχουν αποθηκευμένοι κωδικοί σφαλμάτων.
 Could not read codes: %1$s	Η ανάγνωση των κωδικών απέτυχε: %1$s
 Your car	Το αυτοκίνητό σας
@@ -877,3 +877,5 @@ The downloaded file did not match – nothing was installed.	Το αρχείο �
 Reinstall DashWise	Επανεγκατάσταση DashWise
 UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (allow it to install apps if Android asks). If it says Shizuku is not running, do step 2 again. Then connect the phone to the car again.	Το UnknownAuto ανοίγει με φορτωμένο το DashWise: πάτησε "Install DashWise for Android Auto" (επίτρεψε την εγκατάσταση αν ρωτήσει το Android). Αν λέει ότι το Shizuku δεν τρέχει, κάνε ξανά το βήμα 2. Μετά σύνδεσε ξανά το τηλέφωνο στο αυτοκίνητο.
 Reinstall	Επανεγκατάσταση
+ignition on %.1f V	μίζα ανοιχτή %.1f V
+Ignition on %.1f V	Μίζα ανοιχτή %.1f V

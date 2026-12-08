@@ -104,7 +104,8 @@ class DriveMonitor(
         var maxBoost: Double? = null
         var stftSum = 0.0; var stftN = 0
         var ltftSum = 0.0; var ltftN = 0
-        var runVSum = 0.0; var runVN = 0
+        var runVSum = 0.0; var runVN = 0           // ECU voltage (PID 42) while charging
+        var runAdapterSum = 0.0; var runAdapterN = 0 // adapter reading (ATRV), used when the car has no PID 42
         var badVoltageTicks = 0
         var warmAt: Long? = null
         var autoLogger = false
@@ -116,6 +117,8 @@ class DriveMonitor(
 
     private var acc: Accum? = null
     private var lastRunningAt = 0L
+    /** When the engine last started (running after ≥ 5 s not running). */
+    private var runningSince = 0L
     private var lastReadyAt = 0L
     private var lastSpeedAt = 0L
     private var slowSince: Long? = null
@@ -124,7 +127,7 @@ class DriveMonitor(
     private var cooldownStartedAt = 0L
     private var cooldownDoneAt = 0L
     private val boostSamples = ArrayDeque<Pair<Long, Double>>()
-    private val batterySamples = ArrayDeque<Pair<Long, Double>>()
+    private val batterySamples = ArrayDeque<BatteryCheck.Sample>()
     private val lock = Any()
 
     private val tripsFile = File(context.filesDir, "trips.json")
@@ -159,7 +162,10 @@ class DriveMonitor(
         val rpm = fresh("rpm", 4_000)
         val speed = fresh("speed", 4_000)
         val running = rpm != null && rpm > 300
-        if (running) lastRunningAt = now
+        if (running) {
+            if (now - lastRunningAt > 5_000) runningSince = now
+            lastRunningAt = now
+        }
 
         updateMoving(speed, now)
         updateWarmUp(now)
@@ -269,15 +275,22 @@ class DriveMonitor(
                 if (abs(it) > 15) a.warnings.putIfAbsent("ltft", String.format(Locale.ROOT, "Long-term fuel trim reached %.1f %%", it))
             }
         }
-        // Charging voltage while driving (after the first 30 s).
-        if (now - a.start > 30_000) {
-            fresh("battery", 20_000)?.let { v ->
-                a.runVSum += v; a.runVN++
-                if (v < 13.0 || v > 15.2) a.badVoltageTicks++ else a.badVoltageTicks = 0
+        // Charging voltage: only while the engine runs (not the rows after it stopped) and not in the
+        // first 30 s after each start. The ECU's own voltage (PID 42) when the car has it – the
+        // adapter's reading is ~0.7 V low under load – else the adapter with wider limits.
+        if (BatteryCheck.countsAsCharging(rpm, now, runningSince)) {
+            val ecuV = fresh(com.dashwise.obd.Signals.ECU_VOLTAGE_ID, 20_000)
+            val v = ecuV ?: fresh("battery", 20_000)
+            if (v != null) {
+                val fromEcu = ecuV != null
+                if (fromEcu) { a.runVSum += v; a.runVN++ } else { a.runAdapterSum += v; a.runAdapterN++ }
+                if (!BatteryCheck.readingOk(v, fromEcu)) a.badVoltageTicks++ else a.badVoltageTicks = 0
                 if (a.badVoltageTicks >= 10) {
                     a.warnings.putIfAbsent("voltage", String.format(Locale.ROOT, "Battery voltage %.1f V while driving", v))
                 }
             }
+        } else {
+            a.badVoltageTicks = 0
         }
     }
 
@@ -290,14 +303,11 @@ class DriveMonitor(
         live.resetExtremes() // peak values on the gauges are per trip
         DebugLog.log("DRIVE", "trip started (engine running)")
 
-        // Battery: resting = median while the engine was off; cranking = lowest just before start.
+        // Battery: resting = before the ignition if the adapter was awake then, else with the ignition
+        // on (labelled so); cranking = lowest just before the start. See BatteryCheck.
         val samples = synchronized(lock) { batterySamples.toList() }
-        val crankWindow = samples.filter { it.first >= now - 15_000 }
-        val restWindow = samples.filter { it.first < now - 15_000 }.ifEmpty { samples.dropLast(crankWindow.size.coerceAtMost(samples.size)) }
-        val restV = median(restWindow.map { it.second })
-        val crankMin = crankWindow.minOfOrNull { it.second }
-        val crankV = if (crankMin != null && restV != null && crankMin < restV - 0.3) crankMin else null
-        a.health = Health(restV = restV, crankV = crankV)
+        val bat = BatteryCheck.atStart(samples, now)
+        a.health = Health(restV = bat.restV, crankV = bat.crankV, restIgnitionOn = bat.restIgnitionOn)
         _health.value = a.health
 
         if (_autoTrips.value && !logger.state.value.recording) {
@@ -330,12 +340,25 @@ class DriveMonitor(
     }
 
     private fun finishHealth(a: Accum, complete: Boolean): Health {
-        val runV = if (a.runVN > 0) a.runVSum / a.runVN else null
-        val h = a.health.copy(runV = runV)
+        val fromEcu = a.runVN > 0
+        val runV = when {
+            fromEcu -> a.runVSum / a.runVN
+            a.runAdapterN > 0 -> a.runAdapterSum / a.runAdapterN
+            else -> null
+        }
+        val h = a.health.copy(runV = runV, runFromEcu = runV?.let { fromEcu })
         val problems = buildList {
-            h.restV?.let { if (it < 12.0) add(String.format(Locale.ROOT, "Battery low with the engine off (%.1f V)", it)) }
+            h.restV?.let {
+                if (BatteryCheck.restLow(it, h.restIgnitionOn)) add(
+                    String.format(Locale.ROOT, if (h.restIgnitionOn) "Battery low with the ignition on (%.1f V)" else "Battery low with the engine off (%.1f V)", it),
+                )
+            }
             h.crankV?.let { if (it < 9.6) add(String.format(Locale.ROOT, "Weak cranking voltage (%.1f V): battery or starter", it)) }
-            h.runV?.let { if (it < 13.2 || it > 15.0) add(String.format(Locale.ROOT, "Charging voltage out of range (%.1f V)", it)) }
+            h.runV?.let {
+                if (!BatteryCheck.chargingOk(it, fromEcu)) add(
+                    String.format(Locale.ROOT, if (fromEcu) "Charging voltage out of range (%.1f V)" else "Charging voltage out of range (%.1f V at the adapter)", it),
+                )
+            }
             h.dtcs?.let { if (it.isNotEmpty()) add("Stored trouble codes: " + it.joinToString(", ")) }
             if (h.mil == true) add("Check-engine light is on")
         }
@@ -444,22 +467,32 @@ class DriveMonitor(
 
     // ---- battery sampling while the engine is off ---------------------------------------------
 
+    /**
+     * Adapter voltage (ATRV, adapter-only – nothing goes on the bus) between trips. With the ECU
+     * answering = ignition on (every 250 ms, for rest + cranking). With the adapter awake but the
+     * engine ECU silent = ignition off: every 3 s, the real resting voltage.
+     */
     private suspend fun batterySampler() {
         while (true) {
-            if (session.state.value is ObdSession.State.Ready && acc == null) {
+            val st = session.state.value
+            val ignitionOn = st is ObdSession.State.Ready
+            val ignitionOff = st is ObdSession.State.InitFailed && !st.ecuAnswered
+            if (acc == null && (ignitionOn || ignitionOff)) {
                 val v = try {
                     LiveEngine.parseVolts(session.at("ATRV", 800))
-                } catch (e: ObdException) {
-                    null
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    null // link dropped or adapter busy: next round
                 }
                 if (v != null) {
                     val now = System.currentTimeMillis()
                     synchronized(lock) {
-                        batterySamples.addLast(now to v)
-                        while (batterySamples.isNotEmpty() && batterySamples.first().first < now - 120_000) batterySamples.removeFirst()
+                        batterySamples.addLast(BatteryCheck.Sample(now, v, ignitionOn))
+                        while (batterySamples.isNotEmpty() && batterySamples.first().at < now - BatteryCheck.KEEP_MS) batterySamples.removeFirst()
                     }
                 }
-                delay(250)
+                delay(if (ignitionOn) 250 else 3_000)
             } else {
                 delay(1_000)
             }

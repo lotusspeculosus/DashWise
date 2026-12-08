@@ -1,4 +1,4 @@
-# DashWise lt – generated, 878/890 strings. Native review welcome.
+# DashWise lt – generated, 880/892 strings. Native review welcome.
 No stored trouble codes.	Išsaugotų klaidų kodų nėra.
 Could not read codes: %1$s	Nepavyko nuskaityti kodų: %1$s
 Your car	Jūsų automobilis
@@ -877,3 +877,5 @@ The downloaded file did not match – nothing was installed.	Atsisiųstas failas
 Reinstall DashWise	Įdiegti DashWise iš naujo
 UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (allow it to install apps if Android asks). If it says Shizuku is not running, do step 2 again. Then connect the phone to the car again.	UnknownAuto atsidaro su įkelta DashWise: palieskite "Install DashWise for Android Auto" (leiskite diegti, jei Android paklaus). Jei rodo, kad Shizuku neveikia, pakartokite 2 žingsnį. Tada vėl prijunkite telefoną prie automobilio.
 Reinstall	Įdiegti iš naujo
+ignition on %.1f V	degimas įjungtas %.1f V
+Ignition on %.1f V	Degimas įjungtas %.1f V

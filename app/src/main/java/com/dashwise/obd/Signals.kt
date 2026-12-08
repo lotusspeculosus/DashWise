@@ -194,6 +194,8 @@ object Signals {
 
     /** The standard oil temperature (PID 5C) – only shown when the ECU lists it as supported. */
     const val OIL_PID_ID = "pid_5c"
+    /** PID 42 "control module voltage": the ECU's own reading – used for the charging check. */
+    const val ECU_VOLTAGE_ID = "pid_42"
 
     /** The standard values the Decode recorder correlates unknown DIDs against. */
     val DECODE_REFERENCES: List<Signal> = listOf(COOLANT, IAT, RPM, SPEED, MAP, THROTTLE, BATTERY, STFT, LTFT)

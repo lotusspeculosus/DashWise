@@ -1,4 +1,4 @@
-# DashWise mt – generated, 878/890 strings. Native review welcome.
+# DashWise mt – generated, 880/892 strings. Native review welcome.
 No stored trouble codes.	M’hemm l-ebda kodiċi tal-iżbalji maħżun.
 Could not read codes: %1$s	Il-qari tal-kodiċijiet falla: %1$s
 Your car	Il-karozza tiegħek
@@ -877,3 +877,5 @@ The downloaded file did not match – nothing was installed.	Il-fajl imniżżel 
 Reinstall DashWise	Installa DashWise mill-ġdid
 UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (allow it to install apps if Android asks). If it says Shizuku is not running, do step 2 again. Then connect the phone to the car again.	UnknownAuto jinfetaħ b'DashWise imtella': agħfas "Install DashWise for Android Auto" (ippermetti l-installazzjoni jekk Android jistaqsi). Jekk jgħid li Shizuku mhux għaddej, erġa' agħmel il-pass 2. Imbagħad erġa' qabbad il-mowbajl mal-karozza.
 Reinstall	Installa mill-ġdid
+ignition on %.1f V	ignition mixgħul %.1f V
+Ignition on %.1f V	Ignition mixgħul %.1f V

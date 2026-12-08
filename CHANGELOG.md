@@ -2,6 +2,20 @@
 
 All notable changes to DashWise. Newest first.
 
+## Unreleased
+
+### Fixed
+- **Battery false alarms in the car check** (found on real drives):
+  - "Battery voltage … while driving" came from the last seconds of a trip after the engine had
+    stopped. Voltage now only counts while the engine runs.
+  - "Charging voltage out of range (13.1 V)" came from the adapter, which reads about 0.7 V low under
+    load. Charging is now judged on the ECU's own voltage (PID 42, 13.9–14.0 V on the same drive), and
+    on the adapter only with wider limits when a car has no PID 42.
+  - The first 30 s after **every** engine start are left out (the alternator isn't charging yet), not
+    only after the trip started.
+  - The resting voltage is read before the ignition comes on when the adapter is already awake. A
+    value taken with the ignition on is labelled *ignition on* and judged with lower limits.
+
 ## 1.2.1 – 2026-12-08
 
 ### New

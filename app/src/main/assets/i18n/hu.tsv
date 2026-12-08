@@ -1,4 +1,4 @@
-# DashWise hu – generated, 878/890 strings. Native review welcome.
+# DashWise hu – generated, 880/892 strings. Native review welcome.
 No stored trouble codes.	Nincs tárolt hibakód.
 Could not read codes: %1$s	A kódok olvasása sikertelen: %1$s
 Your car	Az autód
@@ -877,3 +877,5 @@ The downloaded file did not match – nothing was installed.	A letöltött fájl
 Reinstall DashWise	DashWise újratelepítése
 UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (allow it to install apps if Android asks). If it says Shizuku is not running, do step 2 again. Then connect the phone to the car again.	Az UnknownAuto a DashWise-zal betöltve nyílik meg: koppints erre: "Install DashWise for Android Auto" (engedélyezd a telepítést, ha az Android kéri). Ha azt írja, hogy a Shizuku nem fut, ismételd meg a 2. lépést. Utána csatlakoztasd újra a telefont az autóhoz.
 Reinstall	Újratelepítés
+ignition on %.1f V	gyújtás bekapcsolva %.1f V
+Ignition on %.1f V	Gyújtás bekapcsolva %.1f V
