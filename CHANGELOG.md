@@ -2,7 +2,7 @@
 
 All notable changes to DashWise. Newest first.
 
-## Unreleased
+## 1.2.2 – 2026-12-08
 
 ### New
 - **New car screen** (Android Auto). Pick **Tiles** or **List** in Settings → Android Auto:
