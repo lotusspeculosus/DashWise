@@ -1,4 +1,4 @@
-# DashWise mt – generated, 846/858 strings. Native review welcome.
+# DashWise mt – generated, 878/890 strings. Native review welcome.
 No stored trouble codes.	M’hemm l-ebda kodiċi tal-iżbalji maħżun.
 Could not read codes: %1$s	Il-qari tal-kodiċijiet falla: %1$s
 Your car	Il-karozza tiegħek
@@ -845,3 +845,35 @@ Compatibility reports	Rapporti ta' kompatibbiltà
 Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Jittella' biss jekk taqbel (mistoqsi darba): liema valuri standard tappoġġja l-karozza, il-protokoll, il-kodiċi tal-manifattur (VIN 1–3) u s-sena tal-mudell, 
 the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	il-verżjoni tal-app u ta' Android, l-isem tal-adapter, ID każwali tat-tester u laqam jekk tagħti wieħed. Qatt il-VIN sħiħ, qatt il-post tiegħek.
 The server is busy – DashWise tries again later.	Is-server okkupat – DashWise jerġa' jipprova aktar tard.
+The engine answered but refused standard OBD – see Settings → Connection	Il-magna wieġbet iżda rrifjutat l-OBD standard – ara Settings → Konnessjoni
+The engine answered, but refused the standard OBD request. DashWise keeps trying (attempt %1$s).	Il-magna wieġbet, iżda rrifjutat it-talba OBD standard. DashWise qed jibqa' jipprova (tentattiv %1$s).
+No answer from the engine. Is the ignition on? DashWise keeps trying (attempt %1$s).	L-ebda tweġiba mill-magna. L-ignition mixgħul? DashWise qed jibqa' jipprova (tentattiv %1$s).
+Send connection report	Ibgħat rapport tal-konnessjoni
+Car (make, model, year):	Karozza (għamla, mudell, sena):
+Installed now by: %1$s	Installat minn: %1$s
+Or on the phone, without a computer:	Jew fuq il-mowbajl, mingħajr kompjuter:
+1. Install Shizuku and start it (its app shows how – on Android 11 and newer it needs no computer).\n2. Install UnknownAuto and allow it to install apps when Android asks.\n3. Tap Reinstall with UnknownAuto, then the install button in UnknownAuto. Your settings and trips stay.	1. Installa Shizuku u ibdieh (l-app turik kif – minn Android 11 'il quddiem mingħajr kompjuter).\n2. Installa UnknownAuto u ħallih jinstalla apps meta Android jistaqsi.\n3. Agħfas Installa mill-ġdid b'UnknownAuto, imbagħad il-buttuna tal-installazzjoni f'UnknownAuto. Is-settings u l-vjaġġi jibqgħu.
+Open Shizuku	Iftaħ Shizuku
+Get Shizuku	Ikseb Shizuku
+Get UnknownAuto	Ikseb UnknownAuto
+Preparing…	Qed jipprepara…
+Reinstall with UnknownAuto	Installa mill-ġdid b'UnknownAuto
+DashWise could not prepare its own installer file – use the computer command instead.	DashWise ma setax jipprepara l-fajl tal-installazzjoni tiegħu – uża l-kmand tal-kompjuter minflok.
+UnknownAuto did not open – update it to the latest version.	UnknownAuto ma nfetaħx – aġġornah għall-aħħar verżjoni.
+installed	installat
+not installed	mhux installat
+The download failed – check the internet connection and try again.	It-tniżżil falla – iċċekkja l-konnessjoni tal-internet u erġa' pprova.
+Fix it on this phone, step by step	Irranġaha fuq dan il-mowbajl, pass pass
+Fix it on this phone	Irranġaha fuq dan il-mowbajl
+Four steps, about 5 minutes. DashWise ticks off what it can check. Your settings and trips stay.	Erba' passi, madwar 5 minuti. DashWise jimmarka dak li jista' jiċċekkja. Is-settings u l-vjaġġi jibqgħu.
+Install Shizuku	Installa Shizuku
+A free helper app from the Play Store.	App ta' għajnuna b'xejn mill-Play Store.
+Start Shizuku	Ibda Shizuku
+Open Shizuku and tap Start under "Start via Wireless debugging". It walks you through it: switch on Developer options, then Wireless debugging, and type in the pairing code once. Needs Wi-Fi. After restarting the phone, start Shizuku again.	Iftaħ Shizuku u agħfas Start taħt "Wireless debugging". L-app tiggwidak: ixgħel Developer options, imbagħad Wireless debugging, u daħħal il-kodiċi tal-pairing darba. Jeħtieġ Wi-Fi. Wara li terġa' tixgħel il-mowbajl, erġa' ibda Shizuku.
+Install UnknownAuto	Installa UnknownAuto
+DashWise downloads it (66 KB, from its developer's GitHub page) and checks the file. Android asks once to allow installs from DashWise – allow it, come back and tap Install again.	DashWise iniżżlu (66 KB, mill-paġna GitHub tal-iżviluppatur) u jiċċekkja l-fajl. Android jistaqsi darba biex tippermetti installazzjonijiet minn DashWise – ippermetti, erġa' lura u agħfas Installa mill-ġdid.
+Downloading…	Qed iniżżel…
+The downloaded file did not match – nothing was installed.	Il-fajl imniżżel ma jaqbilx – ma ġie installat xejn.
+Reinstall DashWise	Installa DashWise mill-ġdid
+UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (allow it to install apps if Android asks). If it says Shizuku is not running, do step 2 again. Then connect the phone to the car again.	UnknownAuto jinfetaħ b'DashWise imtella': agħfas "Install DashWise for Android Auto" (ippermetti l-installazzjoni jekk Android jistaqsi). Jekk jgħid li Shizuku mhux għaddej, erġa' agħmel il-pass 2. Imbagħad erġa' qabbad il-mowbajl mal-karozza.
+Reinstall	Installa mill-ġdid

@@ -7,6 +7,9 @@
     <!-- Settings → Android Auto → "Set up Android Auto" checks whether Android Auto is installed. -->
     <queries>
         <package android:name="com.google.android.projection.gearhead" />
+        <!-- "Still not on the car screen?" → reinstall with UnknownAuto, which needs Shizuku -->
+        <package android:name="com.mag.unknownauto" />
+        <package android:name="moe.shizuku.privileged.api" />
     </queries>
 
     <application>

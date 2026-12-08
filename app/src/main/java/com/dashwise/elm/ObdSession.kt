@@ -31,7 +31,8 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope) {
             /** Logged as state changes: never with the full VIN (only the maker code). */
             override fun toString() = "Ready(adapter=$adapter, vin=${vin?.let { it.take(3) + "…" } ?: "none"})"
         }
-        data class InitFailed(val message: String, val attempt: Int) : State
+        /** [ecuAnswered]: a control unit did reply (e.g. refused with 7F), so the ignition is on. */
+        data class InitFailed(val message: String, val attempt: Int, val ecuAnswered: Boolean = false) : State
     }
 
     private val link = ElmLink(transport)
@@ -53,6 +54,13 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope) {
     /** ELM protocol number found by automatic detection (null = fixed CAN 11-bit 500k). */
     @Volatile var protocol: Char? = null
         private set
+
+    /**
+     * Adapter wait (ATST value, hex) found for a car whose broadcast reply comes too late for the
+     * adapter's adaptive timing; applied with ATAT0 on every (re)init of this session. Null = defaults.
+     */
+    @Volatile private var slowTimingSt: String? = null
+    private var lastEcuAnswered = false
 
     /** Whether automatic protocol detection (ATSP0) is on the command whitelist. */
     val autoProtocolAllowed: Boolean
@@ -114,7 +122,9 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope) {
                 if (!r.contains("OK")) throw ElmErrorException("ATSH$header answered '${ElmParser.oneLine(r)}'")
                 currentHeader = header
             }
-            ElmParser.parse(command, link.send(command, timeoutMs), bus)
+            // With a longer adapter wait (slowBroadcast) every reply takes that much longer too.
+            val waitMs = timeoutMs + (slowTimingSt?.toInt(16)?.times(4L) ?: 0L)
+            ElmParser.parse(command, link.send(command, waitMs), bus)
         }
 
     /**
@@ -243,6 +253,7 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope) {
         var attempt = 0
         while (currentCoroutineContext().isActive) {
             attempt++
+            lastEcuAnswered = false
             try {
                 val adapter = opMutex.withLock {
                     currentHeader = null
@@ -251,8 +262,9 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope) {
                     val banner = link.send("ATZ", 5_000)
                     delay(500)
                     // A protocol found earlier this session: use it straight away (faster reconnects).
-                    val seq = protocol?.takeIf { autoProtocolAllowed && it != '6' }
+                    val base = protocol?.takeIf { autoProtocolAllowed && it != '6' }
                         ?.let { p -> INIT_SEQUENCE.map { c -> if (c == "ATSP6") "ATSP$p" else c } } ?: INIT_SEQUENCE
+                    val seq = base + (slowTimingSt?.let { listOf("ATAT0", "ATST$it") } ?: emptyList())
                     for (cmd in seq) {
                         _state.value = State.Initializing(cmd)
                         val r = link.send(cmd, 2_000)
@@ -276,6 +288,7 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope) {
                 // refuse that with 7F 01 11 and only answer standard OBD on the functional
                 // broadcast address 7DF – then use 7DF for all standard OBD reads.
                 val direct = request(ECU, "0100", 6_000)
+                lastEcuAnswered = direct.frames.isNotEmpty()
                 val directRx = direct.positiveHeader(0x01, intArrayOf(0x00))
                 if (directRx != null) {
                     obdHeader = ECU
@@ -287,11 +300,15 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope) {
                     if (rx != null) {
                         obdHeader = BROADCAST
                         obdRx = rx
+                    } else if (broadcast.status == ReplyStatus.NO_DATA && slowBroadcast()) {
+                        // found with a longer adapter wait (see slowBroadcast)
                     } else if (autoProtocolAllowed && detectProtocol()) {
                         com.dashwise.DebugLog.log("SESSION", "protocol $protocol found automatically ($bus)")
                     } else {
+                        val slowTried = if (broadcast.status == ReplyStatus.NO_DATA) ", also with ATAT0 + ATSTFF" else ""
                         throw ElmErrorException(
-                            "ECU did not answer 0100 (direct: ${direct.summary()}; broadcast: ${broadcast.summary()}). Is the ignition on?",
+                            "ECU did not answer 0100 (direct: ${direct.summary()}; broadcast: ${broadcast.summary()}$slowTried)." +
+                                if (direct.frames.isEmpty()) " Is the ignition on?" else "",
                         )
                     }
                 }
@@ -300,10 +317,42 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope) {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: ObdException) {
-                _state.value = State.InitFailed(e.message ?: "Init failed", attempt)
+                _state.value = State.InitFailed(e.message ?: "Init failed", attempt, lastEcuAnswered)
                 delay(if (attempt < 3) 2_000 else 5_000)
             }
         }
+    }
+
+    /**
+     * The broadcast got NO DATA. Some adapters (often clones) shorten their wait with adaptive
+     * timing after the ECU's quick refusal on 7E0, and then miss a slower 7DF answer. Ask again with
+     * adaptive timing off (ATAT0) and the longest wait (ATST FF ≈ 1 s); if the ECU answers, tune the
+     * wait down to what this car needs so live data stays reasonably fast. Adapter settings only –
+     * nothing extra is sent to the car.
+     */
+    private suspend fun slowBroadcast(): Boolean {
+        _state.value = State.Initializing("0100 via 7DF, longer adapter wait")
+        if (!at("ATAT0").contains("OK") || !at("ATSTFF").contains("OK")) return false
+        val t0 = System.nanoTime()
+        val r = request(BROADCAST, "0100", 8_000)
+        val ms = (System.nanoTime() - t0) / 1_000_000
+        val rx = r.positiveHeader(0x01, intArrayOf(0x00), prefer = ECU_RX)
+        if (rx == null) {
+            com.dashwise.DebugLog.log("SESSION", "7DF: no answer even with ATAT0 + ATSTFF (${ms} ms): ${r.summary()}")
+            return false
+        }
+        // With adaptive timing off the adapter waits the full ATST (≈1020 ms) after the last answer,
+        // so the ECU's own reply time is roughly what is left. Keep that plus half again, at least 100 ms
+        // extra, and never below the adapter's default 200 ms.
+        val replyMs = (ms - 1020).coerceAtLeast(0)
+        val st = ((replyMs + maxOf(100L, replyMs / 2)) / 4).coerceIn(0x32L, 0xFFL).toInt()
+        val hex = hex2(st)
+        at("ATST$hex")
+        slowTimingSt = hex
+        obdHeader = BROADCAST
+        obdRx = rx
+        com.dashwise.DebugLog.log("SESSION", "7DF answered only with a longer adapter wait (round trip $ms ms) → ATAT0 + ATST$hex (${st * 4} ms)")
+        return true
     }
 
     companion object {

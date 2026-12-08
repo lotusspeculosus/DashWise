@@ -191,7 +191,12 @@ private fun ConnectionCard(vm: CarHomeViewModel, onOpenLive: () -> Unit, onOpenS
     val (headline, detail, color) = when {
         ready -> Triple("Connected", t("Live data from the engine via %1\$s", vm.obdHeader), Palette.Ok)
         link is BleTransport.LinkState.Idle -> Triple(t("Not connected"), if (vm.lastAddress != null) t("Plug in %1\$s and switch the ignition on", adapterName) else t("No adapter set up yet"), Palette.TextDim)
-        link is BleTransport.LinkState.Ready && session is ObdSession.State.InitFailed -> Triple(t("Engine not answering"), t("Switch the ignition on – the app keeps trying"), Palette.Warn)
+        link is BleTransport.LinkState.Ready && session is ObdSession.State.InitFailed -> Triple(
+            t("Engine not answering"),
+            if ((session as ObdSession.State.InitFailed).ecuAnswered) t("The engine answered but refused standard OBD – see Settings → Connection")
+            else t("Switch the ignition on – the app keeps trying"),
+            Palette.Warn,
+        )
         link is BleTransport.LinkState.Waiting -> Triple(t("Looking for %1\$s", adapterName), t("Next try in %1\$s s", (link as BleTransport.LinkState.Waiting).retryInMs / 1000), Palette.Warn)
         else -> Triple("Connecting…", t("Talking to %1\$s", adapterName), Palette.Warn)
     }

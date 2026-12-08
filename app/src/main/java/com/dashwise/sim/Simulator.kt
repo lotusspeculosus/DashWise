@@ -31,16 +31,39 @@ object Simulator {
     private var startedAt = 0L
     private val rnd = Random(42)
 
+    /**
+     * Test mode "slow broadcast" (switched on by the file files/sim_slow_broadcast): the ECU answers
+     * 7DF only after 450 ms, which an adapter with adaptive timing (or a wait below 450 ms) misses –
+     * like a user's car with a clone adapter. Needs ATAT0 + a long ATST, see ObdSession.slowBroadcast.
+     */
+    private var slowBroadcast = false
+    /** The file contains "never": 7DF never answers (tests the error card + connection report). */
+    private var neverBroadcast = false
+    private var adaptiveOff = false
+    private var waitSt = 0x32
+
+    /** Extra time the last reply takes (read once by the transport). */
+    @Volatile private var extraDelayMs = 0L
+
     fun reset() {
         header = "7DF"
         startedAt = SystemClock.elapsedRealtime()
+        val mode = java.io.File("/data/user/0/com.dashwise/files/sim_slow_broadcast")
+        slowBroadcast = mode.exists()
+        neverBroadcast = slowBroadcast && runCatching { mode.readText().trim() == "never" }.getOrDefault(false)
+        adaptiveOff = false
+        waitSt = 0x32
     }
+
+    fun takeExtraDelay(): Long = extraDelayMs.also { extraDelayMs = 0 }
 
     /** The adapter's text reply to one command, including the final '>' prompt. */
     fun reply(command: String): String {
         val cmd = command.trim().uppercase(Locale.ROOT).replace(" ", "")
         val body = when {
-            cmd == "ATZ" -> { header = "7DF"; "\r\rELM327 v2.3" }
+            cmd == "ATZ" -> { header = "7DF"; adaptiveOff = false; waitSt = 0x32; "\r\rELM327 v2.3" }
+            cmd == "ATAT0" -> { adaptiveOff = true; "OK" }
+            cmd.startsWith("ATST") -> { waitSt = cmd.substring(4).toIntOrNull(16) ?: waitSt; "OK" }
             cmd == "ATI" -> "ELM327 v2.3"
             cmd == "ATRV" -> String.format(Locale.ROOT, "%.1fV", volts())
             cmd == "ATDPN" -> "A6"
@@ -63,6 +86,14 @@ object Simulator {
             0x01 -> {
                 if (header == "7E0") return frame(0x7F, 0x01, 0x11) // like the real ECM
                 if (header != "7DF") return "NO DATA"
+                if (slowBroadcast) {
+                    val waitMs = waitSt * 4L
+                    if (neverBroadcast || !adaptiveOff || waitMs < 450) {
+                        extraDelayMs = if (adaptiveOff) waitMs else 100
+                        return "NO DATA"
+                    }
+                    extraDelayMs = 450 + waitMs // the adapter keeps listening for the full wait after the answer
+                }
                 val pid = cmd.substring(2, 4).toInt(16)
                 pidData(pid)?.let { frame(0x41, pid, *it) } ?: "NO DATA"
             }

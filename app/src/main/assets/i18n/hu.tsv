@@ -1,4 +1,4 @@
-# DashWise hu – generated, 846/858 strings. Native review welcome.
+# DashWise hu – generated, 878/890 strings. Native review welcome.
 No stored trouble codes.	Nincs tárolt hibakód.
 Could not read codes: %1$s	A kódok olvasása sikertelen: %1$s
 Your car	Az autód
@@ -845,3 +845,35 @@ Compatibility reports	Kompatibilitási jelentések
 Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Csak az Ön hozzájárulásával töltjük fel (egyszer kérdezzük): mely szabványos értékeket támogatja az autó, a protokoll, a gyártókód (VIN 1–3) és a modellév, 
 the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	az alkalmazás és az Android verziója, az adapter neve, egy véletlen tesztelőazonosító és egy becenév, ha megad egyet. Soha nem a teljes alvázszám, soha nem a tartózkodási helye.
 The server is busy – DashWise tries again later.	A szerver foglalt – a DashWise később újra megpróbálja.
+The engine answered but refused standard OBD – see Settings → Connection	A motor válaszolt, de elutasította a szabványos OBD-t – lásd Beállítások → Kapcsolat
+The engine answered, but refused the standard OBD request. DashWise keeps trying (attempt %1$s).	A motor válaszolt, de elutasította a szabványos OBD-kérést. A DashWise tovább próbálkozik (%1$s. próbálkozás).
+No answer from the engine. Is the ignition on? DashWise keeps trying (attempt %1$s).	Nincs válasz a motortól. Be van kapcsolva a gyújtás? A DashWise tovább próbálkozik (%1$s. próbálkozás).
+Send connection report	Kapcsolati jelentés küldése
+Car (make, model, year):	Autó (márka, modell, évjárat):
+Installed now by: %1$s	Telepítette: %1$s
+Or on the phone, without a computer:	Vagy a telefonon, számítógép nélkül:
+1. Install Shizuku and start it (its app shows how – on Android 11 and newer it needs no computer).\n2. Install UnknownAuto and allow it to install apps when Android asks.\n3. Tap Reinstall with UnknownAuto, then the install button in UnknownAuto. Your settings and trips stay.	1. Telepítsd a Shizukut és indítsd el (az app megmutatja, hogyan – Android 11-től számítógép nélkül).\n2. Telepítsd az UnknownAutót, és engedd meg neki az alkalmazástelepítést, amikor az Android kéri.\n3. Koppints az Újratelepítés UnknownAutóval gombra, majd az UnknownAutóban a telepítés gombra. A beállítások és utak megmaradnak.
+Open Shizuku	Shizuku megnyitása
+Get Shizuku	Shizuku letöltése
+Get UnknownAuto	UnknownAuto letöltése
+Preparing…	Előkészítés…
+Reinstall with UnknownAuto	Újratelepítés UnknownAutóval
+DashWise could not prepare its own installer file – use the computer command instead.	A DashWise nem tudta előkészíteni a telepítőfájlját – használd inkább a számítógépes parancsot.
+UnknownAuto did not open – update it to the latest version.	Az UnknownAuto nem nyílt meg – frissítsd a legújabb verzióra.
+installed	telepítve
+not installed	nincs telepítve
+The download failed – check the internet connection and try again.	A letöltés nem sikerült – ellenőrizd az internetkapcsolatot, és próbáld újra.
+Fix it on this phone, step by step	Javítás ezen a telefonon, lépésről lépésre
+Fix it on this phone	Javítás ezen a telefonon
+Four steps, about 5 minutes. DashWise ticks off what it can check. Your settings and trips stay.	Négy lépés, kb. 5 perc. A DashWise kipipálja, amit ellenőrizni tud. A beállítások és utak megmaradnak.
+Install Shizuku	Shizuku telepítése
+A free helper app from the Play Store.	Ingyenes segédalkalmazás a Play Áruházból.
+Start Shizuku	Shizuku indítása
+Open Shizuku and tap Start under "Start via Wireless debugging". It walks you through it: switch on Developer options, then Wireless debugging, and type in the pairing code once. Needs Wi-Fi. After restarting the phone, start Shizuku again.	Nyisd meg a Shizukut, és koppints az Indítás gombra a „Vezeték nélküli hibakeresés” résznél. Az app végigvezet: kapcsold be a Fejlesztői beállításokat, majd a Vezeték nélküli hibakeresést, és egyszer írd be a párosítási kódot. Wi-Fi kell hozzá. A telefon újraindítása után indítsd el újra a Shizukut.
+Install UnknownAuto	UnknownAuto telepítése
+DashWise downloads it (66 KB, from its developer's GitHub page) and checks the file. Android asks once to allow installs from DashWise – allow it, come back and tap Install again.	A DashWise letölti (66 KB, a fejlesztő GitHub-oldaláról), és ellenőrzi a fájlt. Az Android egyszer megkérdezi, engedélyezed-e a telepítést a DashWise-ból – engedélyezd, gyere vissza, és koppints újra a Telepítésre.
+Downloading…	Letöltés…
+The downloaded file did not match – nothing was installed.	A letöltött fájl nem egyezik – semmi sem lett telepítve.
+Reinstall DashWise	DashWise újratelepítése
+UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (allow it to install apps if Android asks). If it says Shizuku is not running, do step 2 again. Then connect the phone to the car again.	Az UnknownAuto a DashWise-zal betöltve nyílik meg: koppints erre: "Install DashWise for Android Auto" (engedélyezd a telepítést, ha az Android kéri). Ha azt írja, hogy a Shizuku nem fut, ismételd meg a 2. lépést. Utána csatlakoztasd újra a telefont az autóhoz.
+Reinstall	Újratelepítés

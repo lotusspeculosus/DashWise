@@ -123,8 +123,9 @@ through it:
 
 With *Unknown sources* on, a plain install was enough in testing (DHU 2.1, Android 17).
 
-If an Android Auto version still hides the app, install with Play as the installer of record, or use a
-tool such as UnknownAuto (via Shizuku) on the phone:
+If an Android Auto version still hides the app, install with Play as the installer of record, or use
+UnknownAuto (via Shizuku) on the phone – the setup card's *Still not on the car screen?* →
+**Fix it on this phone, step by step** walks through installing both and reinstalling DashWise:
 
 ```bash
 adb install -r -i com.android.vending app/build/outputs/apk/debug/app-debug.apk

@@ -1,4 +1,4 @@
-# DashWise el – generated, 846/858 strings. Native review welcome.
+# DashWise el – generated, 878/890 strings. Native review welcome.
 No stored trouble codes.	Δεν υπάρχουν αποθηκευμένοι κωδικοί σφαλμάτων.
 Could not read codes: %1$s	Η ανάγνωση των κωδικών απέτυχε: %1$s
 Your car	Το αυτοκίνητό σας
@@ -845,3 +845,35 @@ Compatibility reports	Αναφορές συμβατότητας
 Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Αποστέλλεται μόνο αν συμφωνήσετε (ρωτάμε μία φορά): ποιες τυπικές τιμές υποστηρίζει το αυτοκίνητο, το πρωτόκολλο, ο κωδικός κατασκευαστή (VIN 1–3) και το έτος μοντέλου, 
 the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	η έκδοση της εφαρμογής και του Android, το όνομα του προσαρμογέα, ένα τυχαίο αναγνωριστικό δοκιμαστή και ένα ψευδώνυμο αν δώσετε. Ποτέ ολόκληρο το VIN, ποτέ η τοποθεσία σας.
 The server is busy – DashWise tries again later.	Ο διακομιστής είναι απασχολημένος – το DashWise θα δοκιμάσει ξανά αργότερα.
+The engine answered but refused standard OBD – see Settings → Connection	Ο κινητήρας απάντησε αλλά αρνήθηκε το τυπικό OBD – δες Ρυθμίσεις → Σύνδεση
+The engine answered, but refused the standard OBD request. DashWise keeps trying (attempt %1$s).	Ο κινητήρας απάντησε, αλλά αρνήθηκε το τυπικό αίτημα OBD. Το DashWise συνεχίζει να προσπαθεί (προσπάθεια %1$s).
+No answer from the engine. Is the ignition on? DashWise keeps trying (attempt %1$s).	Καμία απάντηση από τον κινητήρα. Είναι ανοιχτή η μίζα; Το DashWise συνεχίζει να προσπαθεί (προσπάθεια %1$s).
+Send connection report	Αποστολή αναφοράς σύνδεσης
+Car (make, model, year):	Αυτοκίνητο (μάρκα, μοντέλο, έτος):
+Installed now by: %1$s	Εγκαταστάθηκε από: %1$s
+Or on the phone, without a computer:	Ή στο τηλέφωνο, χωρίς υπολογιστή:
+1. Install Shizuku and start it (its app shows how – on Android 11 and newer it needs no computer).\n2. Install UnknownAuto and allow it to install apps when Android asks.\n3. Tap Reinstall with UnknownAuto, then the install button in UnknownAuto. Your settings and trips stay.	1. Εγκατάστησε το Shizuku και ξεκίνησέ το (η εφαρμογή δείχνει πώς – από Android 11 χωρίς υπολογιστή).\n2. Εγκατάστησε το UnknownAuto και επίτρεψέ του να εγκαθιστά εφαρμογές όταν ρωτήσει το Android.\n3. Πάτησε Επανεγκατάσταση με UnknownAuto και μετά το κουμπί εγκατάστασης στο UnknownAuto. Οι ρυθμίσεις και οι διαδρομές μένουν.
+Open Shizuku	Άνοιγμα Shizuku
+Get Shizuku	Λήψη Shizuku
+Get UnknownAuto	Λήψη UnknownAuto
+Preparing…	Προετοιμασία…
+Reinstall with UnknownAuto	Επανεγκατάσταση με UnknownAuto
+DashWise could not prepare its own installer file – use the computer command instead.	Το DashWise δεν μπόρεσε να ετοιμάσει το αρχείο εγκατάστασής του – χρησιμοποίησε την εντολή από υπολογιστή.
+UnknownAuto did not open – update it to the latest version.	Το UnknownAuto δεν άνοιξε – ενημέρωσέ το στην τελευταία έκδοση.
+installed	εγκατεστημένο
+not installed	μη εγκατεστημένο
+The download failed – check the internet connection and try again.	Η λήψη απέτυχε – έλεγξε τη σύνδεση στο διαδίκτυο και δοκίμασε ξανά.
+Fix it on this phone, step by step	Διόρθωση σε αυτό το τηλέφωνο, βήμα βήμα
+Fix it on this phone	Διόρθωση σε αυτό το τηλέφωνο
+Four steps, about 5 minutes. DashWise ticks off what it can check. Your settings and trips stay.	Τέσσερα βήματα, περίπου 5 λεπτά. Το DashWise τσεκάρει ό,τι μπορεί να ελέγξει. Οι ρυθμίσεις και οι διαδρομές μένουν.
+Install Shizuku	Εγκατάσταση Shizuku
+A free helper app from the Play Store.	Μια δωρεάν βοηθητική εφαρμογή από το Play Store.
+Start Shizuku	Εκκίνηση Shizuku
+Open Shizuku and tap Start under "Start via Wireless debugging". It walks you through it: switch on Developer options, then Wireless debugging, and type in the pairing code once. Needs Wi-Fi. After restarting the phone, start Shizuku again.	Άνοιξε το Shizuku και πάτησε Έναρξη στην ενότητα «Ασύρματος εντοπισμός σφαλμάτων». Η εφαρμογή σε καθοδηγεί: ενεργοποίησε τις Επιλογές για προγραμματιστές, μετά τον Ασύρματο εντοπισμό σφαλμάτων, και πληκτρολόγησε μία φορά τον κωδικό σύζευξης. Χρειάζεται Wi-Fi. Μετά από επανεκκίνηση του τηλεφώνου, ξεκίνα ξανά το Shizuku.
+Install UnknownAuto	Εγκατάσταση UnknownAuto
+DashWise downloads it (66 KB, from its developer's GitHub page) and checks the file. Android asks once to allow installs from DashWise – allow it, come back and tap Install again.	Το DashWise το κατεβάζει (66 KB, από τη σελίδα GitHub του δημιουργού του) και ελέγχει το αρχείο. Το Android ρωτά μία φορά αν επιτρέπεις εγκαταστάσεις από το DashWise – επίτρεψέ το, γύρνα πίσω και πάτησε ξανά Εγκατάσταση.
+Downloading…	Λήψη…
+The downloaded file did not match – nothing was installed.	Το αρχείο που λήφθηκε δεν ταιριάζει – δεν εγκαταστάθηκε τίποτα.
+Reinstall DashWise	Επανεγκατάσταση DashWise
+UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (allow it to install apps if Android asks). If it says Shizuku is not running, do step 2 again. Then connect the phone to the car again.	Το UnknownAuto ανοίγει με φορτωμένο το DashWise: πάτησε "Install DashWise for Android Auto" (επίτρεψε την εγκατάσταση αν ρωτήσει το Android). Αν λέει ότι το Shizuku δεν τρέχει, κάνε ξανά το βήμα 2. Μετά σύνδεσε ξανά το τηλέφωνο στο αυτοκίνητο.
+Reinstall	Επανεγκατάσταση

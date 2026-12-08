@@ -1,4 +1,4 @@
-# DashWise bg – generated, 846/858 strings. Native review welcome.
+# DashWise bg – generated, 878/890 strings. Native review welcome.
 No stored trouble codes.	Няма запаметени кодове за грешки.
 Could not read codes: %1$s	Неуспешно четене на кодовете: %1$s
 Your car	Вашата кола
@@ -845,3 +845,35 @@ Compatibility reports	Доклади за съвместимост
 Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Качва се само ако сте съгласни (пита се веднъж): кои стандартни стойности поддържа колата, протоколът, кодът на производителя (VIN 1–3) и годината на модела, 
 the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	версията на приложението и Android, името на адаптера, случаен идентификатор на тестер и псевдоним, ако дадете такъв. Никога пълният VIN, никога местоположението ви.
 The server is busy – DashWise tries again later.	Сървърът е зает – DashWise ще опита отново по-късно.
+The engine answered but refused standard OBD – see Settings → Connection	Двигателят отговори, но отказа стандартното OBD – виж Настройки → Връзка
+The engine answered, but refused the standard OBD request. DashWise keeps trying (attempt %1$s).	Двигателят отговори, но отказа стандартната OBD заявка. DashWise продължава да опитва (опит %1$s).
+No answer from the engine. Is the ignition on? DashWise keeps trying (attempt %1$s).	Няма отговор от двигателя. Включен ли е контактът? DashWise продължава да опитва (опит %1$s).
+Send connection report	Изпрати доклад за връзката
+Car (make, model, year):	Кола (марка, модел, година):
+Installed now by: %1$s	Инсталирано от: %1$s
+Or on the phone, without a computer:	Или на телефона, без компютър:
+1. Install Shizuku and start it (its app shows how – on Android 11 and newer it needs no computer).\n2. Install UnknownAuto and allow it to install apps when Android asks.\n3. Tap Reinstall with UnknownAuto, then the install button in UnknownAuto. Your settings and trips stay.	1. Инсталирай Shizuku и го стартирай (приложението показва как – от Android 11 без компютър).\n2. Инсталирай UnknownAuto и му разреши да инсталира приложения, когато Android попита.\n3. Докосни Преинсталирай с UnknownAuto, после бутона за инсталиране в UnknownAuto. Настройките и пътуванията остават.
+Open Shizuku	Отвори Shizuku
+Get Shizuku	Изтегли Shizuku
+Get UnknownAuto	Изтегли UnknownAuto
+Preparing…	Подготовка…
+Reinstall with UnknownAuto	Преинсталирай с UnknownAuto
+DashWise could not prepare its own installer file – use the computer command instead.	DashWise не успя да подготви своя инсталационен файл – използвай командата от компютъра.
+UnknownAuto did not open – update it to the latest version.	UnknownAuto не се отвори – актуализирай го до последната версия.
+installed	инсталирано
+not installed	не е инсталирано
+The download failed – check the internet connection and try again.	Изтеглянето не успя – провери интернет връзката и опитай отново.
+Fix it on this phone, step by step	Поправи на този телефон, стъпка по стъпка
+Fix it on this phone	Поправи на този телефон
+Four steps, about 5 minutes. DashWise ticks off what it can check. Your settings and trips stay.	Четири стъпки, около 5 минути. DashWise отмята това, което може да провери. Настройките и пътуванията остават.
+Install Shizuku	Инсталирай Shizuku
+A free helper app from the Play Store.	Безплатно помощно приложение от Google Play.
+Start Shizuku	Стартирай Shizuku
+Open Shizuku and tap Start under "Start via Wireless debugging". It walks you through it: switch on Developer options, then Wireless debugging, and type in the pairing code once. Needs Wi-Fi. After restarting the phone, start Shizuku again.	Отвори Shizuku и докосни Старт в раздела „Безжично отстраняване на грешки“. Приложението те води: включи Опциите за програмисти, после Безжично отстраняване на грешки, и въведи веднъж кода за сдвояване. Нужен е Wi-Fi. След рестарт на телефона стартирай Shizuku отново.
+Install UnknownAuto	Инсталирай UnknownAuto
+DashWise downloads it (66 KB, from its developer's GitHub page) and checks the file. Android asks once to allow installs from DashWise – allow it, come back and tap Install again.	DashWise го изтегля (66 KB, от GitHub страницата на разработчика) и проверява файла. Android пита веднъж дали да разреши инсталиране от DashWise – разреши, върни се и докосни Инсталиране отново.
+Downloading…	Изтегляне…
+The downloaded file did not match – nothing was installed.	Изтегленият файл не съвпада – нищо не е инсталирано.
+Reinstall DashWise	Преинсталирай DashWise
+UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (allow it to install apps if Android asks). If it says Shizuku is not running, do step 2 again. Then connect the phone to the car again.	UnknownAuto се отваря със зареден DashWise: докосни "Install DashWise for Android Auto" (разреши инсталирането, ако Android попита). Ако пише, че Shizuku не работи, повтори стъпка 2. След това свържи телефона с колата отново.
+Reinstall	Преинсталирай

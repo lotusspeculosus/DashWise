@@ -1,4 +1,4 @@
-# DashWise lv – generated, 846/858 strings. Native review welcome.
+# DashWise lv – generated, 878/890 strings. Native review welcome.
 No stored trouble codes.	Nav saglabātu kļūdu kodu.
 Could not read codes: %1$s	Kodu nolasīšana neizdevās: %1$s
 Your car	Jūsu auto
@@ -845,3 +845,35 @@ Compatibility reports	Saderības atskaites
 Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Augšupielādē tikai ar jūsu piekrišanu (jautā vienreiz): kuras standarta vērtības automašīna atbalsta, protokols, ražotāja kods (VIN 1–3) un modeļa gads, 
 the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	lietotnes un Android versija, adaptera nosaukums, nejaušs testētāja ID un segvārds, ja to norādāt. Nekad pilns VIN, nekad jūsu atrašanās vieta.
 The server is busy – DashWise tries again later.	Serveris ir aizņemts – DashWise mēģinās vēlreiz vēlāk.
+The engine answered but refused standard OBD – see Settings → Connection	Dzinējs atbildēja, bet atteica standarta OBD – skat. Iestatījumi → Savienojums
+The engine answered, but refused the standard OBD request. DashWise keeps trying (attempt %1$s).	Dzinējs atbildēja, bet atteica standarta OBD pieprasījumu. DashWise turpina mēģināt (mēģinājums %1$s).
+No answer from the engine. Is the ignition on? DashWise keeps trying (attempt %1$s).	Nav atbildes no dzinēja. Vai aizdedze ir ieslēgta? DashWise turpina mēģināt (mēģinājums %1$s).
+Send connection report	Sūtīt savienojuma ziņojumu
+Car (make, model, year):	Auto (marka, modelis, gads):
+Installed now by: %1$s	Instalēja: %1$s
+Or on the phone, without a computer:	Vai tālrunī, bez datora:
+1. Install Shizuku and start it (its app shows how – on Android 11 and newer it needs no computer).\n2. Install UnknownAuto and allow it to install apps when Android asks.\n3. Tap Reinstall with UnknownAuto, then the install button in UnknownAuto. Your settings and trips stay.	1. Instalē Shizuku un palaid to (lietotne parāda, kā – no Android 11 bez datora).\n2. Instalē UnknownAuto un atļauj tai instalēt lietotnes, kad Android jautā.\n3. Pieskaries Pārinstalēt ar UnknownAuto, tad UnknownAuto instalēšanas pogai. Iestatījumi un braucieni saglabājas.
+Open Shizuku	Atvērt Shizuku
+Get Shizuku	Iegūt Shizuku
+Get UnknownAuto	Iegūt UnknownAuto
+Preparing…	Sagatavo…
+Reinstall with UnknownAuto	Pārinstalēt ar UnknownAuto
+DashWise could not prepare its own installer file – use the computer command instead.	DashWise nevarēja sagatavot savu instalācijas failu – izmanto datora komandu.
+UnknownAuto did not open – update it to the latest version.	UnknownAuto neatvērās – atjaunini to uz jaunāko versiju.
+installed	instalēts
+not installed	nav instalēts
+The download failed – check the internet connection and try again.	Lejupielāde neizdevās – pārbaudi interneta savienojumu un mēģini vēlreiz.
+Fix it on this phone, step by step	Salabot šajā tālrunī, soli pa solim
+Fix it on this phone	Salabot šajā tālrunī
+Four steps, about 5 minutes. DashWise ticks off what it can check. Your settings and trips stay.	Četri soļi, apmēram 5 minūtes. DashWise atzīmē to, ko var pārbaudīt. Iestatījumi un braucieni saglabājas.
+Install Shizuku	Instalēt Shizuku
+A free helper app from the Play Store.	Bezmaksas palīglietotne no Play veikala.
+Start Shizuku	Palaist Shizuku
+Open Shizuku and tap Start under "Start via Wireless debugging". It walks you through it: switch on Developer options, then Wireless debugging, and type in the pairing code once. Needs Wi-Fi. After restarting the phone, start Shizuku again.	Atver Shizuku un pieskaries Sākt sadaļā “Bezvadu atkļūdošana”. Lietotne tevi vadīs: ieslēdz Izstrādātāju opcijas, tad Bezvadu atkļūdošanu, un vienreiz ievadi savienošanas kodu. Vajag Wi-Fi. Pēc tālruņa restartēšanas palaid Shizuku vēlreiz.
+Install UnknownAuto	Instalēt UnknownAuto
+DashWise downloads it (66 KB, from its developer's GitHub page) and checks the file. Android asks once to allow installs from DashWise – allow it, come back and tap Install again.	DashWise to lejupielādē (66 KB, no izstrādātāja GitHub lapas) un pārbauda failu. Android vienreiz jautā, vai atļaut instalēšanu no DashWise – atļauj, atgriezies un vēlreiz pieskaries Instalēt.
+Downloading…	Lejupielādē…
+The downloaded file did not match – nothing was installed.	Lejupielādētais fails nesakrīt – nekas netika instalēts.
+Reinstall DashWise	Pārinstalēt DashWise
+UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (allow it to install apps if Android asks). If it says Shizuku is not running, do step 2 again. Then connect the phone to the car again.	UnknownAuto atveras ar ielādētu DashWise: pieskaries "Install DashWise for Android Auto" (atļauj instalēšanu, ja Android jautā). Ja tas saka, ka Shizuku nedarbojas, atkārto 2. soli. Pēc tam vēlreiz savieno tālruni ar auto.
+Reinstall	Pārinstalēt

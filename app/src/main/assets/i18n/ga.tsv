@@ -1,4 +1,4 @@
-# DashWise ga – generated, 846/858 strings. Native review welcome.
+# DashWise ga – generated, 878/890 strings. Native review welcome.
 No stored trouble codes.	Níl aon chóid earráide stóráilte.
 Could not read codes: %1$s	Theip ar léamh na gcód: %1$s
 Your car	Do charr
@@ -845,3 +845,35 @@ Compatibility reports	Tuarascálacha comhoiriúnachta
 Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Ní uaslódáiltear ach má aontaíonn tú (fiafraítear uair amháin): cé na luachanna caighdeánacha a dtacaíonn an carr leo, an prótacal, an cód déantóra (VIN 1–3) agus an bhliain mhúnla, 
 the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	leagan na haipe agus Android, ainm an chuibheora, aitheantas tástálaí randamach agus leasainm má thugann tú ceann. Riamh an VIN iomlán, riamh do shuíomh.
 The server is busy – DashWise tries again later.	Tá an freastalaí gnóthach – bainfidh DashWise triail eile as níos déanaí.
+The engine answered but refused standard OBD – see Settings → Connection	D'fhreagair an t-inneall ach dhiúltaigh sé don OBD caighdeánach – féach Socruithe → Nasc
+The engine answered, but refused the standard OBD request. DashWise keeps trying (attempt %1$s).	D'fhreagair an t-inneall, ach dhiúltaigh sé don iarratas OBD caighdeánach. Leanann DashWise ag iarraidh (iarracht %1$s).
+No answer from the engine. Is the ignition on? DashWise keeps trying (attempt %1$s).	Gan freagra ón inneall. An bhfuil an t-adhaint ar siúl? Leanann DashWise ag iarraidh (iarracht %1$s).
+Send connection report	Seol tuairisc naisc
+Car (make, model, year):	Carr (déantús, samhail, bliain):
+Installed now by: %1$s	Suiteáilte ag: %1$s
+Or on the phone, without a computer:	Nó ar an bhfón, gan ríomhaire:
+1. Install Shizuku and start it (its app shows how – on Android 11 and newer it needs no computer).\n2. Install UnknownAuto and allow it to install apps when Android asks.\n3. Tap Reinstall with UnknownAuto, then the install button in UnknownAuto. Your settings and trips stay.	1. Suiteáil Shizuku agus tosaigh é (taispeánann an aip conas – ó Android 11 ar aghaidh gan ríomhaire).\n2. Suiteáil UnknownAuto agus lig dó aipeanna a shuiteáil nuair a fhiafraíonn Android.\n3. Tapáil Athshuiteáil le UnknownAuto, ansin an cnaipe suiteála in UnknownAuto. Fanann do shocruithe agus do thurais.
+Open Shizuku	Oscail Shizuku
+Get Shizuku	Faigh Shizuku
+Get UnknownAuto	Faigh UnknownAuto
+Preparing…	Á ullmhú…
+Reinstall with UnknownAuto	Athshuiteáil le UnknownAuto
+DashWise could not prepare its own installer file – use the computer command instead.	Níorbh fhéidir le DashWise a chomhad suiteála féin a ullmhú – úsáid an t-ordú ríomhaire ina ionad.
+UnknownAuto did not open – update it to the latest version.	Níor osclaíodh UnknownAuto – nuashonraigh é go dtí an leagan is déanaí.
+installed	suiteáilte
+not installed	gan suiteáil
+The download failed – check the internet connection and try again.	Theip ar an íoslódáil – seiceáil an nasc idirlín agus bain triail eile as.
+Fix it on this phone, step by step	Deisigh ar an bhfón seo, céim ar chéim
+Fix it on this phone	Deisigh ar an bhfón seo
+Four steps, about 5 minutes. DashWise ticks off what it can check. Your settings and trips stay.	Ceithre chéim, timpeall 5 nóiméad. Cuireann DashWise tic leis an méid is féidir leis a sheiceáil. Fanann do shocruithe agus do thurais.
+Install Shizuku	Suiteáil Shizuku
+A free helper app from the Play Store.	Aip chabhrach saor in aisce ón Play Store.
+Start Shizuku	Tosaigh Shizuku
+Open Shizuku and tap Start under "Start via Wireless debugging". It walks you through it: switch on Developer options, then Wireless debugging, and type in the pairing code once. Needs Wi-Fi. After restarting the phone, start Shizuku again.	Oscail Shizuku agus tapáil Tosaigh faoi "Wireless debugging". Treoraíonn an aip thú: cas air Roghanna forbróra, ansin Wireless debugging, agus cuir isteach an cód péireála uair amháin. Teastaíonn Wi-Fi. Tar éis an fón a atosú, tosaigh Shizuku arís.
+Install UnknownAuto	Suiteáil UnknownAuto
+DashWise downloads it (66 KB, from its developer's GitHub page) and checks the file. Android asks once to allow installs from DashWise – allow it, come back and tap Install again.	Íoslódálann DashWise é (66 KB, ó leathanach GitHub a fhorbróra) agus seiceálann sé an comhad. Fiafraíonn Android uair amháin an gceadófar suiteálacha ó DashWise – ceadaigh é, tar ar ais agus tapáil Suiteáil arís.
+Downloading…	Á íoslódáil…
+The downloaded file did not match – nothing was installed.	Níor mheaitseáil an comhad íoslódáilte – níor suiteáladh aon rud.
+Reinstall DashWise	Athshuiteáil DashWise
+UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (allow it to install apps if Android asks). If it says Shizuku is not running, do step 2 again. Then connect the phone to the car again.	Osclaíonn UnknownAuto le DashWise luchtaithe: tapáil "Install DashWise for Android Auto" (ceadaigh an tsuiteáil má fhiafraíonn Android). Má deir sé nach bhfuil Shizuku ag rith, déan céim 2 arís. Ansin ceangail an fón leis an gcarr arís.
+Reinstall	Athshuiteáil

@@ -2,6 +2,29 @@
 
 All notable changes to DashWise. Newest first.
 
+## Unreleased
+
+### New
+- **Send connection report.** When the engine won't answer, Settings → Connection has a button that
+  opens Feedback with the error, the adapter and the app version filled in and the (scrubbed) debug
+  log attached – you only add the car.
+- **Fix it on this phone, step by step** (Settings → Android Auto → *Still not on the car screen?*):
+  for people who have never heard of Shizuku or UnknownAuto. Four guided steps that tick themselves:
+  install Shizuku (Play Store), start it (plain instructions), install UnknownAuto (DashWise downloads
+  a fixed, SHA-256-checked release), then reinstall DashWise through UnknownAuto as if from Google
+  Play. Settings and trips stay. Also reachable after setup is done.
+
+### Changed
+- **Slow engines behind some adapters.** If the car answers the direct request but the broadcast
+  `0100` gets no answer, DashWise asks once more with the adapter's adaptive timing off (`ATAT0`) and the
+  longest wait (`ATST FF`). If the engine answers, it keeps a wait just long enough for that car.
+- Clearer message when the engine answers but refuses the standard OBD request – it no longer asks
+  "Is the ignition on?" then. The error stays on screen (with the report button) while DashWise retries.
+
+### Safety
+- `ATAT0` added to the allowed adapter commands (adapter-only, nothing goes on the bus). Every other
+  adaptive-timing mode stays blocked; covered by `CommandGuardTest`.
+
 ## 1.2 – 2026-12-07
 
 ### New

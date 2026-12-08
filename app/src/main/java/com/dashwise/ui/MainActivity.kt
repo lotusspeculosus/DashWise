@@ -175,6 +175,7 @@ fun AppRoot(vm: MainViewModel = viewModel()) {
             "maintenance" -> SettingsPage.MAINTENANCE
             "about" -> SettingsPage.ABOUT // update notification
             "deepscan" -> SettingsPage.DEEP_SCAN // "Help add your car?" → Yes
+            "feedback" -> SettingsPage.FEEDBACK // "Send connection report"
             else -> null
         }
         if (page != null) {

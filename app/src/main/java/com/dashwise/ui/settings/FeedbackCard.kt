@@ -42,6 +42,11 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+/** A report waiting to be opened in the feedback form (set by "Send connection report"). */
+object FeedbackPrefill {
+    val pending = MutableStateFlow<String?>(null)
+}
+
 /** Settings → Feedback & ideas: send an idea, problem or question to the developer, anonymously. */
 class FeedbackViewModel(app: Application) : AndroidViewModel(app) {
     private val cloud = container.cloud
@@ -60,6 +65,18 @@ class FeedbackViewModel(app: Application) : AndroidViewModel(app) {
 
     private val _form = MutableStateFlow(Form())
     val form: StateFlow<Form> = _form.asStateFlow()
+
+    init {
+        // "Send connection report" from the connection card: a problem report with the log attached.
+        viewModelScope.launch {
+            FeedbackPrefill.pending.collect { msg ->
+                if (msg != null) {
+                    _form.value = Form(kind = "problem", message = msg, attachLog = true)
+                    FeedbackPrefill.pending.value = null
+                }
+            }
+        }
+    }
     val available: Boolean get() = cloud.canSendFeedback
 
     fun update(f: (Form) -> Form) = _form.update { f(it).copy(error = null, sentNumber = null) }

@@ -51,6 +51,14 @@ class CommandGuardTest {
             "ATBD", "ATPP2CSV81", "ATWS", "ATSP0", "ATBRD23", "ATFE", "ATCRA7E8", "ATST", "ATSTXYZ",
         ).forEach(::rejected)
         allowed("ATST32")
+        allowed("ATSTFF")
+    }
+
+    @Test
+    fun onlyAdaptiveTimingOffAllowed() {
+        // ATAT0 (adaptive timing off) is adapter-only and user-approved; the other modes stay blocked.
+        allowed("ATAT0")
+        listOf("ATAT1", "ATAT2", "ATAT", "ATAT00").forEach(::rejected)
     }
 
     @Test

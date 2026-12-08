@@ -85,6 +85,19 @@ adb install -r -i com.android.vending app/build/outputs/apk/debug/app-debug.apk
 
 This records Google Play as the *installer of record*. Tools like UnknownAuto (through Shizuku) do the
 same on the phone. Also turn on Android Auto's developer settings → *Unknown sources*.
+
+Without a computer: Settings → Android Auto → *Set up Android Auto* → *Still not on the car screen?* →
+**Fix it on this phone, step by step**. Four guided steps, each with one button; installed apps tick
+themselves when you come back:
+
+1. *Install Shizuku* – opens [Shizuku](https://shizuku.rikka.app/) in the Play Store.
+2. *Start Shizuku* – opens it, with plain instructions (Wireless debugging, pairing code once, Wi-Fi).
+3. *Install UnknownAuto* – DashWise downloads one fixed release of
+   [UnknownAuto](https://github.com/GitMag/UnknownAuto) (v1.6, 66 KB) from GitHub, checks its SHA-256
+   and only then opens Android's installer. A changed file is never installed. The request carries no
+   user data. Android asks once to allow installs from DashWise.
+4. *Reinstall DashWise* – DashWise hands its own installed APK to UnknownAuto, which reinstalls it with
+   Google Play as the installer (settings and trips stay).
 A plain `adb install` resets the installer and Android Auto hides the app again.
 
 The same applies to an update installed from inside the app (Settings → About → App updates): Android

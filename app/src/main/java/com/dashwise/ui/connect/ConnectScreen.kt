@@ -419,8 +419,18 @@ fun AdapterTrafficCard(vm: ConnectViewModel = viewModel()) {
 }
 
 @Composable
-private fun StatusCard(link: BleTransport.LinkState, session: ObdSession.State, onDisconnect: () -> Unit, onReinit: () -> Unit) {
+private fun StatusCard(link: BleTransport.LinkState, liveSession: ObdSession.State, onDisconnect: () -> Unit, onReinit: () -> Unit) {
     val obd = (LocalContext.current.applicationContext as com.dashwise.ObdApp).container.session
+    // After a failed init the session retries every few seconds; keep the last failure (and its
+    // report button) on screen during those retries instead of flipping back and forth.
+    var lastFail by remember { mutableStateOf<ObdSession.State.InitFailed?>(null) }
+    LaunchedEffect(liveSession, link is BleTransport.LinkState.Ready) {
+        when {
+            liveSession is ObdSession.State.InitFailed -> lastFail = liveSession
+            liveSession !is ObdSession.State.Initializing || link !is BleTransport.LinkState.Ready -> lastFail = null
+        }
+    }
+    val session: ObdSession.State = lastFail?.takeIf { liveSession is ObdSession.State.Initializing } ?: liveSession
     val (headline, detail, color) = when (link) {
         is BleTransport.LinkState.Idle -> Triple(t("Not connected"), t("Pick an adapter below."), Palette.TextDim)
         is BleTransport.LinkState.Connecting -> Triple("Connecting", link.step, Palette.Warn)
@@ -430,7 +440,12 @@ private fun StatusCard(link: BleTransport.LinkState, session: ObdSession.State, 
         is BleTransport.LinkState.Ready -> when (session) {
             is ObdSession.State.Ready -> Triple("Connected", t("%1\$s · engine answers as %2\$s (asked via %3\$s)", session.adapter, obd.obdRx, obd.obdHeader), Palette.Ok)
             is ObdSession.State.Initializing -> Triple(t("Initializing adapter"), session.step, Palette.Warn)
-            is ObdSession.State.InitFailed -> Triple(t("ECU not answering"), t("%1\$s (attempt %2\$s)", session.message, session.attempt), Palette.Warn)
+            is ObdSession.State.InitFailed -> Triple(
+                t("ECU not answering"),
+                if (session.ecuAnswered) t("The engine answered, but refused the standard OBD request. DashWise keeps trying (attempt %1\$s).", session.attempt)
+                else t("No answer from the engine. Is the ignition on? DashWise keeps trying (attempt %1\$s).", session.attempt),
+                Palette.Warn,
+            )
             ObdSession.State.Offline -> Triple("Connected", t("Waiting for adapter…"), Palette.Warn)
         }
     }
@@ -441,6 +456,22 @@ private fun StatusCard(link: BleTransport.LinkState, session: ObdSession.State, 
             Column(Modifier.weight(1f)) {
                 Text(headline, style = MaterialTheme.typography.headlineSmall, color = color)
                 Text(detail, style = MaterialTheme.typography.bodyMedium, color = Palette.TextDim)
+            }
+        }
+        if (link is BleTransport.LinkState.Ready && session is ObdSession.State.InitFailed) {
+            // The technical details stay in English: they are for the developer.
+            Spacer(Modifier.height(8.dp))
+            Text(session.message, style = MaterialTheme.typography.bodySmall, color = Palette.TextDim)
+            val app = LocalContext.current.applicationContext as com.dashwise.ObdApp
+            if (app.container.cloud.canSendFeedback) {
+                Spacer(Modifier.height(8.dp))
+                GhostButton(t("Send connection report"), {
+                    com.dashwise.ui.settings.FeedbackPrefill.pending.value = t("Car (make, model, year):") + " \n\n" +
+                        "Connection problem: ${session.message}\n" +
+                        "Adapter: ${com.dashwise.ble.AdapterNames.display(link.name) ?: link.name}\n" +
+                        "DashWise ${com.dashwise.BuildConfig.VERSION_NAME} (${com.dashwise.BuildConfig.VERSION_CODE})"
+                    com.dashwise.ui.MainActivity.pendingPage.value = "feedback"
+                })
             }
         }
         if (link is BleTransport.LinkState.Ready && session is ObdSession.State.Ready) {

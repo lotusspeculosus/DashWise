@@ -37,7 +37,12 @@ Everything else, including `04` (clear codes), `10` (diagnostic session control)
 
 ## Adapter commands
 
-- Only a fixed list of AT commands: `ATZ ATE0 ATL0 ATS0 ATH1 ATSP6 ATRV ATI AT@1 ATDP ATDPN ATST xx`.
+- Only a fixed list of AT commands: `ATZ ATE0 ATL0 ATS0 ATH1 ATSP6 ATRV ATI AT@1 ATDP ATDPN ATST xx ATAT0`.
+- `ATAT0` (adaptive timing off) only changes how long the adapter itself waits for an answer; nothing
+  goes on the bus. DashWise uses it only when the car answers the direct request but the broadcast
+  `0100` gets `NO DATA` – some (clone) adapters give up before a slow engine answers. Then it tries
+  once more with `ATAT0` + `ATST FF` and, if the engine answers, keeps a wait just long enough for it.
+  `ATAT1`/`ATAT2` stay blocked.
 - `ATSH` only with a diagnostic request ID (`7DF`, `7E0`–`7E7`). Otherwise a harmless payload could be
   put on an arbitrary CAN ID where some module would read it as a control frame.
 - Raw-CAN and monitor modes (`ATCAF0`, `ATMA`, `ATCM`, `ATBD`, `ATPP` …) are not on the list.
@@ -54,6 +59,6 @@ guard allows those commands, and it doesn't. Turning them on means changing `Com
 ## Tests
 
 `CommandGuardTest` checks the allowed shapes, every blocked service, malformed input, adapter commands
-outside the list, the single allowed `21 00`, and that the internal engine-block name is rejected.
+outside the list, that `ATAT0` is the only adaptive-timing command allowed, the single allowed `21 00`, and that the internal engine-block name is rejected.
 `DeepScanTest` checks that every deep-scan request passes the guard, that write / reset / session /
 security requests can't, which control units are scanned, and that VIN-like replies are dropped.

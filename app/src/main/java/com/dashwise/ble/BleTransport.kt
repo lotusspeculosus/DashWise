@@ -116,8 +116,9 @@ class BleTransport(private val context: Context, private val scope: CoroutineSco
         val safe = CommandGuard.requireAllowed(command) // second, independent check
         if (com.dashwise.sim.Simulator.active) {
             val reply = com.dashwise.sim.Simulator.reply(safe)
+            val extra = com.dashwise.sim.Simulator.takeExtraDelay()
             scope.launch {
-                delay(if (safe == "ATZ") 600 else 35L + (safe.hashCode() and 0x1F)) // feel like the real adapter
+                delay((if (safe == "ATZ") 600 else 35L + (safe.hashCode() and 0x1F)) + extra) // feel like the real adapter
                 listener?.onData(reply.toByteArray(Charsets.US_ASCII))
             }
             return

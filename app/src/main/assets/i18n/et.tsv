@@ -1,4 +1,4 @@
-# DashWise et – generated, 846/858 strings. Native review welcome.
+# DashWise et – generated, 878/890 strings. Native review welcome.
 No stored trouble codes.	Salvestatud veakoode pole.
 Could not read codes: %1$s	Koodide lugemine ebaõnnestus: %1$s
 Your car	Sinu auto
@@ -845,3 +845,35 @@ Compatibility reports	Ühilduvusaruanded
 Only uploaded if you agree (asked once): which standard values the car supports, the protocol, the maker code (VIN 1–3) and model year, 	Laaditakse üles ainult sinu nõusolekul (küsitakse üks kord): milliseid standardväärtusi auto toetab, protokoll, tootja kood (VIN 1–3) ja mudeliaasta, 
 the app and Android version, the adapter name, a random tester id and a nickname if you give one. Never the full VIN, never your location.	rakenduse ja Androidi versioon, adapteri nimi, juhuslik testija ID ja hüüdnimi, kui selle annad. Mitte kunagi täielikku VIN-i, mitte kunagi sinu asukohta.
 The server is busy – DashWise tries again later.	Server on hõivatud – DashWise proovib hiljem uuesti.
+The engine answered but refused standard OBD – see Settings → Connection	Mootor vastas, kuid keeldus standardsest OBD-st – vaata Seaded → Ühendus
+The engine answered, but refused the standard OBD request. DashWise keeps trying (attempt %1$s).	Mootor vastas, kuid keeldus standardsest OBD-päringust. DashWise proovib edasi (katse %1$s).
+No answer from the engine. Is the ignition on? DashWise keeps trying (attempt %1$s).	Mootor ei vasta. Kas süüde on sees? DashWise proovib edasi (katse %1$s).
+Send connection report	Saada ühenduse aruanne
+Car (make, model, year):	Auto (mark, mudel, aasta):
+Installed now by: %1$s	Paigaldaja: %1$s
+Or on the phone, without a computer:	Või telefonis, ilma arvutita:
+1. Install Shizuku and start it (its app shows how – on Android 11 and newer it needs no computer).\n2. Install UnknownAuto and allow it to install apps when Android asks.\n3. Tap Reinstall with UnknownAuto, then the install button in UnknownAuto. Your settings and trips stay.	1. Paigalda Shizuku ja käivita see (rakendus näitab, kuidas – alates Android 11-st ilma arvutita).\n2. Paigalda UnknownAuto ja luba tal rakendusi paigaldada, kui Android küsib.\n3. Puuduta Paigalda uuesti UnknownAutoga, seejärel UnknownAutos paigaldusnuppu. Seaded ja sõidud jäävad alles.
+Open Shizuku	Ava Shizuku
+Get Shizuku	Hangi Shizuku
+Get UnknownAuto	Hangi UnknownAuto
+Preparing…	Ettevalmistamine…
+Reinstall with UnknownAuto	Paigalda uuesti UnknownAutoga
+DashWise could not prepare its own installer file – use the computer command instead.	DashWise ei suutnud oma paigaldusfaili ette valmistada – kasuta arvuti käsku.
+UnknownAuto did not open – update it to the latest version.	UnknownAuto ei avanenud – uuenda see uusimale versioonile.
+installed	paigaldatud
+not installed	pole paigaldatud
+The download failed – check the internet connection and try again.	Allalaadimine ebaõnnestus – kontrolli internetiühendust ja proovi uuesti.
+Fix it on this phone, step by step	Paranda selles telefonis samm-sammult
+Fix it on this phone	Paranda selles telefonis
+Four steps, about 5 minutes. DashWise ticks off what it can check. Your settings and trips stay.	Neli sammu, umbes 5 minutit. DashWise märgib ära, mida saab kontrollida. Seaded ja sõidud jäävad alles.
+Install Shizuku	Paigalda Shizuku
+A free helper app from the Play Store.	Tasuta abirakendus Play poest.
+Start Shizuku	Käivita Shizuku
+Open Shizuku and tap Start under "Start via Wireless debugging". It walks you through it: switch on Developer options, then Wireless debugging, and type in the pairing code once. Needs Wi-Fi. After restarting the phone, start Shizuku again.	Ava Shizuku ja puuduta jaotises „Juhtmevaba silumine” nuppu Käivita. Rakendus juhendab: lülita sisse Arendaja valikud, seejärel Juhtmevaba silumine, ja sisesta üks kord sidumiskood. Vajab WiFi-t. Pärast telefoni taaskäivitamist käivita Shizuku uuesti.
+Install UnknownAuto	Paigalda UnknownAuto
+DashWise downloads it (66 KB, from its developer's GitHub page) and checks the file. Android asks once to allow installs from DashWise – allow it, come back and tap Install again.	DashWise laadib selle alla (66 KB, arendaja GitHubi lehelt) ja kontrollib faili. Android küsib korra, kas lubada DashWise'il rakendusi paigaldada – luba, tule tagasi ja puuduta uuesti Paigalda.
+Downloading…	Allalaadimine…
+The downloaded file did not match – nothing was installed.	Allalaaditud fail ei klapi – midagi ei paigaldatud.
+Reinstall DashWise	Paigalda DashWise uuesti
+UnknownAuto opens with DashWise loaded: tap Install DashWise for Android Auto (allow it to install apps if Android asks). If it says Shizuku is not running, do step 2 again. Then connect the phone to the car again.	UnknownAuto avaneb DashWise'iga: puuduta "Install DashWise for Android Auto" (luba paigaldamine, kui Android küsib). Kui see ütleb, et Shizuku ei tööta, tee samm 2 uuesti. Seejärel ühenda telefon uuesti autoga.
+Reinstall	Paigalda uuesti

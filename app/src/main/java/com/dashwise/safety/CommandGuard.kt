@@ -36,6 +36,7 @@ object CommandGuard {
 
     private val FIXED_AT = setOf(
         "ATZ", "ATE0", "ATL0", "ATS0", "ATH1", "ATSP6",
+        "ATAT0", // adaptive timing off (adapter-only, user-approved 2026-12-08) – for adapters that give up on 7DF too early
         "ATRV", "ATI", "AT@1", "ATDP", "ATDPN",
     )
 
