@@ -47,7 +47,7 @@ class CarViewModel(app: Application) : AndroidViewModel(app) {
     val scan = c.scanner.progress
     val layouts = c.layouts.layouts
     val current = c.layouts.current
-    val obdHeader: String get() = c.session.obdHeader
+    val obdHeader: String get() = c.session.viaLabel
 
     fun addToLive(id: String) {
         val items = c.layouts.items()

@@ -81,7 +81,7 @@ class CarHomeViewModel(app: Application) : AndroidViewModel(app) {
     val cloudEmail = c.cloud.email
     val lastName: String? get() = c.prefs.lastName
     val lastAddress: String? get() = c.prefs.lastAddress
-    val obdHeader: String get() = c.session.obdHeader
+    val obdHeader: String get() = c.session.viaLabel
 
     private val _dtcs = MutableStateFlow<String?>(null)
     val dtcs: StateFlow<String?> = _dtcs.asStateFlow()

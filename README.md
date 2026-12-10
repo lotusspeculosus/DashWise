@@ -5,8 +5,8 @@ Bluetooth OBD2 adapter. Strictly read-only.**
 
 DashWise turns an ELM327-compatible Bluetooth adapter into a configurable dashboard on your phone and
 on the car screen. It was built on a 2020 Suzuki Swift Sport (K14C 1.4 turbo) with a Vgate iCar Pro
-BLE, and works with most cars whose OBD2 port uses CAN 11-bit at 500 kbit/s (roughly every petrol and
-diesel car from about 2008 on). The app speaks the 24 official EU languages and follows the phone's
+BLE. It finds the car's OBD2 protocol by itself: CAN 11-bit or 29-bit (roughly every petrol and diesel
+car from about 2008 on), and the older K-line (ISO 9141-2, KWP2000) and J1850 protocols. The app speaks the 24 official EU languages and follows the phone's
 language.
 
 ## Download
@@ -84,7 +84,8 @@ warning, and the details of one value.
 - An Android phone or tablet with **Android 8.0+**. Android Auto is optional.
 - An **ELM327-compatible OBD2 adapter** with Bluetooth LE or classic Bluetooth (classic adapters are
   paired once in Android's Bluetooth settings). Tested with the Vgate iCar Pro BLE.
-- A car with **CAN 11-bit 500 kbit/s** OBD2.
+- A car with OBD2 (EOBD). Suzuki extras such as oil temperature need CAN 11-bit, which most cars from
+  about 2008 on use.
 
 ## Documentation
 

@@ -362,6 +362,8 @@ class StatusScreen(ctx: CarContext, private val c: AppContainer) : Screen(ctx) {
             return when {
                 link is BleTransport.LinkState.Idle ->
                     Shown.Offline(t("Not connected"), t("Open DashWise on the phone once and connect to the adapter."), idle = true)
+                link is BleTransport.LinkState.Ready && session is ObdSession.State.InitFailed && session.gaveUp ->
+                    Shown.Offline(t("ECU not answering"), t("This car refuses standard OBD. Details are on the phone."), idle = true)
                 link is BleTransport.LinkState.Ready && session is ObdSession.State.InitFailed ->
                     Shown.Offline(t("ECU not answering"), t("Switch the ignition on. The app keeps trying."), idle = false)
                 else -> Shown.Offline(t("Connecting…"), t("Looking for the OBD adapter."), idle = false)

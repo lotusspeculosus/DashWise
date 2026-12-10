@@ -1,4 +1,4 @@
-# DashWise sv – generated, 910/922 strings. Native review welcome.
+# DashWise sv – generated, 912/924 strings. Native review welcome.
 No stored trouble codes.	Inga sparade felkoder.
 Could not read codes: %1$s	Kunde inte läsa koder: %1$s
 Your car	Din bil
@@ -909,3 +909,5 @@ A full-screen warning when the engine runs hot or the battery stops charging. Ea
 cold	kall
 Preview of the car screen	Förhandsvisning av bilskärmen
 Tap a value on the car screen for details. Each car draws the screen a little differently.	Tryck på ett värde i bilen för detaljer. Varje bil ritar skärmen lite olika.
+This car refuses standard OBD. Details are on the phone.	Den här bilen avvisar standard-OBD. Detaljer finns i telefonen.
+The engine answers, but refuses standard OBD on every protocol the adapter knows. Please send a connection report so DashWise can learn this car.	Motorn svarar men avvisar standard-OBD på alla protokoll som adaptern känner till. Skicka en anslutningsrapport så att DashWise kan lära sig den här bilen.

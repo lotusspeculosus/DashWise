@@ -1,4 +1,4 @@
-# DashWise mt – generated, 910/922 strings. Native review welcome.
+# DashWise mt – generated, 912/924 strings. Native review welcome.
 No stored trouble codes.	M’hemm l-ebda kodiċi tal-iżbalji maħżun.
 Could not read codes: %1$s	Il-qari tal-kodiċijiet falla: %1$s
 Your car	Il-karozza tiegħek
@@ -909,3 +909,5 @@ A full-screen warning when the engine runs hot or the battery stops charging. Ea
 cold	kiesaħ
 Preview of the car screen	Dehra tal-iskrin tal-karozza
 Tap a value on the car screen for details. Each car draws the screen a little differently.	Agħfas valur fil-karozza għad-dettalji. Kull karozza tpinġi l-iskrin ftit differenti.
+This car refuses standard OBD. Details are on the phone.	Din il-karozza tirrifjuta l-OBD standard. Id-dettalji jinsabu fuq it-telefon.
+The engine answers, but refuses standard OBD on every protocol the adapter knows. Please send a connection report so DashWise can learn this car.	Il-magna twieġeb, iżda tirrifjuta l-OBD standard fuq kull protokoll li jaf l-adapter. Jekk jogħġbok ibgħat rapport tal-konnessjoni biex DashWise ikun jista' jitgħallem din il-karozza.

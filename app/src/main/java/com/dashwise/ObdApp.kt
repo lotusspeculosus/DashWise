@@ -27,6 +27,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class ObdApp : Application() {
@@ -40,10 +41,37 @@ class ObdApp : Application() {
         container = AppContainer(this)
         if (com.dashwise.BuildConfig.ENABLE_ANDROID_AUTO) com.dashwise.auto.AutoLauncher.start(this, container)
         DebugLog.log("App", "Android Auto " + if (com.dashwise.BuildConfig.ENABLE_ANDROID_AUTO) "enabled in this build" else "not in this build")
+        AppVisibility.track(this)
         if (container.updater.available && container.prefs.autoUpdate) {
             com.dashwise.update.UpdateJobService.schedule(this)
-            container.updater.checkSoon() // at most every few hours, see Updater
+            // Only once the app is on screen: a process started in the background (Bluetooth wake-up,
+            // a job) often has no network yet ("unable to resolve host"). The scheduled job, with its
+            // network requirement, covers the background.
+            container.scope.launch {
+                AppVisibility.visible.first { it }
+                container.updater.checkSoon() // at most every few hours, see Updater
+            }
         }
+    }
+}
+
+/** Whether one of the app's screens is started (on screen). */
+object AppVisibility {
+    private val _visible = kotlinx.coroutines.flow.MutableStateFlow(false)
+    val visible: kotlinx.coroutines.flow.StateFlow<Boolean> = _visible
+
+    private var started = 0
+
+    fun track(app: Application) {
+        app.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
+            override fun onActivityStarted(a: android.app.Activity) { started++; _visible.value = true }
+            override fun onActivityStopped(a: android.app.Activity) { started = maxOf(0, started - 1); _visible.value = started > 0 }
+            override fun onActivityCreated(a: android.app.Activity, b: android.os.Bundle?) = Unit
+            override fun onActivityResumed(a: android.app.Activity) = Unit
+            override fun onActivityPaused(a: android.app.Activity) = Unit
+            override fun onActivitySaveInstanceState(a: android.app.Activity, b: android.os.Bundle) = Unit
+            override fun onActivityDestroyed(a: android.app.Activity) = Unit
+        })
     }
 }
 
@@ -62,7 +90,7 @@ class AppContainer(val app: Application) {
 
     val bleScanner = BleScanner(app)
     val transport = BleTransport(app, scope)
-    val session = ObdSession(transport, scope)
+    val session = ObdSession(transport, scope, prefs.protocolMemory())
     val live = LiveEngine(session, scope)
     val logger = CsvLogger(app, live, scope)
     val scanner = Mode22Scanner(app, session, db.scanDao(), scope)

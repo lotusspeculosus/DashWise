@@ -1,4 +1,4 @@
-# DashWise de – generated, 910/922 strings. Native review welcome.
+# DashWise de – generated, 912/924 strings. Native review welcome.
 No stored trouble codes.	Keine gespeicherten Fehlercodes.
 Could not read codes: %1$s	Codes konnten nicht gelesen werden: %1$s
 Your car	Dein Auto
@@ -909,3 +909,5 @@ A full-screen warning when the engine runs hot or the battery stops charging. Ea
 cold	kalt
 Preview of the car screen	Vorschau des Autodisplays
 Tap a value on the car screen for details. Each car draws the screen a little differently.	Tippe im Auto auf einen Wert für Details. Jedes Auto zeichnet den Bildschirm etwas anders.
+This car refuses standard OBD. Details are on the phone.	Dieses Auto lehnt Standard-OBD ab. Details stehen auf dem Handy.
+The engine answers, but refuses standard OBD on every protocol the adapter knows. Please send a connection report so DashWise can learn this car.	Der Motor antwortet, lehnt Standard-OBD aber auf jedem Protokoll ab, das der Adapter kennt. Bitte sende einen Verbindungsbericht, damit DashWise dieses Auto lernen kann.

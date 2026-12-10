@@ -1,4 +1,4 @@
-# DashWise sk – generated, 910/922 strings. Native review welcome.
+# DashWise sk – generated, 912/924 strings. Native review welcome.
 No stored trouble codes.	Žiadne uložené chybové kódy.
 Could not read codes: %1$s	Načítanie kódov zlyhalo: %1$s
 Your car	Vaše auto
@@ -909,3 +909,5 @@ A full-screen warning when the engine runs hot or the battery stops charging. Ea
 cold	studený
 Preview of the car screen	Náhľad displeja auta
 Tap a value on the car screen for details. Each car draws the screen a little differently.	Ťuknite v aute na hodnotu pre podrobnosti. Každé auto kreslí obrazovku trochu inak.
+This car refuses standard OBD. Details are on the phone.	Toto auto odmieta štandardné OBD. Podrobnosti nájdete v telefóne.
+The engine answers, but refuses standard OBD on every protocol the adapter knows. Please send a connection report so DashWise can learn this car.	Motor odpovedá, ale odmieta štandardné OBD na každom protokole, ktorý adaptér pozná. Pošlite prosím správu o pripojení, aby sa DashWise mohol toto auto naučiť.

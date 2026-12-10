@@ -15,8 +15,8 @@ import java.util.Locale
  *    21 xx are rejected.
  *
  * What reaches only the adapter:
- *  - A fixed list of AT commands (reset, echo/linefeed/spaces/headers off/on, protocol 6,
- *    voltage, version, timeout).
+ *  - A fixed list of AT commands (reset, echo/linefeed/spaces/headers off/on, protocol selection
+ *    ATSP0–9, voltage, version, timeout).
  *  - ATSH only with a diagnostic request ID (7DF, 7E0–7E7). Otherwise an allowed payload such as
  *    "0103" could be put on an arbitrary CAN ID where some module would read it as a control frame.
  *  - Raw-CAN and monitor modes (ATCAF0, ATMA, ATCM, ATBD, ATPP …) are not on the list.
@@ -37,6 +37,10 @@ object CommandGuard {
     private val FIXED_AT = setOf(
         "ATZ", "ATE0", "ATL0", "ATS0", "ATH1", "ATSP6",
         "ATAT0", // adaptive timing off (adapter-only, user-approved 2026-12-08) – for adapters that give up on 7DF too early
+        // Protocol selection and headers off (adapter-only, user-approved 2026-12-10): automatic search
+        // (ATSP0) and the nine OBD2 protocols – CAN 11/29-bit, ISO 9141-2 / KWP2000 K-line, J1850. ATH0
+        // is needed on K-line / J1850, where replies are read without headers.
+        "ATSP0", "ATSP1", "ATSP2", "ATSP3", "ATSP4", "ATSP5", "ATSP7", "ATSP8", "ATSP9", "ATH0",
         "ATRV", "ATI", "AT@1", "ATDP", "ATDPN",
     )
 

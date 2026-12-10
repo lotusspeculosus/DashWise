@@ -42,6 +42,22 @@ object Simulator {
     private var adaptiveOff = false
     private var waitSt = 0x32
 
+    /**
+     * Test mode "other protocol" (file files/sim_protocol with an ELM number, e.g. 3 = K-line,
+     * 7 = 29-bit CAN): the car only answers on that protocol, found by the automatic search
+     * (ATSP0). On 29-bit the engine still refuses 0100 on 11-bit 7E0 (7F 01 11), like the car in a
+     * user's log. Default 6 = 11-bit CAN 500k.
+     */
+    private var carProtocol = '6'
+
+    /** Unit tests: the car's protocol / "never answers standard OBD" without the files on a phone. */
+    @Volatile var testProtocol: Char? = null
+    @Volatile var testNeverAnswers = false
+    /** The adapter's protocol (ATSPx); '0' = automatic search not done yet. */
+    private var adapterProtocol = '6'
+    private var autoFound = false
+    private var headersOn = true
+
     /** Extra time the last reply takes (read once by the transport). */
     @Volatile private var extraDelayMs = 0L
 
@@ -53,6 +69,12 @@ object Simulator {
         neverBroadcast = slowBroadcast && runCatching { mode.readText().trim() == "never" }.getOrDefault(false)
         adaptiveOff = false
         waitSt = 0x32
+        carProtocol = testProtocol ?: runCatching { java.io.File("/data/user/0/com.dashwise/files/sim_protocol").readText().trim().first() }
+            .getOrNull()?.takeIf { it in '1'..'9' } ?: '6'
+        if (testNeverAnswers) { slowBroadcast = true; neverBroadcast = true }
+        adapterProtocol = '6'
+        autoFound = false
+        headersOn = true
         // Test mode "hot engine" (file files/sim_hot): coolant keeps rising to 115 °C, for the car-screen warning.
         hot = java.io.File("/data/user/0/com.dashwise/files/sim_hot").exists()
     }
@@ -65,13 +87,16 @@ object Simulator {
     fun reply(command: String): String {
         val cmd = command.trim().uppercase(Locale.ROOT).replace(" ", "")
         val body = when {
-            cmd == "ATZ" -> { header = "7DF"; adaptiveOff = false; waitSt = 0x32; "\r\rELM327 v2.3" }
+            cmd == "ATZ" -> { header = "7DF"; adaptiveOff = false; waitSt = 0x32; adapterProtocol = '6'; autoFound = false; headersOn = true; "\r\rELM327 v2.3" }
+            cmd.startsWith("ATSP") && cmd.length == 5 -> { adapterProtocol = cmd[4]; autoFound = false; "OK" }
+            cmd == "ATH0" -> { headersOn = false; "OK" }
+            cmd == "ATH1" -> { headersOn = true; "OK" }
             cmd == "ATAT0" -> { adaptiveOff = true; "OK" }
             cmd.startsWith("ATST") -> { waitSt = cmd.substring(4).toIntOrNull(16) ?: waitSt; "OK" }
             cmd == "ATI" -> "ELM327 v2.3"
             cmd == "ATRV" -> String.format(Locale.ROOT, "%.1fV", volts())
-            cmd == "ATDPN" -> "A6"
-            cmd == "ATDP" -> "ISO 15765-4 (CAN 11/500)"
+            cmd == "ATDPN" -> if (adapterProtocol == '0') "A0" else if (autoFound) "A$adapterProtocol" else "$adapterProtocol"
+            cmd == "ATDP" -> com.dashwise.elm.ObdSession.protocolName(adapterProtocol) ?: "AUTO"
             cmd.startsWith("ATSH") -> { header = cmd.substring(4); "OK" }
             cmd == "ATE0" -> "ATE0\rOK" // the real Vgate echoes this one before echo goes off
             cmd.startsWith("AT") -> "OK"
@@ -80,11 +105,40 @@ object Simulator {
         return body + "\r\r>"
     }
 
-    private fun frame(vararg bytes: Int): String =
-        "7E8" + hex2(bytes.size) + bytes.joinToString("") { hex2(it) }
+    /** One reply as the adapter prints it on the current protocol (11/29-bit CAN with PCI byte, K-line/J1850 without). */
+    private fun frame(vararg bytes: Int): String {
+        val data = bytes.joinToString("") { hex2(it) }
+        return when (adapterProtocol) {
+            '7', '9' -> "18DAF110" + hex2(bytes.size) + data
+            '1', '2', '3', '4', '5' -> if (headersOn) "486B10" + data + "00" else data
+            else -> "7E8" + hex2(bytes.size) + data
+        }
+    }
 
     private fun obd(cmd: String): String {
         if (cmd.length < 2) return "?"
+        if (adapterProtocol == '0') {
+            // Automatic search: the adapter tries every protocol with a broadcast 0100.
+            if (carProtocol == '6' && neverBroadcast) { extraDelayMs = 9_000; return "SEARCHING...\rUNABLE TO CONNECT" }
+            extraDelayMs = if (carProtocol in "12345") 6_000 else 2_000
+            adapterProtocol = carProtocol
+            autoFound = true
+            return "SEARCHING...\r" + obd(cmd)
+        }
+        if (adapterProtocol != carProtocol) {
+            if (carProtocol in "79" && adapterProtocol in "68" && header == "7E0" && cmd.startsWith("01")) return frame(0x7F, 0x01, 0x11)
+            return if (adapterProtocol in "6789") "NO DATA" else { extraDelayMs = 2_500; "BUS INIT: ...ERROR" }
+        }
+        if (adapterProtocol !in "68") {
+            // 29-bit CAN / K-line: no ATSH, the adapter's default (functional) header.
+            val service = cmd.substring(0, 2).toIntOrNull(16) ?: return "?"
+            if (service == 0x01) {
+                if (adapterProtocol in "12345") extraDelayMs = 60
+                val pid = cmd.substring(2, 4).toInt(16)
+                return pidData(pid)?.let { frame(0x41, pid, *it) } ?: "NO DATA"
+            }
+            return if (service == 0x03) frame(0x43, 0x00) else "NO DATA"
+        }
         val service = cmd.substring(0, 2).toIntOrNull(16) ?: return "?"
         return when (service) {
             0x01 -> {

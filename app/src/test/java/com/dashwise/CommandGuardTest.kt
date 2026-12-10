@@ -48,10 +48,18 @@ class CommandGuardTest {
     fun adapterCommandsOutsideListRejected() {
         listOf(
             "ATSH123", "ATSH7E8", "ATSH000", "ATSH18DA10F1", "ATCAF0", "ATMA", "ATCM7FF", "ATCF7E8",
-            "ATBD", "ATPP2CSV81", "ATWS", "ATSP0", "ATBRD23", "ATFE", "ATCRA7E8", "ATST", "ATSTXYZ",
+            "ATBD", "ATPP2CSV81", "ATWS", "ATSPA6", "ATSP", "ATSP10", "ATTP3", "ATBRD23", "ATFE", "ATCRA7E8", "ATST", "ATSTXYZ",
         ).forEach(::rejected)
         allowed("ATST32")
         allowed("ATSTFF")
+    }
+
+    @Test
+    fun protocolSelectionAllowed() {
+        // Adapter-only (user-approved 2026-12-10): automatic search, every OBD2 protocol, headers off.
+        ('0'..'9').forEach { allowed("ATSP$it") }
+        allowed("ATH0")
+        allowed("atsp 7")
     }
 
     @Test

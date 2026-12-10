@@ -1,4 +1,4 @@
-# DashWise fi – generated, 910/922 strings. Native review welcome.
+# DashWise fi – generated, 912/924 strings. Native review welcome.
 No stored trouble codes.	Ei tallennettuja vikakoodeja.
 Could not read codes: %1$s	Koodien lukeminen epäonnistui: %1$s
 Your car	Autosi
@@ -909,3 +909,5 @@ A full-screen warning when the engine runs hot or the battery stops charging. Ea
 cold	kylmä
 Preview of the car screen	Auton näytön esikatselu
 Tap a value on the car screen for details. Each car draws the screen a little differently.	Napauta arvoa autossa nähdäksesi tiedot. Jokainen auto piirtää näytön hieman eri tavalla.
+This car refuses standard OBD. Details are on the phone.	Tämä auto hylkää standardin OBD:n. Tiedot ovat puhelimessa.
+The engine answers, but refuses standard OBD on every protocol the adapter knows. Please send a connection report so DashWise can learn this car.	Moottori vastaa, mutta hylkää standardin OBD:n kaikilla protokollilla, jotka sovitin tuntee. Lähetä yhteysraportti, jotta DashWise oppii tämän auton.

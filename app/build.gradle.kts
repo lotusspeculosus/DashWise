@@ -46,7 +46,7 @@ android {
         // Every build gets a higher number (minutes since 2026-01-01 UTC), so the in-app updater
         // always sees a newly uploaded build as newer. Fits an Int until the year 6000.
         versionCode = buildNumber
-        versionName = "1.2.2"
+        versionName = "1.2.3"
         val (urlData, urlKey) = obscure(serverUrl)
         val (tokData, tokKey) = obscure(contribToken.filter { it.isLetterOrDigit() || it == '_' })
         buildConfigField("int[]", "S1", urlData)

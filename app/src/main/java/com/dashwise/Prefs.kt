@@ -83,6 +83,17 @@ data class GaugeSettings(
 class Prefs(context: Context) {
     private val sp = context.getSharedPreferences("dashwise", Context.MODE_PRIVATE)
 
+    /** The OBD protocol (ELM number) found per adapter, kept on the phone only; never for the simulator. */
+    fun protocolMemory() = object : com.dashwise.elm.ObdSession.ProtocolMemory {
+        private fun key(address: String) = "obdProtocol_" + address.replace(":", "")
+        override fun get(address: String): Char? =
+            if (address == com.dashwise.sim.Simulator.ADDRESS) null else sp.getString(key(address), null)?.firstOrNull()
+        override fun put(address: String, protocol: Char?) {
+            if (address == com.dashwise.sim.Simulator.ADDRESS) return
+            sp.edit().apply { if (protocol == null) remove(key(address)) else putString(key(address), protocol.toString()) }.apply()
+        }
+    }
+
     var lastAddress: String?
         get() = sp.getString("lastAddress", null)
         set(v) = sp.edit().putString("lastAddress", v).apply()

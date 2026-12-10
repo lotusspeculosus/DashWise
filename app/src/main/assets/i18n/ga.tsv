@@ -1,4 +1,4 @@
-# DashWise ga – generated, 910/922 strings. Native review welcome.
+# DashWise ga – generated, 912/924 strings. Native review welcome.
 No stored trouble codes.	Níl aon chóid earráide stóráilte.
 Could not read codes: %1$s	Theip ar léamh na gcód: %1$s
 Your car	Do charr
@@ -909,3 +909,5 @@ A full-screen warning when the engine runs hot or the battery stops charging. Ea
 cold	fuar
 Preview of the car screen	Réamhamharc ar scáileán an chairr
 Tap a value on the car screen for details. Each car draws the screen a little differently.	Tapáil luach sa charr le haghaidh sonraí. Tarraingíonn gach carr an scáileán beagán difriúil.
+This car refuses standard OBD. Details are on the phone.	Diúltaíonn an carr seo do OBD caighdeánach. Tá na sonraí ar an bhfón.
+The engine answers, but refuses standard OBD on every protocol the adapter knows. Please send a connection report so DashWise can learn this car.	Freagraíonn an t-inneall, ach diúltaíonn sé do OBD caighdeánach ar gach prótacal atá ar eolas ag an oiriúntóir. Seol tuairisc nasctha le do thoil ionas gur féidir le DashWise an carr seo a fhoghlaim.

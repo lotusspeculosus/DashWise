@@ -1,4 +1,4 @@
-# DashWise ro – generated, 910/922 strings. Native review welcome.
+# DashWise ro – generated, 912/924 strings. Native review welcome.
 No stored trouble codes.	Niciun cod de eroare memorat.
 Could not read codes: %1$s	Citirea codurilor a eșuat: %1$s
 Your car	Mașina ta
@@ -909,3 +909,5 @@ A full-screen warning when the engine runs hot or the battery stops charging. Ea
 cold	rece
 Preview of the car screen	Previzualizarea ecranului mașinii
 Tap a value on the car screen for details. Each car draws the screen a little differently.	Atinge o valoare în mașină pentru detalii. Fiecare mașină desenează ecranul puțin diferit.
+This car refuses standard OBD. Details are on the phone.	Această mașină refuză OBD standard. Detaliile sunt pe telefon.
+The engine answers, but refuses standard OBD on every protocol the adapter knows. Please send a connection report so DashWise can learn this car.	Motorul răspunde, dar refuză OBD standard pe fiecare protocol cunoscut de adaptor. Trimite un raport de conexiune ca DashWise să poată învăța această mașină.

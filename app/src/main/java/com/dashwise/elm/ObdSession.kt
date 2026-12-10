@@ -22,7 +22,13 @@ import kotlinx.coroutines.sync.withLock
  * The ELM327 session: runs the init sequence each time the BLE link becomes ready,
  * tracks the current CAN header (ATSH) and offers [request] for OBD requests.
  */
-class ObdSession(transport: BleTransport, scope: CoroutineScope) {
+class ObdSession(transport: BleTransport, scope: CoroutineScope, private val memory: ProtocolMemory? = null) {
+
+    /** Remembers the OBD protocol found per adapter (on the phone only), for fast reconnects. */
+    interface ProtocolMemory {
+        fun get(address: String): Char?
+        fun put(address: String, protocol: Char?)
+    }
 
     sealed interface State {
         data object Offline : State
@@ -31,8 +37,12 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope) {
             /** Logged as state changes: never with the full VIN (only the maker code). */
             override fun toString() = "Ready(adapter=$adapter, vin=${vin?.let { it.take(3) + "…" } ?: "none"})"
         }
-        /** [ecuAnswered]: a control unit did reply (e.g. refused with 7F), so the ignition is on. */
-        data class InitFailed(val message: String, val attempt: Int, val ecuAnswered: Boolean = false) : State
+        /**
+         * [ecuAnswered]: a control unit did reply (e.g. refused with 7F), so the ignition is on.
+         * [gaveUp]: every protocol was tried a few times with the ECU awake; no more automatic
+         * retries (Re-initialize starts again).
+         */
+        data class InitFailed(val message: String, val attempt: Int, val ecuAnswered: Boolean = false, val gaveUp: Boolean = false) : State
     }
 
     private val link = ElmLink(transport)
@@ -51,9 +61,15 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope) {
     @Volatile var bus: BusMode = BusMode.CAN11
         private set
 
-    /** ELM protocol number found by automatic detection (null = fixed CAN 11-bit 500k). */
+    /** ELM protocol number that works with this adapter + car (remembered per adapter); null = not known yet. */
     @Volatile var protocol: Char? = null
         private set
+
+    /** Address of the adapter this session runs on (for [memory]). */
+    @Volatile private var adapterAddress: String? = null
+
+    /** How standard OBD is asked, for the screens: the CAN ID, or the protocol name when the adapter's default header is used. */
+    val viaLabel: String get() = obdHeader.ifEmpty { protocolName(protocol) ?: "adapter default" }
 
     /**
      * Adapter wait (ATST value, hex) found for a car whose broadcast reply comes too late for the
@@ -85,11 +101,16 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope) {
         }
         scope.launch {
             transport.state
-                .map { it is BleTransport.LinkState.Ready }
+                .map { (it as? BleTransport.LinkState.Ready)?.address }
                 .distinctUntilChanged()
-                .collectLatest { ready ->
+                .collectLatest { address ->
                     currentHeader = null
-                    if (ready) {
+                    if (address != null) {
+                        if (address != adapterAddress) {
+                            adapterAddress = address
+                            protocol = memory?.get(address)
+                            slowTimingSt = null
+                        }
                         retrigger.collectLatest { initialize() }
                     } else {
                         _state.value = State.Offline
@@ -141,8 +162,13 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope) {
     suspend fun at(command: String, timeoutMs: Long = 1_500): String =
         opMutex.withLock { link.send(command, timeoutMs) }
 
+    private fun remember(p: Char) {
+        protocol = p
+        adapterAddress?.let { memory?.put(it, p) }
+    }
+
     private suspend fun finishInit(adapter: String) {
-        com.dashwise.DebugLog.log("SESSION", "standard OBD via ${obdHeader.ifEmpty { "adapter default" }}, engine answers as $obdRx, bus $bus")
+        com.dashwise.DebugLog.log("SESSION", "standard OBD via $viaLabel, engine answers as $obdRx, bus $bus, protocol ${protocol ?: "?"}")
         val vin = try {
             if (bus == BusMode.LEGACY) null else readVin() // the VIN comes in numbered lines on K-line; not parsed
         } catch (e: ObdException) {
@@ -164,24 +190,37 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope) {
     }
 
     /**
-     * Automatic protocol search (ATSP0, only when whitelisted): asks 0100 while the adapter tries
-     * every OBD2 protocol, reads which one answered (ATDPN) and sets the bus mode. True when found.
+     * Automatic protocol search (ATSP0): asks 0100 while the adapter tries every OBD2 protocol
+     * (J1850, ISO 9141-2 and KWP2000 K-line, CAN 11/29-bit), reads which one answered (ATDPN) and
+     * sets the bus mode. Starts from a clean adapter (ATZ also drops the 7E0/7DF header and the
+     * longer wait). Adapter settings only – the car still only gets the whitelisted 0100.
+     * True when found.
      */
     private suspend fun detectProtocol(): Boolean {
-        _state.value = State.Initializing("Searching the car's protocol (can take 15 s)")
+        _state.value = State.Initializing("Searching the car's protocol (can take 30 s)")
         val p = opMutex.withLock {
-            link.send("ATSP0")
+            link.send("ATZ", 5_000)
+            delay(500)
+            for (cmd in INIT_SEQUENCE.dropLast(1) + "ATSP0") {
+                val r = link.send(cmd, 2_000)
+                if (!r.contains("OK")) throw ElmErrorException("$cmd answered '${ElmParser.oneLine(r)}'")
+            }
             currentHeader = null
-            link.send("0100", 20_000) // the adapter prints SEARCHING… and settles on the protocol that answers
+            bus = BusMode.CAN11
+            // The adapter prints SEARCHING… and settles on the first protocol that answers.
+            val r = link.send("0100", 30_000)
+            com.dashwise.DebugLog.log("SESSION", "automatic protocol search: ${ElmParser.oneLine(r).take(80)}")
             ElmParser.oneLine(link.send("ATDPN")).uppercase().lastOrNull { it in '1'..'9' }
         } ?: return false
-        protocol = p
         useBusFor(p)
         val header = if (bus == BusMode.CAN11) BROADCAST else DEFAULT_HEADER
         val r = request(header, "0100", 8_000)
-        val rx = r.positiveHeader(0x01, intArrayOf(0x00), prefer = ECU_RX) ?: return false
+        val rx = r.positiveHeader(0x01, intArrayOf(0x00), prefer = if (bus == BusMode.CAN29) ECU_RX_29 else ECU_RX)
+            ?: return false
         obdHeader = header
         obdRx = rx
+        remember(p)
+        com.dashwise.DebugLog.log("SESSION", "protocol $p (${protocolName(p)}) found automatically")
         return true
     }
 
@@ -261,7 +300,7 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope) {
                     _state.value = State.Initializing("ATZ (reset adapter)")
                     val banner = link.send("ATZ", 5_000)
                     delay(500)
-                    // A protocol found earlier this session: use it straight away (faster reconnects).
+                    // The protocol remembered for this adapter: use it straight away (faster reconnects).
                     val base = protocol?.takeIf { autoProtocolAllowed && it != '6' }
                         ?.let { p -> INIT_SEQUENCE.map { c -> if (c == "ATSP6") "ATSP$p" else c } } ?: INIT_SEQUENCE
                     val seq = base + (slowTimingSt?.let { listOf("ATAT0", "ATST$it") } ?: emptyList())
@@ -274,12 +313,15 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope) {
                         ?: ElmParser.oneLine(banner).ifEmpty { "ELM327" }
                 }
                 val p = protocol
-                if (p != null && p != '6' && p != '8' && autoProtocolAllowed) {
+                // Every 4th try takes the full route below, in case the adapter moved to another car.
+                if (p != null && p != '6' && p != '8' && autoProtocolAllowed && attempt % 4 != 0) {
                     // Known non-11-bit protocol: set the bus mode and ask with the adapter's default header.
                     useBusFor(p)
-                    val r = request(DEFAULT_HEADER, "0100", 8_000)
+                    _state.value = State.Initializing("0100 (asking the ECU, ${protocolName(p)})")
+                    val r = request(DEFAULT_HEADER, "0100", 10_000)
                     obdHeader = DEFAULT_HEADER
-                    obdRx = r.positiveHeader(0x01, intArrayOf(0x00)) ?: throw ElmErrorException("ECU did not answer 0100 on protocol $p")
+                    obdRx = r.positiveHeader(0x01, intArrayOf(0x00), prefer = if (bus == BusMode.CAN29) ECU_RX_29 else null)
+                        ?: throw ElmErrorException("ECU did not answer 0100 on ${protocolName(p)} (${r.summary()}). Is the ignition on?")
                     finishInit(adapter)
                     return
                 }
@@ -302,26 +344,43 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope) {
                         obdRx = rx
                     } else if (broadcast.status == ReplyStatus.NO_DATA && slowBroadcast()) {
                         // found with a longer adapter wait (see slowBroadcast)
-                    } else if (autoProtocolAllowed && detectProtocol()) {
-                        com.dashwise.DebugLog.log("SESSION", "protocol $protocol found automatically ($bus)")
+                    } else if (searchAllowed(attempt) && detectProtocol()) {
+                        // found on another protocol (29-bit CAN, K-line, J1850 …)
                     } else {
                         val slowTried = if (broadcast.status == ReplyStatus.NO_DATA) ", also with ATAT0 + ATSTFF" else ""
+                        val searched = if (searchAllowed(attempt)) ", automatic protocol search found nothing" else ""
                         throw ElmErrorException(
-                            "ECU did not answer 0100 (direct: ${direct.summary()}; broadcast: ${broadcast.summary()}$slowTried)." +
+                            "ECU did not answer 0100 (direct: ${direct.summary()}; broadcast: ${broadcast.summary()}$slowTried$searched)." +
                                 if (direct.frames.isEmpty()) " Is the ignition on?" else "",
                         )
                     }
                 }
+                if (bus == BusMode.CAN11) remember(if (protocol == '8') '8' else '6') // 11-bit CAN works: no search needed next time
                 finishInit(adapter)
                 return
             } catch (e: CancellationException) {
                 throw e
             } catch (e: ObdException) {
-                _state.value = State.InitFailed(e.message ?: "Init failed", attempt, lastEcuAnswered)
+                // The ECU is awake but nothing works, not even the protocol search: retrying forever
+                // won't change that. Stop after a few tries; Re-initialize starts again.
+                val gaveUp = lastEcuAnswered && attempt >= GIVE_UP_AFTER
+                _state.value = State.InitFailed(e.message ?: "Init failed", attempt, lastEcuAnswered, gaveUp)
+                if (gaveUp) {
+                    com.dashwise.DebugLog.log("SESSION", "giving up after $attempt tries: the ECU answers but refuses standard OBD on every protocol")
+                    return
+                }
                 delay(if (attempt < 3) 2_000 else 5_000)
             }
         }
     }
+
+    /**
+     * Whether this try runs the (slow) automatic protocol search: always when the ECU answered but
+     * refused, or when no protocol is known for this adapter yet; otherwise (a known protocol, the
+     * ignition probably off) only every 4th try.
+     */
+    private fun searchAllowed(attempt: Int): Boolean =
+        autoProtocolAllowed && (lastEcuAnswered || protocol == null || attempt % 4 == 0)
 
     /**
      * The broadcast got NO DATA. Some adapters (often clones) shorten their wait with adaptive
@@ -361,6 +420,10 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope) {
 
         const val ECU = "7E0"
         const val ECU_RX = "7E8"
+        /** The engine ECU's answer ID on 29-bit CAN (to tester F1). */
+        const val ECU_RX_29 = "18DAF110"
+        /** Tries before giving up while the ECU answers but refuses standard OBD on every protocol. */
+        const val GIVE_UP_AFTER = 3
         const val BROADCAST = "7DF"
         /** No ATSH: keep the adapter's default header (29-bit CAN functional, K-line). */
         const val DEFAULT_HEADER = ""
@@ -370,6 +433,20 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope) {
         fun responseHeaderFor(header: String): String? =
             if (header == BROADCAST || header == DEFAULT_HEADER) null
             else Integer.toHexString(header.toInt(16) + 8).uppercase()
+
+        /** Readable name of ELM protocol number [p] (1–9). */
+        fun protocolName(p: Char?): String? = when (p) {
+            '1' -> "SAE J1850 PWM"
+            '2' -> "SAE J1850 VPW"
+            '3' -> "ISO 9141-2 (K-line)"
+            '4' -> "ISO 14230-4 KWP (K-line, 5-baud init)"
+            '5' -> "ISO 14230-4 KWP (K-line, fast init)"
+            '6' -> "CAN 11-bit 500 kbit/s"
+            '7' -> "CAN 29-bit 500 kbit/s"
+            '8' -> "CAN 11-bit 250 kbit/s"
+            '9' -> "CAN 29-bit 250 kbit/s"
+            else -> null
+        }
 
         fun decodeDtc(a: Int, b: Int): String {
             val letter = "PCBU"[(a shr 6) and 0x03]

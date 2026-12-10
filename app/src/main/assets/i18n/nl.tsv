@@ -1,4 +1,4 @@
-# DashWise nl – generated, 910/922 strings. Native review welcome.
+# DashWise nl – generated, 912/924 strings. Native review welcome.
 No stored trouble codes.	Geen opgeslagen foutcodes.
 Could not read codes: %1$s	Kon codes niet lezen: %1$s
 Your car	Je auto
@@ -909,3 +909,5 @@ A full-screen warning when the engine runs hot or the battery stops charging. Ea
 cold	koud
 Preview of the car screen	Voorbeeld van het autoscherm
 Tap a value on the car screen for details. Each car draws the screen a little differently.	Tik in de auto op een waarde voor details. Elke auto tekent het scherm net iets anders.
+This car refuses standard OBD. Details are on the phone.	Deze auto weigert standaard-OBD. Details staan op de telefoon.
+The engine answers, but refuses standard OBD on every protocol the adapter knows. Please send a connection report so DashWise can learn this car.	De motor antwoordt, maar weigert standaard-OBD op elk protocol dat de adapter kent. Stuur een verbindingsrapport zodat DashWise deze auto kan leren.

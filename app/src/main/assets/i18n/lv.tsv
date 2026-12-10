@@ -1,4 +1,4 @@
-# DashWise lv – generated, 910/922 strings. Native review welcome.
+# DashWise lv – generated, 912/924 strings. Native review welcome.
 No stored trouble codes.	Nav saglabātu kļūdu kodu.
 Could not read codes: %1$s	Kodu nolasīšana neizdevās: %1$s
 Your car	Jūsu auto
@@ -909,3 +909,5 @@ A full-screen warning when the engine runs hot or the battery stops charging. Ea
 cold	auksts
 Preview of the car screen	Auto ekrāna priekšskatījums
 Tap a value on the car screen for details. Each car draws the screen a little differently.	Auto pieskaries vērtībai, lai redzētu detaļas. Katrs auto zīmē ekrānu nedaudz citādi.
+This car refuses standard OBD. Details are on the phone.	Šī automašīna noraida standarta OBD. Sīkāka informācija ir tālrunī.
+The engine answers, but refuses standard OBD on every protocol the adapter knows. Please send a connection report so DashWise can learn this car.	Dzinējs atbild, bet noraida standarta OBD visos adapterim zināmajos protokolos. Lūdzu, nosūtiet savienojuma pārskatu, lai DashWise varētu iemācīties šo automašīnu.

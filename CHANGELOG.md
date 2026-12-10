@@ -2,6 +2,26 @@
 
 All notable changes to DashWise. Newest first.
 
+## 1.2.3 – 2026-12-10
+
+### New
+- **Every OBD2 protocol.** When a car doesn't answer on 11-bit CAN, DashWise lets the adapter search
+  all protocols: CAN 29-bit, K-line (ISO 9141-2, KWP2000) and J1850. The protocol it finds is
+  remembered per adapter, so the next connect is quick. Cars on 11-bit CAN connect as before,
+  without the search.
+- The connection screens show which protocol is used (for example *ISO 9141-2 (K-line)*).
+
+### Fixed
+- A car whose engine answers but refuses standard OBD on every protocol no longer makes the app
+  reset the adapter forever: it stops after 3 tries and asks for a connection report.
+  *Re-initialize* starts again.
+- The update check and the server settings no longer run when the app is started in the
+  background (Bluetooth wake-up), where Android often has no network yet ("Unable to resolve host").
+
+### Safety
+- Command whitelist: protocol selection `ATSP0`–`ATSP9` and headers off `ATH0` added (adapter
+  settings only, approved 2026-12-10). The car still only receives services 01, 03, 09, 22 and 21 00.
+
 ## 1.2.2 – 2026-12-08
 
 ### New

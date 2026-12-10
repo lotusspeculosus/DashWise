@@ -438,11 +438,12 @@ private fun StatusCard(link: BleTransport.LinkState, liveSession: ObdSession.Sta
             "Reconnecting", t("Attempt %1\$s: %2\$s. Next try in %3\$s s.", link.attempt, link.reason, link.retryInMs / 1000), Palette.Warn,
         )
         is BleTransport.LinkState.Ready -> when (session) {
-            is ObdSession.State.Ready -> Triple("Connected", t("%1\$s · engine answers as %2\$s (asked via %3\$s)", session.adapter, obd.obdRx, obd.obdHeader), Palette.Ok)
+            is ObdSession.State.Ready -> Triple("Connected", t("%1\$s · engine answers as %2\$s (asked via %3\$s)", session.adapter, obd.obdRx, obd.viaLabel), Palette.Ok)
             is ObdSession.State.Initializing -> Triple(t("Initializing adapter"), session.step, Palette.Warn)
             is ObdSession.State.InitFailed -> Triple(
                 t("ECU not answering"),
-                if (session.ecuAnswered) t("The engine answered, but refused the standard OBD request. DashWise keeps trying (attempt %1\$s).", session.attempt)
+                if (session.gaveUp) t("The engine answers, but refuses standard OBD on every protocol the adapter knows. Please send a connection report so DashWise can learn this car.")
+                else if (session.ecuAnswered) t("The engine answered, but refused the standard OBD request. DashWise keeps trying (attempt %1\$s).", session.attempt)
                 else t("No answer from the engine. Is the ignition on? DashWise keeps trying (attempt %1\$s).", session.attempt),
                 Palette.Warn,
             )

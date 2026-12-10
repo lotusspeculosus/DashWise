@@ -1,4 +1,4 @@
-# DashWise el – generated, 910/922 strings. Native review welcome.
+# DashWise el – generated, 912/924 strings. Native review welcome.
 No stored trouble codes.	Δεν υπάρχουν αποθηκευμένοι κωδικοί σφαλμάτων.
 Could not read codes: %1$s	Η ανάγνωση των κωδικών απέτυχε: %1$s
 Your car	Το αυτοκίνητό σας
@@ -909,3 +909,5 @@ A full-screen warning when the engine runs hot or the battery stops charging. Ea
 cold	κρύο
 Preview of the car screen	Προεπισκόπηση της οθόνης του αυτοκινήτου
 Tap a value on the car screen for details. Each car draws the screen a little differently.	Πάτησε μια τιμή στο αυτοκίνητο για λεπτομέρειες. Κάθε αυτοκίνητο σχεδιάζει την οθόνη λίγο διαφορετικά.
+This car refuses standard OBD. Details are on the phone.	Αυτό το αυτοκίνητο απορρίπτει το τυπικό OBD. Λεπτομέρειες στο τηλέφωνο.
+The engine answers, but refuses standard OBD on every protocol the adapter knows. Please send a connection report so DashWise can learn this car.	Ο κινητήρας απαντά, αλλά απορρίπτει το τυπικό OBD σε κάθε πρωτόκολλο που γνωρίζει ο προσαρμογέας. Στείλτε μια αναφορά σύνδεσης ώστε το DashWise να μάθει αυτό το αυτοκίνητο.

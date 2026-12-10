@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
@@ -141,6 +142,9 @@ class CloudSync(private val context: Context, private val prefs: Prefs, private 
                 .collect { on -> if (on) drain() }
         }
         scope.launch {
+            // Only once the app is on screen (the server config is only shown there): a process
+            // started in the background often has no network yet.
+            com.dashwise.AppVisibility.visible.first { it }
             if (config().hasUrl) refreshServerConfig()
             if (config().isComplete) test()
         }

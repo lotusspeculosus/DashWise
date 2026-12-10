@@ -1,4 +1,4 @@
-# DashWise lt – generated, 910/922 strings. Native review welcome.
+# DashWise lt – generated, 912/924 strings. Native review welcome.
 No stored trouble codes.	Išsaugotų klaidų kodų nėra.
 Could not read codes: %1$s	Nepavyko nuskaityti kodų: %1$s
 Your car	Jūsų automobilis
@@ -909,3 +909,5 @@ A full-screen warning when the engine runs hot or the battery stops charging. Ea
 cold	šaltas
 Preview of the car screen	Automobilio ekrano peržiūra
 Tap a value on the car screen for details. Each car draws the screen a little differently.	Automobilyje bakstelėk reikšmę, kad pamatytum išsamiau. Kiekvienas automobilis ekraną piešia šiek tiek kitaip.
+This car refuses standard OBD. Details are on the phone.	Šis automobilis atmeta standartinį OBD. Išsami informacija – telefone.
+The engine answers, but refuses standard OBD on every protocol the adapter knows. Please send a connection report so DashWise can learn this car.	Variklis atsako, bet atmeta standartinį OBD visais adapteriui žinomais protokolais. Atsiųskite ryšio ataskaitą, kad DashWise galėtų išmokti šį automobilį.

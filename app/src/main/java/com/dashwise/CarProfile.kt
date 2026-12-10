@@ -41,6 +41,7 @@ object CarProfile {
             .put("vin_offered", ready.vin != null) // the VIN itself is never uploaded
             .put("obd_header", c.session.obdHeader)
             .put("engine_rx", c.session.obdRx)
+            .put("protocol", c.session.protocol?.toString() ?: "")
             .put("supported_pids", JSONArray(supported.sorted().map { hex2(it) }))
             .put(
                 "values",
