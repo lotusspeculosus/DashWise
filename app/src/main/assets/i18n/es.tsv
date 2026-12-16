@@ -1,4 +1,4 @@
-# DashWise es – generated, 912/924 strings. Native review welcome.
+# DashWise es – generated, 920/932 strings. Native review welcome.
 No stored trouble codes.	No hay códigos de avería guardados.
 Could not read codes: %1$s	No se pudieron leer los códigos: %1$s
 Your car	Tu coche
@@ -911,3 +911,11 @@ Preview of the car screen	Vista previa de la pantalla del coche
 Tap a value on the car screen for details. Each car draws the screen a little differently.	Toca un valor en el coche para ver detalles. Cada coche dibuja la pantalla un poco distinta.
 This car refuses standard OBD. Details are on the phone.	Este coche rechaza el OBD estándar. Los detalles están en el teléfono.
 The engine answers, but refuses standard OBD on every protocol the adapter knows. Please send a connection report so DashWise can learn this car.	El motor responde, pero rechaza el OBD estándar en todos los protocolos que conoce el adaptador. Envía un informe de conexión para que DashWise pueda aprender este coche.
+Stopped looking for the adapter after 30 minutes to save battery.	Se dejó de buscar el adaptador tras 30 minutos para ahorrar batería.
+Adapter rejects commands	El adaptador rechaza los comandos
+The adapter answers '?' to every command. Close other OBD apps, unplug the adapter for 10 seconds and try again.	El adaptador responde '?' a cada comando. Cierra otras apps OBD, desconecta el adaptador durante 10 segundos y vuelve a intentarlo.
+Carista adapters often only work with the Carista app. Try an ordinary ELM327 adapter, for example a Vgate iCar Pro.	Los adaptadores Carista a menudo solo funcionan con la app Carista. Prueba un adaptador ELM327 normal, por ejemplo un Vgate iCar Pro.
+Show %1$s devices that are not OBD adapters	Mostrar %1$s dispositivos que no son adaptadores OBD
+Hide %1$s devices that are not OBD adapters	Ocultar %1$s dispositivos que no son adaptadores OBD
+ · not an OBD adapter	 · no es un adaptador OBD
+The adapter rejects commands. Details are on the phone.	El adaptador rechaza los comandos. Los detalles están en el teléfono.

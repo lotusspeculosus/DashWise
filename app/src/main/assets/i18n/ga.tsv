@@ -1,4 +1,4 @@
-# DashWise ga – generated, 912/924 strings. Native review welcome.
+# DashWise ga – generated, 920/932 strings. Native review welcome.
 No stored trouble codes.	Níl aon chóid earráide stóráilte.
 Could not read codes: %1$s	Theip ar léamh na gcód: %1$s
 Your car	Do charr
@@ -911,3 +911,11 @@ Preview of the car screen	Réamhamharc ar scáileán an chairr
 Tap a value on the car screen for details. Each car draws the screen a little differently.	Tapáil luach sa charr le haghaidh sonraí. Tarraingíonn gach carr an scáileán beagán difriúil.
 This car refuses standard OBD. Details are on the phone.	Diúltaíonn an carr seo do OBD caighdeánach. Tá na sonraí ar an bhfón.
 The engine answers, but refuses standard OBD on every protocol the adapter knows. Please send a connection report so DashWise can learn this car.	Freagraíonn an t-inneall, ach diúltaíonn sé do OBD caighdeánach ar gach prótacal atá ar eolas ag an oiriúntóir. Seol tuairisc nasctha le do thoil ionas gur féidir le DashWise an carr seo a fhoghlaim.
+Stopped looking for the adapter after 30 minutes to save battery.	Stopadh ag cuardach an oiriúntóra tar éis 30 nóiméad chun ceallra a shábháil.
+Adapter rejects commands	Diúltaíonn an t-oiriúntóir d'orduithe
+The adapter answers '?' to every command. Close other OBD apps, unplug the adapter for 10 seconds and try again.	Freagraíonn an t-oiriúntóir '?' do gach ordú. Dún aipeanna OBD eile, bain amach an t-oiriúntóir ar feadh 10 soicind agus bain triail eile as.
+Carista adapters often only work with the Carista app. Try an ordinary ELM327 adapter, for example a Vgate iCar Pro.	Is minic nach n-oibríonn oiriúntóirí Carista ach le haip Carista. Bain triail as gnáth-oiriúntóir ELM327, mar shampla Vgate iCar Pro.
+Show %1$s devices that are not OBD adapters	Taispeáin %1$s gléas nach oiriúntóirí OBD iad
+Hide %1$s devices that are not OBD adapters	Folaigh %1$s gléas nach oiriúntóirí OBD iad
+ · not an OBD adapter	 · ní oiriúntóir OBD é
+The adapter rejects commands. Details are on the phone.	Diúltaíonn an t-oiriúntóir d'orduithe. Tá na sonraí ar an bhfón.

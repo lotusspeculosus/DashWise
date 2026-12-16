@@ -1,4 +1,4 @@
-# DashWise sl – generated, 912/924 strings. Native review welcome.
+# DashWise sl – generated, 920/932 strings. Native review welcome.
 No stored trouble codes.	Ni shranjenih kod napak.
 Could not read codes: %1$s	Branje kod ni uspelo: %1$s
 Your car	Vaš avto
@@ -911,3 +911,11 @@ Preview of the car screen	Predogled zaslona avtomobila
 Tap a value on the car screen for details. Each car draws the screen a little differently.	V avtu tapnite vrednost za podrobnosti. Vsak avto izriše zaslon malo drugače.
 This car refuses standard OBD. Details are on the phone.	Ta avto zavrača standardni OBD. Podrobnosti so na telefonu.
 The engine answers, but refuses standard OBD on every protocol the adapter knows. Please send a connection report so DashWise can learn this car.	Motor odgovarja, vendar zavrača standardni OBD na vseh protokolih, ki jih adapter pozna. Pošljite poročilo o povezavi, da se bo DashWise lahko naučil ta avto.
+Stopped looking for the adapter after 30 minutes to save battery.	Iskanje adapterja se je po 30 minutah ustavilo, da se varčuje z baterijo.
+Adapter rejects commands	Adapter zavrača ukaze
+The adapter answers '?' to every command. Close other OBD apps, unplug the adapter for 10 seconds and try again.	Adapter na vsak ukaz odgovori z '?'. Zaprite druge aplikacije OBD, izklopite adapter za 10 sekund in poskusite znova.
+Carista adapters often only work with the Carista app. Try an ordinary ELM327 adapter, for example a Vgate iCar Pro.	Adapterji Carista pogosto delujejo samo z aplikacijo Carista. Poskusite navaden adapter ELM327, na primer Vgate iCar Pro.
+Show %1$s devices that are not OBD adapters	Pokaži %1$s naprav, ki niso adapterji OBD
+Hide %1$s devices that are not OBD adapters	Skrij %1$s naprav, ki niso adapterji OBD
+ · not an OBD adapter	 · ni adapter OBD
+The adapter rejects commands. Details are on the phone.	Adapter zavrača ukaze. Podrobnosti so na telefonu.

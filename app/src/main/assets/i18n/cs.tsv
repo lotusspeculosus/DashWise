@@ -1,4 +1,4 @@
-# DashWise cs – generated, 912/924 strings. Native review welcome.
+# DashWise cs – generated, 920/932 strings. Native review welcome.
 No stored trouble codes.	Žádné uložené chybové kódy.
 Could not read codes: %1$s	Načtení kódů selhalo: %1$s
 Your car	Vaše auto
@@ -911,3 +911,11 @@ Preview of the car screen	Náhled displeje auta
 Tap a value on the car screen for details. Each car draws the screen a little differently.	Klepněte v autě na hodnotu pro podrobnosti. Každé auto kreslí obrazovku trochu jinak.
 This car refuses standard OBD. Details are on the phone.	Toto auto odmítá standardní OBD. Podrobnosti najdete v telefonu.
 The engine answers, but refuses standard OBD on every protocol the adapter knows. Please send a connection report so DashWise can learn this car.	Motor odpovídá, ale odmítá standardní OBD na všech protokolech, které adaptér zná. Pošlete prosím zprávu o připojení, aby se DashWise mohl toto auto naučit.
+Stopped looking for the adapter after 30 minutes to save battery.	Hledání adaptéru se po 30 minutách zastavilo kvůli úspoře baterie.
+Adapter rejects commands	Adaptér odmítá příkazy
+The adapter answers '?' to every command. Close other OBD apps, unplug the adapter for 10 seconds and try again.	Adaptér odpovídá '?' na každý příkaz. Zavřete ostatní OBD aplikace, odpojte adaptér na 10 sekund a zkuste to znovu.
+Carista adapters often only work with the Carista app. Try an ordinary ELM327 adapter, for example a Vgate iCar Pro.	Adaptéry Carista často fungují jen s aplikací Carista. Zkuste běžný adaptér ELM327, například Vgate iCar Pro.
+Show %1$s devices that are not OBD adapters	Zobrazit %1$s zařízení, která nejsou OBD adaptéry
+Hide %1$s devices that are not OBD adapters	Skrýt %1$s zařízení, která nejsou OBD adaptéry
+ · not an OBD adapter	 · není OBD adaptér
+The adapter rejects commands. Details are on the phone.	Adaptér odmítá příkazy. Podrobnosti najdete v telefonu.

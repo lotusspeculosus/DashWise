@@ -48,6 +48,7 @@ class ProtocolSearchTest {
         scopes.forEach { it.cancel() }
         Simulator.testProtocol = null
         Simulator.testNeverAnswers = false
+        Simulator.testRejectsAll = false
     }
 
     private fun connect(memory: Memory): ObdSession {
@@ -128,5 +129,16 @@ class ProtocolSearchTest {
         assertTrue(failed.ecuAnswered)
         assertEquals(ObdSession.GIVE_UP_AFTER, failed.attempt)
         assertTrue(failed.message.contains("automatic protocol search found nothing"))
+    }
+
+    @Test
+    fun adapterThatRejectsEveryCommandGivesUp() {
+        Simulator.testRejectsAll = true
+        val s = connect(Memory())
+        val failed = s.await(60_000) { it is ObdSession.State.InitFailed && it.gaveUp } as ObdSession.State.InitFailed
+        assertTrue(failed.adapterRejected)
+        assertTrue("the car was never asked", !failed.ecuAnswered)
+        assertTrue(failed.message, failed.message.startsWith("ATE0 answered"))
+        assertTrue("no OBD request sent", s.traffic.value.none { it.contains("0100") })
     }
 }

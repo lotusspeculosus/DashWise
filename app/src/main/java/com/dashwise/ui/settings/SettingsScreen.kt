@@ -180,7 +180,7 @@ private fun PageContent(page: SettingsPage, onPage: (SettingsPage?) -> Unit) {
                 ToolRow(t("Scanner (mode 22)"), t("Sweeps manufacturer DIDs on one control unit. Many engines refuse mode 22 – Suzuki engines too, so on those it finds nothing")) { onPage(SettingsPage.SCANNER) }
                 ToolRow("Decode", t("Works out what a value means: DIDs the scanner found, or the bytes of the engine data block 21 00 (appears by itself on Suzuki engines). Suggestions stay guesses until you confirm")) { onPage(SettingsPage.DECODE) }
             }
-            if (BuildConfig.DEBUG) LocalIdTestCard()
+            if (BuildConfig.DEBUG && BuildConfig.TEST_TOOLS) LocalIdTestCard()
             AdapterTrafficCard()
         }
         SettingsPage.FEEDBACK -> FeedbackCard()
@@ -295,7 +295,7 @@ private fun AboutCard(vm: SettingsViewModel = viewModel()) {
     SectionCard(title = t("DashWise"), subtitle = t("Live engine data, trip logging and car health for Android and Android Auto")) {
         AboutRow(
             t("Version"),
-            t("%1\$s (build %2\$s)", BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE) + if (BuildConfig.DEBUG) t(" · test build") else "",
+            t("%1\$s (build %2\$s)", BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE) + if (BuildConfig.DEBUG && BuildConfig.TEST_TOOLS) t(" · test build") else "",
         )
         AboutRow(
             t("Cloud backup"),

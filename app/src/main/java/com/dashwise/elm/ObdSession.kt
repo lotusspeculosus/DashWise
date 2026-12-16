@@ -41,8 +41,16 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope, private val mem
          * [ecuAnswered]: a control unit did reply (e.g. refused with 7F), so the ignition is on.
          * [gaveUp]: every protocol was tried a few times with the ECU awake; no more automatic
          * retries (Re-initialize starts again).
+         * [adapterRejected]: the adapter itself answered "?" to a setup command (seen with a vLinker
+         * that rejected every command); the car was never asked.
          */
-        data class InitFailed(val message: String, val attempt: Int, val ecuAnswered: Boolean = false, val gaveUp: Boolean = false) : State
+        data class InitFailed(
+            val message: String,
+            val attempt: Int,
+            val ecuAnswered: Boolean = false,
+            val gaveUp: Boolean = false,
+            val adapterRejected: Boolean = false,
+        ) : State
     }
 
     private val link = ElmLink(transport)
@@ -307,7 +315,10 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope, private val mem
                     for (cmd in seq) {
                         _state.value = State.Initializing(cmd)
                         val r = link.send(cmd, 2_000)
-                        if (!r.contains("OK")) throw ElmErrorException("$cmd answered '${ElmParser.oneLine(r)}'")
+                        if (!r.contains("OK")) {
+                            val line = ElmParser.oneLine(r)
+                            throw ElmErrorException("$cmd answered '$line'" + if (line.trim().endsWith("?")) REJECTED_MARK else "")
+                        }
                     }
                     ElmParser.lines(banner).lastOrNull { it.contains("ELM", ignoreCase = true) }
                         ?: ElmParser.oneLine(banner).ifEmpty { "ELM327" }
@@ -363,10 +374,15 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope, private val mem
             } catch (e: ObdException) {
                 // The ECU is awake but nothing works, not even the protocol search: retrying forever
                 // won't change that. Stop after a few tries; Re-initialize starts again.
-                val gaveUp = lastEcuAnswered && attempt >= GIVE_UP_AFTER
-                _state.value = State.InitFailed(e.message ?: "Init failed", attempt, lastEcuAnswered, gaveUp)
+                val rejected = e.message?.contains(REJECTED_MARK) == true
+                val gaveUp = (lastEcuAnswered || rejected) && attempt >= GIVE_UP_AFTER
+                _state.value = State.InitFailed(e.message ?: "Init failed", attempt, lastEcuAnswered, gaveUp, rejected)
                 if (gaveUp) {
-                    com.dashwise.DebugLog.log("SESSION", "giving up after $attempt tries: the ECU answers but refuses standard OBD on every protocol")
+                    com.dashwise.DebugLog.log(
+                        "SESSION",
+                        if (rejected) "giving up after $attempt tries: the adapter answers '?' to its setup commands"
+                        else "giving up after $attempt tries: the ECU answers but refuses standard OBD on every protocol",
+                    )
                     return
                 }
                 delay(if (attempt < 3) 2_000 else 5_000)
@@ -424,6 +440,8 @@ class ObdSession(transport: BleTransport, scope: CoroutineScope, private val mem
         const val ECU_RX_29 = "18DAF110"
         /** Tries before giving up while the ECU answers but refuses standard OBD on every protocol. */
         const val GIVE_UP_AFTER = 3
+        /** Appended to the error when the adapter answered "?" (unknown command) during setup. */
+        private const val REJECTED_MARK = " (the adapter rejected it)"
         const val BROADCAST = "7DF"
         /** No ATSH: keep the adapter's default header (29-bit CAN functional, K-line). */
         const val DEFAULT_HEADER = ""

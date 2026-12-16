@@ -1,4 +1,4 @@
-# DashWise el – generated, 912/924 strings. Native review welcome.
+# DashWise el – generated, 920/932 strings. Native review welcome.
 No stored trouble codes.	Δεν υπάρχουν αποθηκευμένοι κωδικοί σφαλμάτων.
 Could not read codes: %1$s	Η ανάγνωση των κωδικών απέτυχε: %1$s
 Your car	Το αυτοκίνητό σας
@@ -911,3 +911,11 @@ Preview of the car screen	Προεπισκόπηση της οθόνης του 
 Tap a value on the car screen for details. Each car draws the screen a little differently.	Πάτησε μια τιμή στο αυτοκίνητο για λεπτομέρειες. Κάθε αυτοκίνητο σχεδιάζει την οθόνη λίγο διαφορετικά.
 This car refuses standard OBD. Details are on the phone.	Αυτό το αυτοκίνητο απορρίπτει το τυπικό OBD. Λεπτομέρειες στο τηλέφωνο.
 The engine answers, but refuses standard OBD on every protocol the adapter knows. Please send a connection report so DashWise can learn this car.	Ο κινητήρας απαντά, αλλά απορρίπτει το τυπικό OBD σε κάθε πρωτόκολλο που γνωρίζει ο προσαρμογέας. Στείλτε μια αναφορά σύνδεσης ώστε το DashWise να μάθει αυτό το αυτοκίνητο.
+Stopped looking for the adapter after 30 minutes to save battery.	Η αναζήτηση του προσαρμογέα σταμάτησε μετά από 30 λεπτά για εξοικονόμηση μπαταρίας.
+Adapter rejects commands	Ο προσαρμογέας απορρίπτει εντολές
+The adapter answers '?' to every command. Close other OBD apps, unplug the adapter for 10 seconds and try again.	Ο προσαρμογέας απαντά '?' σε κάθε εντολή. Κλείστε άλλες εφαρμογές OBD, αποσυνδέστε τον προσαρμογέα για 10 δευτερόλεπτα και δοκιμάστε ξανά.
+Carista adapters often only work with the Carista app. Try an ordinary ELM327 adapter, for example a Vgate iCar Pro.	Οι προσαρμογείς Carista συχνά λειτουργούν μόνο με την εφαρμογή Carista. Δοκιμάστε έναν απλό προσαρμογέα ELM327, για παράδειγμα ένα Vgate iCar Pro.
+Show %1$s devices that are not OBD adapters	Εμφάνιση %1$s συσκευών που δεν είναι προσαρμογείς OBD
+Hide %1$s devices that are not OBD adapters	Απόκρυψη %1$s συσκευών που δεν είναι προσαρμογείς OBD
+ · not an OBD adapter	 · δεν είναι προσαρμογέας OBD
+The adapter rejects commands. Details are on the phone.	Ο προσαρμογέας απορρίπτει εντολές. Λεπτομέρειες στο τηλέφωνο.

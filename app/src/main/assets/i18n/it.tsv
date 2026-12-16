@@ -1,4 +1,4 @@
-# DashWise it – generated, 912/924 strings. Native review welcome.
+# DashWise it – generated, 920/932 strings. Native review welcome.
 No stored trouble codes.	Nessun codice di errore memorizzato.
 Could not read codes: %1$s	Impossibile leggere i codici: %1$s
 Your car	La tua auto
@@ -911,3 +911,11 @@ Preview of the car screen	Anteprima dello schermo dell'auto
 Tap a value on the car screen for details. Each car draws the screen a little differently.	Tocca un valore in auto per i dettagli. Ogni auto disegna lo schermo in modo un po' diverso.
 This car refuses standard OBD. Details are on the phone.	Questa auto rifiuta l'OBD standard. I dettagli sono sul telefono.
 The engine answers, but refuses standard OBD on every protocol the adapter knows. Please send a connection report so DashWise can learn this car.	Il motore risponde, ma rifiuta l'OBD standard su ogni protocollo noto all'adattatore. Invia un rapporto di connessione così DashWise può imparare questa auto.
+Stopped looking for the adapter after 30 minutes to save battery.	Ricerca dell'adattatore interrotta dopo 30 minuti per risparmiare batteria.
+Adapter rejects commands	L'adattatore rifiuta i comandi
+The adapter answers '?' to every command. Close other OBD apps, unplug the adapter for 10 seconds and try again.	L'adattatore risponde '?' a ogni comando. Chiudi le altre app OBD, scollega l'adattatore per 10 secondi e riprova.
+Carista adapters often only work with the Carista app. Try an ordinary ELM327 adapter, for example a Vgate iCar Pro.	Gli adattatori Carista spesso funzionano solo con l'app Carista. Prova un normale adattatore ELM327, per esempio un Vgate iCar Pro.
+Show %1$s devices that are not OBD adapters	Mostra %1$s dispositivi che non sono adattatori OBD
+Hide %1$s devices that are not OBD adapters	Nascondi %1$s dispositivi che non sono adattatori OBD
+ · not an OBD adapter	 · non è un adattatore OBD
+The adapter rejects commands. Details are on the phone.	L'adattatore rifiuta i comandi. I dettagli sono sul telefono.

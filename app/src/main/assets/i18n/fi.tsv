@@ -1,4 +1,4 @@
-# DashWise fi – generated, 912/924 strings. Native review welcome.
+# DashWise fi – generated, 920/932 strings. Native review welcome.
 No stored trouble codes.	Ei tallennettuja vikakoodeja.
 Could not read codes: %1$s	Koodien lukeminen epäonnistui: %1$s
 Your car	Autosi
@@ -911,3 +911,11 @@ Preview of the car screen	Auton näytön esikatselu
 Tap a value on the car screen for details. Each car draws the screen a little differently.	Napauta arvoa autossa nähdäksesi tiedot. Jokainen auto piirtää näytön hieman eri tavalla.
 This car refuses standard OBD. Details are on the phone.	Tämä auto hylkää standardin OBD:n. Tiedot ovat puhelimessa.
 The engine answers, but refuses standard OBD on every protocol the adapter knows. Please send a connection report so DashWise can learn this car.	Moottori vastaa, mutta hylkää standardin OBD:n kaikilla protokollilla, jotka sovitin tuntee. Lähetä yhteysraportti, jotta DashWise oppii tämän auton.
+Stopped looking for the adapter after 30 minutes to save battery.	Sovittimen etsintä lopetettiin 30 minuutin jälkeen akun säästämiseksi.
+Adapter rejects commands	Sovitin hylkää komennot
+The adapter answers '?' to every command. Close other OBD apps, unplug the adapter for 10 seconds and try again.	Sovitin vastaa jokaiseen komentoon '?'. Sulje muut OBD-sovellukset, irrota sovitin 10 sekunniksi ja yritä uudelleen.
+Carista adapters often only work with the Carista app. Try an ordinary ELM327 adapter, for example a Vgate iCar Pro.	Carista-sovittimet toimivat usein vain Carista-sovelluksen kanssa. Kokeile tavallista ELM327-sovitinta, esimerkiksi Vgate iCar Pro.
+Show %1$s devices that are not OBD adapters	Näytä %1$s laitetta, jotka eivät ole OBD-sovittimia
+Hide %1$s devices that are not OBD adapters	Piilota %1$s laitetta, jotka eivät ole OBD-sovittimia
+ · not an OBD adapter	 · ei OBD-sovitin
+The adapter rejects commands. Details are on the phone.	Sovitin hylkää komennot. Tiedot ovat puhelimessa.

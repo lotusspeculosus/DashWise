@@ -1,4 +1,4 @@
-# DashWise hu – generated, 912/924 strings. Native review welcome.
+# DashWise hu – generated, 920/932 strings. Native review welcome.
 No stored trouble codes.	Nincs tárolt hibakód.
 Could not read codes: %1$s	A kódok olvasása sikertelen: %1$s
 Your car	Az autód
@@ -911,3 +911,11 @@ Preview of the car screen	Az autó kijelzőjének előnézete
 Tap a value on the car screen for details. Each car draws the screen a little differently.	Koppints egy értékre az autóban a részletekért. Minden autó kicsit másképp rajzolja a képernyőt.
 This car refuses standard OBD. Details are on the phone.	Ez az autó elutasítja a szabványos OBD-t. A részletek a telefonon vannak.
 The engine answers, but refuses standard OBD on every protocol the adapter knows. Please send a connection report so DashWise can learn this car.	A motor válaszol, de minden, az adapter által ismert protokollon elutasítja a szabványos OBD-t. Kérjük, küldj kapcsolati jelentést, hogy a DashWise megtanulhassa ezt az autót.
+Stopped looking for the adapter after 30 minutes to save battery.	Az adapter keresése 30 perc után leállt az akkumulátor kímélése érdekében.
+Adapter rejects commands	Az adapter elutasítja a parancsokat
+The adapter answers '?' to every command. Close other OBD apps, unplug the adapter for 10 seconds and try again.	Az adapter minden parancsra '?' választ ad. Zárd be a többi OBD-alkalmazást, húzd ki az adaptert 10 másodpercre, majd próbáld újra.
+Carista adapters often only work with the Carista app. Try an ordinary ELM327 adapter, for example a Vgate iCar Pro.	A Carista adapterek gyakran csak a Carista alkalmazással működnek. Próbálj ki egy hagyományos ELM327 adaptert, például egy Vgate iCar Prót.
+Show %1$s devices that are not OBD adapters	%1$s nem OBD-adapter eszköz megjelenítése
+Hide %1$s devices that are not OBD adapters	%1$s nem OBD-adapter eszköz elrejtése
+ · not an OBD adapter	 · nem OBD-adapter
+The adapter rejects commands. Details are on the phone.	Az adapter elutasítja a parancsokat. A részletek a telefonon vannak.

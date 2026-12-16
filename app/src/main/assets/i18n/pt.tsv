@@ -1,4 +1,4 @@
-# DashWise pt – generated, 912/924 strings. Native review welcome.
+# DashWise pt – generated, 920/932 strings. Native review welcome.
 No stored trouble codes.	Não há códigos de avaria guardados.
 Could not read codes: %1$s	Não foi possível ler os códigos: %1$s
 Your car	O seu carro
@@ -911,3 +911,11 @@ Preview of the car screen	Pré-visualização do ecrã do carro
 Tap a value on the car screen for details. Each car draws the screen a little differently.	Toque num valor no carro para ver detalhes. Cada carro desenha o ecrã de forma um pouco diferente.
 This car refuses standard OBD. Details are on the phone.	Este carro recusa o OBD padrão. Os detalhes estão no telemóvel.
 The engine answers, but refuses standard OBD on every protocol the adapter knows. Please send a connection report so DashWise can learn this car.	O motor responde, mas recusa o OBD padrão em todos os protocolos que o adaptador conhece. Envie um relatório de ligação para que o DashWise possa aprender este carro.
+Stopped looking for the adapter after 30 minutes to save battery.	A procura do adaptador parou após 30 minutos para poupar bateria.
+Adapter rejects commands	O adaptador recusa comandos
+The adapter answers '?' to every command. Close other OBD apps, unplug the adapter for 10 seconds and try again.	O adaptador responde '?' a todos os comandos. Feche outras apps OBD, desligue o adaptador durante 10 segundos e tente novamente.
+Carista adapters often only work with the Carista app. Try an ordinary ELM327 adapter, for example a Vgate iCar Pro.	Os adaptadores Carista muitas vezes só funcionam com a app Carista. Experimente um adaptador ELM327 comum, por exemplo um Vgate iCar Pro.
+Show %1$s devices that are not OBD adapters	Mostrar %1$s dispositivos que não são adaptadores OBD
+Hide %1$s devices that are not OBD adapters	Ocultar %1$s dispositivos que não são adaptadores OBD
+ · not an OBD adapter	 · não é um adaptador OBD
+The adapter rejects commands. Details are on the phone.	O adaptador recusa comandos. Os detalhes estão no telemóvel.

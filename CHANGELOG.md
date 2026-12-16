@@ -2,6 +2,27 @@
 
 All notable changes to DashWise. Newest first.
 
+## 1.2.4 – 2026-12-16
+
+### Changed
+- Android Auto no longer shows a **"Tap to open DashWise"** notification on the car screen every time it
+  starts. You can switch it back on in Settings → Android Auto → *Open DashWise when Android Auto
+  starts*.
+- **Saves battery when the adapter can't be reached.** DashWise used to retry every 15 seconds
+  forever. It now slows down to once a minute and stops after 30 minutes; opening the app or starting
+  Android Auto tries again, and the connection screen has a *Try again* button.
+- Published builds no longer show the simulator test car or the service 21 test card.
+
+### New
+- **Clearer messages for difficult adapters:**
+  - An adapter that answers "?" to every command is reported as such (not as "Is the ignition
+    on?"), with tips: close other OBD apps, unplug the adapter for 10 seconds.
+  - Carista adapters get a note that they often only work with the Carista app.
+- Devices that are clearly not OBD adapters (GPS lap timers, watches, headphones, speakers) are hidden
+  from the scan list behind a button and marked *not an OBD adapter* in the paired list.
+- The debug log now shows the first raw bytes each adapter sends after connecting, to help with odd
+  adapters.
+
 ## 1.2.3 – 2026-12-10
 
 ### New

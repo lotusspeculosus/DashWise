@@ -152,6 +152,13 @@ class AppContainer(val app: Application) {
     val localIdTest = com.dashwise.scan.LocalIdTest(session, live, scope, app.getExternalFilesDir("debug"))
 
     init {
+        // The adapter stayed unreachable for half an hour: stop the foreground service (and its
+        // wake lock) too. Opening the app or Android Auto connects again.
+        transport.onGaveUp = {
+            logger.stop()
+            recorder.stop()
+            app.stopService(Intent(app, ObdService::class.java))
+        }
         logStateChanges()
         // The first time the engine answers the 21 00 data block: offer it in the Decode tool (once;
         // re-adding would reset the user's tick).
@@ -246,6 +253,10 @@ class AppContainer(val app: Application) {
         confirmed[key] ?: didDatabase.find(key.header, key.did)?.name
 
     fun connect(address: String, name: String?) {
+        when {
+            com.dashwise.ble.AdapterNames.knownNotObd(name) -> DebugLog.log("BLE", "note: the picked device looks like it is not an OBD adapter")
+            com.dashwise.ble.AdapterNames.isCarista(name) -> DebugLog.log("BLE", "note: Carista adapter (other users' logs: refuses standard OBD outside the Carista app)")
+        }
         if (address != com.dashwise.sim.Simulator.ADDRESS) { // the simulator is never remembered for auto-connect
             prefs.lastAddress = address
             prefs.lastName = name

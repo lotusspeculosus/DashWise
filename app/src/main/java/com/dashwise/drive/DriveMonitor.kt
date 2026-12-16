@@ -476,7 +476,7 @@ class DriveMonitor(
         while (true) {
             val st = session.state.value
             val ignitionOn = st is ObdSession.State.Ready
-            val ignitionOff = st is ObdSession.State.InitFailed && !st.ecuAnswered
+            val ignitionOff = st is ObdSession.State.InitFailed && !st.ecuAnswered && !st.adapterRejected
             if (acc == null && (ignitionOn || ignitionOff)) {
                 val v = try {
                     LiveEngine.parseVolts(session.at("ATRV", 800))

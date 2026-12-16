@@ -1,4 +1,4 @@
-# DashWise lv – generated, 912/924 strings. Native review welcome.
+# DashWise lv – generated, 920/932 strings. Native review welcome.
 No stored trouble codes.	Nav saglabātu kļūdu kodu.
 Could not read codes: %1$s	Kodu nolasīšana neizdevās: %1$s
 Your car	Jūsu auto
@@ -911,3 +911,11 @@ Preview of the car screen	Auto ekrāna priekšskatījums
 Tap a value on the car screen for details. Each car draws the screen a little differently.	Auto pieskaries vērtībai, lai redzētu detaļas. Katrs auto zīmē ekrānu nedaudz citādi.
 This car refuses standard OBD. Details are on the phone.	Šī automašīna noraida standarta OBD. Sīkāka informācija ir tālrunī.
 The engine answers, but refuses standard OBD on every protocol the adapter knows. Please send a connection report so DashWise can learn this car.	Dzinējs atbild, bet noraida standarta OBD visos adapterim zināmajos protokolos. Lūdzu, nosūtiet savienojuma pārskatu, lai DashWise varētu iemācīties šo automašīnu.
+Stopped looking for the adapter after 30 minutes to save battery.	Adaptera meklēšana tika pārtraukta pēc 30 minūtēm, lai taupītu akumulatoru.
+Adapter rejects commands	Adapteris noraida komandas
+The adapter answers '?' to every command. Close other OBD apps, unplug the adapter for 10 seconds and try again.	Adapteris uz katru komandu atbild ar '?'. Aizveriet citas OBD lietotnes, atvienojiet adapteri uz 10 sekundēm un mēģiniet vēlreiz.
+Carista adapters often only work with the Carista app. Try an ordinary ELM327 adapter, for example a Vgate iCar Pro.	Carista adapteri bieži darbojas tikai ar Carista lietotni. Izmēģiniet parastu ELM327 adapteri, piemēram, Vgate iCar Pro.
+Show %1$s devices that are not OBD adapters	Rādīt %1$s ierīces, kas nav OBD adapteri
+Hide %1$s devices that are not OBD adapters	Paslēpt %1$s ierīces, kas nav OBD adapteri
+ · not an OBD adapter	 · nav OBD adapteris
+The adapter rejects commands. Details are on the phone.	Adapteris noraida komandas. Sīkāka informācija ir tālrunī.

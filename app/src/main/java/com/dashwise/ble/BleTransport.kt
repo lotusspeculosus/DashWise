@@ -13,6 +13,7 @@ import android.bluetooth.BluetoothStatusCodes
 import android.content.Context
 import android.os.Build
 import android.util.Log
+import android.os.SystemClock
 import com.dashwise.DebugLog
 import com.dashwise.elm.LinkLostException
 import com.dashwise.i18n.t
@@ -41,7 +42,9 @@ import java.util.concurrent.atomic.AtomicBoolean
  *   write + notify characteristic (preferred service e7810a71-…, then FFF0/FFE0, then any other
  *   service) and enables notifications.
  * - Classic Bluetooth (most cheap ELM327 adapters): an RFCOMM serial socket to a paired adapter.
- * - Keeps reconnecting with backoff until [disconnect] is called.
+ * - Keeps reconnecting with backoff (2 s … 15 s, later once a minute) until [disconnect] is
+ *   called, or until it has failed for [GIVE_UP_AFTER_MS]; then it stops to save battery
+ *   ([stoppedAfterRetries], [onGaveUp]). Opening the app or Android Auto connects again.
  * - [writeCommand] is the only path to the radio for both kinds; it re-checks the command whitelist.
  */
 @SuppressLint("MissingPermission") // permissions are requested in the Connect screen before connect()
@@ -73,12 +76,20 @@ class BleTransport(private val context: Context, private val scope: CoroutineSco
         listener = l
     }
 
+    /** True after the reconnect loop gave up (see [GIVE_UP_AFTER_MS]); cleared by [connect]/[disconnect]. */
+    @Volatile var stoppedAfterRetries: Boolean = false
+        private set
+
+    /** Called once when the reconnect loop gives up (the app stops its foreground service). */
+    @Volatile var onGaveUp: (() -> Unit)? = null
+
     /** Start (or restart) connecting to [address]; keeps retrying until [disconnect]. */
-    /** Debug builds only: the "Simulator" adapter answers like a real car, without Bluetooth. */
-    val simulatorAllowed: Boolean =
+    /** Local test builds only (not published builds): the "Simulator" adapter answers like a real car, without Bluetooth. */
+    val simulatorAllowed: Boolean = com.dashwise.BuildConfig.TEST_TOOLS &&
         (context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
 
     fun connect(address: String) {
+        stoppedAfterRetries = false
         val previous = loopJob
         val sim = address == com.dashwise.sim.Simulator.ADDRESS && simulatorAllowed
         loopJob = scope.launch {
@@ -102,6 +113,7 @@ class BleTransport(private val context: Context, private val scope: CoroutineSco
     }
 
     fun disconnect() {
+        stoppedAfterRetries = false
         loopJob?.cancel()
         loopJob = null
         active?.close()
@@ -129,13 +141,20 @@ class BleTransport(private val context: Context, private val scope: CoroutineSco
 
     private suspend fun runLoop(address: String) {
         var attempt = 0
+        var failingSince = SystemClock.elapsedRealtime()
         while (true) {
             var link: Link? = null
             val reason = try {
                 link = openLink(address)
-                attempt = 0
+                val upAt = SystemClock.elapsedRealtime()
                 _state.value = LinkState.Ready(address, link.name, if (link.payloadSize > 0) link.payloadSize + 3 else 0)
                 link.disconnected.await()
+                // A link that drops again within seconds (an adapter that rejects every command)
+                // still counts as failing; only one that stayed up a while resets the backoff.
+                if (SystemClock.elapsedRealtime() - upAt >= STABLE_LINK_MS) {
+                    attempt = 0
+                    failingSince = SystemClock.elapsedRealtime()
+                }
                 "Link lost"
             } catch (e: CancellationException) {
                 link?.close()
@@ -149,7 +168,15 @@ class BleTransport(private val context: Context, private val scope: CoroutineSco
             link?.close()
             listener?.onLinkLost()
             attempt++
-            val wait = minOf(1000L shl minOf(attempt, 4), 15_000L) // 2 s, 4 s, 8 s, 15 s …
+            val failingMs = SystemClock.elapsedRealtime() - failingSince
+            if (failingMs >= GIVE_UP_AFTER_MS) {
+                DebugLog.log("BLE", "stopped reconnecting after ${failingMs / 60_000} min and $attempt tries (saves battery); opening the app or Android Auto tries again")
+                stoppedAfterRetries = true
+                _state.value = LinkState.Idle
+                onGaveUp?.invoke()
+                return
+            }
+            val wait = retryDelayMs(attempt)
             _state.value = LinkState.Waiting(address, attempt, reason, wait)
             delay(wait)
         }
@@ -214,6 +241,7 @@ class BleTransport(private val context: Context, private val scope: CoroutineSco
 
     private inner class SppLink(override val name: String?, private val socket: android.bluetooth.BluetoothSocket) : Link {
         override val payloadSize = 0
+        private val raw = RawLog()
         override val disconnected = CompletableDeferred<Unit>()
         private val closed = AtomicBoolean(false)
 
@@ -225,7 +253,11 @@ class BleTransport(private val context: Context, private val scope: CoroutineSco
                     while (true) {
                         val n = input.read(buf)
                         if (n < 0) break
-                        if (n > 0) listener?.onData(buf.copyOf(n))
+                        if (n > 0) {
+                            val bytes = buf.copyOf(n)
+                            raw.log(bytes)
+                            listener?.onData(bytes)
+                        }
                     }
                 } catch (e: IOException) {
                     // socket closed or adapter gone
@@ -374,6 +406,7 @@ class BleTransport(private val context: Context, private val scope: CoroutineSco
         val descriptorWritten = CompletableDeferred<Unit>()
         @Volatile private var writeAck: CompletableDeferred<Int>? = null
         private val closed = AtomicBoolean(false)
+        private val raw = RawLog()
 
         override fun close() {
             if (!closed.compareAndSet(false, true)) return
@@ -455,6 +488,7 @@ class BleTransport(private val context: Context, private val scope: CoroutineSco
 
         // Android 13+
         override fun onCharacteristicChanged(g: BluetoothGatt, c: BluetoothGattCharacteristic, value: ByteArray) {
+            raw.log(value)
             listener?.onData(value)
         }
 
@@ -462,12 +496,45 @@ class BleTransport(private val context: Context, private val scope: CoroutineSco
         @Deprecated("Replaced by the overload with a value parameter on API 33")
         @Suppress("DEPRECATION")
         override fun onCharacteristicChanged(g: BluetoothGatt, c: BluetoothGattCharacteristic) {
-            c.value?.let { listener?.onData(it.copyOf()) }
+            c.value?.let {
+                val bytes = it.copyOf()
+                raw.log(bytes)
+                listener?.onData(bytes)
+            }
+        }
+    }
+
+    /**
+     * Logs the first few chunks an adapter sends after connecting as hex + text, so a log shows
+     * exactly what an odd adapter answers (e.g. a "?" to every command). Only the start of each
+     * connection: the reset banner and the first setup replies, before any car data.
+     */
+    private class RawLog {
+        private val count = java.util.concurrent.atomic.AtomicInteger(0)
+
+        fun log(bytes: ByteArray) {
+            if (count.getAndIncrement() >= RAW_LOG_CHUNKS) return
+            val shown = bytes.copyOf(minOf(bytes.size, 48))
+            val hex = shown.joinToString(" ") { String.format(java.util.Locale.ROOT, "%02X", it.toInt() and 0xFF) }
+            val text = shown.map { b -> val c = b.toInt() and 0xFF; if (c in 0x20..0x7E) c.toChar() else '.' }.joinToString("")
+            DebugLog.log("RAW", "< ${bytes.size} B: $hex |$text|" + if (bytes.size > shown.size) " …" else "")
         }
     }
 
     companion object {
         private const val TAG = "BleTransport"
+        /** Stop reconnecting after this long without a working link (a dead adapter drained batteries). */
+        const val GIVE_UP_AFTER_MS = 30 * 60_000L
+        /** A link that stays up this long counts as working. */
+        private const val STABLE_LINK_MS = 2 * 60_000L
+        private const val RAW_LOG_CHUNKS = 6
+
+        /** 2 s, 4 s, 8 s, 15 s; then every 15 s for about two minutes; then once a minute. */
+        fun retryDelayMs(attempt: Int): Long = when {
+            attempt <= 4 -> minOf(1000L shl attempt, 15_000L)
+            attempt <= 12 -> 15_000L
+            else -> 60_000L
+        }
         val VLINK_SERVICE: UUID = UUID.fromString("e7810a71-73ae-499d-8c15-faa9aef0c3f2")
         /** Serial Port Profile – what classic-Bluetooth ELM327 adapters speak. */
         val SPP: UUID = UUID.fromString("00001101-0000-1000-8000-00805F9B34FB")

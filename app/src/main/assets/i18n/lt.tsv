@@ -1,4 +1,4 @@
-# DashWise lt – generated, 912/924 strings. Native review welcome.
+# DashWise lt – generated, 920/932 strings. Native review welcome.
 No stored trouble codes.	Išsaugotų klaidų kodų nėra.
 Could not read codes: %1$s	Nepavyko nuskaityti kodų: %1$s
 Your car	Jūsų automobilis
@@ -911,3 +911,11 @@ Preview of the car screen	Automobilio ekrano peržiūra
 Tap a value on the car screen for details. Each car draws the screen a little differently.	Automobilyje bakstelėk reikšmę, kad pamatytum išsamiau. Kiekvienas automobilis ekraną piešia šiek tiek kitaip.
 This car refuses standard OBD. Details are on the phone.	Šis automobilis atmeta standartinį OBD. Išsami informacija – telefone.
 The engine answers, but refuses standard OBD on every protocol the adapter knows. Please send a connection report so DashWise can learn this car.	Variklis atsako, bet atmeta standartinį OBD visais adapteriui žinomais protokolais. Atsiųskite ryšio ataskaitą, kad DashWise galėtų išmokti šį automobilį.
+Stopped looking for the adapter after 30 minutes to save battery.	Adapterio paieška sustabdyta po 30 minučių, kad būtų taupoma baterija.
+Adapter rejects commands	Adapteris atmeta komandas
+The adapter answers '?' to every command. Close other OBD apps, unplug the adapter for 10 seconds and try again.	Adapteris į kiekvieną komandą atsako '?'. Uždarykite kitas OBD programas, 10 sekundžių ištraukite adapterį ir bandykite dar kartą.
+Carista adapters often only work with the Carista app. Try an ordinary ELM327 adapter, for example a Vgate iCar Pro.	Carista adapteriai dažnai veikia tik su Carista programa. Išbandykite įprastą ELM327 adapterį, pavyzdžiui, Vgate iCar Pro.
+Show %1$s devices that are not OBD adapters	Rodyti %1$s įrenginius, kurie nėra OBD adapteriai
+Hide %1$s devices that are not OBD adapters	Slėpti %1$s įrenginius, kurie nėra OBD adapteriai
+ · not an OBD adapter	 · ne OBD adapteris
+The adapter rejects commands. Details are on the phone.	Adapteris atmeta komandas. Išsami informacija – telefone.

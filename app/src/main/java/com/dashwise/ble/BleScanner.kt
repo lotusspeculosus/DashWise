@@ -32,7 +32,7 @@ class BleScanner(private val context: Context) {
         manager?.adapter?.bondedDevices.orEmpty()
             .filter { it.type == android.bluetooth.BluetoothDevice.DEVICE_TYPE_CLASSIC }
             .map { d -> FoundDevice(d.address, d.name, 0, looksLikeObd(d.name)) }
-            .sortedWith(compareByDescending<FoundDevice> { it.likelyObd }.thenBy { it.name ?: "" })
+            .sortedWith(compareByDescending<FoundDevice> { it.likelyObd }.thenBy { AdapterNames.knownNotObd(it.name) }.thenBy { it.name ?: "" })
     } catch (e: SecurityException) {
         emptyList()
     }

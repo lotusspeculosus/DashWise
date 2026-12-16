@@ -1,4 +1,4 @@
-# DashWise de – generated, 912/924 strings. Native review welcome.
+# DashWise de – generated, 920/932 strings. Native review welcome.
 No stored trouble codes.	Keine gespeicherten Fehlercodes.
 Could not read codes: %1$s	Codes konnten nicht gelesen werden: %1$s
 Your car	Dein Auto
@@ -911,3 +911,11 @@ Preview of the car screen	Vorschau des Autodisplays
 Tap a value on the car screen for details. Each car draws the screen a little differently.	Tippe im Auto auf einen Wert für Details. Jedes Auto zeichnet den Bildschirm etwas anders.
 This car refuses standard OBD. Details are on the phone.	Dieses Auto lehnt Standard-OBD ab. Details stehen auf dem Handy.
 The engine answers, but refuses standard OBD on every protocol the adapter knows. Please send a connection report so DashWise can learn this car.	Der Motor antwortet, lehnt Standard-OBD aber auf jedem Protokoll ab, das der Adapter kennt. Bitte sende einen Verbindungsbericht, damit DashWise dieses Auto lernen kann.
+Stopped looking for the adapter after 30 minutes to save battery.	Die Suche nach dem Adapter wurde nach 30 Minuten beendet, um Akku zu sparen.
+Adapter rejects commands	Adapter lehnt Befehle ab
+The adapter answers '?' to every command. Close other OBD apps, unplug the adapter for 10 seconds and try again.	Der Adapter antwortet auf jeden Befehl mit '?'. Schließe andere OBD-Apps, zieh den Adapter für 10 Sekunden ab und versuche es erneut.
+Carista adapters often only work with the Carista app. Try an ordinary ELM327 adapter, for example a Vgate iCar Pro.	Carista-Adapter funktionieren oft nur mit der Carista-App. Versuche einen normalen ELM327-Adapter, zum Beispiel einen Vgate iCar Pro.
+Show %1$s devices that are not OBD adapters	%1$s Geräte anzeigen, die keine OBD-Adapter sind
+Hide %1$s devices that are not OBD adapters	%1$s Geräte ausblenden, die keine OBD-Adapter sind
+ · not an OBD adapter	 · kein OBD-Adapter
+The adapter rejects commands. Details are on the phone.	Der Adapter lehnt Befehle ab. Details stehen auf dem Handy.

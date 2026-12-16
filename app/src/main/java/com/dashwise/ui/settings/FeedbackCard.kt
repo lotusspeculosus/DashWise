@@ -90,7 +90,7 @@ class FeedbackViewModel(app: Application) : AndroidViewModel(app) {
                 val log = if (f.attachLog) withContext(Dispatchers.IO) { scrubbedLog() } else null
                 val number = cloud.sendFeedback(
                     f.kind, f.message.trim(), f.contact.trim().ifEmpty { null }, log,
-                    appVersion = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})" + if (BuildConfig.DEBUG) " test" else "",
+                    appVersion = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})" + if (BuildConfig.DEBUG && BuildConfig.TEST_TOOLS) " test" else "",
                     android = "${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
                 )
                 DebugLog.log("FEEDBACK", "sent (#$number, ${f.kind}${if (log != null) ", with log" else ""})")

@@ -287,8 +287,9 @@ class Prefs(context: Context) {
         get() = sp.getLong("autoSeenAt", 0L)
         set(v) = sp.edit().putLong("autoSeenAt", v).apply()
 
+    /** "Tap to open DashWise" on the car screen when Android Auto starts. Off unless switched on (user, 2026-12-16). */
     var autoOpen: Boolean
-        get() = sp.getBoolean("autoOpen", true)
+        get() = sp.getBoolean("autoOpen", false)
         set(v) = sp.edit().putBoolean("autoOpen", v).apply()
 
     /** Share confirmed decodes with drivers of the same kind of car (off until switched on). */

@@ -17,4 +17,26 @@ object AdapterNames {
             else -> stripped
         }
     }
+
+    /**
+     * Carista's own adapters. Logs from other users show them refusing standard OBD on every
+     * protocol while the same car answers an ordinary ELM327 adapter; they seem to be meant for the
+     * Carista app only (not confirmed by Carista).
+     */
+    fun isCarista(raw: String?): Boolean = raw?.contains("carista", ignoreCase = true) == true
+
+    /**
+     * Bluetooth devices that are known not to be OBD adapters (a user once picked a RaceBox GPS lap
+     * timer). Only a hint for the device lists; they can still be picked.
+     */
+    fun knownNotObd(raw: String?): Boolean {
+        val compact = raw?.uppercase().orEmpty().replace("-", "").replace(" ", "").replace("_", "")
+        if (compact.isEmpty()) return false
+        return NOT_OBD.any { compact.contains(it) }
+    }
+
+    private val NOT_OBD = listOf(
+        "RACEBOX", "GARMIN", "AIRPODS", "BUDS", "WATCH", "FITBIT", "JBL", "BOSE", "BEATS",
+        "HEADPHONE", "HEADSET", "SPEAKER", "SOUNDBAR", "POLAR", "WAHOO", "GOPRO",
+    )
 }

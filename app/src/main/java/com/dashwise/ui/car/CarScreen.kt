@@ -193,7 +193,8 @@ private fun ConnectionCard(vm: CarHomeViewModel, onOpenLive: () -> Unit, onOpenS
         link is BleTransport.LinkState.Idle -> Triple(t("Not connected"), if (vm.lastAddress != null) t("Plug in %1\$s and switch the ignition on", adapterName) else t("No adapter set up yet"), Palette.TextDim)
         link is BleTransport.LinkState.Ready && session is ObdSession.State.InitFailed -> Triple(
             t("Engine not answering"),
-            if ((session as ObdSession.State.InitFailed).ecuAnswered) t("The engine answered but refused standard OBD – see Settings → Connection")
+            if ((session as ObdSession.State.InitFailed).adapterRejected) t("The adapter rejects commands. Details are on the phone.")
+            else if ((session as ObdSession.State.InitFailed).ecuAnswered) t("The engine answered but refused standard OBD – see Settings → Connection")
             else t("Switch the ignition on – the app keeps trying"),
             Palette.Warn,
         )

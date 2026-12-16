@@ -89,7 +89,7 @@ desktop-head-unit.exe -c config/default_720p.ini  # 1280 × 720
   tap on the car screen; there is no silent way.
 - This needs DashWise running on the phone at that moment. With wireless Android Auto the phone's
   Bluetooth connection to the car wakes it.
-- Switch: Settings → Android Auto → *Open DashWise when Android Auto starts*.
+- Off by default. Switch it on in Settings → Android Auto → *Open DashWise when Android Auto starts*.
 
 ## Installing your own build so Android Auto lists it
 

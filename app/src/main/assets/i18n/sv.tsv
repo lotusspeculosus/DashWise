@@ -1,4 +1,4 @@
-# DashWise sv – generated, 912/924 strings. Native review welcome.
+# DashWise sv – generated, 920/932 strings. Native review welcome.
 No stored trouble codes.	Inga sparade felkoder.
 Could not read codes: %1$s	Kunde inte läsa koder: %1$s
 Your car	Din bil
@@ -911,3 +911,11 @@ Preview of the car screen	Förhandsvisning av bilskärmen
 Tap a value on the car screen for details. Each car draws the screen a little differently.	Tryck på ett värde i bilen för detaljer. Varje bil ritar skärmen lite olika.
 This car refuses standard OBD. Details are on the phone.	Den här bilen avvisar standard-OBD. Detaljer finns i telefonen.
 The engine answers, but refuses standard OBD on every protocol the adapter knows. Please send a connection report so DashWise can learn this car.	Motorn svarar men avvisar standard-OBD på alla protokoll som adaptern känner till. Skicka en anslutningsrapport så att DashWise kan lära sig den här bilen.
+Stopped looking for the adapter after 30 minutes to save battery.	Slutade leta efter adaptern efter 30 minuter för att spara batteri.
+Adapter rejects commands	Adaptern avvisar kommandon
+The adapter answers '?' to every command. Close other OBD apps, unplug the adapter for 10 seconds and try again.	Adaptern svarar '?' på alla kommandon. Stäng andra OBD-appar, koppla ur adaptern i 10 sekunder och försök igen.
+Carista adapters often only work with the Carista app. Try an ordinary ELM327 adapter, for example a Vgate iCar Pro.	Carista-adaptrar fungerar ofta bara med Carista-appen. Prova en vanlig ELM327-adapter, till exempel en Vgate iCar Pro.
+Show %1$s devices that are not OBD adapters	Visa %1$s enheter som inte är OBD-adaptrar
+Hide %1$s devices that are not OBD adapters	Dölj %1$s enheter som inte är OBD-adaptrar
+ · not an OBD adapter	 · inte en OBD-adapter
+The adapter rejects commands. Details are on the phone.	Adaptern avvisar kommandon. Detaljer finns i telefonen.

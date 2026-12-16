@@ -53,6 +53,8 @@ object Simulator {
     /** Unit tests: the car's protocol / "never answers standard OBD" without the files on a phone. */
     @Volatile var testProtocol: Char? = null
     @Volatile var testNeverAnswers = false
+    /** Unit tests: an adapter that answers "?" to every command (seen with a vLinker MS). */
+    @Volatile var testRejectsAll = false
     /** The adapter's protocol (ATSPx); '0' = automatic search not done yet. */
     private var adapterProtocol = '6'
     private var autoFound = false
@@ -86,6 +88,7 @@ object Simulator {
     /** The adapter's text reply to one command, including the final '>' prompt. */
     fun reply(command: String): String {
         val cmd = command.trim().uppercase(Locale.ROOT).replace(" ", "")
+        if (testRejectsAll) return "$cmd\r?\r\r>"
         val body = when {
             cmd == "ATZ" -> { header = "7DF"; adaptiveOff = false; waitSt = 0x32; adapterProtocol = '6'; autoFound = false; headersOn = true; "\r\rELM327 v2.3" }
             cmd.startsWith("ATSP") && cmd.length == 5 -> { adapterProtocol = cmd[4]; autoFound = false; "OK" }

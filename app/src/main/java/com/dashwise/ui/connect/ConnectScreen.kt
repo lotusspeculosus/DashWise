@@ -199,6 +199,7 @@ class ConnectViewModel(app: Application) : AndroidViewModel(app) {
 fun ConnectionSettings(vm: ConnectViewModel = viewModel()) {
     val context = LocalContext.current
     var showUnnamed by remember { mutableStateOf(false) }
+    var showNotObd by remember { mutableStateOf(false) }
     val locked = LocalDriving.current
     var permitted by remember { mutableStateOf(hasBluetoothPermissions(context)) }
     var btOn by remember { mutableStateOf(vm.bluetoothOn) }
@@ -257,7 +258,8 @@ fun ConnectionSettings(vm: ConnectViewModel = viewModel()) {
         // Most nearby BLE devices (phones, watches, TVs, beacons) have no name. The adapter
         // advertises one (e.g. "Vlink", "OBDII", "ELM327"), so unnamed devices are hidden by default.
         val adapters = devices.filter { it.likelyObd }
-        val named = devices.filter { !it.likelyObd && it.name != null }
+        val notObd = devices.filter { !it.likelyObd && com.dashwise.ble.AdapterNames.knownNotObd(it.name) }
+        val named = devices.filter { !it.likelyObd && it.name != null && it !in notObd }
         val unnamed = devices.filter { !it.likelyObd && it.name == null }
         if (adapters.isNotEmpty()) {
             Text(t("OBD adapter"), style = MaterialTheme.typography.labelMedium, color = Palette.Accent)
@@ -275,6 +277,19 @@ fun ConnectionSettings(vm: ConnectViewModel = viewModel()) {
             Text(t("Other devices"), style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
             named.forEach { d ->
                 DeviceRow(com.dashwise.ble.AdapterNames.display(d.name) ?: "", "${d.address} · ${d.rssi} dBm", highlight = false, enabled = !locked) { vm.connect(d.address, d.name) }
+            }
+        }
+        if (notObd.isNotEmpty()) {
+            // Watches, headphones, GPS lap timers …: hidden by default, a user once picked one by mistake.
+            Spacer(Modifier.height(4.dp))
+            SmallTextButton(
+                if (showNotObd) t("Hide %1\$s devices that are not OBD adapters", notObd.size) else t("Show %1\$s devices that are not OBD adapters", notObd.size),
+                { showNotObd = !showNotObd }, color = Palette.TextDim,
+            )
+            if (showNotObd) {
+                notObd.forEach { d ->
+                    DeviceRow(com.dashwise.ble.AdapterNames.display(d.name) ?: "", d.address + t(" · not an OBD adapter"), highlight = false, enabled = !locked) { vm.connect(d.address, d.name) }
+                }
             }
         }
         if (unnamed.isNotEmpty()) {
@@ -311,7 +326,11 @@ fun ConnectionSettings(vm: ConnectViewModel = viewModel()) {
             paired.forEach { d ->
                 DeviceRow(
                     com.dashwise.ble.AdapterNames.display(d.name) ?: t("Paired device"),
-                    d.address + if (d.likelyObd) t(" · looks like an OBD adapter · tap to connect") else t(" · tap to connect"),
+                    d.address + when {
+                        d.likelyObd -> t(" · looks like an OBD adapter · tap to connect")
+                        com.dashwise.ble.AdapterNames.knownNotObd(d.name) -> t(" · not an OBD adapter")
+                        else -> t(" · tap to connect")
+                    },
                     highlight = d.likelyObd, enabled = !locked,
                 ) { vm.connect(d.address, d.name) }
             }
@@ -327,7 +346,7 @@ fun ConnectionSettings(vm: ConnectViewModel = viewModel()) {
     if (known.isNotEmpty()) {
         SectionCard(title = t("Known adapters")) {
             known.forEach { k ->
-                DeviceRow(com.dashwise.ble.AdapterNames.display(k.name) ?: "Adapter", k.address, highlight = false, enabled = !locked, onClick = { vm.connect(k.address, k.name) })
+                DeviceRow(com.dashwise.ble.AdapterNames.display(k.name) ?: "Adapter", k.address + if (com.dashwise.ble.AdapterNames.knownNotObd(k.name)) t(" · not an OBD adapter") else "", highlight = false, enabled = !locked, onClick = { vm.connect(k.address, k.name) })
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(t("Auto-connect on start"), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
@@ -420,7 +439,10 @@ fun AdapterTrafficCard(vm: ConnectViewModel = viewModel()) {
 
 @Composable
 private fun StatusCard(link: BleTransport.LinkState, liveSession: ObdSession.State, onDisconnect: () -> Unit, onReinit: () -> Unit) {
-    val obd = (LocalContext.current.applicationContext as com.dashwise.ObdApp).container.session
+    val container = (LocalContext.current.applicationContext as com.dashwise.ObdApp).container
+    val obd = container.session
+    // Read on each recomposition; it changes together with the link state (Idle after giving up).
+    val stoppedAfterRetries = link is BleTransport.LinkState.Idle && container.transport.stoppedAfterRetries
     // After a failed init the session retries every few seconds; keep the last failure (and its
     // report button) on screen during those retries instead of flipping back and forth.
     var lastFail by remember { mutableStateOf<ObdSession.State.InitFailed?>(null) }
@@ -432,7 +454,12 @@ private fun StatusCard(link: BleTransport.LinkState, liveSession: ObdSession.Sta
     }
     val session: ObdSession.State = lastFail?.takeIf { liveSession is ObdSession.State.Initializing } ?: liveSession
     val (headline, detail, color) = when (link) {
-        is BleTransport.LinkState.Idle -> Triple(t("Not connected"), t("Pick an adapter below."), Palette.TextDim)
+        is BleTransport.LinkState.Idle -> Triple(
+            t("Not connected"),
+            if (stoppedAfterRetries) t("Stopped looking for the adapter after 30 minutes to save battery.")
+            else t("Pick an adapter below."),
+            Palette.TextDim,
+        )
         is BleTransport.LinkState.Connecting -> Triple("Connecting", link.step, Palette.Warn)
         is BleTransport.LinkState.Waiting -> Triple(
             "Reconnecting", t("Attempt %1\$s: %2\$s. Next try in %3\$s s.", link.attempt, link.reason, link.retryInMs / 1000), Palette.Warn,
@@ -440,7 +467,11 @@ private fun StatusCard(link: BleTransport.LinkState, liveSession: ObdSession.Sta
         is BleTransport.LinkState.Ready -> when (session) {
             is ObdSession.State.Ready -> Triple("Connected", t("%1\$s · engine answers as %2\$s (asked via %3\$s)", session.adapter, obd.obdRx, obd.viaLabel), Palette.Ok)
             is ObdSession.State.Initializing -> Triple(t("Initializing adapter"), session.step, Palette.Warn)
-            is ObdSession.State.InitFailed -> Triple(
+            is ObdSession.State.InitFailed -> if (session.adapterRejected) Triple(
+                t("Adapter rejects commands"),
+                t("The adapter answers '?' to every command. Close other OBD apps, unplug the adapter for 10 seconds and try again."),
+                Palette.Warn,
+            ) else Triple(
                 t("ECU not answering"),
                 if (session.gaveUp) t("The engine answers, but refuses standard OBD on every protocol the adapter knows. Please send a connection report so DashWise can learn this car.")
                 else if (session.ecuAnswered) t("The engine answered, but refused the standard OBD request. DashWise keeps trying (attempt %1\$s).", session.attempt)
@@ -463,6 +494,13 @@ private fun StatusCard(link: BleTransport.LinkState, liveSession: ObdSession.Sta
             // The technical details stay in English: they are for the developer.
             Spacer(Modifier.height(8.dp))
             Text(session.message, style = MaterialTheme.typography.bodySmall, color = Palette.TextDim)
+            if (com.dashwise.ble.AdapterNames.isCarista(link.name)) {
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    t("Carista adapters often only work with the Carista app. Try an ordinary ELM327 adapter, for example a Vgate iCar Pro."),
+                    style = MaterialTheme.typography.bodyMedium, color = Palette.Warn,
+                )
+            }
             val app = LocalContext.current.applicationContext as com.dashwise.ObdApp
             if (app.container.cloud.canSendFeedback) {
                 Spacer(Modifier.height(8.dp))
@@ -481,6 +519,13 @@ private fun StatusCard(link: BleTransport.LinkState, liveSession: ObdSession.Sta
                 Stat("VIN", com.dashwise.garage.Vin.masked(session.vin))
                 Stat(if (link.mtu > 0) "MTU" else "Link", if (link.mtu > 0) "${link.mtu}" else "Classic")
                 Stat(t("Adapter"), com.dashwise.ble.AdapterNames.display(link.name) ?: "—")
+            }
+        }
+        if (stoppedAfterRetries) {
+            val address = container.prefs.lastAddress
+            if (address != null) {
+                Spacer(Modifier.height(16.dp))
+                GhostButton(t("Try again"), { container.connect(address, container.prefs.lastName) }, enabled = !LocalDriving.current)
             }
         }
         if (link !is BleTransport.LinkState.Idle) {

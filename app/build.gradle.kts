@@ -15,6 +15,9 @@ val contribToken: String = (findProperty("dashwise.contribToken") as String?) ?:
 // Android Auto is off unless the build runs with -PenableAndroidAuto=true (or enableAndroidAuto=true in
 // gradle.properties). Off = the car service, its receiver and metadata are not in the manifest at all.
 val enableAndroidAuto: Boolean = (findProperty("enableAndroidAuto") as String?)?.trim()?.toBoolean() ?: false
+// Test tools (the simulator "test car", the service 21 test card, the "test build" labels) are on for
+// local builds. Builds that are published (GitHub release, in-app update) use -PtestTools=false.
+val testTools: Boolean = (findProperty("testTools") as String?)?.trim()?.toBoolean() ?: true
 
 // The server address and token are not stored as readable text in the APK: each is XOR-mixed with a
 // random key made fresh for every build and kept as number arrays (decoded by BuiltIn.kt when used).
@@ -46,7 +49,7 @@ android {
         // Every build gets a higher number (minutes since 2026-01-01 UTC), so the in-app updater
         // always sees a newly uploaded build as newer. Fits an Int until the year 6000.
         versionCode = buildNumber
-        versionName = "1.2.3"
+        versionName = "1.2.4"
         val (urlData, urlKey) = obscure(serverUrl)
         val (tokData, tokKey) = obscure(contribToken.filter { it.isLetterOrDigit() || it == '_' })
         buildConfigField("int[]", "S1", urlData)
@@ -54,6 +57,7 @@ android {
         buildConfigField("int[]", "T1", tokData)
         buildConfigField("int[]", "T2", tokKey)
         buildConfigField("boolean", "ENABLE_ANDROID_AUTO", enableAndroidAuto.toString())
+        buildConfigField("boolean", "TEST_TOOLS", testTools.toString())
     }
 
     buildTypes {
