@@ -1,4 +1,4 @@
-# DashWise hu – generated, 920/932 strings. Native review welcome.
+# DashWise hu – generated, 923/935 strings. Native review welcome.
 No stored trouble codes.	Nincs tárolt hibakód.
 Could not read codes: %1$s	A kódok olvasása sikertelen: %1$s
 Your car	Az autód
@@ -919,3 +919,6 @@ Show %1$s devices that are not OBD adapters	%1$s nem OBD-adapter eszköz megjele
 Hide %1$s devices that are not OBD adapters	%1$s nem OBD-adapter eszköz elrejtése
  · not an OBD adapter	 · nem OBD-adapter
 The adapter rejects commands. Details are on the phone.	Az adapter elutasítja a parancsokat. A részletek a telefonon vannak.
+Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Parkolás: lecsatlakozva, hogy az adapter alvó módba léphessen. Az Android Auto indítása vagy a DashWise megnyitása újra csatlakozik.
+Disconnect when parked	Lecsatlakozás parkoláskor
+After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	A motor leállítása után a DashWise elengedi az adaptert, hogy alvó módba léphessen, és ne merítse az autó akkumulátorát.

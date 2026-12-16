@@ -173,6 +173,7 @@ private fun connectFromCar(c: AppContainer, address: String) {
         c.connect(address, c.prefs.lastName) // also starts the foreground service
     } catch (e: Exception) {
         carError("foreground service not allowed from the car, connecting without it", e)
+        c.parking.clear()
         c.transport.connect(address)
     }
 }

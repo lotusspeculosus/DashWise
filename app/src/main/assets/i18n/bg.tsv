@@ -1,4 +1,4 @@
-# DashWise bg – generated, 920/932 strings. Native review welcome.
+# DashWise bg – generated, 923/935 strings. Native review welcome.
 No stored trouble codes.	Няма запаметени кодове за грешки.
 Could not read codes: %1$s	Неуспешно четене на кодовете: %1$s
 Your car	Вашата кола
@@ -919,3 +919,6 @@ Show %1$s devices that are not OBD adapters	Покажи %1$s устройств
 Hide %1$s devices that are not OBD adapters	Скрий %1$s устройства, които не са OBD адаптери
  · not an OBD adapter	 · не е OBD адаптер
 The adapter rejects commands. Details are on the phone.	Адаптерът отхвърля командите. Подробности има на телефона.
+Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Паркирано: връзката е прекъсната, за да може адаптерът да заспи. Стартирането на Android Auto или отварянето на DashWise свързва отново.
+Disconnect when parked	Прекъсване при паркиране
+After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	След изключване на двигателя DashWise освобождава адаптера, за да може той да заспи, вместо да изтощава акумулатора на колата.

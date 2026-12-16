@@ -1,4 +1,4 @@
-# DashWise el – generated, 920/932 strings. Native review welcome.
+# DashWise el – generated, 923/935 strings. Native review welcome.
 No stored trouble codes.	Δεν υπάρχουν αποθηκευμένοι κωδικοί σφαλμάτων.
 Could not read codes: %1$s	Η ανάγνωση των κωδικών απέτυχε: %1$s
 Your car	Το αυτοκίνητό σας
@@ -919,3 +919,6 @@ Show %1$s devices that are not OBD adapters	Εμφάνιση %1$s συσκευώ
 Hide %1$s devices that are not OBD adapters	Απόκρυψη %1$s συσκευών που δεν είναι προσαρμογείς OBD
  · not an OBD adapter	 · δεν είναι προσαρμογέας OBD
 The adapter rejects commands. Details are on the phone.	Ο προσαρμογέας απορρίπτει εντολές. Λεπτομέρειες στο τηλέφωνο.
+Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Σταθμευμένο: αποσυνδέθηκε για να κοιμηθεί ο προσαρμογέας. Η εκκίνηση του Android Auto ή το άνοιγμα του DashWise συνδέει ξανά.
+Disconnect when parked	Αποσύνδεση κατά τη στάθμευση
+After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	Αφού σβήσει ο κινητήρας, το DashWise αφήνει τον προσαρμογέα ώστε να κοιμηθεί αντί να αδειάζει τη μπαταρία του αυτοκινήτου.

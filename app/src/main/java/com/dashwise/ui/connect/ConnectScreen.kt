@@ -192,7 +192,18 @@ class ConnectViewModel(app: Application) : AndroidViewModel(app) {
         c.prefs.autoConnect = v
         _autoConnect.value = v
     }
+
+    private val _parkAfter = MutableStateFlow(c.prefs.parkAfterSec)
+    val parkAfter: StateFlow<Int> = _parkAfter.asStateFlow()
+
+    fun setParkAfter(sec: Int) {
+        c.prefs.parkAfterSec = sec
+        _parkAfter.value = sec
+    }
 }
+
+/** "Disconnect when parked" choices, in seconds (0 = never). */
+private val PARK_CHOICES = listOf(0, 30, 120, 300)
 
 /** Settings → Connection: permissions, connection details, adapters nearby, known adapters. */
 @Composable
@@ -355,6 +366,25 @@ fun ConnectionSettings(vm: ConnectViewModel = viewModel()) {
                     colors = SwitchDefaults.colors(checkedTrackColor = Palette.Accent, checkedThumbColor = Palette.OnAccent),
                 )
             }
+            val parkAfter by vm.parkAfter.collectAsStateWithLifecycle()
+            Spacer(Modifier.height(12.dp))
+            Text(t("Disconnect when parked"), style = MaterialTheme.typography.bodyLarge)
+            Text(
+                t("After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery."),
+                style = MaterialTheme.typography.bodySmall, color = Palette.TextDim,
+            )
+            Spacer(Modifier.height(8.dp))
+            com.dashwise.ui.components.Segmented(
+                PARK_CHOICES.map { sec ->
+                    when {
+                        sec == 0 -> t("Off")
+                        sec < 60 -> t("%1\$s s", sec)
+                        else -> t("%1\$s min", sec / 60)
+                    }
+                },
+                selected = PARK_CHOICES.indexOf(parkAfter).coerceAtLeast(0),
+                onSelect = { i -> if (!locked) vm.setParkAfter(PARK_CHOICES[i]) },
+            )
         }
     }
 }
@@ -443,6 +473,8 @@ private fun StatusCard(link: BleTransport.LinkState, liveSession: ObdSession.Sta
     val obd = container.session
     // Read on each recomposition; it changes together with the link state (Idle after giving up).
     val stoppedAfterRetries = link is BleTransport.LinkState.Idle && container.transport.stoppedAfterRetries
+    val parkedAt by container.parking.parkedAt.collectAsStateWithLifecycle()
+    val parked = link is BleTransport.LinkState.Idle && parkedAt != null
     // After a failed init the session retries every few seconds; keep the last failure (and its
     // report button) on screen during those retries instead of flipping back and forth.
     var lastFail by remember { mutableStateOf<ObdSession.State.InitFailed?>(null) }
@@ -456,7 +488,8 @@ private fun StatusCard(link: BleTransport.LinkState, liveSession: ObdSession.Sta
     val (headline, detail, color) = when (link) {
         is BleTransport.LinkState.Idle -> Triple(
             t("Not connected"),
-            if (stoppedAfterRetries) t("Stopped looking for the adapter after 30 minutes to save battery.")
+            if (parked) t("Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.")
+            else if (stoppedAfterRetries) t("Stopped looking for the adapter after 30 minutes to save battery.")
             else t("Pick an adapter below."),
             Palette.TextDim,
         )

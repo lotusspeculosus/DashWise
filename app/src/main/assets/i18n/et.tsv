@@ -1,4 +1,4 @@
-# DashWise et – generated, 920/932 strings. Native review welcome.
+# DashWise et – generated, 923/935 strings. Native review welcome.
 No stored trouble codes.	Salvestatud veakoode pole.
 Could not read codes: %1$s	Koodide lugemine ebaõnnestus: %1$s
 Your car	Sinu auto
@@ -919,3 +919,6 @@ Show %1$s devices that are not OBD adapters	Näita %1$s seadet, mis ei ole OBD-a
 Hide %1$s devices that are not OBD adapters	Peida %1$s seadet, mis ei ole OBD-adapterid
  · not an OBD adapter	 · ei ole OBD-adapter
 The adapter rejects commands. Details are on the phone.	Adapter keeldub käskudest. Üksikasjad on telefonis.
+Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Pargitud: ühendus katkestati, et adapter saaks magama jääda. Android Auto käivitamine või DashWise'i avamine ühendab uuesti.
+Disconnect when parked	Katkesta parkimisel
+After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	Pärast mootori väljalülitamist vabastab DashWise adapteri, et see saaks magama jääda ega tühjendaks auto akut.

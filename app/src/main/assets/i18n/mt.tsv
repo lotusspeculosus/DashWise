@@ -1,4 +1,4 @@
-# DashWise mt – generated, 920/932 strings. Native review welcome.
+# DashWise mt – generated, 923/935 strings. Native review welcome.
 No stored trouble codes.	M’hemm l-ebda kodiċi tal-iżbalji maħżun.
 Could not read codes: %1$s	Il-qari tal-kodiċijiet falla: %1$s
 Your car	Il-karozza tiegħek
@@ -919,3 +919,6 @@ Show %1$s devices that are not OBD adapters	Uri %1$s apparati li mhumiex adapter
 Hide %1$s devices that are not OBD adapters	Aħbi %1$s apparati li mhumiex adapters OBD
  · not an OBD adapter	 · mhuwiex adapter OBD
 The adapter rejects commands. Details are on the phone.	L-adapter jirrifjuta l-kmandi. Id-dettalji jinsabu fuq it-telefon.
+Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Ipparkjata: skonnettjata biex l-adapter ikun jista' jorqod. Il-bidu ta' Android Auto jew il-ftuħ ta' DashWise jerġa' jikkonnettja.
+Disconnect when parked	Skonnettja meta tkun ipparkjata
+After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	Wara li tintefa l-magna, DashWise iħalli l-adapter biex ikun jista' jorqod minflok ma jbattal il-batterija tal-karozza.

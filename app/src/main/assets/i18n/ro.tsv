@@ -1,4 +1,4 @@
-# DashWise ro – generated, 920/932 strings. Native review welcome.
+# DashWise ro – generated, 923/935 strings. Native review welcome.
 No stored trouble codes.	Niciun cod de eroare memorat.
 Could not read codes: %1$s	Citirea codurilor a eșuat: %1$s
 Your car	Mașina ta
@@ -919,3 +919,6 @@ Show %1$s devices that are not OBD adapters	Arată %1$s dispozitive care nu sunt
 Hide %1$s devices that are not OBD adapters	Ascunde %1$s dispozitive care nu sunt adaptoare OBD
  · not an OBD adapter	 · nu este un adaptor OBD
 The adapter rejects commands. Details are on the phone.	Adaptorul refuză comenzile. Detaliile sunt pe telefon.
+Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Parcat: deconectat ca adaptorul să poată intra în repaus. Pornirea Android Auto sau deschiderea DashWise reconectează.
+Disconnect when parked	Deconectare la parcare
+After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	După oprirea motorului, DashWise eliberează adaptorul ca să intre în repaus în loc să descarce bateria mașinii.

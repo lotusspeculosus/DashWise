@@ -1,4 +1,4 @@
-# DashWise sv – generated, 920/932 strings. Native review welcome.
+# DashWise sv – generated, 923/935 strings. Native review welcome.
 No stored trouble codes.	Inga sparade felkoder.
 Could not read codes: %1$s	Kunde inte läsa koder: %1$s
 Your car	Din bil
@@ -919,3 +919,6 @@ Show %1$s devices that are not OBD adapters	Visa %1$s enheter som inte är OBD-a
 Hide %1$s devices that are not OBD adapters	Dölj %1$s enheter som inte är OBD-adaptrar
  · not an OBD adapter	 · inte en OBD-adapter
 The adapter rejects commands. Details are on the phone.	Adaptern avvisar kommandon. Detaljer finns i telefonen.
+Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Parkerad: frånkopplad så att adaptern kan sova. Att starta Android Auto eller öppna DashWise ansluter igen.
+Disconnect when parked	Koppla från vid parkering
+After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	När motorn har stängts av släpper DashWise adaptern så att den kan sova i stället för att tömma bilbatteriet.

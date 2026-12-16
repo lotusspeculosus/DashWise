@@ -1,4 +1,4 @@
-# DashWise es – generated, 920/932 strings. Native review welcome.
+# DashWise es – generated, 923/935 strings. Native review welcome.
 No stored trouble codes.	No hay códigos de avería guardados.
 Could not read codes: %1$s	No se pudieron leer los códigos: %1$s
 Your car	Tu coche
@@ -919,3 +919,6 @@ Show %1$s devices that are not OBD adapters	Mostrar %1$s dispositivos que no son
 Hide %1$s devices that are not OBD adapters	Ocultar %1$s dispositivos que no son adaptadores OBD
  · not an OBD adapter	 · no es un adaptador OBD
 The adapter rejects commands. Details are on the phone.	El adaptador rechaza los comandos. Los detalles están en el teléfono.
+Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Aparcado: desconectado para que el adaptador pueda dormir. Iniciar Android Auto o abrir DashWise vuelve a conectar.
+Disconnect when parked	Desconectar al aparcar
+After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	Tras apagar el motor, DashWise suelta el adaptador para que pueda dormir en lugar de descargar la batería del coche.

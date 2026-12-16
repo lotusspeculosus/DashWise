@@ -1,4 +1,4 @@
-# DashWise lt – generated, 920/932 strings. Native review welcome.
+# DashWise lt – generated, 923/935 strings. Native review welcome.
 No stored trouble codes.	Išsaugotų klaidų kodų nėra.
 Could not read codes: %1$s	Nepavyko nuskaityti kodų: %1$s
 Your car	Jūsų automobilis
@@ -919,3 +919,6 @@ Show %1$s devices that are not OBD adapters	Rodyti %1$s įrenginius, kurie nėra
 Hide %1$s devices that are not OBD adapters	Slėpti %1$s įrenginius, kurie nėra OBD adapteriai
  · not an OBD adapter	 · ne OBD adapteris
 The adapter rejects commands. Details are on the phone.	Adapteris atmeta komandas. Išsami informacija – telefone.
+Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Pastatyta: atjungta, kad adapteris galėtų užmigti. Paleidus Android Auto arba atidarius DashWise prisijungiama iš naujo.
+Disconnect when parked	Atjungti pastačius
+After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	Išjungus variklį DashWise atleidžia adapterį, kad jis galėtų užmigti ir neeikvotų automobilio akumuliatoriaus.

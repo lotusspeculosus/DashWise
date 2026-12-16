@@ -2,6 +2,18 @@
 
 All notable changes to DashWise. Newest first.
 
+## 1.2.5 – 2026-12-16
+
+### New
+- **Disconnect when parked.** After you switch the engine off, DashWise lets go of the adapter so it
+  can sleep instead of draining the car battery, and the phone stops retrying:
+  - after 2 minutes with the engine off (choose Off, 30 s, 2 min or 5 min in Settings → Connection),
+  - 30 seconds after Android Auto closes with the engine off,
+  - straight away when you walk out of range with the engine off.
+
+  Nothing happens while Android Auto is on screen or while the ignition is on (the engine computer
+  still answers). Starting Android Auto or opening DashWise connects again.
+
 ## 1.2.4 – 2026-12-16
 
 ### Changed

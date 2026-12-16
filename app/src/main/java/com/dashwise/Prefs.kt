@@ -130,6 +130,11 @@ class Prefs(context: Context) {
         get() = sp.getBoolean("autoConnect", true)
         set(v) = sp.edit().putBoolean("autoConnect", v).apply()
 
+    /** Let go of the adapter this long after the engine went silent (0 = never). See drive/ParkRules. */
+    var parkAfterSec: Int
+        get() = sp.getInt("parkAfterSec", 120)
+        set(v) = sp.edit().putInt("parkAfterSec", v).apply()
+
     var logSignals: Set<String>
         get() = sp.getStringSet("logSignals", null) ?: setOf("rpm", "speed", "stft", "ltft", "maf", "map", "coolant", "iat")
         set(v) = sp.edit().putStringSet("logSignals", v).apply()

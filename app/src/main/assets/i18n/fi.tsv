@@ -1,4 +1,4 @@
-# DashWise fi – generated, 920/932 strings. Native review welcome.
+# DashWise fi – generated, 923/935 strings. Native review welcome.
 No stored trouble codes.	Ei tallennettuja vikakoodeja.
 Could not read codes: %1$s	Koodien lukeminen epäonnistui: %1$s
 Your car	Autosi
@@ -919,3 +919,6 @@ Show %1$s devices that are not OBD adapters	Näytä %1$s laitetta, jotka eivät 
 Hide %1$s devices that are not OBD adapters	Piilota %1$s laitetta, jotka eivät ole OBD-sovittimia
  · not an OBD adapter	 · ei OBD-sovitin
 The adapter rejects commands. Details are on the phone.	Sovitin hylkää komennot. Tiedot ovat puhelimessa.
+Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Pysäköity: yhteys katkaistu, jotta sovitin voi nukkua. Android Auton käynnistys tai DashWisen avaaminen yhdistää uudelleen.
+Disconnect when parked	Katkaise pysäköitäessä
+After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	Kun moottori on sammutettu, DashWise vapauttaa sovittimen, jotta se voi nukkua eikä tyhjennä auton akkua.

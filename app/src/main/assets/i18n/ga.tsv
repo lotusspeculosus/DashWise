@@ -1,4 +1,4 @@
-# DashWise ga – generated, 920/932 strings. Native review welcome.
+# DashWise ga – generated, 923/935 strings. Native review welcome.
 No stored trouble codes.	Níl aon chóid earráide stóráilte.
 Could not read codes: %1$s	Theip ar léamh na gcód: %1$s
 Your car	Do charr
@@ -919,3 +919,6 @@ Show %1$s devices that are not OBD adapters	Taispeáin %1$s gléas nach oiriúnt
 Hide %1$s devices that are not OBD adapters	Folaigh %1$s gléas nach oiriúntóirí OBD iad
  · not an OBD adapter	 · ní oiriúntóir OBD é
 The adapter rejects commands. Details are on the phone.	Diúltaíonn an t-oiriúntóir d'orduithe. Tá na sonraí ar an bhfón.
+Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Páirceáilte: dínasctha ionas gur féidir leis an oiriúntóir codladh. Nascann tosú Android Auto nó oscailt DashWise arís.
+Disconnect when parked	Dínasc nuair atá sé páirceáilte
+After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	Tar éis an t-inneall a mhúchadh, scaoileann DashWise an t-oiriúntóir ionas gur féidir leis codladh in ionad ceallra an chairr a ídiú.

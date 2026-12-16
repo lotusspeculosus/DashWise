@@ -54,6 +54,7 @@ object AutoLauncher {
                 CarConnection(context).type.observeForever { type ->
                     if (type == lastType) return@observeForever
                     lastType = type
+                    c.parking.projecting = type == CarConnection.CONNECTION_TYPE_PROJECTION
                     if (type == CarConnection.CONNECTION_TYPE_PROJECTION) {
                         carLog("Android Auto started")
                         main.postDelayed({ maybePrompt(context, c) }, WAIT_MS)

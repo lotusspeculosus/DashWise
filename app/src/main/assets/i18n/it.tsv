@@ -1,4 +1,4 @@
-# DashWise it – generated, 920/932 strings. Native review welcome.
+# DashWise it – generated, 923/935 strings. Native review welcome.
 No stored trouble codes.	Nessun codice di errore memorizzato.
 Could not read codes: %1$s	Impossibile leggere i codici: %1$s
 Your car	La tua auto
@@ -919,3 +919,6 @@ Show %1$s devices that are not OBD adapters	Mostra %1$s dispositivi che non sono
 Hide %1$s devices that are not OBD adapters	Nascondi %1$s dispositivi che non sono adattatori OBD
  · not an OBD adapter	 · non è un adattatore OBD
 The adapter rejects commands. Details are on the phone.	L'adattatore rifiuta i comandi. I dettagli sono sul telefono.
+Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Parcheggiato: disconnesso perché l'adattatore possa andare in standby. Avviare Android Auto o aprire DashWise riconnette.
+Disconnect when parked	Disconnetti da parcheggiato
+After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	Dopo lo spegnimento del motore, DashWise rilascia l'adattatore perché vada in standby invece di scaricare la batteria dell'auto.

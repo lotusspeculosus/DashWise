@@ -1,4 +1,4 @@
-# DashWise nl – generated, 920/932 strings. Native review welcome.
+# DashWise nl – generated, 923/935 strings. Native review welcome.
 No stored trouble codes.	Geen opgeslagen foutcodes.
 Could not read codes: %1$s	Kon codes niet lezen: %1$s
 Your car	Je auto
@@ -919,3 +919,6 @@ Show %1$s devices that are not OBD adapters	%1$s apparaten tonen die geen OBD-ad
 Hide %1$s devices that are not OBD adapters	%1$s apparaten verbergen die geen OBD-adapter zijn
  · not an OBD adapter	 · geen OBD-adapter
 The adapter rejects commands. Details are on the phone.	De adapter weigert opdrachten. Details staan op de telefoon.
+Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Geparkeerd: losgekoppeld zodat de adapter kan slapen. Android Auto starten of DashWise openen maakt weer verbinding.
+Disconnect when parked	Loskoppelen bij parkeren
+After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	Nadat de motor is uitgezet, laat DashWise de adapter los zodat die kan slapen in plaats van de accu leeg te trekken.

@@ -98,6 +98,17 @@ class AppContainer(val app: Application) {
     val recorder = DecodeRecorder(app, live, poller, scope)
     val cloud = com.dashwise.cloud.CloudSync(app, prefs, scope)
     val drive = com.dashwise.drive.DriveMonitor(app, prefs, session, live, logger, cloud, scope)
+    /** Lets go of the adapter after the car is switched off, so it can sleep (see drive/ParkRules). */
+    val parking = com.dashwise.drive.ParkWatcher(
+        prefs, transport, session, live, scope,
+        onPark = { disconnect() },
+        onBack = {
+            val address = prefs.lastAddress
+            if (address != null && bleScanner.isBluetoothOn &&
+                com.dashwise.ui.connect.hasBluetoothPermissions(app)
+            ) connect(address, prefs.lastName)
+        },
+    )
 
     val garage = com.dashwise.garage.GarageStore(app, prefs, scope)
     val outbox = com.dashwise.contrib.Outbox(app, cloud, scope)
@@ -262,6 +273,7 @@ class AppContainer(val app: Application) {
             prefs.lastName = name
             scope.launch { db.deviceDao().upsert(KnownDeviceEntity(address, name, System.currentTimeMillis())) }
         }
+        parking.clear()
         ContextCompat.startForegroundService(app, Intent(app, ObdService::class.java))
         transport.connect(address)
     }

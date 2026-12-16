@@ -1,4 +1,4 @@
-# DashWise sk – generated, 920/932 strings. Native review welcome.
+# DashWise sk – generated, 923/935 strings. Native review welcome.
 No stored trouble codes.	Žiadne uložené chybové kódy.
 Could not read codes: %1$s	Načítanie kódov zlyhalo: %1$s
 Your car	Vaše auto
@@ -919,3 +919,6 @@ Show %1$s devices that are not OBD adapters	Zobraziť %1$s zariadenia, ktoré ni
 Hide %1$s devices that are not OBD adapters	Skryť %1$s zariadenia, ktoré nie sú OBD adaptéry
  · not an OBD adapter	 · nie je OBD adaptér
 The adapter rejects commands. Details are on the phone.	Adaptér odmieta príkazy. Podrobnosti nájdete v telefóne.
+Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Zaparkované: odpojené, aby adaptér mohol zaspať. Spustenie Android Auto alebo otvorenie DashWise sa znova pripojí.
+Disconnect when parked	Odpojiť pri parkovaní
+After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	Po vypnutí motora DashWise uvoľní adaptér, aby mohol zaspať a nevybíjal autobatériu.

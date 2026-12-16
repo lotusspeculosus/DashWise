@@ -1,4 +1,4 @@
-# DashWise sl – generated, 920/932 strings. Native review welcome.
+# DashWise sl – generated, 923/935 strings. Native review welcome.
 No stored trouble codes.	Ni shranjenih kod napak.
 Could not read codes: %1$s	Branje kod ni uspelo: %1$s
 Your car	Vaš avto
@@ -919,3 +919,6 @@ Show %1$s devices that are not OBD adapters	Pokaži %1$s naprav, ki niso adapter
 Hide %1$s devices that are not OBD adapters	Skrij %1$s naprav, ki niso adapterji OBD
  · not an OBD adapter	 · ni adapter OBD
 The adapter rejects commands. Details are on the phone.	Adapter zavrača ukaze. Podrobnosti so na telefonu.
+Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Parkirano: povezava prekinjena, da lahko adapter zaspi. Zagon Android Auto ali odprtje DashWise ponovno poveže.
+Disconnect when parked	Prekini ob parkiranju
+After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	Ko je motor ugasnjen, DashWise sprosti adapter, da lahko zaspi, namesto da prazni akumulator avtomobila.
