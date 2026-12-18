@@ -1,4 +1,4 @@
-# DashWise lt – generated, 938/950 strings. Native review welcome.
+# DashWise lt – generated, 944/956 strings. Native review welcome.
 No stored trouble codes.	Išsaugotų klaidų kodų nėra.
 Could not read codes: %1$s	Nepavyko nuskaityti kodų: %1$s
 Your car	Jūsų automobilis
@@ -937,3 +937,9 @@ peak %1$s	pikas %1$s
 Dashboard unavailable – showing the tiles	Prietaisų skydelis nepasiekiamas – rodomos plytelės
 Records the live values to a CSV file on the phone	Įrašo realaus laiko vertes į CSV failą telefone
 Recording the live values to a CSV file on the phone	Įrašomos realaus laiko vertės į CSV failą telefone
+The full-screen dashboard on the car screen. Tap a gauge or a value in the preview to change it. Android Auto pauses Google Maps' directions while the dashboard is open.	Viso ekrano prietaisų skydelis automobilio ekrane. Norėdami pakeisti, peržiūroje bakstelėkite matuoklį arba vertę. Kol prietaisų skydelis atidarytas, „Android Auto“ pristabdo „Google“ žemėlapių nurodymus.
+Big gauge	Didelis matuoklis
+Left gauge	Kairysis matuoklis
+Right gauge	Dešinysis matuoklis
+Value %1$s	%1$s vertė
+Preview of the dashboard	Prietaisų skydelio peržiūra

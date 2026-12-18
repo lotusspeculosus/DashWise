@@ -1,4 +1,4 @@
-# DashWise sl – generated, 938/950 strings. Native review welcome.
+# DashWise sl – generated, 944/956 strings. Native review welcome.
 No stored trouble codes.	Ni shranjenih kod napak.
 Could not read codes: %1$s	Branje kod ni uspelo: %1$s
 Your car	Vaš avto
@@ -937,3 +937,9 @@ peak %1$s	vrh %1$s
 Dashboard unavailable – showing the tiles	Armaturna plošča ni na voljo – prikazane so ploščice
 Records the live values to a CSV file on the phone	Beleži trenutne vrednosti v datoteko CSV v telefonu
 Recording the live values to a CSV file on the phone	Trenutne vrednosti se beležijo v datoteko CSV v telefonu
+The full-screen dashboard on the car screen. Tap a gauge or a value in the preview to change it. Android Auto pauses Google Maps' directions while the dashboard is open.	Celozaslonska armaturna plošča na zaslonu avtomobila. Za spremembo se v predogledu dotaknite merilnika ali vrednosti. Android Auto začasno ustavi navodila Google Zemljevidov, dokler je armaturna plošča odprta.
+Big gauge	Veliki merilnik
+Left gauge	Levi merilnik
+Right gauge	Desni merilnik
+Value %1$s	Vrednost %1$s
+Preview of the dashboard	Predogled armaturne plošče

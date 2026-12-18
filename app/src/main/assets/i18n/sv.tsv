@@ -1,4 +1,4 @@
-# DashWise sv – generated, 938/950 strings. Native review welcome.
+# DashWise sv – generated, 944/956 strings. Native review welcome.
 No stored trouble codes.	Inga sparade felkoder.
 Could not read codes: %1$s	Kunde inte läsa koder: %1$s
 Your car	Din bil
@@ -937,3 +937,9 @@ peak %1$s	topp %1$s
 Dashboard unavailable – showing the tiles	Instrumentpanelen är inte tillgänglig – visar rutorna
 Records the live values to a CSV file on the phone	Sparar livevärdena i en CSV-fil på telefonen
 Recording the live values to a CSV file on the phone	Sparar nu livevärdena i en CSV-fil på telefonen
+The full-screen dashboard on the car screen. Tap a gauge or a value in the preview to change it. Android Auto pauses Google Maps' directions while the dashboard is open.	Instrumentpanelen i helskärm på bilens skärm. Tryck på en mätare eller ett värde i förhandsvisningen för att ändra det. Android Auto pausar vägbeskrivningen i Google Maps medan instrumentpanelen är öppen.
+Big gauge	Stor mätare
+Left gauge	Vänster mätare
+Right gauge	Höger mätare
+Value %1$s	Värde %1$s
+Preview of the dashboard	Förhandsvisning av instrumentpanelen

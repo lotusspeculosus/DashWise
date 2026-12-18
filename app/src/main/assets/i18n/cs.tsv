@@ -1,4 +1,4 @@
-# DashWise cs – generated, 938/950 strings. Native review welcome.
+# DashWise cs – generated, 944/956 strings. Native review welcome.
 No stored trouble codes.	Žádné uložené chybové kódy.
 Could not read codes: %1$s	Načtení kódů selhalo: %1$s
 Your car	Vaše auto
@@ -937,3 +937,9 @@ peak %1$s	špička %1$s
 Dashboard unavailable – showing the tiles	Přístrojová deska není dostupná – zobrazují se dlaždice
 Records the live values to a CSV file on the phone	Zaznamená živé hodnoty do souboru CSV v telefonu
 Recording the live values to a CSV file on the phone	Zaznamenává živé hodnoty do souboru CSV v telefonu
+The full-screen dashboard on the car screen. Tap a gauge or a value in the preview to change it. Android Auto pauses Google Maps' directions while the dashboard is open.	Přístrojová deska přes celou obrazovku v autě. Klepnutím na ukazatel nebo hodnotu v náhledu je změníte. Když je přístrojová deska otevřená, Android Auto pozastaví pokyny Map Google.
+Big gauge	Velký ukazatel
+Left gauge	Levý ukazatel
+Right gauge	Pravý ukazatel
+Value %1$s	Hodnota %1$s
+Preview of the dashboard	Náhled přístrojové desky

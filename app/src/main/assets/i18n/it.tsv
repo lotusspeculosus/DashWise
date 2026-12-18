@@ -1,4 +1,4 @@
-# DashWise it – generated, 938/950 strings. Native review welcome.
+# DashWise it – generated, 944/956 strings. Native review welcome.
 No stored trouble codes.	Nessun codice di errore memorizzato.
 Could not read codes: %1$s	Impossibile leggere i codici: %1$s
 Your car	La tua auto
@@ -937,3 +937,9 @@ peak %1$s	picco %1$s
 Dashboard unavailable – showing the tiles	Cruscotto non disponibile – vengono mostrati i riquadri
 Records the live values to a CSV file on the phone	Registra i valori in tempo reale in un file CSV sul telefono
 Recording the live values to a CSV file on the phone	Registrazione dei valori in tempo reale in un file CSV sul telefono
+The full-screen dashboard on the car screen. Tap a gauge or a value in the preview to change it. Android Auto pauses Google Maps' directions while the dashboard is open.	Il cruscotto a schermo intero sul display dell'auto. Tocca un indicatore o un valore nell'anteprima per cambiarlo. Android Auto mette in pausa le indicazioni di Google Maps mentre il cruscotto è aperto.
+Big gauge	Indicatore grande
+Left gauge	Indicatore sinistro
+Right gauge	Indicatore destro
+Value %1$s	Valore %1$s
+Preview of the dashboard	Anteprima del cruscotto

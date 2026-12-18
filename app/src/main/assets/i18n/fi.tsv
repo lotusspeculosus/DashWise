@@ -1,4 +1,4 @@
-# DashWise fi – generated, 938/950 strings. Native review welcome.
+# DashWise fi – generated, 944/956 strings. Native review welcome.
 No stored trouble codes.	Ei tallennettuja vikakoodeja.
 Could not read codes: %1$s	Koodien lukeminen epäonnistui: %1$s
 Your car	Autosi
@@ -937,3 +937,9 @@ peak %1$s	huippu %1$s
 Dashboard unavailable – showing the tiles	Mittaristo ei ole käytettävissä – näytetään ruudut
 Records the live values to a CSV file on the phone	Tallentaa live-arvot puhelimen CSV-tiedostoon
 Recording the live values to a CSV file on the phone	Tallentaa nyt live-arvoja puhelimen CSV-tiedostoon
+The full-screen dashboard on the car screen. Tap a gauge or a value in the preview to change it. Android Auto pauses Google Maps' directions while the dashboard is open.	Koko näytön mittaristo auton näytöllä. Vaihda mittari tai arvo napauttamalla sitä esikatselussa. Android Auto keskeyttää Google Mapsin ajo-ohjeet, kun mittaristo on auki.
+Big gauge	Suuri mittari
+Left gauge	Vasen mittari
+Right gauge	Oikea mittari
+Value %1$s	Arvo %1$s
+Preview of the dashboard	Mittariston esikatselu

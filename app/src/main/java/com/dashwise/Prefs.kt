@@ -280,6 +280,15 @@ class Prefs(context: Context) {
         get() = sp.getBoolean("carDashboard", false)
         set(v) = sp.edit().putBoolean("carDashboard", v).apply()
 
+    /**
+     * What the car dashboard shows: left, big and right gauge, then the four values
+     * ([com.dashwise.auto.DashModel.SLOTS] ids). Null = never changed: follow the defaults.
+     */
+    var dashSlots: List<String>?
+        get() = sp.getString("carDashSlots", null)?.split(',')?.map { it.trim() }
+            ?.takeIf { l -> l.size == com.dashwise.auto.DashModel.SLOTS && l.all { it.isNotEmpty() } && l.distinct().size == l.size }
+        set(v) = sp.edit().apply { if (v == null) remove("carDashSlots") else putString("carDashSlots", v.joinToString(",")) }.apply()
+
     /** Tile size on the car screen: 0 = Android Auto's normal, 1 = bigger (medium), 2 = biggest (large). */
     var autoTileSize: Int
         get() = sp.getInt("carTileSize", 0).coerceIn(0, 2)

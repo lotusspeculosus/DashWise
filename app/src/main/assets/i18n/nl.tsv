@@ -1,4 +1,4 @@
-# DashWise nl – generated, 938/950 strings. Native review welcome.
+# DashWise nl – generated, 944/956 strings. Native review welcome.
 No stored trouble codes.	Geen opgeslagen foutcodes.
 Could not read codes: %1$s	Kon codes niet lezen: %1$s
 Your car	Je auto
@@ -937,3 +937,9 @@ peak %1$s	piek %1$s
 Dashboard unavailable – showing the tiles	Dashboard niet beschikbaar – tegels worden getoond
 Records the live values to a CSV file on the phone	Schrijft de live-waarden naar een CSV-bestand op de telefoon
 Recording the live values to a CSV file on the phone	Schrijft nu de live-waarden naar een CSV-bestand op de telefoon
+The full-screen dashboard on the car screen. Tap a gauge or a value in the preview to change it. Android Auto pauses Google Maps' directions while the dashboard is open.	Het dashboard op volledig scherm in de auto. Tik in het voorbeeld op een meter of waarde om die te wijzigen. Android Auto pauzeert de routebegeleiding van Google Maps zolang het dashboard open is.
+Big gauge	Grote meter
+Left gauge	Linkermeter
+Right gauge	Rechtermeter
+Value %1$s	Waarde %1$s
+Preview of the dashboard	Voorbeeld van het dashboard

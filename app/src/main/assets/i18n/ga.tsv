@@ -1,4 +1,4 @@
-# DashWise ga – generated, 938/950 strings. Native review welcome.
+# DashWise ga – generated, 944/956 strings. Native review welcome.
 No stored trouble codes.	Níl aon chóid earráide stóráilte.
 Could not read codes: %1$s	Theip ar léamh na gcód: %1$s
 Your car	Do charr
@@ -937,3 +937,9 @@ peak %1$s	buaic %1$s
 Dashboard unavailable – showing the tiles	Níl an painéal ar fáil – na tíleanna á dtaispeáint
 Records the live values to a CSV file on the phone	Taifeadann sé na luachanna beo i gcomhad CSV ar an bhfón
 Recording the live values to a CSV file on the phone	Na luachanna beo á dtaifeadadh i gcomhad CSV ar an bhfón
+The full-screen dashboard on the car screen. Tap a gauge or a value in the preview to change it. Android Auto pauses Google Maps' directions while the dashboard is open.	An painéal lánscáileáin ar scáileán an chairr. Tapáil tomhsaire nó luach sa réamhamharc chun é a athrú. Cuireann Android Auto treoracha Google Maps ar sos fad is atá an painéal oscailte.
+Big gauge	Tomhsaire mór
+Left gauge	Tomhsaire clé
+Right gauge	Tomhsaire deas
+Value %1$s	Luach %1$s
+Preview of the dashboard	Réamhamharc ar an bpainéal

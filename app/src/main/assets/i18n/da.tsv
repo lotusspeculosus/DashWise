@@ -1,4 +1,4 @@
-# DashWise da – generated, 938/950 strings. Native review welcome.
+# DashWise da – generated, 944/956 strings. Native review welcome.
 No stored trouble codes.	Ingen gemte fejlkoder.
 Could not read codes: %1$s	Kunne ikke læse koder: %1$s
 Your car	Din bil
@@ -937,3 +937,9 @@ peak %1$s	top %1$s
 Dashboard unavailable – showing the tiles	Instrumentbrættet er ikke tilgængeligt – viser fliserne
 Records the live values to a CSV file on the phone	Gemmer de aktuelle værdier i en CSV-fil på telefonen
 Recording the live values to a CSV file on the phone	Gemmer nu de aktuelle værdier i en CSV-fil på telefonen
+The full-screen dashboard on the car screen. Tap a gauge or a value in the preview to change it. Android Auto pauses Google Maps' directions while the dashboard is open.	Instrumentbrættet i fuld skærm på bilens skærm. Tryk på en måler eller en værdi i forhåndsvisningen for at ændre den. Android Auto sætter Google Maps-anvisningerne på pause, mens instrumentbrættet er åbent.
+Big gauge	Stor måler
+Left gauge	Venstre måler
+Right gauge	Højre måler
+Value %1$s	Værdi %1$s
+Preview of the dashboard	Forhåndsvisning af instrumentbrættet

@@ -1,4 +1,4 @@
-# DashWise el – generated, 938/950 strings. Native review welcome.
+# DashWise el – generated, 944/956 strings. Native review welcome.
 No stored trouble codes.	Δεν υπάρχουν αποθηκευμένοι κωδικοί σφαλμάτων.
 Could not read codes: %1$s	Η ανάγνωση των κωδικών απέτυχε: %1$s
 Your car	Το αυτοκίνητό σας
@@ -937,3 +937,9 @@ peak %1$s	μέγιστο %1$s
 Dashboard unavailable – showing the tiles	Το ταμπλό δεν είναι διαθέσιμο – εμφανίζονται τα πλακίδια
 Records the live values to a CSV file on the phone	Καταγράφει τις ζωντανές τιμές σε αρχείο CSV στο τηλέφωνο
 Recording the live values to a CSV file on the phone	Καταγράφονται οι ζωντανές τιμές σε αρχείο CSV στο τηλέφωνο
+The full-screen dashboard on the car screen. Tap a gauge or a value in the preview to change it. Android Auto pauses Google Maps' directions while the dashboard is open.	Το ταμπλό πλήρους οθόνης στην οθόνη του αυτοκινήτου. Πατήστε ένα όργανο ή μια τιμή στην προεπισκόπηση για να την αλλάξετε. Το Android Auto διακόπτει προσωρινά τις οδηγίες των Χαρτών Google όσο το ταμπλό είναι ανοιχτό.
+Big gauge	Μεγάλο όργανο
+Left gauge	Αριστερό όργανο
+Right gauge	Δεξί όργανο
+Value %1$s	Τιμή %1$s
+Preview of the dashboard	Προεπισκόπηση του ταμπλό

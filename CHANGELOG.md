@@ -2,6 +2,17 @@
 
 All notable changes to DashWise. Newest first.
 
+## 1.2.7 – 2026-12-18
+
+### New
+- Choose what **DashWise Dash** shows: any value on the left, big and right gauge and in the four
+  places below. Settings → Android Auto → *DashWise Dash*. The peak and the scale follow the value on
+  the big gauge. If you change nothing, it stays as it was.
+- The same page has a live **preview of the dashboard**; tap a gauge or value in it to change it.
+
+### Changed
+- The preview of the tiles shows the buttons the car has now (Dashboard and More).
+
 ## 1.2.6 – 2026-12-18
 
 ### New

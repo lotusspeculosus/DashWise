@@ -1,4 +1,4 @@
-# DashWise hr – generated, 938/950 strings. Native review welcome.
+# DashWise hr – generated, 944/956 strings. Native review welcome.
 No stored trouble codes.	Nema spremljenih kodova grešaka.
 Could not read codes: %1$s	Čitanje kodova nije uspjelo: %1$s
 Your car	Vaš automobil
@@ -937,3 +937,9 @@ peak %1$s	vrh %1$s
 Dashboard unavailable – showing the tiles	Ploča s instrumentima nije dostupna – prikazuju se pločice
 Records the live values to a CSV file on the phone	Bilježi trenutne vrijednosti u CSV datoteku na telefonu
 Recording the live values to a CSV file on the phone	Trenutne vrijednosti se bilježe u CSV datoteku na telefonu
+The full-screen dashboard on the car screen. Tap a gauge or a value in the preview to change it. Android Auto pauses Google Maps' directions while the dashboard is open.	Ploča s instrumentima preko cijelog zaslona u automobilu. Dodirnite mjerač ili vrijednost u pretpregledu da biste je promijenili. Android Auto pauzira upute Google karata dok je ploča otvorena.
+Big gauge	Veliki mjerač
+Left gauge	Lijevi mjerač
+Right gauge	Desni mjerač
+Value %1$s	Vrijednost %1$s
+Preview of the dashboard	Pretpregled ploče s instrumentima

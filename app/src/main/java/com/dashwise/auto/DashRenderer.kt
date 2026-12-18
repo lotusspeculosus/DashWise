@@ -7,8 +7,8 @@ import android.graphics.RectF
 import android.graphics.Typeface
 
 /**
- * Draws the full-screen dashboard (design "E": shift strip, rpm ring, boost gauge with ticks and a
- * peak mark, speed ring, four values) onto the car's drawing surface. Laid out on a 1024 × 600
+ * Draws the full-screen dashboard (design "E": shift strip, a big gauge with ticks and a peak mark
+ * between two rings, four values; by default rpm, boost and speed) onto the car's drawing surface. Laid out on a 1024 × 600
  * grid and scaled to whatever part of the screen Android Auto gives us. Pure drawing: the values
  * come in [Model], already formatted in the user's units.
  */
@@ -23,19 +23,21 @@ object DashRenderer {
         val zero: Float = 0f,
         /** 0 none, 1 ok, 2 warning, 3 alarm (see bucket()). */
         val bucket: Int = 0,
+        /** Shows four or more characters at its highest: smaller digits. */
+        val long: Boolean = false,
     )
 
-    /** A tick on the boost gauge: where (0…1), long or short, red (past the warning limit), label. */
+    /** A tick on the big gauge: where (0…1), long or short, red (past the warning limit), label. */
     data class Tick(val at: Float, val major: Boolean, val hot: Boolean, val label: String?)
 
     data class Cell(val label: String, val value: String, val unit: String, val bucket: Int)
 
     data class Model(
-        val rpm: Gauge,
-        val speed: Gauge,
-        val boost: Gauge,
+        val left: Gauge,
+        val big: Gauge,
+        val right: Gauge,
         val ticks: List<Tick>,
-        /** Highest boost since the dashboard opened, 0…1, and its text ("peak +1.02"). */
+        /** Highest value of the big gauge since the dashboard opened, 0…1, and its text ("peak 1.02"). */
         val peak: Float?,
         val peakText: String,
         val cells: List<Cell>,
@@ -96,15 +98,28 @@ object DashRenderer {
         m.overlay?.let { (title, body) -> drawOverlay(canvas, surfaceW, surfaceH, area, title, body) }
     }
 
-    private fun label(c: Canvas, s: String, x: Float, y: Float, align: Paint.Align = Paint.Align.CENTER) {
+    /**
+     * Which slot of the dashboard is at ([x], [y]): 0 left, 1 big, 2 right gauge, 3…6 the values
+     * (the order of DashModel's slots), or null. Same layout as [draw]; for tapping the preview.
+     */
+    fun slotAt(x: Float, y: Float, area: RectF): Int? {
+        if (!area.contains(x, y)) return null
+        val scale = minOf(area.width() / W, area.height() / H)
+        val wv = minOf(area.width() / scale, MAX_W)
+        val dx = (x - (area.centerX() - wv * scale / 2f)) / scale
+        val dy = (y - area.top) / scale - (area.height() / scale - H) / 2f
+        if (dx !in 0f..wv) return null
+        return if (dy < 390f) (dx / (wv / 3f)).toInt().coerceIn(0, 2)
+        else 3 + ((dx - 40f) / ((wv - 80f) / 4f)).toInt().coerceIn(0, 3)
+    }
+
+    private fun label(c: Canvas, s: String, x: Float, y: Float, max: Float) {
         text.typeface = regular
         text.textSize = 12f
         text.letterSpacing = 0.12f
         text.color = DIM
-        text.textAlign = align
-        c.drawText(s.uppercase(), x, y, text)
+        c.drawText(fit(s.uppercase(), max), x, y, text)
         text.letterSpacing = 0f
-        text.textAlign = Paint.Align.CENTER
     }
 
     /** Shift strip: 24 segments between [x0] and [x1]. */
@@ -127,11 +142,11 @@ object DashRenderer {
         val cy = 218f
         val left = maxOf(150f, w * 0.16f)
         val right = w - left
-        ring(c, left, cy, 104f, 4f, m.rpm, 46f)
-        label(c, m.rpm.label, left, cy + 128f)
-        ring(c, right, cy, 104f, 4f, m.speed, 54f)
-        label(c, m.speed.label, right, cy + 128f)
-        boost(c, w / 2f, cy, m)
+        ring(c, left, cy, 104f, 4f, m.left, if (m.left.long) 46f else 54f)
+        label(c, m.left.label, left, cy + 128f, 250f)
+        ring(c, right, cy, 104f, 4f, m.right, if (m.right.long) 46f else 54f)
+        label(c, m.right.label, right, cy + 128f, 250f)
+        big(c, w / 2f, cy, m)
 
         // Four values between two hairlines.
         val top = 428f
@@ -211,8 +226,8 @@ object DashRenderer {
         c.drawText(g.unit, cx, cy + size * 0.3f + 26f, text)
     }
 
-    private fun boost(c: Canvas, cx: Float, cy: Float, m: Model) {
-        val g = m.boost
+    private fun big(c: Canvas, cx: Float, cy: Float, m: Model) {
+        val g = m.big
         val r = 130f
         val oval = arcOval(cx, cy, r)
         fun pt(at: Float, rr: Float): Pair<Float, Float> {
@@ -252,7 +267,7 @@ object DashRenderer {
             stroke.color = YELLOW
             c.drawLine(x1, y1, x2, y2, stroke)
         }
-        label(c, g.label + " · " + g.unit, cx, cy - 46f)
+        label(c, if (g.unit.isEmpty()) g.label else g.label + " · " + g.unit, cx, cy - 46f, 215f)
         text.typeface = medium
         text.color = if (g.fraction == null) DIM else color
         text.textSize = 76f

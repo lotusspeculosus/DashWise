@@ -1,4 +1,4 @@
-# DashWise pl – generated, 938/950 strings. Native review welcome.
+# DashWise pl – generated, 944/956 strings. Native review welcome.
 No stored trouble codes.	Brak zapisanych kodów błędów.
 Could not read codes: %1$s	Nie udało się odczytać kodów: %1$s
 Your car	Twój samochód
@@ -937,3 +937,9 @@ peak %1$s	szczyt %1$s
 Dashboard unavailable – showing the tiles	Deska rozdzielcza niedostępna – pokazuję kafelki
 Records the live values to a CSV file on the phone	Zapisuje bieżące wartości do pliku CSV w telefonie
 Recording the live values to a CSV file on the phone	Zapisuje teraz bieżące wartości do pliku CSV w telefonie
+The full-screen dashboard on the car screen. Tap a gauge or a value in the preview to change it. Android Auto pauses Google Maps' directions while the dashboard is open.	Pełnoekranowa deska rozdzielcza na ekranie samochodu. Dotknij wskaźnika lub wartości w podglądzie, aby je zmienić. Android Auto wstrzymuje wskazówki Map Google, gdy deska rozdzielcza jest otwarta.
+Big gauge	Duży wskaźnik
+Left gauge	Lewy wskaźnik
+Right gauge	Prawy wskaźnik
+Value %1$s	Wartość %1$s
+Preview of the dashboard	Podgląd deski rozdzielczej

@@ -100,11 +100,39 @@ class LayoutStore(private val prefs: Prefs) {
         list[index] = id
         _autoTiles.value = list
         prefs.autoTiles = list
+        refreshDash()
     }
 
     fun resetAutoTiles() {
         _autoTiles.value = Prefs.DEFAULT_AUTO_TILES
         prefs.autoTiles = Prefs.DEFAULT_AUTO_TILES
+        refreshDash()
+    }
+
+    // ---- Android Auto dashboard ----
+
+    private fun dashNow() = prefs.dashSlots ?: com.dashwise.auto.DashModel.defaultSlots(_autoTiles.value)
+    private val _dashSlots = MutableStateFlow(dashNow())
+    /** Left, big and right gauge, then the four values (see [Prefs.dashSlots]). */
+    val dashSlots: StateFlow<List<String>> = _dashSlots.asStateFlow()
+
+    private fun refreshDash() {
+        _dashSlots.value = dashNow()
+    }
+
+    fun setDashSlot(index: Int, id: String) {
+        val list = _dashSlots.value.toMutableList()
+        if (index !in list.indices) return
+        val other = list.indexOf(id)
+        if (other >= 0 && other != index) list[other] = list[index] // swap, no duplicates
+        list[index] = id
+        prefs.dashSlots = list
+        refreshDash()
+    }
+
+    fun resetDashSlots() {
+        prefs.dashSlots = null
+        refreshDash()
     }
 
     private val _autoLayout = MutableStateFlow(prefs.autoLayout)

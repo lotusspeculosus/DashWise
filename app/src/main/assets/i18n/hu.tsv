@@ -1,4 +1,4 @@
-# DashWise hu – generated, 938/950 strings. Native review welcome.
+# DashWise hu – generated, 944/956 strings. Native review welcome.
 No stored trouble codes.	Nincs tárolt hibakód.
 Could not read codes: %1$s	A kódok olvasása sikertelen: %1$s
 Your car	Az autód
@@ -937,3 +937,9 @@ peak %1$s	csúcs %1$s
 Dashboard unavailable – showing the tiles	A műszerfal nem érhető el – a csempék látszanak
 Records the live values to a CSV file on the phone	Rögzíti az élő értékeket egy CSV-fájlba a telefonon
 Recording the live values to a CSV file on the phone	Rögzíti most az élő értékeket egy CSV-fájlba a telefonon
+The full-screen dashboard on the car screen. Tap a gauge or a value in the preview to change it. Android Auto pauses Google Maps' directions while the dashboard is open.	A teljes képernyős műszerfal az autó kijelzőjén. Koppints egy műszerre vagy értékre az előnézetben a módosításához. Az Android Auto szünetelteti a Google Térkép útbaigazítását, amíg a műszerfal nyitva van.
+Big gauge	Nagy műszer
+Left gauge	Bal műszer
+Right gauge	Jobb műszer
+Value %1$s	%1$s. érték
+Preview of the dashboard	A műszerfal előnézete

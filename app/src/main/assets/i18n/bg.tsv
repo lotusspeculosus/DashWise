@@ -1,4 +1,4 @@
-# DashWise bg – generated, 938/950 strings. Native review welcome.
+# DashWise bg – generated, 944/956 strings. Native review welcome.
 No stored trouble codes.	Няма запаметени кодове за грешки.
 Could not read codes: %1$s	Неуспешно четене на кодовете: %1$s
 Your car	Вашата кола
@@ -937,3 +937,9 @@ peak %1$s	пик %1$s
 Dashboard unavailable – showing the tiles	Таблото не е налично – показват се плочките
 Records the live values to a CSV file on the phone	Записва живите стойности в CSV файл на телефона
 Recording the live values to a CSV file on the phone	Записват се живите стойности в CSV файл на телефона
+The full-screen dashboard on the car screen. Tap a gauge or a value in the preview to change it. Android Auto pauses Google Maps' directions while the dashboard is open.	Таблото на цял екран в колата. Докоснете уред или стойност в прегледа, за да я смените. Android Auto спира указанията на Google Maps, докато таблото е отворено.
+Big gauge	Голям уред
+Left gauge	Ляв уред
+Right gauge	Десен уред
+Value %1$s	Стойност %1$s
+Preview of the dashboard	Преглед на таблото

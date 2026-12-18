@@ -72,6 +72,8 @@ import com.dashwise.ui.container
 import com.dashwise.ui.theme.NightState
 import com.dashwise.ui.theme.Palette
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -123,6 +125,16 @@ class DriveViewModel(app: Application) : AndroidViewModel(app) {
     internal fun previewScreen(): com.dashwise.auto.StatusScreen.Shown.Live = com.dashwise.auto.CarScreenModel.live(c)
     fun setAutoTile(index: Int, id: String) = c.layouts.setAutoTile(index, id)
     fun resetAutoTiles() = c.layouts.resetAutoTiles()
+
+    /** The car dashboard: left, big and right gauge and four values, and frames for its preview. */
+    val dashSlots = c.layouts.dashSlots
+    fun setDashSlot(index: Int, id: String) = c.layouts.setDashSlot(index, id)
+    fun resetDashSlots() = c.layouts.resetDashSlots()
+    internal fun dashPreview() = com.dashwise.auto.DashFrames(c, preview = true)
+    val logState = c.logger.state
+
+    /** Reads the dashboard's values while its preview is on screen. */
+    fun setDashPreviewWants(ids: List<String>) = c.live.setWanted("dashPreview", ids)
     // Fuel settings belong to the active car (Settings → Cars).
     val fuelType: StateFlow<String> = c.garage.activeCar.map { it.fuelType }.stateIn(viewModelScope, SharingStarted.Eagerly, c.prefs.fuelType)
     val fuelPrice: StateFlow<Double> = c.garage.activeCar.map { it.fuelPrice }.stateIn(viewModelScope, SharingStarted.Eagerly, c.prefs.fuelPrice)
@@ -578,6 +590,81 @@ fun AutoTilesCard(vm: DriveViewModel) {
         AutoPreview(vm, list = layout == com.dashwise.Prefs.AUTO_LAYOUT_LIST)
         Spacer(Modifier.height(12.dp))
         AutoTilesSetting(vm, enabled = !locked)
+    }
+    DashboardCard(vm, enabled = !locked)
+}
+
+/** The full-screen car dashboard: live preview (tap a part of it to change it) and the same choices as chips. */
+@Composable
+private fun DashboardCard(vm: DriveViewModel, enabled: Boolean) {
+    val slots by vm.dashSlots.collectAsStateWithLifecycle()
+    val catalog by vm.catalog.collectAsStateWithLifecycle()
+    val supported by vm.supported.collectAsStateWithLifecycle()
+    val session by vm.sessionState.collectAsStateWithLifecycle()
+    val log by vm.logState.collectAsStateWithLifecycle()
+    val live = session is com.dashwise.elm.ObdSession.State.Ready
+    val labels = catalog.associate { it.id to it.label }
+    var editing by remember { mutableStateOf<Int?>(null) }
+    fun slotName(i: Int) = when (i) {
+        com.dashwise.auto.DashModel.LEFT -> t("Left gauge")
+        com.dashwise.auto.DashModel.BIG -> t("Big gauge")
+        com.dashwise.auto.DashModel.RIGHT -> t("Right gauge")
+        else -> t("Value %1\$s", i - com.dashwise.auto.DashModel.RIGHT)
+    }
+
+    val frames = remember { vm.dashPreview() }
+    var frame by remember { mutableStateOf(frames.next().first) }
+    val owner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    LaunchedEffect(owner) {
+        owner.lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) {
+            try {
+                launch { vm.dashSlots.collect { vm.setDashPreviewWants(it) } }
+                while (true) {
+                    val (next, moving) = frames.next()
+                    frame = next
+                    delay(if (moving) com.dashwise.auto.DashFrames.FRAME_MS else com.dashwise.auto.DashFrames.IDLE_MS)
+                }
+            } finally {
+                vm.setDashPreviewWants(emptyList())
+            }
+        }
+    }
+
+    SectionCard(
+        title = "DashWise Dash",
+        subtitle = t("The full-screen dashboard on the car screen. Tap a gauge or a value in the preview to change it. Android Auto pauses Google Maps' directions while the dashboard is open."),
+    ) {
+        Text(
+            if (live) t("Live – what the car screen shows") else t("Connect to the car to see your own values"),
+            style = MaterialTheme.typography.labelMedium, color = if (live) Palette.Ok else Palette.TextDim,
+        )
+        Spacer(Modifier.height(8.dp))
+        DashboardPreview({ frame }, log.recording, onSlot = if (enabled) { i -> editing = i } else null)
+        Spacer(Modifier.height(12.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(t("Dashboard"), Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
+            SmallTextButton(t("Default"), vm::resetDashSlots, color = Palette.TextDim, enabled = enabled)
+        }
+        Spacer(Modifier.height(6.dp))
+        androidx.compose.foundation.layout.FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            slots.forEachIndexed { i, id -> ChoiceChip("${slotName(i)}: ${labels[id] ?: id}", false, enabled = enabled) { editing = i } }
+        }
+    }
+
+    editing?.takeIf { it in slots.indices }?.let { index ->
+        val entries = remember(catalog, supported, slots) { com.dashwise.ui.live.pickEntries(catalog, vm::isSupported, slots.toSet()) }
+        AlertDialog(
+            onDismissRequest = { editing = null },
+            title = { Text(slotName(index)) },
+            text = {
+                com.dashwise.ui.live.SignalPicker(entries, slots[index], { id -> vm.setDashSlot(index, id); editing = null })
+            },
+            confirmButton = { SmallTextButton(t("Close"), { editing = null }) },
+            containerColor = Palette.CardHigh,
+        )
     }
 }
 

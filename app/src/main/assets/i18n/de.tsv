@@ -1,4 +1,4 @@
-# DashWise de – generated, 938/950 strings. Native review welcome.
+# DashWise de – generated, 944/956 strings. Native review welcome.
 No stored trouble codes.	Keine gespeicherten Fehlercodes.
 Could not read codes: %1$s	Codes konnten nicht gelesen werden: %1$s
 Your car	Dein Auto
@@ -937,3 +937,9 @@ peak %1$s	Spitze %1$s
 Dashboard unavailable – showing the tiles	Armaturenbrett nicht verfügbar – Kacheln werden angezeigt
 Records the live values to a CSV file on the phone	Zeichnet die Live-Werte in einer CSV-Datei auf dem Handy auf
 Recording the live values to a CSV file on the phone	Zeichnet gerade die Live-Werte in einer CSV-Datei auf dem Handy auf
+The full-screen dashboard on the car screen. Tap a gauge or a value in the preview to change it. Android Auto pauses Google Maps' directions while the dashboard is open.	Das Armaturenbrett im Vollbild auf dem Autodisplay. Tippe in der Vorschau auf eine Anzeige oder einen Wert, um sie zu ändern. Android Auto pausiert die Google-Maps-Navigation, solange das Armaturenbrett offen ist.
+Big gauge	Große Anzeige
+Left gauge	Linke Anzeige
+Right gauge	Rechte Anzeige
+Value %1$s	Wert %1$s
+Preview of the dashboard	Vorschau des Armaturenbretts

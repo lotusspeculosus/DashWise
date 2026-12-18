@@ -1,4 +1,4 @@
-# DashWise ro – generated, 938/950 strings. Native review welcome.
+# DashWise ro – generated, 944/956 strings. Native review welcome.
 No stored trouble codes.	Niciun cod de eroare memorat.
 Could not read codes: %1$s	Citirea codurilor a eșuat: %1$s
 Your car	Mașina ta
@@ -937,3 +937,9 @@ peak %1$s	vârf %1$s
 Dashboard unavailable – showing the tiles	Bordul nu este disponibil – se afișează plăcile
 Records the live values to a CSV file on the phone	Înregistrează valorile live într-un fișier CSV pe telefon
 Recording the live values to a CSV file on the phone	Se înregistrează valorile live într-un fișier CSV pe telefon
+The full-screen dashboard on the car screen. Tap a gauge or a value in the preview to change it. Android Auto pauses Google Maps' directions while the dashboard is open.	Bordul pe tot ecranul mașinii. Atinge un indicator sau o valoare în previzualizare pentru a o schimba. Android Auto întrerupe indicațiile Google Maps cât timp bordul este deschis.
+Big gauge	Indicator mare
+Left gauge	Indicator stânga
+Right gauge	Indicator dreapta
+Value %1$s	Valoarea %1$s
+Preview of the dashboard	Previzualizarea bordului

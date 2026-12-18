@@ -23,6 +23,7 @@ import com.dashwise.GaugeSettings
 import com.dashwise.ble.BleTransport
 import com.dashwise.elm.ObdSession
 import com.dashwise.i18n.t
+import com.dashwise.obd.Signal
 import com.dashwise.obd.Signals
 import com.dashwise.obd.Units
 import kotlinx.coroutines.Dispatchers
@@ -30,51 +31,71 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Locale
+import kotlin.math.abs
+import kotlin.math.ceil
+import kotlin.math.floor
+import kotlin.math.log10
+import kotlin.math.pow
 
 /**
  * What the dashboard shows, built from the live values (no drawing, no Android Auto classes), so
- * it can be tested on its own.
+ * it can be tested on its own. Also feeds the preview in Settings → Android Auto.
  */
 internal object DashModel {
-    private val GAUGES = setOf("rpm", "speed", "boost", "map")
+    /** Left gauge, big gauge, right gauge and four values ([com.dashwise.LayoutStore.dashSlots]). */
+    const val SLOTS = 7
+    const val LEFT = 0
+    const val BIG = 1
+    const val RIGHT = 2
 
-    /** The four values along the bottom: the user's car-screen tiles without the three gauges. */
-    fun cellIds(c: AppContainer): List<String> = c.layouts.autoTiles.value.filter { it !in GAUGES }.take(4)
+    /** Until the user picks something: rpm, boost, speed and the first car-screen tiles besides those. */
+    fun defaultSlots(tiles: List<String>): List<String> {
+        val gauges = listOf("rpm", Signals.BOOST.id, "speed")
+        return gauges + (tiles + CarTiles.DEFAULT).distinct().filter { it !in gauges && it != Signals.MAP.id }.take(SLOTS - gauges.size)
+    }
 
-    fun build(c: AppContainer, peakRaw: Double?, now: Long = System.currentTimeMillis()): DashRenderer.Model {
-        val cells = cellIds(c)
-        val tiles = CarTiles.build(c, listOf("rpm", "speed", "boost") + cells, now).associateBy { it.id }
-        fun gauge(id: String, label: String) = tiles.getValue(id).let { tile ->
-            DashRenderer.Gauge(
-                label = label,
+    private fun settings(c: AppContainer, id: String) = c.layouts.items().firstOrNull { it.signalId == id }?.settings ?: GaugeSettings()
+
+    /** [preview]: on the phone, without the "Not connected" text over it. [peakRaw] is the big gauge's highest value. */
+    fun build(c: AppContainer, peakRaw: Double?, now: Long = System.currentTimeMillis(), preview: Boolean = false): DashRenderer.Model {
+        val slots = c.layouts.dashSlots.value
+        val tiles = CarTiles.build(c, slots, now)
+        val signals = slots.map { id -> c.live.catalog.value.firstOrNull { it.id == id } }
+        fun gauge(i: Int): DashRenderer.Gauge {
+            val tile = tiles[i]
+            val max = settings(c, tile.id).max ?: signals[i]?.gauge?.max
+            return DashRenderer.Gauge(
+                label = tile.label,
                 text = if (tile.value == "n/a") "—" else tile.value,
                 unit = tile.unit,
                 fraction = tile.fraction,
                 zero = tile.zero,
                 bucket = bucket(tile.severity),
+                // By the longest value it can show, so the digits don't jump in size while driving.
+                long = max != null && CarTiles.format(c, tile.id, max).first.length >= 4,
             )
         }
-        val boostSettings = c.layouts.items().firstOrNull { it.signalId == Signals.BOOST.id }?.settings ?: GaugeSettings()
-        val lo = boostSettings.min ?: Signals.BOOST.gauge.min
-        val hi = boostSettings.max ?: Signals.BOOST.gauge.max
+        val big = signals[BIG]
+        val bigSettings = settings(c, slots[BIG])
+        val lo = bigSettings.min ?: big?.gauge?.min ?: 0.0
+        val hi = bigSettings.max ?: big?.gauge?.max ?: 1.0
         val span = (hi - lo).takeIf { it > 0 } ?: 1.0
         val rpmRaw = c.live.readings.value["rpm"]?.takeIf { now - it.updatedAt <= 5_000 }?.value
-        val rpmMax = c.layouts.items().firstOrNull { it.signalId == "rpm" }?.settings?.max ?: Signals.RPM.gauge.max
+        val rpmMax = settings(c, "rpm").max ?: Signals.RPM.gauge.max
         val session = c.session.state.value
         val link = c.transport.state.value
         return DashRenderer.Model(
-            rpm = gauge("rpm", t("Engine speed")),
-            speed = gauge("speed", t("Speed")),
-            boost = gauge("boost", t("Boost")),
-            ticks = ticks(lo, hi, boostSettings, imperial = boostSettings.imperial),
+            left = gauge(LEFT),
+            big = gauge(BIG),
+            right = gauge(RIGHT),
+            ticks = if (big == null) emptyList() else ticks(big, lo, hi, bigSettings),
             peak = peakRaw?.let { ((it - lo) / span).coerceIn(0.0, 1.0).toFloat() },
-            peakText = peakRaw?.let { t("peak %1\$s", CarTiles.format(c, Signals.BOOST.id, it).first) } ?: "",
-            cells = cells.map { id ->
-                tiles.getValue(id).let { DashRenderer.Cell(it.label, if (it.value == "n/a") "—" else it.value, it.unit, bucket(it.severity)) }
-            },
+            peakText = peakRaw?.let { t("peak %1\$s", CarTiles.format(c, slots[BIG], it).first) } ?: "",
+            cells = tiles.drop(RIGHT + 1).map { DashRenderer.Cell(it.label, if (it.value == "n/a") "—" else it.value, it.unit, bucket(it.severity)) },
             shift = rpmRaw?.let { (it / rpmMax).coerceIn(0.0, 1.0).toFloat() },
             live = session is ObdSession.State.Ready,
             overlay = when {
+                preview -> null
                 link is BleTransport.LinkState.Ready && session is ObdSession.State.Ready -> null
                 link is BleTransport.LinkState.Idle -> t("Not connected") to t("Tap the screen, then Connect")
                 link is BleTransport.LinkState.Ready && session is ObdSession.State.InitFailed -> t("ECU not answering") to t("Switch the ignition on. The app keeps trying.")
@@ -83,28 +104,105 @@ internal object DashModel {
         )
     }
 
-    /** Boost ticks every 0.125 bar, long ones every 0.5, labelled at whole bars, red past the warning limit. */
-    fun ticks(lo: Double, hi: Double, settings: GaugeSettings, imperial: Boolean): List<DashRenderer.Tick> {
+    /**
+     * Ticks of the big gauge, red past the warning limit. Boost: every 0.125 bar, long ones every 0.5,
+     * labelled at whole bars. Other values: round steps in the unit shown, about four labels.
+     */
+    fun ticks(signal: Signal, lo: Double, hi: Double, settings: GaugeSettings): List<DashRenderer.Tick> {
         val span = hi - lo
         if (span <= 0) return emptyList()
+        val imperial = settings.imperial && Units.convertible(signal.unit)
+        fun hot(raw: Double) = (if (settings.hasLimits) settings.severity(raw) else signal.gauge.severity?.invoke(raw) ?: 0f) > 0f
         val out = mutableListOf<DashRenderer.Tick>()
-        var k = kotlin.math.ceil(lo / 0.125).toInt()
-        while (k * 0.125 <= hi + 1e-9) {
-            val v = k * 0.125
-            val major = k % 4 == 0
-            val hot = (if (settings.hasLimits) settings.severity(v) else Signals.BOOST.gauge.severity?.invoke(v) ?: 0f) > 0f
-            val label = if (k % 8 == 0) {
-                val d = Units.toDisplay(v, Signals.BOOST.unit, imperial && Units.convertible(Signals.BOOST.unit))
-                when {
-                    kotlin.math.abs(d) < 1e-9 -> "0"
-                    d > 0 -> String.format(Locale.ROOT, "+%.0f", d)
-                    else -> String.format(Locale.ROOT, "−%.0f", -d)
-                }
-            } else null
-            out += DashRenderer.Tick(((v - lo) / span).toFloat(), major, hot, label)
+        if (signal.id == Signals.BOOST.id) {
+            var k = ceil(lo / 0.125).toInt()
+            while (k * 0.125 <= hi + 1e-9) {
+                val v = k * 0.125
+                val label = if (k % 8 == 0) number(Units.toDisplay(v, signal.unit, imperial), 0, plus = true) else null
+                out += DashRenderer.Tick(((v - lo) / span).toFloat(), major = k % 4 == 0, hot = hot(v), label = label)
+                k++
+            }
+            return out
+        }
+        val a = Units.toDisplay(lo, signal.unit, imperial)
+        val b = Units.toDisplay(hi, signal.unit, imperial)
+        if (!(b > a)) return emptyList()
+        val step = roundStep((b - a) / 5)
+        val decimals = (0..3).firstOrNull { d -> (step * 10.0.pow(d)).let { abs(it - Math.rint(it)) < 1e-6 } } ?: 3
+        val small = step / 4
+        var k = ceil(a / small - 1e-9).toLong()
+        while (k * small <= b + small * 1e-6) {
+            val d = k * small
+            val at = ((d - a) / (b - a)).coerceIn(0.0, 1.0)
+            val label = if (k % 4 == 0L) number(d, decimals, plus = signal.id == "ltft" || signal.id == "stft") else null
+            out += DashRenderer.Tick(at.toFloat(), major = k % 2 == 0L, hot = hot(lo + at * span), label = label)
             k++
         }
         return out
+    }
+
+    private fun number(d: Double, decimals: Int, plus: Boolean): String = when {
+        abs(d) < 1e-9 -> "0"
+        d < 0 -> String.format(Locale.ROOT, "−%.${decimals}f", -d)
+        else -> String.format(Locale.ROOT, "${if (plus) "+" else ""}%.${decimals}f", d)
+    }
+
+    /** The first of 1, 2, 2.5, 5, 10 (× a power of ten) that is at least [x]. */
+    internal fun roundStep(x: Double): Double {
+        val p = 10.0.pow(floor(log10(x)))
+        return listOf(1.0, 2.0, 2.5, 5.0, 10.0).first { it * p >= x * (1 - 1e-9) } * p
+    }
+}
+
+/**
+ * The dashboard over time: eases the gauges towards the live values and remembers the big gauge's
+ * peak. One per place that shows it (the car screen, the preview on the phone). Not thread-safe.
+ */
+internal class DashFrames(private val c: AppContainer, private val preview: Boolean = false) {
+    private var peakId: String? = null
+    private var peak: Double? = null
+    private val eased = HashMap<String, Float>()
+
+    /** The next frame, and whether a gauge is still moving towards its value. */
+    fun next(now: Long = System.currentTimeMillis()): Pair<DashRenderer.Model, Boolean> {
+        val bigId = c.layouts.dashSlots.value[DashModel.BIG]
+        if (bigId != peakId) {
+            peakId = bigId
+            peak = null
+        }
+        c.live.readings.value[bigId]?.let { r ->
+            r.value?.takeIf { now - r.updatedAt <= 5_000 && it.isFinite() }?.let { peak = maxOf(peak ?: it, it) }
+        }
+        val m = DashModel.build(c, peak, now, preview)
+        val (left, a) = ease("left", m.left.fraction)
+        val (right, b) = ease("right", m.right.fraction)
+        val (big, d) = ease("big", m.big.fraction)
+        val (shift, e) = ease("shift", m.shift)
+        return m.copy(
+            left = m.left.copy(fraction = left),
+            right = m.right.copy(fraction = right),
+            big = m.big.copy(fraction = big),
+            shift = shift,
+        ) to (a || b || d || e)
+    }
+
+    private fun ease(key: String, target: Float?): Pair<Float?, Boolean> {
+        if (target == null) {
+            eased.remove(key)
+            return null to false
+        }
+        val now = eased[key] ?: target
+        val next = now + (target - now) * EASE
+        val moving = abs(target - next) > 0.002f
+        eased[key] = if (moving) next else target
+        return eased[key] to moving
+    }
+
+    companion object {
+        /** 30 frames a second while a gauge moves (more is not needed), a few when everything is still. */
+        const val FRAME_MS = 33L
+        const val IDLE_MS = 150L
+        private const val EASE = 0.35f
     }
 }
 
@@ -127,11 +225,7 @@ class DashboardScreen(ctx: CarContext, private val c: AppContainer, private val 
     private var reRegistered = false
     private var cooldownDismissed by CooldownPopup::dismissed
 
-    /** Highest boost while the dashboard is open (raw bar). */
-    private var peak: Double? = null
-
-    /** Shown fractions, eased towards the live ones so the gauges move smoothly between readings. */
-    private val eased = HashMap<String, Float>()
+    private val picture = DashFrames(c)
 
     init {
         lifecycle.addObserver(object : DefaultLifecycleObserver {
@@ -166,7 +260,7 @@ class DashboardScreen(ctx: CarContext, private val c: AppContainer, private val 
                             val start = SystemClock.elapsedRealtime()
                             val moving = render()
                             // Drawing time counts, so a moving gauge gets 30 frames a second and never more.
-                            delay(((if (moving) FRAME_MS else IDLE_MS) - (SystemClock.elapsedRealtime() - start)).coerceAtLeast(1))
+                            delay(((if (moving) DashFrames.FRAME_MS else DashFrames.IDLE_MS) - (SystemClock.elapsedRealtime() - start)).coerceAtLeast(1))
                             if (moving) {
                                 movingFrames++
                                 movingMs += SystemClock.elapsedRealtime() - start
@@ -175,6 +269,16 @@ class DashboardScreen(ctx: CarContext, private val c: AppContainer, private val 
                     } finally {
                         if (movingMs > 0) carLog("dashboard drew ${movingFrames * 1000L / movingMs} frames a second while moving ($movingFrames frames)")
                     }
+                }
+            }
+        }
+        // Read the dashboard's values only while it is on screen, so the tiles keep their speed.
+        lifecycleScope.launch(carCoroutineErrors) {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                try {
+                    c.layouts.dashSlots.collect { c.live.setWanted("dash", it) }
+                } finally {
+                    c.live.setWanted("dash", emptyList())
                 }
             }
         }
@@ -210,37 +314,12 @@ class DashboardScreen(ctx: CarContext, private val c: AppContainer, private val 
         }
     }
 
-    private fun ease(key: String, target: Float?): Pair<Float?, Boolean> {
-        if (target == null) {
-            eased.remove(key)
-            return null to false
-        }
-        val now = eased[key] ?: target
-        val next = now + (target - now) * EASE
-        val moving = kotlin.math.abs(target - next) > 0.002f
-        eased[key] = if (moving) next else target
-        return eased[key] to moving
-    }
-
     /** Draws one frame. True while a gauge is still moving towards its value. */
     private fun render(): Boolean = synchronized(lock) {
         val sc = container ?: return false
         val surface = sc.surface ?: return false
         if (!surface.isValid || gaveUp) return false
-        val raw = c.live.readings.value[Signals.BOOST.id]
-        val boostNow = raw?.value?.takeIf { System.currentTimeMillis() - raw.updatedAt <= 5_000 && it.isFinite() }
-        if (boostNow != null) peak = maxOf(peak ?: boostNow, boostNow)
-        var m = carGuard("building the dashboard", { return false }) { DashModel.build(c, peak) }
-        val (rpmF, a) = ease("rpm", m.rpm.fraction)
-        val (speedF, b) = ease("speed", m.speed.fraction)
-        val (boostF, d) = ease("boost", m.boost.fraction)
-        val (shiftF, e) = ease("shift", m.shift)
-        m = m.copy(
-            rpm = m.rpm.copy(fraction = rpmF),
-            speed = m.speed.copy(fraction = speedF),
-            boost = m.boost.copy(fraction = boostF),
-            shift = shiftF,
-        )
+        val (m, moving) = carGuard("building the dashboard", { return false }) { picture.next() }
         val s = stable ?: visible
         val area = if (s != null && !s.isEmpty) RectF(s) else RectF(0f, 0f, sc.width.toFloat(), sc.height.toFloat())
         // Software canvas on purpose: a hardware canvas on the car's surface can take the whole app
@@ -259,7 +338,7 @@ class DashboardScreen(ctx: CarContext, private val c: AppContainer, private val 
             surface.unlockCanvasAndPost(canvas)
         }
         if (frames++ == 0L) carLog("dashboard drawing on ${sc.width}×${sc.height} (dpi ${sc.dpi}), area $area")
-        a || b || d || e
+        moving
     }
 
     /**
@@ -364,11 +443,6 @@ class DashboardScreen(ctx: CarContext, private val c: AppContainer, private val 
     }
 
     companion object {
-        /** 30 frames a second while a gauge moves (more is not needed), a few when everything is still. */
-        private const val FRAME_MS = 33L
-        private const val IDLE_MS = 150L
-        private const val EASE = 0.35f
-
         /** The dashboard that currently owns the car surface. */
         @Volatile
         private var active: DashboardScreen? = null

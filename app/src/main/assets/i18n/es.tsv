@@ -1,4 +1,4 @@
-# DashWise es – generated, 938/950 strings. Native review welcome.
+# DashWise es – generated, 944/956 strings. Native review welcome.
 No stored trouble codes.	No hay códigos de avería guardados.
 Could not read codes: %1$s	No se pudieron leer los códigos: %1$s
 Your car	Tu coche
@@ -937,3 +937,9 @@ peak %1$s	pico %1$s
 Dashboard unavailable – showing the tiles	Panel no disponible – se muestran los mosaicos
 Records the live values to a CSV file on the phone	Guarda los valores en vivo en un archivo CSV en el teléfono
 Recording the live values to a CSV file on the phone	Guardando los valores en vivo en un archivo CSV en el teléfono
+The full-screen dashboard on the car screen. Tap a gauge or a value in the preview to change it. Android Auto pauses Google Maps' directions while the dashboard is open.	El panel a pantalla completa en la pantalla del coche. Toca un indicador o un valor en la vista previa para cambiarlo. Android Auto pausa las indicaciones de Google Maps mientras el panel está abierto.
+Big gauge	Indicador grande
+Left gauge	Indicador izquierdo
+Right gauge	Indicador derecho
+Value %1$s	Valor %1$s
+Preview of the dashboard	Vista previa del panel

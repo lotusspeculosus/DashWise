@@ -1,6 +1,17 @@
 package com.dashwise.ui.drive
 
+import android.graphics.RectF
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.input.pointer.pointerInput
+import com.dashwise.auto.DashRenderer
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.asImageBitmap
 import com.dashwise.auto.GaugeArt
@@ -58,6 +69,7 @@ private val CarText = Color(0xFFE8EAED)
 private val CarTextDim = Color(0xFFBDC1C6)
 private val CarDivider = Color(0xFF3C4043)
 private val CarOutline = Color(0xFF9AA0A6)
+private val CarPillFill = Color(0xFF2B2F34)
 
 private fun tintColor(t: CarScreenModel.Tint): Color = when (t) {
     CarScreenModel.Tint.GREEN -> Color(0xFF6DD58C)
@@ -107,23 +119,67 @@ private fun CarHeader(s: CarScale, logging: Boolean) {
             Image(painterResource(R.drawable.ic_launcher_foreground), null, Modifier.size(s.d(52)).scale(1.4f))
         }
         Spacer(Modifier.width(s.d(24)))
-        Text(t("DashWise"), color = CarText, fontSize = s.sp(28), lineHeight = s.sp(35), modifier = Modifier.weight(1f), maxLines = 1)
-        CarPill(s, if (logging) t("Stop log") else t("Log"))
+        Text(
+            if (logging) t("DashWise · logging") else t("DashWise"),
+            color = CarText, fontSize = s.sp(28), lineHeight = s.sp(35), modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis,
+        )
+        CarPill(s, t("Dashboard"))
         Spacer(Modifier.width(s.d(16)))
-        CarPill(s, t("Codes"))
+        CarPill(s, t("More"))
     }
 }
 
 @Composable
-private fun CarPill(s: CarScale, label: String) {
+private fun CarPill(s: CarScale, label: String, height: Int = 62, filled: Boolean = false) {
+    val shape = RoundedCornerShape(s.d(height / 2))
     Box(
         Modifier
-            .height(s.d(62))
-            .border(s.d(2), CarOutline, RoundedCornerShape(s.d(31)))
-            .padding(horizontal = s.d(26)),
+            .height(s.d(height))
+            .then(if (filled) Modifier.clip(shape).background(CarPillFill) else Modifier.border(s.d(2), CarOutline, shape))
+            .padding(horizontal = s.d(height * 26 / 62)),
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, color = CarText, fontSize = s.sp(23), lineHeight = s.sp(29), maxLines = 1)
+        Text(label, color = CarText, fontSize = s.sp(height * 23 / 62), lineHeight = s.sp(height * 29 / 62), maxLines = 1)
+    }
+}
+
+/**
+ * The full-screen dashboard ("DashWise Dash"), drawn by the same code as on the car display
+ * ([DashRenderer]) in the space Android Auto left for it on the DHU, below its own buttons.
+ * [model] is read while drawing, so a new frame redraws the picture and nothing else. [onSlot] gets
+ * the tapped gauge or value (see DashModel's slots).
+ */
+@Composable
+internal fun DashboardPreview(model: () -> DashRenderer.Model, logging: Boolean, onSlot: ((Int) -> Unit)?, modifier: Modifier = Modifier) {
+    val density = LocalDensity.current
+    val tap by rememberUpdatedState(onSlot)
+    BoxWithConstraints(
+        modifier
+            .fillMaxWidth()
+            .aspectRatio(800f / 484f)
+            .clip(RoundedCornerShape(14.dp))
+            .semantics { contentDescription = t("Preview of the dashboard") },
+    ) {
+        val s = CarScale(maxWidth.value / 800f, density)
+        fun area(width: Float) = (width / 800f).let { f -> RectF(10f * f, 70f * f, 790f * f, 474f * f) }
+        Canvas(
+            Modifier.fillMaxSize().pointerInput(Unit) {
+                detectTapGestures { p -> DashRenderer.slotAt(p.x, p.y, area(size.width.toFloat()))?.let { tap?.invoke(it) } }
+            },
+        ) {
+            val m = model()
+            clipRect {
+                drawIntoCanvas { DashRenderer.draw(it.nativeCanvas, size.width.toInt(), size.height.toInt(), area(size.width), m) }
+            }
+        }
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(s.d(12)),
+            modifier = Modifier.align(Alignment.TopEnd).padding(top = s.d(14), end = s.d(14)),
+        ) {
+            CarPill(s, t("Tiles"), 48, filled = true)
+            CarPill(s, if (logging) t("Stop log") else t("Log"), 48, filled = true)
+            CarPill(s, t("Codes"), 48, filled = true)
+        }
     }
 }
 

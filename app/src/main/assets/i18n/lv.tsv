@@ -1,4 +1,4 @@
-# DashWise lv – generated, 938/950 strings. Native review welcome.
+# DashWise lv – generated, 944/956 strings. Native review welcome.
 No stored trouble codes.	Nav saglabātu kļūdu kodu.
 Could not read codes: %1$s	Kodu nolasīšana neizdevās: %1$s
 Your car	Jūsu auto
@@ -937,3 +937,9 @@ peak %1$s	maksimums %1$s
 Dashboard unavailable – showing the tiles	Panelis nav pieejams – rāda flīzes
 Records the live values to a CSV file on the phone	Ieraksta tiešās vērtības CSV failā tālrunī
 Recording the live values to a CSV file on the phone	Tiešās vērtības tiek ierakstītas CSV failā tālrunī
+The full-screen dashboard on the car screen. Tap a gauge or a value in the preview to change it. Android Auto pauses Google Maps' directions while the dashboard is open.	Pilnekrāna mērinstrumentu panelis automašīnas ekrānā. Lai mainītu, priekšskatījumā pieskarieties mērinstrumentam vai vērtībai. Kamēr panelis ir atvērts, Android Auto aptur Google Maps norādes.
+Big gauge	Lielais mērinstruments
+Left gauge	Kreisais mērinstruments
+Right gauge	Labais mērinstruments
+Value %1$s	%1$s. vērtība
+Preview of the dashboard	Paneļa priekšskatījums

@@ -1,4 +1,4 @@
-# DashWise et – generated, 938/950 strings. Native review welcome.
+# DashWise et – generated, 944/956 strings. Native review welcome.
 No stored trouble codes.	Salvestatud veakoode pole.
 Could not read codes: %1$s	Koodide lugemine ebaõnnestus: %1$s
 Your car	Sinu auto
@@ -937,3 +937,9 @@ peak %1$s	tipp %1$s
 Dashboard unavailable – showing the tiles	Armatuur pole saadaval – näitan paane
 Records the live values to a CSV file on the phone	Salvestab reaalajas väärtused telefoni CSV-faili
 Recording the live values to a CSV file on the phone	Salvestan reaalajas väärtusi telefoni CSV-faili
+The full-screen dashboard on the car screen. Tap a gauge or a value in the preview to change it. Android Auto pauses Google Maps' directions while the dashboard is open.	Täisekraani armatuur auto ekraanil. Muutmiseks puuduta eelvaates näidikut või väärtust. Android Auto peatab Google Mapsi juhised, kuni armatuur on avatud.
+Big gauge	Suur näidik
+Left gauge	Vasak näidik
+Right gauge	Parem näidik
+Value %1$s	Väärtus %1$s
+Preview of the dashboard	Armatuuri eelvaade

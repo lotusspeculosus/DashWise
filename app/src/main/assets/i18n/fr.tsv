@@ -1,4 +1,4 @@
-# DashWise fr – generated, 938/950 strings. Native review welcome.
+# DashWise fr – generated, 944/956 strings. Native review welcome.
 No stored trouble codes.	Aucun code défaut enregistré.
 Could not read codes: %1$s	Impossible de lire les codes : %1$s
 Your car	Votre voiture
@@ -937,3 +937,9 @@ peak %1$s	pic %1$s
 Dashboard unavailable – showing the tiles	Tableau de bord indisponible – affichage des tuiles
 Records the live values to a CSV file on the phone	Enregistre les valeurs en direct dans un fichier CSV sur le téléphone
 Recording the live values to a CSV file on the phone	Enregistrement des valeurs en direct dans un fichier CSV sur le téléphone
+The full-screen dashboard on the car screen. Tap a gauge or a value in the preview to change it. Android Auto pauses Google Maps' directions while the dashboard is open.	Le tableau de bord en plein écran sur l'écran de la voiture. Touchez une jauge ou une valeur dans l'aperçu pour la changer. Android Auto met en pause les indications de Google Maps tant que le tableau de bord est ouvert.
+Big gauge	Grande jauge
+Left gauge	Jauge gauche
+Right gauge	Jauge droite
+Value %1$s	Valeur %1$s
+Preview of the dashboard	Aperçu du tableau de bord

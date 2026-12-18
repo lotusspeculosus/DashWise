@@ -1,4 +1,4 @@
-# DashWise mt – generated, 938/950 strings. Native review welcome.
+# DashWise mt – generated, 944/956 strings. Native review welcome.
 No stored trouble codes.	M’hemm l-ebda kodiċi tal-iżbalji maħżun.
 Could not read codes: %1$s	Il-qari tal-kodiċijiet falla: %1$s
 Your car	Il-karozza tiegħek
@@ -937,3 +937,9 @@ peak %1$s	l-ogħla %1$s
 Dashboard unavailable – showing the tiles	Id-dashboard mhux disponibbli – qed jintwerew il-madum
 Records the live values to a CSV file on the phone	Jirreġistra l-valuri ħajjin f'fajl CSV fuq it-telefon
 Recording the live values to a CSV file on the phone	Qed jirreġistra l-valuri ħajjin f'fajl CSV fuq it-telefon
+The full-screen dashboard on the car screen. Tap a gauge or a value in the preview to change it. Android Auto pauses Google Maps' directions while the dashboard is open.	Id-dashboard bl-iskrin sħiħ fuq l-iskrin tal-karozza. Tektek fuq gauge jew valur fil-previżjoni biex tibdlu. Android Auto jwaqqaf għal ftit id-direzzjonijiet ta' Google Maps sakemm id-dashboard ikun miftuħ.
+Big gauge	Gauge kbir
+Left gauge	Gauge tax-xellug
+Right gauge	Gauge tal-lemin
+Value %1$s	Valur %1$s
+Preview of the dashboard	Previżjoni tad-dashboard

@@ -172,20 +172,91 @@ class AutoScreensTest {
     fun dashboardModelUsesLiveValuesAndBoostTicks() {
         connect()
         val m = com.dashwise.auto.DashModel.build(app.container, peakRaw = 1.02)
-        assertEquals("3250", m.rpm.text)
-        assertEquals("0.42", m.boost.text.removePrefix("+"))
+        assertEquals("3250", m.left.text)
+        assertEquals("0.42", m.big.text.removePrefix("+"))
+        assertEquals("87", m.right.text)
         assertTrue(m.live)
         assertEquals(null, m.overlay)
         // -1 … 1.6 bar: a tick every 0.125, labels at -1, 0 and +1, red past the 1.2 bar warning.
         assertEquals(listOf("−1", "0", "+1"), m.ticks.mapNotNull { it.label })
         assertTrue(m.ticks.filter { it.hot }.all { it.at > (1.2f + 1f) / 2.6f - 0.01f })
         assertTrue(m.ticks.any { it.hot })
-        assertTrue(m.peak!! > m.boost.fraction!!)
+        assertTrue(m.peak!! > m.big.fraction!!)
         // The bottom row: the car-screen tiles without rpm, speed and boost.
         assertEquals(listOf("LTFT", "Coolant", "Oil temp", "Intake air"), m.cells.map { it.label })
         // Drawing it must not throw (software canvas, the car's size).
         val bmp = android.graphics.Bitmap.createBitmap(1024, 600, android.graphics.Bitmap.Config.ARGB_8888)
         com.dashwise.auto.DashRenderer.draw(android.graphics.Canvas(bmp), 1024, 600, android.graphics.RectF(0f, 0f, 1024f, 600f), m)
+    }
+
+    @Test
+    fun dashboardSlotsAreFreeAndRemembered() {
+        connect()
+        val l = app.container.layouts
+        val prefs = app.container.prefs
+        try {
+            assertEquals(listOf("rpm", "boost", "speed", "ltft", "coolant", "oil", "iat"), l.dashSlots.value)
+            // Never changed: the values follow the tiles, as in 1.2.6.
+            l.setAutoTile(2, "battery")
+            assertEquals("battery", l.dashSlots.value[3])
+            assertEquals(null, prefs.dashSlots)
+            // Coolant on the big gauge: boost takes coolant's old place, nothing shows twice.
+            l.setDashSlot(com.dashwise.auto.DashModel.BIG, "coolant")
+            assertEquals(listOf("rpm", "coolant", "speed", "battery", "boost", "oil", "iat"), l.dashSlots.value)
+            assertEquals(l.dashSlots.value, Prefs(app).dashSlots)
+            l.setAutoTile(2, "throttle") // own choice now: the tiles no longer change it
+            assertEquals("battery", l.dashSlots.value[3])
+            val (m, _) = com.dashwise.auto.DashFrames(app.container).next()
+            assertEquals("92", m.big.text)
+            assertEquals("0.42", m.cells[1].value)
+            assertEquals("the peak is the big gauge's", "peak 92", m.peakText)
+            assertTrue(m.ticks.count { it.label != null } in 3..7)
+            assertTrue(m.ticks.all { it.at in 0f..1f })
+            l.resetDashSlots()
+            assertEquals("boost", l.dashSlots.value[com.dashwise.auto.DashModel.BIG])
+            assertEquals(null, prefs.dashSlots)
+        } finally {
+            l.resetAutoTiles()
+            l.resetDashSlots()
+        }
+    }
+
+    @Test
+    fun everyValueCanBeTheBigGauge() {
+        connect()
+        val c = app.container
+        val bmp = android.graphics.Bitmap.createBitmap(800, 484, android.graphics.Bitmap.Config.ARGB_8888)
+        for (s in c.live.catalog.value) for (imperial in listOf(false, true)) {
+            val ticks = com.dashwise.auto.DashModel.ticks(s, s.gauge.min, s.gauge.max, com.dashwise.GaugeSettings(imperial = imperial))
+            assertTrue("${s.id}: ${ticks.size} ticks", ticks.size in 3..60)
+            assertTrue("${s.id}: labels", ticks.count { it.label != null } in 1..7)
+        }
+        try {
+            for (s in c.live.catalog.value) {
+                c.layouts.setDashSlot(com.dashwise.auto.DashModel.BIG, s.id)
+                val (m, _) = com.dashwise.auto.DashFrames(c, preview = true).next()
+                com.dashwise.auto.DashRenderer.draw(android.graphics.Canvas(bmp), 800, 484, android.graphics.RectF(10f, 70f, 790f, 474f), m)
+            }
+        } finally {
+            c.layouts.resetDashSlots()
+        }
+    }
+
+    @Test
+    fun tappingThePreviewFindsTheRightSlot() {
+        val area = android.graphics.RectF(10f, 70f, 790f, 474f)
+        fun at(x: Float, y: Float) = com.dashwise.auto.DashRenderer.slotAt(x, y, area)
+        assertEquals(listOf(0, 1, 2), listOf(at(130f, 250f), at(400f, 250f), at(670f, 250f)))
+        assertEquals(listOf(3, 4, 5, 6), listOf(at(100f, 425f), at(300f, 425f), at(500f, 425f), at(700f, 425f)))
+        assertEquals("the car's own buttons", null, at(700f, 30f))
+    }
+
+    @Test
+    fun previewHasNoNotConnectedText() {
+        val c = app.container
+        setFlow(c.transport, "_state", BleTransport.LinkState.Idle)
+        assertTrue(com.dashwise.auto.DashFrames(c).next().first.overlay != null)
+        assertEquals(null, com.dashwise.auto.DashFrames(c, preview = true).next().first.overlay)
     }
 
     @Test
