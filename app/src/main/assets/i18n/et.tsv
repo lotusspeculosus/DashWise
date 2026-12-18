@@ -1,4 +1,4 @@
-# DashWise et – generated, 923/935 strings. Native review welcome.
+# DashWise et – generated, 938/950 strings. Native review welcome.
 No stored trouble codes.	Salvestatud veakoode pole.
 Could not read codes: %1$s	Koodide lugemine ebaõnnestus: %1$s
 Your car	Sinu auto
@@ -922,3 +922,18 @@ The adapter rejects commands. Details are on the phone.	Adapter keeldub käskude
 Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Pargitud: ühendus katkestati, et adapter saaks magama jääda. Android Auto käivitamine või DashWise'i avamine ühendab uuesti.
 Disconnect when parked	Katkesta parkimisel
 After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	Pärast mootori väljalülitamist vabastab DashWise adapteri, et see saaks magama jääda ega tühjendaks auto akut.
+Tile size	Paanide suurus
+Bigger	Suuremad
+Biggest	Suurimad
+Bigger tiles have bigger icons; Android Auto keeps the text size. On small car screens you may need to scroll to the last tiles.	Suurematel paanidel on suuremad ikoonid; Android Auto jätab teksti suuruse samaks. Väikestel autoekraanidel tuleb viimaste paanideni ehk kerida.
+Number of tiles	Paanide arv
+Most car screens show four or five tiles per row: pick 5 or 10 to fill whole rows. The car may show fewer if it allows fewer.	Enamik autoekraane näitab reas nelja või viit paani: vali 5 või 10, et read täis saada. Auto võib näidata vähem, kui ta rohkem ei luba.
+Boost first	Ülelaadimisrõhk esmalt
+Reads boost between the other values: about 5 times a second instead of 1.5. The other values update a little slower.	Loeb ülelaadimisrõhku teiste väärtuste vahel: umbes 5 korda sekundis 1,5 asemel. Teised väärtused uuenevad veidi aeglasemalt.
+Dashboard	Armatuur
+More	Veel
+DashWise · logging	DashWise · salvestab
+peak %1$s	tipp %1$s
+Dashboard unavailable – showing the tiles	Armatuur pole saadaval – näitan paane
+Records the live values to a CSV file on the phone	Salvestab reaalajas väärtused telefoni CSV-faili
+Recording the live values to a CSV file on the phone	Salvestan reaalajas väärtusi telefoni CSV-faili

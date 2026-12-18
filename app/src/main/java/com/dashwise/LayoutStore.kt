@@ -116,6 +116,27 @@ class LayoutStore(private val prefs: Prefs) {
         _autoLayout.value = prefs.autoLayout
     }
 
+    private val _autoTileCount = MutableStateFlow(prefs.autoTileCount)
+    /** How many of [autoTiles] the car screen shows (see [Prefs.autoTileCount]). */
+    val autoTileCount: StateFlow<Int> = _autoTileCount.asStateFlow()
+
+    fun setAutoTileCount(n: Int) {
+        prefs.autoTileCount = n
+        _autoTileCount.value = prefs.autoTileCount
+    }
+
+    /** The tiles the car screen shows right now: the first [autoTileCount] of [autoTiles]. */
+    fun shownAutoTiles(): List<String> = _autoTiles.value.take(_autoTileCount.value)
+
+    private val _autoTileSize = MutableStateFlow(prefs.autoTileSize)
+    /** 0 normal, 1 bigger, 2 biggest (see [Prefs.autoTileSize]). */
+    val autoTileSize: StateFlow<Int> = _autoTileSize.asStateFlow()
+
+    fun setAutoTileSize(v: Int) {
+        prefs.autoTileSize = v
+        _autoTileSize.value = prefs.autoTileSize
+    }
+
     private val _autoAlerts = MutableStateFlow(prefs.autoAlerts)
     val autoAlerts: StateFlow<Boolean> = _autoAlerts.asStateFlow()
 

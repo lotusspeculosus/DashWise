@@ -1,4 +1,4 @@
-# DashWise fr – generated, 923/935 strings. Native review welcome.
+# DashWise fr – generated, 938/950 strings. Native review welcome.
 No stored trouble codes.	Aucun code défaut enregistré.
 Could not read codes: %1$s	Impossible de lire les codes : %1$s
 Your car	Votre voiture
@@ -922,3 +922,18 @@ The adapter rejects commands. Details are on the phone.	L'adaptateur refuse les 
 Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Garé : déconnecté pour que l'adaptateur puisse se mettre en veille. Lancer Android Auto ou ouvrir DashWise reconnecte.
 Disconnect when parked	Déconnecter une fois garé
 After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	Après l'arrêt du moteur, DashWise libère l'adaptateur pour qu'il se mette en veille au lieu de vider la batterie de la voiture.
+Tile size	Taille des tuiles
+Bigger	Plus grandes
+Biggest	Les plus grandes
+Bigger tiles have bigger icons; Android Auto keeps the text size. On small car screens you may need to scroll to the last tiles.	Les tuiles plus grandes ont des icônes plus grandes ; Android Auto garde la taille du texte. Sur les petits écrans de voiture, il faudra peut-être faire défiler jusqu'aux dernières tuiles.
+Number of tiles	Nombre de tuiles
+Most car screens show four or five tiles per row: pick 5 or 10 to fill whole rows. The car may show fewer if it allows fewer.	La plupart des écrans de voiture affichent quatre ou cinq tuiles par ligne : choisissez 5 ou 10 pour remplir des lignes entières. La voiture peut en afficher moins si elle n'en autorise pas plus.
+Boost first	Pression turbo d'abord
+Reads boost between the other values: about 5 times a second instead of 1.5. The other values update a little slower.	Lit la pression turbo entre les autres valeurs : environ 5 fois par seconde au lieu de 1,5. Les autres valeurs se mettent à jour un peu plus lentement.
+Dashboard	Tableau de bord
+More	Plus
+DashWise · logging	DashWise · enregistrement
+peak %1$s	pic %1$s
+Dashboard unavailable – showing the tiles	Tableau de bord indisponible – affichage des tuiles
+Records the live values to a CSV file on the phone	Enregistre les valeurs en direct dans un fichier CSV sur le téléphone
+Recording the live values to a CSV file on the phone	Enregistrement des valeurs en direct dans un fichier CSV sur le téléphone

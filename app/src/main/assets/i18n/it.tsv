@@ -1,4 +1,4 @@
-# DashWise it – generated, 923/935 strings. Native review welcome.
+# DashWise it – generated, 938/950 strings. Native review welcome.
 No stored trouble codes.	Nessun codice di errore memorizzato.
 Could not read codes: %1$s	Impossibile leggere i codici: %1$s
 Your car	La tua auto
@@ -922,3 +922,18 @@ The adapter rejects commands. Details are on the phone.	L'adattatore rifiuta i c
 Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Parcheggiato: disconnesso perché l'adattatore possa andare in standby. Avviare Android Auto o aprire DashWise riconnette.
 Disconnect when parked	Disconnetti da parcheggiato
 After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	Dopo lo spegnimento del motore, DashWise rilascia l'adattatore perché vada in standby invece di scaricare la batteria dell'auto.
+Tile size	Dimensione dei riquadri
+Bigger	Più grandi
+Biggest	I più grandi
+Bigger tiles have bigger icons; Android Auto keeps the text size. On small car screens you may need to scroll to the last tiles.	I riquadri più grandi hanno icone più grandi; Android Auto mantiene la dimensione del testo. Sugli schermi auto piccoli potrebbe essere necessario scorrere fino agli ultimi riquadri.
+Number of tiles	Numero di riquadri
+Most car screens show four or five tiles per row: pick 5 or 10 to fill whole rows. The car may show fewer if it allows fewer.	La maggior parte degli schermi auto mostra quattro o cinque riquadri per riga: scegli 5 o 10 per riempire righe intere. L'auto può mostrarne meno se non ne consente di più.
+Boost first	Pressione turbo prima
+Reads boost between the other values: about 5 times a second instead of 1.5. The other values update a little slower.	Legge la pressione del turbo tra gli altri valori: circa 5 volte al secondo invece di 1,5. Gli altri valori si aggiornano un po' più lentamente.
+Dashboard	Cruscotto
+More	Altro
+DashWise · logging	DashWise · registrazione
+peak %1$s	picco %1$s
+Dashboard unavailable – showing the tiles	Cruscotto non disponibile – vengono mostrati i riquadri
+Records the live values to a CSV file on the phone	Registra i valori in tempo reale in un file CSV sul telefono
+Recording the live values to a CSV file on the phone	Registrazione dei valori in tempo reale in un file CSV sul telefono

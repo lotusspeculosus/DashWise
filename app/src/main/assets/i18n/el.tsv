@@ -1,4 +1,4 @@
-# DashWise el – generated, 923/935 strings. Native review welcome.
+# DashWise el – generated, 938/950 strings. Native review welcome.
 No stored trouble codes.	Δεν υπάρχουν αποθηκευμένοι κωδικοί σφαλμάτων.
 Could not read codes: %1$s	Η ανάγνωση των κωδικών απέτυχε: %1$s
 Your car	Το αυτοκίνητό σας
@@ -922,3 +922,18 @@ The adapter rejects commands. Details are on the phone.	Ο προσαρμογέ�
 Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Σταθμευμένο: αποσυνδέθηκε για να κοιμηθεί ο προσαρμογέας. Η εκκίνηση του Android Auto ή το άνοιγμα του DashWise συνδέει ξανά.
 Disconnect when parked	Αποσύνδεση κατά τη στάθμευση
 After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	Αφού σβήσει ο κινητήρας, το DashWise αφήνει τον προσαρμογέα ώστε να κοιμηθεί αντί να αδειάζει τη μπαταρία του αυτοκινήτου.
+Tile size	Μέγεθος πλακιδίων
+Bigger	Μεγαλύτερα
+Biggest	Μέγιστα
+Bigger tiles have bigger icons; Android Auto keeps the text size. On small car screens you may need to scroll to the last tiles.	Τα μεγαλύτερα πλακίδια έχουν μεγαλύτερα εικονίδια· το Android Auto κρατά το μέγεθος του κειμένου. Σε μικρές οθόνες αυτοκινήτου ίσως χρειαστεί κύλιση για τα τελευταία πλακίδια.
+Number of tiles	Αριθμός πλακιδίων
+Most car screens show four or five tiles per row: pick 5 or 10 to fill whole rows. The car may show fewer if it allows fewer.	Οι περισσότερες οθόνες αυτοκινήτου δείχνουν τέσσερα ή πέντε πλακίδια ανά σειρά: επιλέξτε 5 ή 10 για γεμάτες σειρές. Το αυτοκίνητο μπορεί να δείξει λιγότερα αν επιτρέπει λιγότερα.
+Boost first	Πρώτα η πίεση υπερπλήρωσης
+Reads boost between the other values: about 5 times a second instead of 1.5. The other values update a little slower.	Διαβάζει την πίεση υπερπλήρωσης ανάμεσα στις άλλες τιμές: περίπου 5 φορές το δευτερόλεπτο αντί για 1,5. Οι άλλες τιμές ενημερώνονται λίγο πιο αργά.
+Dashboard	Ταμπλό
+More	Περισσότερα
+DashWise · logging	DashWise · καταγραφή
+peak %1$s	μέγιστο %1$s
+Dashboard unavailable – showing the tiles	Το ταμπλό δεν είναι διαθέσιμο – εμφανίζονται τα πλακίδια
+Records the live values to a CSV file on the phone	Καταγράφει τις ζωντανές τιμές σε αρχείο CSV στο τηλέφωνο
+Recording the live values to a CSV file on the phone	Καταγράφονται οι ζωντανές τιμές σε αρχείο CSV στο τηλέφωνο

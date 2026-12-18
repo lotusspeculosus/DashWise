@@ -1,6 +1,9 @@
 package com.dashwise.ui.drive
 
 import androidx.compose.foundation.Image
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.asImageBitmap
+import com.dashwise.auto.GaugeArt
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -124,29 +127,43 @@ private fun CarPill(s: CarScale, label: String) {
     }
 }
 
-/** A: Android Auto's grid, four tiles per row: icon, name, value. */
+/**
+ * A: Android Auto's grid: gauge picture, name, status word. Five tiles per row, as on the DHU at
+ * 1024 × 800 and the user's Pioneer unit. The tile size only changes the picture and the row height
+ * (measured on the DHU, 2026-12-16: the text and the tiles per row stay the same); rows that don't
+ * fit are cut off here, the car scrolls them.
+ */
 @Composable
 private fun CarGrid(s: CarScale, shown: StatusScreen.Shown.Live) {
     val items = CarScreenModel.gridItems(shown)
+    val perRow = 5
+    val (rowHeight, iconSize) = when (shown.tileSize) {
+        2 -> 270 to 150
+        1 -> 190 to 80
+        else -> 170 to 64
+    }
     Column(Modifier.padding(horizontal = s.d(8))) {
-        items.chunked(4).forEach { row ->
-            Row(Modifier.fillMaxWidth().height(s.d(170))) {
+        items.chunked(perRow).forEach { row ->
+            Row(Modifier.fillMaxWidth().height(s.d(rowHeight))) {
                 row.forEach { item ->
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier.weight(1f).padding(top = s.d(14)),
                     ) {
-                        Image(
-                            painterResource(item.icon), null,
-                            Modifier.size(s.d(64)),
-                            colorFilter = ColorFilter.tint(tintColor(item.tint)),
-                        )
+                        val tint = ColorFilter.tint(tintColor(item.tint))
+                        val gauge = item.gauge
+                        if (gauge != null) {
+                            val bmp = remember(gauge, shown.tileSize) { GaugeArt.draw(gauge, GaugeArt.sizeFor(shown.tileSize)).asImageBitmap() }
+                            Image(bmp, null, Modifier.size(s.d(iconSize)), colorFilter = tint)
+                        } else {
+                            Image(painterResource(item.icon), null, Modifier.size(s.d(iconSize)), colorFilter = tint)
+                        }
                         Spacer(Modifier.height(s.d(14)))
                         Text(item.title, color = CarText, fontSize = s.sp(22), lineHeight = s.sp(28), maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
                         Text(item.text, color = CarTextDim, fontSize = s.sp(20), lineHeight = s.sp(25), maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
                     }
                 }
-                repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
+                repeat(perRow - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
     }

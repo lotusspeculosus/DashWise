@@ -1,4 +1,4 @@
-# DashWise hu – generated, 923/935 strings. Native review welcome.
+# DashWise hu – generated, 938/950 strings. Native review welcome.
 No stored trouble codes.	Nincs tárolt hibakód.
 Could not read codes: %1$s	A kódok olvasása sikertelen: %1$s
 Your car	Az autód
@@ -922,3 +922,18 @@ The adapter rejects commands. Details are on the phone.	Az adapter elutasítja a
 Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Parkolás: lecsatlakozva, hogy az adapter alvó módba léphessen. Az Android Auto indítása vagy a DashWise megnyitása újra csatlakozik.
 Disconnect when parked	Lecsatlakozás parkoláskor
 After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	A motor leállítása után a DashWise elengedi az adaptert, hogy alvó módba léphessen, és ne merítse az autó akkumulátorát.
+Tile size	Csempeméret
+Bigger	Nagyobb
+Biggest	Legnagyobb
+Bigger tiles have bigger icons; Android Auto keeps the text size. On small car screens you may need to scroll to the last tiles.	A nagyobb csempéken nagyobbak az ikonok; az Android Auto megtartja a szövegméretet. Kis autós kijelzőkön lehet, hogy görgetni kell az utolsó csempékig.
+Number of tiles	Csempék száma
+Most car screens show four or five tiles per row: pick 5 or 10 to fill whole rows. The car may show fewer if it allows fewer.	A legtöbb autós kijelző soronként négy vagy öt csempét mutat: válaszd az 5-öt vagy a 10-et, hogy a sorok tele legyenek. Az autó kevesebbet is mutathat, ha többet nem enged.
+Boost first	Töltőnyomás előre
+Reads boost between the other values: about 5 times a second instead of 1.5. The other values update a little slower.	A töltőnyomást a többi érték között olvassa: másodpercenként kb. 5-ször 1,5 helyett. A többi érték kicsit lassabban frissül.
+Dashboard	Műszerfal
+More	Több
+DashWise · logging	DashWise · rögzít
+peak %1$s	csúcs %1$s
+Dashboard unavailable – showing the tiles	A műszerfal nem érhető el – a csempék látszanak
+Records the live values to a CSV file on the phone	Rögzíti az élő értékeket egy CSV-fájlba a telefonon
+Recording the live values to a CSV file on the phone	Rögzíti most az élő értékeket egy CSV-fájlba a telefonon

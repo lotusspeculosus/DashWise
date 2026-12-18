@@ -1,4 +1,4 @@
-# DashWise da – generated, 923/935 strings. Native review welcome.
+# DashWise da – generated, 938/950 strings. Native review welcome.
 No stored trouble codes.	Ingen gemte fejlkoder.
 Could not read codes: %1$s	Kunne ikke læse koder: %1$s
 Your car	Din bil
@@ -922,3 +922,18 @@ The adapter rejects commands. Details are on the phone.	Adapteren afviser komman
 Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Parkeret: afbrudt, så adapteren kan gå i dvale. Start af Android Auto eller åbning af DashWise forbinder igen.
 Disconnect when parked	Afbryd ved parkering
 After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	Når motoren er slukket, slipper DashWise adapteren, så den kan gå i dvale i stedet for at dræne bilens batteri.
+Tile size	Flisestørrelse
+Bigger	Større
+Biggest	Størst
+Bigger tiles have bigger icons; Android Auto keeps the text size. On small car screens you may need to scroll to the last tiles.	Større fliser har større ikoner; Android Auto beholder tekststørrelsen. På små bilskærme skal du måske rulle for at se de sidste fliser.
+Number of tiles	Antal fliser
+Most car screens show four or five tiles per row: pick 5 or 10 to fill whole rows. The car may show fewer if it allows fewer.	De fleste bilskærme viser fire eller fem fliser pr. række: vælg 5 eller 10 for at fylde hele rækker. Bilen viser måske færre, hvis den kun tillader færre.
+Boost first	Ladetryk først
+Reads boost between the other values: about 5 times a second instead of 1.5. The other values update a little slower.	Læser ladetrykket mellem de andre værdier: cirka 5 gange i sekundet i stedet for 1,5. De andre værdier opdateres lidt langsommere.
+Dashboard	Instrumentbræt
+More	Mere
+DashWise · logging	DashWise · logger
+peak %1$s	top %1$s
+Dashboard unavailable – showing the tiles	Instrumentbrættet er ikke tilgængeligt – viser fliserne
+Records the live values to a CSV file on the phone	Gemmer de aktuelle værdier i en CSV-fil på telefonen
+Recording the live values to a CSV file on the phone	Gemmer nu de aktuelle værdier i en CSV-fil på telefonen

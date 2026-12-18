@@ -136,6 +136,13 @@ class LiveEngine(private val session: ObdSession, scope: CoroutineScope) {
      */
     @Volatile private var focus: Set<String>? = null
 
+    /**
+     * Boost first: MAP is read again whenever [PRIORITY_MS] passed, between the other values, so
+     * boost moves about 5× a second instead of once per cycle (~1.5×); the others get a little
+     * slower. Only the order changes – the same service 01 requests as always.
+     */
+    @Volatile var boostFirst: Boolean = true
+
     fun setFocus(ids: Set<String>?) {
         focus = ids
     }
@@ -237,12 +244,25 @@ class LiveEngine(private val session: ObdSession, scope: CoroutineScope) {
             val started = SystemClock.elapsedRealtime()
             val slowTurn = cycle % 5 == 0
             val ids = pollIds()
+            val priority = if (boostFirst && focus == null && Signals.BOOST.id in ids) {
+                _available.value.firstOrNull { it.id == Signals.MAP.id && it.kind == Kind.PID }
+            } else null
+            var lastPriority = 0L
+            suspend fun readPriority() {
+                val p = priority ?: return
+                read(p)
+                updateBoost()
+                lastPriority = SystemClock.elapsedRealtime()
+            }
+            readPriority()
             for (signal in _available.value) {
                 if (signal.kind == Kind.BOOST || signal.kind == Kind.CALC) continue
                 if (signal.kind != Kind.DID && signal.id !in ids) continue
                 if (focus != null && signal.kind == Kind.DID) continue
                 if (!signal.fast && !slowTurn && signal.kind != Kind.LOCAL) continue // LOCAL paces itself
+                if (signal === priority) continue // read between the others
                 read(signal)
+                if (priority != null && SystemClock.elapsedRealtime() - lastPriority >= PRIORITY_MS) readPriority()
             }
             updateBoost()
             updateFuel()
@@ -402,6 +422,8 @@ class LiveEngine(private val session: ObdSession, scope: CoroutineScope) {
 
         /** How often the 21 00 engine block is read (oil temperature changes ≤ 1 °C per 2 s). */
         const val LOCAL_INTERVAL_MS = 2_000L
+        /** Boost first: MAP again after this long (two other values at ~60 ms each). */
+        const val PRIORITY_MS = 110L
 
         private val VOLTS = Regex("(\\d+(?:\\.\\d+)?)\\s*V")
         fun parseVolts(raw: String): Double? = VOLTS.find(raw)?.groupValues?.get(1)?.toDoubleOrNull()

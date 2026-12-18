@@ -35,13 +35,18 @@ object AutoLauncher {
     private const val NOTIFICATION_ID = 77
     private const val WAIT_MS = 8_000L
 
-    /** True while a DashWise session is open on the car screen. */
-    @Volatile
-    var sessionOpen = false
-        set(v) {
-            field = v
-            if (v) appContext?.let { NotificationManagerCompat.from(it).cancel(NOTIFICATION_ID) }
-        }
+    /** Open DashWise sessions on the car screen: the tiles and the dashboard each have their own. */
+    private val sessions = java.util.concurrent.atomic.AtomicInteger()
+    val sessionOpen: Boolean get() = sessions.get() > 0
+
+    fun sessionOpened() {
+        sessions.incrementAndGet()
+        appContext?.let { NotificationManagerCompat.from(it).cancel(NOTIFICATION_ID) }
+    }
+
+    fun sessionClosed() {
+        sessions.updateAndGet { maxOf(0, it - 1) }
+    }
 
     private var appContext: Context? = null
     private val main = Handler(Looper.getMainLooper())
@@ -79,7 +84,7 @@ object AutoLauncher {
         nm.createNotificationChannel(NotificationChannel(CHANNEL, "Open on the car screen", NotificationManager.IMPORTANCE_HIGH))
         val open = CarPendingIntent.getCarApp(
             context, 0,
-            Intent(Intent.ACTION_VIEW).setComponent(ComponentName(context, DashWiseCarAppService::class.java)),
+            Intent(Intent.ACTION_VIEW).setComponent(ComponentName(context, carService(c.prefs.autoDashboard))),
             0,
         )
         val n = NotificationCompat.Builder(context, CHANNEL)

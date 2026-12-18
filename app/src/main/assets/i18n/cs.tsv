@@ -1,4 +1,4 @@
-# DashWise cs – generated, 923/935 strings. Native review welcome.
+# DashWise cs – generated, 938/950 strings. Native review welcome.
 No stored trouble codes.	Žádné uložené chybové kódy.
 Could not read codes: %1$s	Načtení kódů selhalo: %1$s
 Your car	Vaše auto
@@ -922,3 +922,18 @@ The adapter rejects commands. Details are on the phone.	Adaptér odmítá přík
 Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Zaparkováno: odpojeno, aby adaptér mohl usnout. Spuštění Android Auto nebo otevření DashWise se znovu připojí.
 Disconnect when parked	Odpojit při parkování
 After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	Po vypnutí motoru DashWise uvolní adaptér, aby mohl usnout a nevybíjel autobaterii.
+Tile size	Velikost dlaždic
+Bigger	Větší
+Biggest	Největší
+Bigger tiles have bigger icons; Android Auto keeps the text size. On small car screens you may need to scroll to the last tiles.	Větší dlaždice mají větší ikony; Android Auto ponechá velikost textu. Na malých obrazovkách auta možná bude nutné posunout se k posledním dlaždicím.
+Number of tiles	Počet dlaždic
+Most car screens show four or five tiles per row: pick 5 or 10 to fill whole rows. The car may show fewer if it allows fewer.	Většina obrazovek v autě ukazuje čtyři nebo pět dlaždic na řádek: zvolte 5 nebo 10, aby byly řádky plné. Auto může ukázat méně, pokud jich víc nepovolí.
+Boost first	Plnicí tlak přednostně
+Reads boost between the other values: about 5 times a second instead of 1.5. The other values update a little slower.	Čte plnicí tlak mezi ostatními hodnotami: asi 5krát za sekundu místo 1,5. Ostatní hodnoty se obnovují o něco pomaleji.
+Dashboard	Přístrojová deska
+More	Více
+DashWise · logging	DashWise · zaznamenává
+peak %1$s	špička %1$s
+Dashboard unavailable – showing the tiles	Přístrojová deska není dostupná – zobrazují se dlaždice
+Records the live values to a CSV file on the phone	Zaznamená živé hodnoty do souboru CSV v telefonu
+Recording the live values to a CSV file on the phone	Zaznamenává živé hodnoty do souboru CSV v telefonu

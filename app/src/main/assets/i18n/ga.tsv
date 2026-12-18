@@ -1,4 +1,4 @@
-# DashWise ga – generated, 923/935 strings. Native review welcome.
+# DashWise ga – generated, 938/950 strings. Native review welcome.
 No stored trouble codes.	Níl aon chóid earráide stóráilte.
 Could not read codes: %1$s	Theip ar léamh na gcód: %1$s
 Your car	Do charr
@@ -922,3 +922,18 @@ The adapter rejects commands. Details are on the phone.	Diúltaíonn an t-oiriú
 Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Páirceáilte: dínasctha ionas gur féidir leis an oiriúntóir codladh. Nascann tosú Android Auto nó oscailt DashWise arís.
 Disconnect when parked	Dínasc nuair atá sé páirceáilte
 After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	Tar éis an t-inneall a mhúchadh, scaoileann DashWise an t-oiriúntóir ionas gur féidir leis codladh in ionad ceallra an chairr a ídiú.
+Tile size	Méid na dtíleanna
+Bigger	Níos mó
+Biggest	Is mó
+Bigger tiles have bigger icons; Android Auto keeps the text size. On small car screens you may need to scroll to the last tiles.	Bíonn deilbhíní níos mó ag tíleanna níos mó; coinníonn Android Auto méid an téacs. Ar scáileáin bheaga cairr b'fhéidir go mbeidh ort scrollú go dtí na tíleanna deiridh.
+Number of tiles	Líon na dtíleanna
+Most car screens show four or five tiles per row: pick 5 or 10 to fill whole rows. The car may show fewer if it allows fewer.	Taispeánann formhór na scáileán cairr ceithre nó cúig thíl sa ró: roghnaigh 5 nó 10 chun rónna iomlána a líonadh. B'fhéidir go dtaispeánfaidh an carr níos lú mura gceadaíonn sé níos mó.
+Boost first	Brú an turbó ar dtús
+Reads boost between the other values: about 5 times a second instead of 1.5. The other values update a little slower.	Léann sé brú an turbó idir na luachanna eile: thart ar 5 huaire sa soicind in ionad 1.5. Nuashonraítear na luachanna eile beagán níos moille.
+Dashboard	Painéal
+More	Tuilleadh
+DashWise · logging	DashWise · ag taifeadadh
+peak %1$s	buaic %1$s
+Dashboard unavailable – showing the tiles	Níl an painéal ar fáil – na tíleanna á dtaispeáint
+Records the live values to a CSV file on the phone	Taifeadann sé na luachanna beo i gcomhad CSV ar an bhfón
+Recording the live values to a CSV file on the phone	Na luachanna beo á dtaifeadadh i gcomhad CSV ar an bhfón

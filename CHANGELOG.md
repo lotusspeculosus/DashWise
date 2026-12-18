@@ -2,6 +2,27 @@
 
 All notable changes to DashWise. Newest first.
 
+## 1.2.6 – 2026-12-18
+
+### New
+- **Full-screen dashboard on Android Auto**: a big boost gauge with peak mark, rpm and speed rings, a
+  shift light strip and four values. Switch with **Dashboard** (on the tiles) and **Tiles** (on the
+  dashboard).
+- **Two modes, because of Google Maps.** With the **tiles** on screen Google Maps keeps navigating.
+  The **dashboard** has to be a navigation app to be allowed to draw, so Android Auto pauses Google
+  Maps' directions while it is open; open Maps again to get your route back. The app list in the car
+  therefore shows two icons, **DashWise** and **DashWise Dash**.
+- **Live gauges on the tiles**: a ring that fills with the value and the number in big type, coloured
+  by status (blue cold, green fine, yellow or red for a warning).
+- Choose how many tiles the car screen shows (4, 5, 6, 8 or 10) and how big they are (Normal, Bigger
+  or Biggest).
+- **Boost first** (Settings → Connection, on by default): boost is read between the other values. In
+  the simulator that is about 5 times a second, against about 1.5 measured in a car before.
+
+### Changed
+- Android Auto: the tiles refresh up to every 0.25 s instead of 1.5 s.
+- Android Auto: Log and Trouble codes moved to a **More** menu on the tiles screen.
+
 ## 1.2.5 – 2026-12-16
 
 ### New

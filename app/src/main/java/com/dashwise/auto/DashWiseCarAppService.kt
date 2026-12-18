@@ -58,8 +58,12 @@ import kotlinx.coroutines.launch
 import java.util.Locale
 
 /*
- * Android Auto: a plain template app in the IOT category. No navigation category, no drawing
- * surface. The main car screen is either six tiles (grid) or a status list (Settings → Android Auto),
+ * Android Auto, in two modes that are two car services of this one app:
+ * - [DashWiseCarAppService], normal mode: plain templates in the IOT category. Google Maps keeps
+ *   navigating while it is on screen.
+ * - [DashboardCarAppService], navigation mode: the full-screen dashboard (DashboardScreen.kt). Needs
+ *   the navigation category for a drawing surface, and Android Auto pauses Google Maps' guidance for it.
+ * The "Dashboard" and "Tiles" buttons switch between them ([switchMode]). In normal mode the screen is either six tiles (grid) or a status list (Settings → Android Auto),
  * both with "Log" and "Codes" in the header, a warm-up hint while the engine is cold, smart warnings
  * (engine hot, not charging), a details screen per value, a turbo cool-down pop-up and a trouble-code
  * list (mode 03, read-only).
@@ -103,7 +107,25 @@ internal fun carErrorTemplate(): Template =
         .setHeader(Header.Builder().setTitle(t("DashWise")).setStartHeaderAction(Action.APP_ICON).build())
         .build()
 
-class DashWiseCarAppService : CarAppService() {
+/** Normal mode: the tiles or the list. */
+class DashWiseCarAppService : DashWiseCarService(dashboard = false)
+
+/** Navigation mode: the full-screen dashboard. */
+class DashboardCarAppService : DashWiseCarService(dashboard = true)
+
+/** The car service of a mode. */
+internal fun carService(dashboard: Boolean): Class<out DashWiseCarService> =
+    if (dashboard) DashboardCarAppService::class.java else DashWiseCarAppService::class.java
+
+/** Asks Android Auto to open the other mode. False when it refuses. */
+internal fun switchMode(ctx: CarContext, dashboard: Boolean): Boolean =
+    carGuard("switching the car screen mode", { false }) {
+        carLog("car screen: " + if (dashboard) "dashboard" else "tiles")
+        ctx.startCarApp(Intent(Intent.ACTION_VIEW).setComponent(android.content.ComponentName(ctx, carService(dashboard))))
+        true
+    }
+
+abstract class DashWiseCarService(private val dashboard: Boolean) : CarAppService() {
 
     override fun createHostValidator(): HostValidator {
         // Debug builds: any host (needed for the Desktop Head Unit). Release: only known Android Auto hosts.
@@ -118,22 +140,27 @@ class DashWiseCarAppService : CarAppService() {
     }
 
     @Suppress("DEPRECATION")
-    override fun onCreateSession(): Session = DashWiseSession()
+    override fun onCreateSession(): Session = DashWiseSession(dashboard)
 }
 
-class DashWiseSession : Session() {
+class DashWiseSession(private val dashboard: Boolean = false) : Session() {
+    private val mode = if (dashboard) "dashboard" else "tiles"
+
     init {
         lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onCreate(owner: LifecycleOwner) {
-                AutoLauncher.sessionOpen = true
-                carLog("car session created")
+                AutoLauncher.sessionOpened()
+                carLog("car session created ($mode)")
                 carGuard("remember the car screen", {}) { (carContext.applicationContext as ObdApp).container.prefs.autoSeenAt = System.currentTimeMillis() }
             }
-            override fun onStart(owner: LifecycleOwner) = carLog("car session visible")
-            override fun onStop(owner: LifecycleOwner) = carLog("car session hidden")
+            override fun onStart(owner: LifecycleOwner) {
+                carLog("car session visible ($mode)")
+                carGuard("remember the car screen mode", {}) { (carContext.applicationContext as ObdApp).container.prefs.autoDashboard = dashboard }
+            }
+            override fun onStop(owner: LifecycleOwner) = carLog("car session hidden ($mode)")
             override fun onDestroy(owner: LifecycleOwner) {
-                AutoLauncher.sessionOpen = false
-                carLog("car session closed")
+                AutoLauncher.sessionClosed()
+                carLog("car session closed ($mode)")
             }
         })
     }
@@ -142,10 +169,12 @@ class DashWiseSession : Session() {
         val c = (carContext.applicationContext as ObdApp).container
         carLog("car screen opened (Car API ${runCatching { carContext.carAppApiLevel }.getOrDefault(-1)})")
         carGuard("auto-connect", {}) { autoConnect(c) }
-        StatusScreen(carContext, c)
+        val status = StatusScreen(carContext, c)
+        // The dashboard borrows the warnings from StatusScreen, which itself is never shown there.
+        if (dashboard) DashboardScreen(carContext, c, status) else status
     }
 
-    override fun onNewIntent(intent: Intent) = carLog("car session reopened")
+    override fun onNewIntent(intent: Intent) = carLog("car session reopened ($mode)")
 
     /** If the phone isn't connected to the adapter yet, connect to the last one used. */
     private fun autoConnect(c: AppContainer) {
@@ -179,6 +208,55 @@ private fun connectFromCar(c: AppContainer, address: String) {
 }
 
 /** Car-screen Connect / Disconnect: connects to the last adapter used on the phone, or disconnects. */
+/** Starts or stops the CSV log from the car screen (tiles' More screen and the dashboard). */
+internal fun toggleCarLog(ctx: CarContext, c: AppContainer) {
+    if (c.logger.state.value.recording) {
+        c.logger.stop()
+        carLog("logging stopped from the car screen")
+        CarToast.makeText(ctx, t("Log saved"), CarToast.LENGTH_SHORT).show()
+    } else {
+        val ids = c.prefs.logSignals
+        val available = c.live.available.value
+        val signals = available.filter { it.id in ids }.ifEmpty { available.take(8) }
+        c.logger.start(signals)
+        carLog("logging started from the car screen (${signals.size} values)")
+        CarToast.makeText(ctx, t("Logging started"), CarToast.LENGTH_SHORT).show()
+    }
+}
+
+/** Tiles → More: Log and Trouble codes (the header has room for two buttons only). */
+class MoreScreen(ctx: CarContext, private val c: AppContainer) : Screen(ctx) {
+    override fun onGetTemplate(): Template = carGuard("building the More screen", ::carErrorTemplate) {
+        val logging = c.logger.state.value.recording
+        val items = ItemList.Builder()
+            .addItem(
+                Row.Builder()
+                    .setTitle(if (logging) t("Stop log") else t("Log"))
+                    .addText(if (logging) t("Recording the live values to a CSV file on the phone") else t("Records the live values to a CSV file on the phone"))
+                    .setOnClickListener(safeClick("more: log") {
+                        toggleCarLog(carContext, c)
+                        invalidate()
+                    })
+                    .build(),
+            )
+            .addItem(
+                Row.Builder()
+                    .setTitle(t("Trouble codes"))
+                    .setBrowsable(true)
+                    .setOnClickListener(safeClick("more: codes") {
+                        carLog("codes opened on the car screen")
+                        screenManager.push(CodesScreen(carContext, c))
+                    })
+                    .build(),
+            )
+            .build()
+        ListTemplate.Builder()
+            .setHeader(Header.Builder().setTitle(t("More")).setStartHeaderAction(Action.BACK).build())
+            .setSingleList(items)
+            .build()
+    }
+}
+
 internal fun toggleConnection(ctx: CarContext, c: AppContainer) {
     if (c.transport.state.value !is BleTransport.LinkState.Idle) {
         carLog("disconnect pressed on the car screen")
@@ -203,6 +281,10 @@ internal val GREY = CarColor.createCustom(0xFF7A828C.toInt(), 0xFF7A828C.toInt()
 
 internal fun icon(ctx: CarContext, res: Int, tint: CarColor) =
     CarIcon.Builder(IconCompat.createWithResource(ctx, res)).setTint(tint).build()
+
+/** A live gauge picture ([GaugeArt]), tinted by the car like the other icons. */
+internal fun gaugeIcon(face: GaugeArt.Face, tileSize: Int, tint: CarColor) =
+    CarIcon.Builder(IconCompat.createWithBitmap(GaugeArt.draw(face, GaugeArt.sizeFor(tileSize)))).setTint(tint).build()
 
 /** Severity → 0 none, 1 green, 2 yellow, 3 red. A bucket, so tiny changes don't count as "changed". */
 internal fun bucket(s: Float?): Int = when {
@@ -250,7 +332,12 @@ class StatusScreen(ctx: CarContext, private val c: AppContainer) : Screen(ctx) {
     /** Everything the car screen shows, as plain data: equal snapshots = nothing to redraw. */
     internal sealed interface Shown {
         data class Offline(val title: String, val text: String, val idle: Boolean) : Shown
-        data class TileView(val id: String, val value: String, val unit: String, val label: String, val color: Int, val supported: Boolean) {
+        data class TileView(
+            val id: String, val value: String, val unit: String, val label: String, val color: Int, val supported: Boolean,
+            /** Gauge fill 0…1 in 1/60 steps (null = no value) and where 0 sits, see [GaugeArt]. */
+            val fill: Int? = null,
+            val zero: Float = 0f,
+        ) {
             val valueText: String get() = if (unit.isEmpty() || value == "—" || value == "n/a") value else "$value $unit"
         }
         /** Warm-up mode (cold engine): [temp] is "48 °C" of [source] ("oil" / "coolant"). */
@@ -262,18 +349,26 @@ class StatusScreen(ctx: CarContext, private val c: AppContainer) : Screen(ctx) {
             val warm: Warm?,
             /** Text of the "Trouble codes" row (list layout only). */
             val codes: String,
+            /** Tile size, tiles layout only: 0 normal, 1 bigger, 2 biggest (Prefs.autoTileSize). */
+            val tileSize: Int = 0,
         ) : Shown
     }
 
     private var shown: Shown? = null
     private var lastRefresh = 0L
-    private var cooldownDismissed = false
-    private val alerts = CarAlerts()
+    // Shared with DashboardScreen so a dismissed cool-down pop-up stays dismissed
+    // when switching between the tiles and the dashboard.
+    private var cooldownDismissed by CooldownPopup::dismissed
+    private val alerts get() = c.carAlerts
     private var pendingAlert: CarAlerts.Alert? = null
     internal var refreshes = 0
         private set
     private var minuteStart = SystemClock.elapsedRealtime()
     private var minuteCount = 0
+    /** How often Android Auto actually asked for the screen: fewer than [refreshes] = the host slows us down. */
+    private var drawn = 0
+    private var minuteDrawn = 0
+    private var loggedGridLimit = -1
 
     init {
         lifecycleScope.launch(carCoroutineErrors) {
@@ -325,7 +420,7 @@ class StatusScreen(ctx: CarContext, private val c: AppContainer) : Screen(ctx) {
         alert ?: pendingAlert?.takeIf { screenManager.top !is AlertScreen }?.also { pendingAlert = null }
     }
 
-    private fun showAlert(a: CarAlerts.Alert) = carGuard("showing a warning", {}) {
+    internal fun showAlert(a: CarAlerts.Alert) = carGuard("showing a warning", {}) {
         if (screenManager.top is AlertScreen) {
             pendingAlert = a // one at a time: the next one after OK
             return@carGuard
@@ -336,7 +431,7 @@ class StatusScreen(ctx: CarContext, private val c: AppContainer) : Screen(ctx) {
 
     /**
      * At most one template update every [MIN_REFRESH_MS], and only when something shown changed.
-     * Android Auto limits how often an app may refresh its template.
+     * The per-minute log line also counts how often Android Auto really asked for the screen.
      */
     internal fun maybeRefresh(now: Long = SystemClock.elapsedRealtime()): Boolean = carGuard("refresh check", { false }) {
         if (now - lastRefresh < MIN_REFRESH_MS) return@carGuard false
@@ -348,9 +443,10 @@ class StatusScreen(ctx: CarContext, private val c: AppContainer) : Screen(ctx) {
         lastRefresh = now
         refreshes++
         if (now - minuteStart >= 60_000) {
-            carLog("car screen: ${refreshes - minuteCount} template updates in the last minute")
+            carLog("car screen: ${refreshes - minuteCount} template updates in the last minute (Android Auto drew ${drawn - minuteDrawn})")
             minuteStart = now
             minuteCount = refreshes
+            minuteDrawn = drawn
         }
         invalidate()
         true
@@ -376,6 +472,7 @@ class StatusScreen(ctx: CarContext, private val c: AppContainer) : Screen(ctx) {
     }
 
     override fun onGetTemplate(): Template = carGuard("building the car screen", ::carErrorTemplate) {
+        drawn++
         val s = snapshot()
         shown = s
         lastRefresh = SystemClock.elapsedRealtime()
@@ -400,23 +497,30 @@ class StatusScreen(ctx: CarContext, private val c: AppContainer) : Screen(ctx) {
             )
             .build()
 
-    /** The header both layouts share: app icon, "DashWise", Log and Codes. Never changes with warm-up. */
+    /**
+     * The header both layouts share: app icon, "DashWise", Dashboard and More (Log, Codes). Android
+     * Auto allows two buttons here. Never changes with warm-up.
+     */
     private fun header(s: Shown.Live): Header {
-        val log = Action.Builder()
-            .setTitle(if (s.logging) t("Stop log") else t("Log"))
-            .setOnClickListener(safeClick("log button") { toggleLog() })
+        val dashboard = Action.Builder()
+            .setTitle(t("Dashboard"))
+            .setOnClickListener(safeClick("dashboard button") { openDashboard() })
             .build()
-        val codes = Action.Builder()
-            .setTitle(t("Codes"))
-            .setOnClickListener(safeClick("codes button") { openCodes() })
+        val more = Action.Builder()
+            .setTitle(t("More"))
+            .setOnClickListener(safeClick("more button") { screenManager.push(MoreScreen(carContext, c)) })
             .build()
-        // "Log" and "Codes" as labelled buttons in the header's action area (top right).
         return Header.Builder()
-            .setTitle(t("DashWise"))
+            .setTitle(if (s.logging) t("DashWise · logging") else t("DashWise"))
             .setStartHeaderAction(Action.APP_ICON)
-            .addEndHeaderAction(log)
-            .addEndHeaderAction(codes)
+            .addEndHeaderAction(dashboard)
+            .addEndHeaderAction(more)
             .build()
+    }
+
+    /** Switches to the full-screen dashboard, which is its own (navigation) car app. */
+    internal fun openDashboard() {
+        switchMode(carContext, dashboard = true)
     }
 
     private fun openCodes() {
@@ -443,15 +547,23 @@ class StatusScreen(ctx: CarContext, private val c: AppContainer) : Screen(ctx) {
         CarScreenModel.Target.Codes -> openCodes()
     }
 
-    /** A: tiles. Title = the name, second line = the value, icon coloured by status. Tap = details. */
+    /** A: tiles. Title = the name, picture = live gauge with the value, coloured by status. Tap = details. */
     private fun grid(s: Shown.Live): Template {
         val items = ItemList.Builder()
-        for (item in CarScreenModel.gridItems(s, contentLimit(carContext, ConstraintManager.CONTENT_LIMIT_TYPE_GRID))) {
+        val limit = contentLimit(carContext, ConstraintManager.CONTENT_LIMIT_TYPE_GRID)
+        if (limit != loggedGridLimit) {
+            loggedGridLimit = limit
+            carLog("car screen: Android Auto allows $limit tiles, ${s.tiles.size} chosen")
+        }
+        for (item in CarScreenModel.gridItems(s, limit)) {
             items.addItem(
                 GridItem.Builder()
                     .setTitle(item.title)
                     .setText(item.text)
-                    .setImage(icon(carContext, item.icon, color(item.tint)), GridItem.IMAGE_TYPE_LARGE)
+                    .setImage(
+                        item.gauge?.let { gaugeIcon(it, s.tileSize, color(item.tint)) } ?: icon(carContext, item.icon, color(item.tint)),
+                        GridItem.IMAGE_TYPE_LARGE,
+                    )
                     .setOnClickListener(safeClick("tile ${item.key}") { open(item.target) })
                     .build(),
             )
@@ -460,9 +572,9 @@ class StatusScreen(ctx: CarContext, private val c: AppContainer) : Screen(ctx) {
             .setHeader(header(s))
             .setSingleList(items.build())
             .apply {
-                // Bigger tiles where the car supports it (Car API 7+); older head units use their default size.
+                // The user's tile size where Android Auto supports it (Car API 7+); older versions keep their default.
                 val api = runCatching { carContext.carAppApiLevel }.getOrDefault(1) // unknown before the host handshake
-                if (api >= 7 && LARGE_TILES) largeItems(this)
+                if (api >= 7 && s.tileSize > 0) tileSize(this, s.tileSize)
             }
             .build()
     }
@@ -498,35 +610,25 @@ class StatusScreen(ctx: CarContext, private val c: AppContainer) : Screen(ctx) {
         return b.build()
     }
 
-    /** Car API 7+ only (checked by the caller); the library marks the size setting experimental. Medium:
-     *  bigger tiles than the default, and all six still fit on an 800 × 480 screen. */
+    /**
+     * Car API 7+ only (checked by the caller); the library marks the size setting experimental.
+     * Bigger tiles mean bigger icons and taller rows; Android Auto keeps the text size and the tiles
+     * per row (DHU 1024 × 800: five per row for all sizes). On 800 × 480 the second row then needs
+     * scrolling.
+     */
     @androidx.annotation.OptIn(androidx.car.app.annotations.ExperimentalCarApi::class)
-    private fun largeItems(b: GridTemplate.Builder) {
-        b.setItemSize(GridTemplate.ITEM_SIZE_MEDIUM)
-    }
-
-    private fun toggleLog() {
-        if (c.logger.state.value.recording) {
-            c.logger.stop()
-            carLog("logging stopped from the car screen")
-            CarToast.makeText(carContext, t("Log saved"), CarToast.LENGTH_SHORT).show()
-        } else {
-            val ids = c.prefs.logSignals
-            val available = c.live.available.value
-            val signals = available.filter { it.id in ids }.ifEmpty { available.take(8) }
-            c.logger.start(signals)
-            carLog("logging started from the car screen (${signals.size} values)")
-            CarToast.makeText(carContext, t("Logging started"), CarToast.LENGTH_SHORT).show()
-        }
-        invalidate()
+    private fun tileSize(b: GridTemplate.Builder, size: Int) {
+        b.setItemSize(if (size >= 2) GridTemplate.ITEM_SIZE_LARGE else GridTemplate.ITEM_SIZE_MEDIUM)
     }
 
     companion object {
-        /** Minimum time between two template updates. */
-        const val MIN_REFRESH_MS = 1_500L
-        private const val POLL_MS = 500L
-        /** Medium tiles: on 800 × 480 the second row then needs scrolling (name + value lines), so off. */
-        private const val LARGE_TILES = false
+        /**
+         * Minimum time between two template updates. Measured on the DHU (2026-12-17): Android Auto
+         * drew every update at 500 ms (114/min) and at 250 ms (190/min), so the limit is how fast new
+         * values arrive, not the car screen. With "Boost first" boost changes about every 200 ms.
+         */
+        const val MIN_REFRESH_MS = 250L
+        private const val POLL_MS = 100L
     }
 }
 
@@ -616,4 +718,9 @@ class CodesScreen(ctx: CarContext, private val c: AppContainer) : Screen(ctx) {
             .setHeader(Header.Builder().setTitle(t("Trouble codes")).setStartHeaderAction(Action.BACK).build())
             .build()
     }
+}
+
+/** One "dismissed" flag for the turbo cool-down pop-up, shared by the tiles and the dashboard. */
+internal object CooldownPopup {
+    @Volatile var dismissed = false
 }

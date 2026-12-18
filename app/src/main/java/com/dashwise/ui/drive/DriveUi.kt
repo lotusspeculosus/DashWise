@@ -109,6 +109,10 @@ class DriveViewModel(app: Application) : AndroidViewModel(app) {
     val autoAlerts = c.layouts.autoAlerts
     fun setAutoLayout(v: String) = c.layouts.setAutoLayout(v)
     fun setAutoAlerts(v: Boolean) = c.layouts.setAutoAlerts(v)
+    val autoTileSize = c.layouts.autoTileSize
+    val autoTileCount = c.layouts.autoTileCount
+    fun setAutoTileCount(n: Int) = c.layouts.setAutoTileCount(n)
+    fun setAutoTileSize(v: Int) = c.layouts.setAutoTileSize(v)
     val catalog = c.live.catalog
     val supported = c.live.supported
 
@@ -548,6 +552,22 @@ fun AutoTilesCard(vm: DriveViewModel) {
             ChoiceChip(t("Tiles"), layout != com.dashwise.Prefs.AUTO_LAYOUT_LIST, enabled = !locked) { vm.setAutoLayout(com.dashwise.Prefs.AUTO_LAYOUT_TILES) }
             ChoiceChip(t("List"), layout == com.dashwise.Prefs.AUTO_LAYOUT_LIST, enabled = !locked) { vm.setAutoLayout(com.dashwise.Prefs.AUTO_LAYOUT_LIST) }
         }
+        if (layout != com.dashwise.Prefs.AUTO_LAYOUT_LIST) {
+            val tileSize by vm.autoTileSize.collectAsStateWithLifecycle()
+            Spacer(Modifier.height(12.dp))
+            Text(t("Tile size"), style = MaterialTheme.typography.labelMedium, color = Palette.TextDim)
+            Spacer(Modifier.height(6.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(t("Normal"), t("Bigger"), t("Biggest")).forEachIndexed { i, label ->
+                    ChoiceChip(label, tileSize == i, enabled = !locked) { vm.setAutoTileSize(i) }
+                }
+            }
+            Spacer(Modifier.height(4.dp))
+            Text(
+                t("Bigger tiles have bigger icons; Android Auto keeps the text size. On small car screens you may need to scroll to the last tiles."),
+                style = MaterialTheme.typography.bodySmall, color = Palette.TextDim,
+            )
+        }
         Spacer(Modifier.height(8.dp))
         Toggle(t("Warnings on the car screen"), alerts, !locked) { vm.setAutoAlerts(it) }
         Text(
@@ -578,7 +598,9 @@ private fun AutoPreview(vm: DriveViewModel, list: Boolean) {
             tick++
         }
     }
-    val shown = remember(autoTiles, live, tick, list, warm) { vm.previewScreen() }
+    val tileSize by vm.autoTileSize.collectAsStateWithLifecycle()
+    val tileCount by vm.autoTileCount.collectAsStateWithLifecycle()
+    val shown = remember(autoTiles, live, tick, list, warm, tileSize, tileCount) { vm.previewScreen() }
     Text(
         if (live) t("Live – what the car screen shows") else t("Connect to the car to see your own values"),
         style = MaterialTheme.typography.labelMedium, color = if (live) Palette.Ok else Palette.TextDim,
@@ -592,10 +614,12 @@ private fun AutoPreview(vm: DriveViewModel, list: Boolean) {
     )
 }
 
-/** Which six values the Android Auto grid shows. */
+/** How many values the Android Auto screen shows, and which. */
 @Composable
 private fun AutoTilesSetting(vm: DriveViewModel, enabled: Boolean) {
-    val tiles by vm.autoTiles.collectAsStateWithLifecycle()
+    val allTiles by vm.autoTiles.collectAsStateWithLifecycle()
+    val count by vm.autoTileCount.collectAsStateWithLifecycle()
+    val tiles = allTiles.take(count)
     val catalog by vm.catalog.collectAsStateWithLifecycle()
     val supported by vm.supported.collectAsStateWithLifecycle()
     var editing by remember { mutableStateOf<Int?>(null) }
@@ -606,6 +630,17 @@ private fun AutoTilesSetting(vm: DriveViewModel, enabled: Boolean) {
         SmallTextButton(t("Default"), vm::resetAutoTiles, color = Palette.TextDim, enabled = enabled)
     }
     Spacer(Modifier.height(6.dp))
+    Text(t("Number of tiles"), style = MaterialTheme.typography.bodyMedium, color = Palette.TextDim)
+    Spacer(Modifier.height(4.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
+        com.dashwise.auto.CarTiles.COUNTS.forEach { n -> ChoiceChip(n.toString(), count == n, enabled = enabled) { vm.setAutoTileCount(n) } }
+    }
+    Spacer(Modifier.height(4.dp))
+    Text(
+        t("Most car screens show four or five tiles per row: pick 5 or 10 to fill whole rows. The car may show fewer if it allows fewer."),
+        style = MaterialTheme.typography.bodySmall, color = Palette.TextDim,
+    )
+    Spacer(Modifier.height(8.dp))
     tiles.chunked(3).forEachIndexed { row, chunk ->
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(bottom = 8.dp).horizontalScroll(rememberScrollState())) {
             chunk.forEachIndexed { col, id ->
@@ -616,7 +651,7 @@ private fun AutoTilesSetting(vm: DriveViewModel, enabled: Boolean) {
     }
 
     editing?.let { index ->
-        val entries = remember(catalog, supported, tiles) { com.dashwise.ui.live.pickEntries(catalog, vm::isSupported, tiles.toSet()) }
+        val entries = remember(catalog, supported, allTiles) { com.dashwise.ui.live.pickEntries(catalog, vm::isSupported, tiles.toSet()) }
         AlertDialog(
             onDismissRequest = { editing = null },
             title = { Text(t("Tile %1\$s on the car screen", index + 1)) },

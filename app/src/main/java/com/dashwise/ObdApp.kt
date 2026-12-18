@@ -88,10 +88,13 @@ class AppContainer(val app: Application) {
     val db = AppDatabase.build(app)
     val didDatabase = DidDatabase(app)
 
+    /** Which car-screen warnings were already shown; shared by the tiles and the dashboard. */
+    val carAlerts = com.dashwise.auto.CarAlerts()
+
     val bleScanner = BleScanner(app)
     val transport = BleTransport(app, scope)
     val session = ObdSession(transport, scope, prefs.protocolMemory())
-    val live = LiveEngine(session, scope)
+    val live = LiveEngine(session, scope).also { it.boostFirst = prefs.boostFirst }
     val logger = CsvLogger(app, live, scope)
     val scanner = Mode22Scanner(app, session, db.scanDao(), scope)
     val poller = DidPoller(session, db.scanDao(), scope, live)
@@ -197,9 +200,11 @@ class AppContainer(val app: Application) {
                 .distinctUntilChanged()
                 .collect { live.setWanted("layout", it) }
         }
-        // Android Auto: the six values on the car screen (only in builds with Android Auto).
+        // Android Auto: the values on the car screen (only in builds with Android Auto).
         if (BuildConfig.ENABLE_ANDROID_AUTO) scope.launch {
-            layouts.autoTiles.collect { tiles -> live.setWanted("auto", tiles) }
+            kotlinx.coroutines.flow.combine(layouts.autoTiles, layouts.autoTileCount) { tiles, n -> tiles.take(n) }
+                .distinctUntilChanged()
+                .collect { tiles -> live.setWanted("auto", tiles) }
         }
         live.restoreSupported(prefs.supportedPids)
         scope.launch { live.supported.collect { if (it != null && it != prefs.supportedPids) prefs.supportedPids = it } }

@@ -1,4 +1,4 @@
-# DashWise sv – generated, 923/935 strings. Native review welcome.
+# DashWise sv – generated, 938/950 strings. Native review welcome.
 No stored trouble codes.	Inga sparade felkoder.
 Could not read codes: %1$s	Kunde inte läsa koder: %1$s
 Your car	Din bil
@@ -922,3 +922,18 @@ The adapter rejects commands. Details are on the phone.	Adaptern avvisar kommand
 Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Parkerad: frånkopplad så att adaptern kan sova. Att starta Android Auto eller öppna DashWise ansluter igen.
 Disconnect when parked	Koppla från vid parkering
 After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	När motorn har stängts av släpper DashWise adaptern så att den kan sova i stället för att tömma bilbatteriet.
+Tile size	Rutstorlek
+Bigger	Större
+Biggest	Störst
+Bigger tiles have bigger icons; Android Auto keeps the text size. On small car screens you may need to scroll to the last tiles.	Större rutor har större ikoner; Android Auto behåller textstorleken. På små bilskärmar kan du behöva rulla till de sista rutorna.
+Number of tiles	Antal rutor
+Most car screens show four or five tiles per row: pick 5 or 10 to fill whole rows. The car may show fewer if it allows fewer.	De flesta bilskärmar visar fyra eller fem rutor per rad: välj 5 eller 10 för att fylla hela rader. Bilen kan visa färre om den inte tillåter fler.
+Boost first	Laddtryck först
+Reads boost between the other values: about 5 times a second instead of 1.5. The other values update a little slower.	Läser laddtrycket mellan de andra värdena: ungefär 5 gånger i sekunden i stället för 1,5. De andra värdena uppdateras lite långsammare.
+Dashboard	Instrumentpanel
+More	Mer
+DashWise · logging	DashWise · loggar
+peak %1$s	topp %1$s
+Dashboard unavailable – showing the tiles	Instrumentpanelen är inte tillgänglig – visar rutorna
+Records the live values to a CSV file on the phone	Sparar livevärdena i en CSV-fil på telefonen
+Recording the live values to a CSV file on the phone	Sparar nu livevärdena i en CSV-fil på telefonen

@@ -1,4 +1,4 @@
-# DashWise de – generated, 923/935 strings. Native review welcome.
+# DashWise de – generated, 938/950 strings. Native review welcome.
 No stored trouble codes.	Keine gespeicherten Fehlercodes.
 Could not read codes: %1$s	Codes konnten nicht gelesen werden: %1$s
 Your car	Dein Auto
@@ -922,3 +922,18 @@ The adapter rejects commands. Details are on the phone.	Der Adapter lehnt Befehl
 Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Geparkt: getrennt, damit der Adapter schlafen kann. Android Auto starten oder DashWise öffnen verbindet wieder.
 Disconnect when parked	Beim Parken trennen
 After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	Nach dem Abstellen des Motors gibt DashWise den Adapter frei, damit er schlafen kann, statt die Autobatterie zu entladen.
+Tile size	Kachelgröße
+Bigger	Größer
+Biggest	Am größten
+Bigger tiles have bigger icons; Android Auto keeps the text size. On small car screens you may need to scroll to the last tiles.	Größere Kacheln haben größere Symbole; Android Auto behält die Textgröße bei. Auf kleinen Autobildschirmen musst du eventuell zu den letzten Kacheln scrollen.
+Number of tiles	Anzahl der Kacheln
+Most car screens show four or five tiles per row: pick 5 or 10 to fill whole rows. The car may show fewer if it allows fewer.	Die meisten Autobildschirme zeigen vier oder fünf Kacheln pro Reihe: Wähle 5 oder 10, um ganze Reihen zu füllen. Das Auto zeigt eventuell weniger, wenn es nur weniger erlaubt.
+Boost first	Ladedruck zuerst
+Reads boost between the other values: about 5 times a second instead of 1.5. The other values update a little slower.	Liest den Ladedruck zwischen den anderen Werten: etwa 5-mal pro Sekunde statt 1,5. Die anderen Werte aktualisieren sich etwas langsamer.
+Dashboard	Armaturenbrett
+More	Mehr
+DashWise · logging	DashWise · zeichnet auf
+peak %1$s	Spitze %1$s
+Dashboard unavailable – showing the tiles	Armaturenbrett nicht verfügbar – Kacheln werden angezeigt
+Records the live values to a CSV file on the phone	Zeichnet die Live-Werte in einer CSV-Datei auf dem Handy auf
+Recording the live values to a CSV file on the phone	Zeichnet gerade die Live-Werte in einer CSV-Datei auf dem Handy auf

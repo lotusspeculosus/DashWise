@@ -200,6 +200,15 @@ class ConnectViewModel(app: Application) : AndroidViewModel(app) {
         c.prefs.parkAfterSec = sec
         _parkAfter.value = sec
     }
+
+    private val _boostFirst = MutableStateFlow(c.prefs.boostFirst)
+    val boostFirst: StateFlow<Boolean> = _boostFirst.asStateFlow()
+
+    fun setBoostFirst(v: Boolean) {
+        c.prefs.boostFirst = v
+        c.live.boostFirst = v
+        _boostFirst.value = v
+    }
 }
 
 /** "Disconnect when parked" choices, in seconds (0 = never). */
@@ -384,6 +393,19 @@ fun ConnectionSettings(vm: ConnectViewModel = viewModel()) {
                 },
                 selected = PARK_CHOICES.indexOf(parkAfter).coerceAtLeast(0),
                 onSelect = { i -> if (!locked) vm.setParkAfter(PARK_CHOICES[i]) },
+            )
+            val boostFirst by vm.boostFirst.collectAsStateWithLifecycle()
+            Spacer(Modifier.height(12.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(t("Boost first"), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                Switch(
+                    checked = boostFirst, onCheckedChange = vm::setBoostFirst, enabled = !locked,
+                    colors = SwitchDefaults.colors(checkedTrackColor = Palette.Accent, checkedThumbColor = Palette.OnAccent),
+                )
+            }
+            Text(
+                t("Reads boost between the other values: about 5 times a second instead of 1.5. The other values update a little slower."),
+                style = MaterialTheme.typography.bodySmall, color = Palette.TextDim,
             )
         }
     }

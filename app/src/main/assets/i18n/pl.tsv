@@ -1,4 +1,4 @@
-# DashWise pl – generated, 923/935 strings. Native review welcome.
+# DashWise pl – generated, 938/950 strings. Native review welcome.
 No stored trouble codes.	Brak zapisanych kodów błędów.
 Could not read codes: %1$s	Nie udało się odczytać kodów: %1$s
 Your car	Twój samochód
@@ -922,3 +922,18 @@ The adapter rejects commands. Details are on the phone.	Adapter odrzuca poleceni
 Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Zaparkowano: rozłączono, aby adapter mógł zasnąć. Uruchomienie Android Auto lub otwarcie DashWise połączy ponownie.
 Disconnect when parked	Rozłącz po zaparkowaniu
 After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	Po wyłączeniu silnika DashWise zwalnia adapter, aby mógł zasnąć zamiast rozładowywać akumulator samochodu.
+Tile size	Rozmiar kafelków
+Bigger	Większe
+Biggest	Największe
+Bigger tiles have bigger icons; Android Auto keeps the text size. On small car screens you may need to scroll to the last tiles.	Większe kafelki mają większe ikony; Android Auto zachowuje rozmiar tekstu. Na małych ekranach samochodu może być trzeba przewinąć do ostatnich kafelków.
+Number of tiles	Liczba kafelków
+Most car screens show four or five tiles per row: pick 5 or 10 to fill whole rows. The car may show fewer if it allows fewer.	Większość ekranów w samochodzie pokazuje cztery lub pięć kafelków w rzędzie: wybierz 5 lub 10, aby wypełnić całe rzędy. Samochód może pokazać mniej, jeśli nie pozwala na więcej.
+Boost first	Najpierw doładowanie
+Reads boost between the other values: about 5 times a second instead of 1.5. The other values update a little slower.	Odczytuje ciśnienie doładowania pomiędzy innymi wartościami: około 5 razy na sekundę zamiast 1,5. Pozostałe wartości odświeżają się nieco wolniej.
+Dashboard	Deska rozdzielcza
+More	Więcej
+DashWise · logging	DashWise · zapisuje
+peak %1$s	szczyt %1$s
+Dashboard unavailable – showing the tiles	Deska rozdzielcza niedostępna – pokazuję kafelki
+Records the live values to a CSV file on the phone	Zapisuje bieżące wartości do pliku CSV w telefonie
+Recording the live values to a CSV file on the phone	Zapisuje teraz bieżące wartości do pliku CSV w telefonie

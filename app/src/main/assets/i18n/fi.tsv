@@ -1,4 +1,4 @@
-# DashWise fi – generated, 923/935 strings. Native review welcome.
+# DashWise fi – generated, 938/950 strings. Native review welcome.
 No stored trouble codes.	Ei tallennettuja vikakoodeja.
 Could not read codes: %1$s	Koodien lukeminen epäonnistui: %1$s
 Your car	Autosi
@@ -922,3 +922,18 @@ The adapter rejects commands. Details are on the phone.	Sovitin hylkää komenno
 Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Pysäköity: yhteys katkaistu, jotta sovitin voi nukkua. Android Auton käynnistys tai DashWisen avaaminen yhdistää uudelleen.
 Disconnect when parked	Katkaise pysäköitäessä
 After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	Kun moottori on sammutettu, DashWise vapauttaa sovittimen, jotta se voi nukkua eikä tyhjennä auton akkua.
+Tile size	Ruutujen koko
+Bigger	Isommat
+Biggest	Isoimmat
+Bigger tiles have bigger icons; Android Auto keeps the text size. On small car screens you may need to scroll to the last tiles.	Isommissa ruuduissa on isommat kuvakkeet; Android Auto pitää tekstin koon samana. Pienillä auton näytöillä viimeisiin ruutuihin voi joutua vierittämään.
+Number of tiles	Ruutujen määrä
+Most car screens show four or five tiles per row: pick 5 or 10 to fill whole rows. The car may show fewer if it allows fewer.	Useimmat auton näytöt näyttävät neljä tai viisi ruutua rivillä: valitse 5 tai 10, niin rivit täyttyvät. Auto voi näyttää vähemmän, jos se ei salli enempää.
+Boost first	Ahtopaine ensin
+Reads boost between the other values: about 5 times a second instead of 1.5. The other values update a little slower.	Lukee ahtopaineen muiden arvojen välissä: noin 5 kertaa sekunnissa 1,5:n sijaan. Muut arvot päivittyvät hieman hitaammin.
+Dashboard	Mittaristo
+More	Lisää
+DashWise · logging	DashWise · tallentaa
+peak %1$s	huippu %1$s
+Dashboard unavailable – showing the tiles	Mittaristo ei ole käytettävissä – näytetään ruudut
+Records the live values to a CSV file on the phone	Tallentaa live-arvot puhelimen CSV-tiedostoon
+Recording the live values to a CSV file on the phone	Tallentaa nyt live-arvoja puhelimen CSV-tiedostoon

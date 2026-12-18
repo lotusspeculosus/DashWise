@@ -1,4 +1,4 @@
-# DashWise lt – generated, 923/935 strings. Native review welcome.
+# DashWise lt – generated, 938/950 strings. Native review welcome.
 No stored trouble codes.	Išsaugotų klaidų kodų nėra.
 Could not read codes: %1$s	Nepavyko nuskaityti kodų: %1$s
 Your car	Jūsų automobilis
@@ -922,3 +922,18 @@ The adapter rejects commands. Details are on the phone.	Adapteris atmeta komanda
 Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Pastatyta: atjungta, kad adapteris galėtų užmigti. Paleidus Android Auto arba atidarius DashWise prisijungiama iš naujo.
 Disconnect when parked	Atjungti pastačius
 After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	Išjungus variklį DashWise atleidžia adapterį, kad jis galėtų užmigti ir neeikvotų automobilio akumuliatoriaus.
+Tile size	Plytelių dydis
+Bigger	Didesnės
+Biggest	Didžiausios
+Bigger tiles have bigger icons; Android Auto keeps the text size. On small car screens you may need to scroll to the last tiles.	Didesnės plytelės turi didesnes piktogramas; Android Auto palieka tą patį teksto dydį. Mažuose automobilio ekranuose iki paskutinių plytelių gali tekti slinkti.
+Number of tiles	Plytelių skaičius
+Most car screens show four or five tiles per row: pick 5 or 10 to fill whole rows. The car may show fewer if it allows fewer.	Daugelis automobilio ekranų eilutėje rodo keturias ar penkias plyteles: pasirinkite 5 arba 10, kad eilutės būtų pilnos. Automobilis gali rodyti mažiau, jei daugiau neleidžia.
+Boost first	Pirmiausia pripūtimo slėgis
+Reads boost between the other values: about 5 times a second instead of 1.5. The other values update a little slower.	Pripūtimo slėgį skaito tarp kitų verčių: apie 5 kartus per sekundę vietoj 1,5. Kitos vertės atsinaujina šiek tiek lėčiau.
+Dashboard	Prietaisų skydelis
+More	Daugiau
+DashWise · logging	DashWise · įrašo
+peak %1$s	pikas %1$s
+Dashboard unavailable – showing the tiles	Prietaisų skydelis nepasiekiamas – rodomos plytelės
+Records the live values to a CSV file on the phone	Įrašo realaus laiko vertes į CSV failą telefone
+Recording the live values to a CSV file on the phone	Įrašomos realaus laiko vertės į CSV failą telefone

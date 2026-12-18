@@ -1,4 +1,4 @@
-# DashWise lv – generated, 923/935 strings. Native review welcome.
+# DashWise lv – generated, 938/950 strings. Native review welcome.
 No stored trouble codes.	Nav saglabātu kļūdu kodu.
 Could not read codes: %1$s	Kodu nolasīšana neizdevās: %1$s
 Your car	Jūsu auto
@@ -922,3 +922,18 @@ The adapter rejects commands. Details are on the phone.	Adapteris noraida komand
 Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Novietots: atvienots, lai adapteris varētu aizmigt. Android Auto palaišana vai DashWise atvēršana savieno no jauna.
 Disconnect when parked	Atvienot, kad novietots
 After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	Pēc dzinēja izslēgšanas DashWise atlaiž adapteri, lai tas varētu aizmigt, nevis tukšotu automašīnas akumulatoru.
+Tile size	Flīžu izmērs
+Bigger	Lielākas
+Biggest	Vislielākās
+Bigger tiles have bigger icons; Android Auto keeps the text size. On small car screens you may need to scroll to the last tiles.	Lielākām flīzēm ir lielākas ikonas; Android Auto saglabā teksta izmēru. Mazos automašīnas ekrānos līdz pēdējām flīzēm var nākties ritināt.
+Number of tiles	Flīžu skaits
+Most car screens show four or five tiles per row: pick 5 or 10 to fill whole rows. The car may show fewer if it allows fewer.	Lielākā daļa automašīnu ekrānu rindā rāda četras vai piecas flīzes: izvēlies 5 vai 10, lai aizpildītu pilnas rindas. Automašīna var rādīt mazāk, ja vairāk neatļauj.
+Boost first	Vispirms pūtes spiediens
+Reads boost between the other values: about 5 times a second instead of 1.5. The other values update a little slower.	Nolasa pūtes spiedienu starp citām vērtībām: apmēram 5 reizes sekundē 1,5 vietā. Citas vērtības atjaunojas nedaudz lēnāk.
+Dashboard	Mērinstrumentu panelis
+More	Vairāk
+DashWise · logging	DashWise · ieraksta
+peak %1$s	maksimums %1$s
+Dashboard unavailable – showing the tiles	Panelis nav pieejams – rāda flīzes
+Records the live values to a CSV file on the phone	Ieraksta tiešās vērtības CSV failā tālrunī
+Recording the live values to a CSV file on the phone	Tiešās vērtības tiek ierakstītas CSV failā tālrunī

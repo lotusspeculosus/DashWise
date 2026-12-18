@@ -1,4 +1,4 @@
-# DashWise mt – generated, 923/935 strings. Native review welcome.
+# DashWise mt – generated, 938/950 strings. Native review welcome.
 No stored trouble codes.	M’hemm l-ebda kodiċi tal-iżbalji maħżun.
 Could not read codes: %1$s	Il-qari tal-kodiċijiet falla: %1$s
 Your car	Il-karozza tiegħek
@@ -922,3 +922,18 @@ The adapter rejects commands. Details are on the phone.	L-adapter jirrifjuta l-k
 Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Ipparkjata: skonnettjata biex l-adapter ikun jista' jorqod. Il-bidu ta' Android Auto jew il-ftuħ ta' DashWise jerġa' jikkonnettja.
 Disconnect when parked	Skonnettja meta tkun ipparkjata
 After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	Wara li tintefa l-magna, DashWise iħalli l-adapter biex ikun jista' jorqod minflok ma jbattal il-batterija tal-karozza.
+Tile size	Daqs tal-madum
+Bigger	Akbar
+Biggest	L-akbar
+Bigger tiles have bigger icons; Android Auto keeps the text size. On small car screens you may need to scroll to the last tiles.	Madum akbar għandu ikoni akbar; Android Auto iżomm l-istess daqs tat-test. Fuq skrins żgħar tal-karozza jista' jkollok tiskrollja sal-aħħar madum.
+Number of tiles	Numru ta' madum
+Most car screens show four or five tiles per row: pick 5 or 10 to fill whole rows. The car may show fewer if it allows fewer.	Il-biċċa l-kbira tal-iskrins tal-karozza juru erba' jew ħames madum f'kull ringiela: agħżel 5 jew 10 biex timla ringieli sħaħ. Il-karozza tista' turi inqas jekk ma tippermettix aktar.
+Boost first	L-ewwel il-pressjoni tat-turbo
+Reads boost between the other values: about 5 times a second instead of 1.5. The other values update a little slower.	Jaqra l-pressjoni tat-turbo bejn il-valuri l-oħra: madwar 5 darbiet kull sekonda minflok 1.5. Il-valuri l-oħra jaġġornaw ftit aktar bil-mod.
+Dashboard	Dashboard
+More	Aktar
+DashWise · logging	DashWise · qed jirreġistra
+peak %1$s	l-ogħla %1$s
+Dashboard unavailable – showing the tiles	Id-dashboard mhux disponibbli – qed jintwerew il-madum
+Records the live values to a CSV file on the phone	Jirreġistra l-valuri ħajjin f'fajl CSV fuq it-telefon
+Recording the live values to a CSV file on the phone	Qed jirreġistra l-valuri ħajjin f'fajl CSV fuq it-telefon

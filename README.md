@@ -60,9 +60,11 @@ warning, and the details of one value.
 - **Maintenance**: oil-change and service reminders by distance or time, with an odometer that can come
   from the car itself.
 - **Performance**: 0–100 km/h, 80–120 km/h and 1/4-mile timers, plus a G-force meter.
-- **Android Auto** (optional build flag): six live values as tiles or a status list, with Log and
-  Codes buttons, a details screen per value, a warm-up hint and one-time warnings (engine hot, not
-  charging), built so it can't crash Android Auto. A three-step setup card in the app gets a
+- **Android Auto** (optional build flag): four to ten live gauges as tiles or a status list, with a
+  More menu (Log, Trouble codes), a details screen per value, a warm-up hint and one-time warnings
+  (engine hot, not charging), built so it can't crash Android Auto. A second icon, **DashWise Dash**,
+  opens a full-screen dashboard with a big boost gauge. Google Maps keeps navigating next to the
+  tiles; Android Auto pauses its directions while the dashboard is open. A three-step setup card in the app gets a
   sideloaded build onto the car screen.
 - **Compatibility report**: made automatically on the first connection. It shows exactly which live
   values your car supports. Suzuki-only features switch themselves off on other makes.
@@ -175,7 +177,7 @@ Details: [docs/ANDROID_AUTO.md](docs/ANDROID_AUTO.md).
 - the compatibility report JSON
 - the deep scan (which control units it asks, plan coverage, guard, VIN filtering, resume state)
 - every translation file, and that every label shown on screen has a translation
-- the Android Auto screens (template rules, the six values, the 1.5 s update limit, error handling).
+- the Android Auto screens (template rules, the six values, the 0.25 s update limit, error handling).
 
 ## Disclaimer
 

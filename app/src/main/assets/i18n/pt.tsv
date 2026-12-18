@@ -1,4 +1,4 @@
-# DashWise pt – generated, 923/935 strings. Native review welcome.
+# DashWise pt – generated, 938/950 strings. Native review welcome.
 No stored trouble codes.	Não há códigos de avaria guardados.
 Could not read codes: %1$s	Não foi possível ler os códigos: %1$s
 Your car	O seu carro
@@ -922,3 +922,18 @@ The adapter rejects commands. Details are on the phone.	O adaptador recusa coman
 Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Estacionado: desligado para o adaptador poder adormecer. Iniciar o Android Auto ou abrir o DashWise volta a ligar.
 Disconnect when parked	Desligar ao estacionar
 After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	Depois de desligar o motor, o DashWise liberta o adaptador para que possa adormecer em vez de gastar a bateria do carro.
+Tile size	Tamanho dos mosaicos
+Bigger	Maiores
+Biggest	Os maiores
+Bigger tiles have bigger icons; Android Auto keeps the text size. On small car screens you may need to scroll to the last tiles.	Mosaicos maiores têm ícones maiores; o Android Auto mantém o tamanho do texto. Em ecrãs de carro pequenos pode ser preciso deslizar até aos últimos mosaicos.
+Number of tiles	Número de mosaicos
+Most car screens show four or five tiles per row: pick 5 or 10 to fill whole rows. The car may show fewer if it allows fewer.	A maioria dos ecrãs de carro mostra quatro ou cinco mosaicos por linha: escolha 5 ou 10 para preencher linhas inteiras. O carro pode mostrar menos se não permitir mais.
+Boost first	Pressão do turbo primeiro
+Reads boost between the other values: about 5 times a second instead of 1.5. The other values update a little slower.	Lê a pressão do turbo entre os outros valores: cerca de 5 vezes por segundo em vez de 1,5. Os outros valores atualizam um pouco mais devagar.
+Dashboard	Painel
+More	Mais
+DashWise · logging	DashWise · a registar
+peak %1$s	pico %1$s
+Dashboard unavailable – showing the tiles	Painel indisponível – a mostrar os mosaicos
+Records the live values to a CSV file on the phone	Regista os valores em tempo real num ficheiro CSV no telemóvel
+Recording the live values to a CSV file on the phone	A registar os valores em tempo real num ficheiro CSV no telemóvel

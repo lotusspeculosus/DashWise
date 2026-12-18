@@ -81,24 +81,119 @@ class AutoScreensTest {
     }
 
     @Test
+    fun dashboardAndTilesAreSeparateCarApps() {
+        val ctx = TestCarContext.createCarContext(RuntimeEnvironment.getApplication())
+        StatusScreen(ctx, app.container).openDashboard()
+        assertEquals("com.dashwise.auto.DashboardCarAppService", ctx.startCarAppIntents.last().component!!.className)
+        com.dashwise.auto.switchMode(ctx, dashboard = false)
+        assertEquals("com.dashwise.auto.DashWiseCarAppService", ctx.startCarAppIntents.last().component!!.className)
+    }
+
+    @Test
+    fun onlyTheDashboardIsANavigationApp() {
+        val pm = RuntimeEnvironment.getApplication().packageManager
+        fun services(category: String) = pm.queryIntentServices(
+            android.content.Intent("androidx.car.app.CarAppService").addCategory("androidx.car.app.category.$category"), 0,
+        ).map { it.serviceInfo.name.substringAfterLast('.') }
+        assertEquals(listOf("DashboardCarAppService"), services("NAVIGATION"))
+        assertEquals(listOf("DashWiseCarAppService"), services("IOT"))
+    }
+
+    @Test
+    fun eachModeOpensItsOwnScreenAndIsRemembered() {
+        for (dashboard in listOf(true, false)) {
+            val ctx = TestCarContext.createCarContext(RuntimeEnvironment.getApplication())
+            val session = androidx.car.app.testing.SessionController(
+                com.dashwise.auto.DashWiseSession(dashboard), ctx, android.content.Intent(),
+            )
+            session.moveToState(androidx.lifecycle.Lifecycle.State.STARTED)
+            val top = ctx.getCarService(androidx.car.app.ScreenManager::class.java).top
+            assertEquals(dashboard, top is com.dashwise.auto.DashboardScreen)
+            assertEquals(dashboard, app.container.prefs.autoDashboard)
+            assertTrue(com.dashwise.auto.AutoLauncher.sessionOpen)
+            session.moveToState(androidx.lifecycle.Lifecycle.State.DESTROYED)
+            assertFalse(com.dashwise.auto.AutoLauncher.sessionOpen)
+        }
+    }
+
+    @Test
     fun statusScreenShowsSixTilesWithNameAndValue() {
         connect()
         app.container.layouts.setAutoLayout(Prefs.AUTO_LAYOUT_TILES)
         val t = StatusScreen(carContext, app.container).onGetTemplate() as GridTemplate
         val items = t.singleList!!.items.map { it as GridItem }
         assertEquals(6, items.size)
-        // Default tiles: RPM, speed, LTFT, coolant, oil temp, boost. Title = name, second line = the value.
+        // Default tiles: RPM, speed, LTFT, coolant, oil temp, boost. Title = name, second line = the status.
         val titles = items.map { it.title.toString() }
         assertEquals(listOf("Engine speed", "Speed", "LTFT", "Coolant", "Oil temp", "Boost"), titles)
-        assertEquals("3250 rpm", items[0].text.toString())
-        assertTrue(items[3].text.toString().startsWith("92"))
-        // An icon (not a picture of the number) and a tap action on every tile.
-        assertTrue(items.all { it.image != null && it.imageType == GridItem.IMAGE_TYPE_LARGE && it.onClickDelegate != null })
+        assertEquals("rpm · Normal", items[0].text.toString())
+        // A live gauge picture (with the value) and a tap action on every tile.
+        assertTrue(items.all { it.image?.icon?.type == androidx.core.graphics.drawable.IconCompat.TYPE_BITMAP })
+        assertTrue(items.all { it.imageType == GridItem.IMAGE_TYPE_LARGE && it.onClickDelegate != null })
         val shown = (StatusScreen(carContext, app.container).snapshot() as StatusScreen.Shown.Live).tiles
         assertEquals(listOf("3250", "87", "+3.1", "92", "101", "0.42"), shown.map { it.value })
         assertEquals("rpm", shown[0].unit)
         val actions = t.header!!.endHeaderActions.map { it.title.toString() }
-        assertEquals(listOf("Log", "Codes"), actions)
+        assertEquals(listOf("Dashboard", "More"), actions)
+    }
+
+    @Test
+    fun tileCountFillsRowsAndOldSixTileListsKeepTheirChoice() {
+        connect()
+        val prefs = app.container.prefs
+        // A list saved by 1.2.5 (six tiles) keeps its order and gets the missing defaults after it.
+        prefs.autoTiles = listOf("maf", "iat", "ltft", "stft", "oil", "boost")
+        assertEquals(listOf("maf", "iat", "ltft", "stft", "oil", "boost", "rpm", "speed", "coolant", "battery"), prefs.autoTiles)
+        prefs.autoTiles = com.dashwise.auto.CarTiles.DEFAULT
+        app.container.layouts.setAutoTileCount(10)
+        try {
+            val shown = StatusScreen(carContext, app.container).snapshot() as StatusScreen.Shown.Live
+            assertEquals(10, shown.tiles.size)
+            assertEquals(10, com.dashwise.auto.CarScreenModel.gridItems(shown).size)
+            // The car never gets more tiles than it allows.
+            assertEquals(6, com.dashwise.auto.CarScreenModel.gridItems(shown, 6).size)
+        } finally {
+            app.container.layouts.setAutoTileCount(com.dashwise.auto.CarTiles.DEFAULT_COUNT)
+        }
+        // Unknown numbers fall back to the default.
+        prefs.autoTileCount = 7
+        assertEquals(com.dashwise.auto.CarTiles.DEFAULT_COUNT, prefs.autoTileCount)
+    }
+
+    @Test
+    fun moreScreenHasLogAndCodes() {
+        connect()
+        val t = com.dashwise.auto.MoreScreen(carContext, app.container).onGetTemplate() as ListTemplate
+        val rows = t.singleList!!.items.map { (it as Row).title.toString() }
+        assertEquals(listOf("Log", "Trouble codes"), rows)
+    }
+
+    @Test
+    fun dashboardModelUsesLiveValuesAndBoostTicks() {
+        connect()
+        val m = com.dashwise.auto.DashModel.build(app.container, peakRaw = 1.02)
+        assertEquals("3250", m.rpm.text)
+        assertEquals("0.42", m.boost.text.removePrefix("+"))
+        assertTrue(m.live)
+        assertEquals(null, m.overlay)
+        // -1 … 1.6 bar: a tick every 0.125, labels at -1, 0 and +1, red past the 1.2 bar warning.
+        assertEquals(listOf("−1", "0", "+1"), m.ticks.mapNotNull { it.label })
+        assertTrue(m.ticks.filter { it.hot }.all { it.at > (1.2f + 1f) / 2.6f - 0.01f })
+        assertTrue(m.ticks.any { it.hot })
+        assertTrue(m.peak!! > m.boost.fraction!!)
+        // The bottom row: the car-screen tiles without rpm, speed and boost.
+        assertEquals(listOf("LTFT", "Coolant", "Oil temp", "Intake air"), m.cells.map { it.label })
+        // Drawing it must not throw (software canvas, the car's size).
+        val bmp = android.graphics.Bitmap.createBitmap(1024, 600, android.graphics.Bitmap.Config.ARGB_8888)
+        com.dashwise.auto.DashRenderer.draw(android.graphics.Canvas(bmp), 1024, 600, android.graphics.RectF(0f, 0f, 1024f, 600f), m)
+    }
+
+    @Test
+    fun gaugePictureFillsByValueAndIsCached() {
+        val a = com.dashwise.auto.GaugeArt.draw(com.dashwise.auto.GaugeArt.Face("3250", "rpm", 0.5f), 112)
+        assertEquals(112, a.width)
+        assertTrue(a === com.dashwise.auto.GaugeArt.draw(com.dashwise.auto.GaugeArt.Face("3250", "rpm", 0.5f), 112))
+        assertEquals(192, com.dashwise.auto.GaugeArt.sizeFor(2))
     }
 
     @Test
@@ -108,7 +203,7 @@ class AutoScreensTest {
         try {
             val t = StatusScreen(carContext, app.container).onGetTemplate() as ListTemplate
             assertEquals("DashWise", t.header!!.title.toString())
-            assertEquals(listOf("Log", "Codes"), t.header!!.endHeaderActions.map { it.title.toString() })
+            assertEquals(listOf("Dashboard", "More"), t.header!!.endHeaderActions.map { it.title.toString() })
             val sections = t.sectionedLists
             // The "Trouble codes" row (and with it the second section) only when the car allows > 6 rows.
             assertEquals(listOf("Engine", "Electrical & codes").take(sections.size), sections.map { it.header.toString() })
@@ -181,15 +276,15 @@ class AutoScreensTest {
     }
 
     @Test
-    fun throttleAllowsOneUpdatePerOneAndAHalfSecondsAndOnlyOnChange() {
+    fun throttleAllowsOneUpdatePerHalfSecondAndOnlyOnChange() {
         connect()
         val screen = StatusScreen(carContext, app.container)
         screen.onGetTemplate() // what the car shows now
         val t0 = android.os.SystemClock.elapsedRealtime()
         assertFalse("nothing changed", screen.maybeRefresh(t0 + 2_000))
         setFlow(app.container.live, "_readings", app.container.live.readings.value + ("rpm" to LiveEngine.Reading(3300.0, System.currentTimeMillis())))
-        assertFalse("too soon", screen.maybeRefresh(t0 + 500))
-        assertTrue("changed and 1.5 s passed", screen.maybeRefresh(t0 + 2_000))
+        assertFalse("too soon", screen.maybeRefresh(t0 + 200))
+        assertTrue("changed and 0.5 s passed", screen.maybeRefresh(t0 + 2_000))
         assertFalse("again too soon", screen.maybeRefresh(t0 + 2_100))
         assertEquals(1, screen.refreshes)
     }

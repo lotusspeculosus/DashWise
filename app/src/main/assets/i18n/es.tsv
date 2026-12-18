@@ -1,4 +1,4 @@
-# DashWise es – generated, 923/935 strings. Native review welcome.
+# DashWise es – generated, 938/950 strings. Native review welcome.
 No stored trouble codes.	No hay códigos de avería guardados.
 Could not read codes: %1$s	No se pudieron leer los códigos: %1$s
 Your car	Tu coche
@@ -922,3 +922,18 @@ The adapter rejects commands. Details are on the phone.	El adaptador rechaza los
 Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Aparcado: desconectado para que el adaptador pueda dormir. Iniciar Android Auto o abrir DashWise vuelve a conectar.
 Disconnect when parked	Desconectar al aparcar
 After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	Tras apagar el motor, DashWise suelta el adaptador para que pueda dormir en lugar de descargar la batería del coche.
+Tile size	Tamaño de los mosaicos
+Bigger	Más grandes
+Biggest	Lo más grandes
+Bigger tiles have bigger icons; Android Auto keeps the text size. On small car screens you may need to scroll to the last tiles.	Los mosaicos más grandes tienen iconos más grandes; Android Auto mantiene el tamaño del texto. En pantallas de coche pequeñas puede que tengas que desplazarte hasta los últimos mosaicos.
+Number of tiles	Número de mosaicos
+Most car screens show four or five tiles per row: pick 5 or 10 to fill whole rows. The car may show fewer if it allows fewer.	La mayoría de las pantallas de coche muestran cuatro o cinco mosaicos por fila: elige 5 o 10 para llenar filas enteras. El coche puede mostrar menos si no permite más.
+Boost first	Presión de turbo primero
+Reads boost between the other values: about 5 times a second instead of 1.5. The other values update a little slower.	Lee la presión del turbo entre los demás valores: unas 5 veces por segundo en lugar de 1,5. Los demás valores se actualizan un poco más despacio.
+Dashboard	Panel
+More	Más
+DashWise · logging	DashWise · registrando
+peak %1$s	pico %1$s
+Dashboard unavailable – showing the tiles	Panel no disponible – se muestran los mosaicos
+Records the live values to a CSV file on the phone	Guarda los valores en vivo en un archivo CSV en el teléfono
+Recording the live values to a CSV file on the phone	Guardando los valores en vivo en un archivo CSV en el teléfono

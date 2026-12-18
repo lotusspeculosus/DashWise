@@ -1,4 +1,4 @@
-# DashWise nl – generated, 923/935 strings. Native review welcome.
+# DashWise nl – generated, 938/950 strings. Native review welcome.
 No stored trouble codes.	Geen opgeslagen foutcodes.
 Could not read codes: %1$s	Kon codes niet lezen: %1$s
 Your car	Je auto
@@ -922,3 +922,18 @@ The adapter rejects commands. Details are on the phone.	De adapter weigert opdra
 Parked: disconnected so the adapter can sleep. Starting Android Auto or opening DashWise connects again.	Geparkeerd: losgekoppeld zodat de adapter kan slapen. Android Auto starten of DashWise openen maakt weer verbinding.
 Disconnect when parked	Loskoppelen bij parkeren
 After the engine is switched off, DashWise lets go of the adapter so it can sleep instead of draining the car battery.	Nadat de motor is uitgezet, laat DashWise de adapter los zodat die kan slapen in plaats van de accu leeg te trekken.
+Tile size	Tegelgrootte
+Bigger	Groter
+Biggest	Grootst
+Bigger tiles have bigger icons; Android Auto keeps the text size. On small car screens you may need to scroll to the last tiles.	Grotere tegels hebben grotere pictogrammen; Android Auto houdt de tekstgrootte gelijk. Op kleine autoschermen moet je misschien scrollen naar de laatste tegels.
+Number of tiles	Aantal tegels
+Most car screens show four or five tiles per row: pick 5 or 10 to fill whole rows. The car may show fewer if it allows fewer.	De meeste autoschermen tonen vier of vijf tegels per rij: kies 5 of 10 om hele rijen te vullen. De auto toont er misschien minder als hij er niet meer toestaat.
+Boost first	Boost eerst
+Reads boost between the other values: about 5 times a second instead of 1.5. The other values update a little slower.	Leest de turbodruk tussen de andere waarden door: ongeveer 5 keer per seconde in plaats van 1,5. De andere waarden verversen iets langzamer.
+Dashboard	Dashboard
+More	Meer
+DashWise · logging	DashWise · logt
+peak %1$s	piek %1$s
+Dashboard unavailable – showing the tiles	Dashboard niet beschikbaar – tegels worden getoond
+Records the live values to a CSV file on the phone	Schrijft de live-waarden naar een CSV-bestand op de telefoon
+Recording the live values to a CSV file on the phone	Schrijft nu de live-waarden naar een CSV-bestand op de telefoon

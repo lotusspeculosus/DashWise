@@ -135,6 +135,11 @@ class Prefs(context: Context) {
         get() = sp.getInt("parkAfterSec", 120)
         set(v) = sp.edit().putInt("parkAfterSec", v).apply()
 
+    /** Read boost between the other values (about 5× a second). See LiveEngine.boostFirst. */
+    var boostFirst: Boolean
+        get() = sp.getBoolean("boostFirst", true)
+        set(v) = sp.edit().putBoolean("boostFirst", v).apply()
+
     var logSignals: Set<String>
         get() = sp.getStringSet("logSignals", null) ?: setOf("rpm", "speed", "stft", "ltft", "maf", "map", "coolant", "iat")
         set(v) = sp.edit().putStringSet("logSignals", v).apply()
@@ -245,21 +250,40 @@ class Prefs(context: Context) {
     // ---- Android Auto ------------------------------------------------------------------------
 
     /**
-     * The six values on the car screen (signal ids). Stored under a new key since the Android Auto
-     * rebuild, so everyone starts with RPM, speed, LTFT, coolant, oil temp and boost.
+     * The values on the car screen (signal ids), always [AUTO_TILE_COUNT] of them; the car shows the
+     * first [autoTileCount]. Lists saved by older versions (six tiles) are filled up with the defaults
+     * they don't have yet, so nobody loses their choice.
      */
     var autoTiles: List<String>
         get() {
             val raw = sp.getString("carTiles", null) ?: return DEFAULT_AUTO_TILES
             val list = raw.split(',').map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("@") }.distinct()
-            return if (list.size == AUTO_TILE_COUNT) list else DEFAULT_AUTO_TILES
+            if (list.size < com.dashwise.auto.CarTiles.MIN_COUNT) return DEFAULT_AUTO_TILES
+            return (list + DEFAULT_AUTO_TILES.filter { it !in list }).take(AUTO_TILE_COUNT)
         }
         set(v) = sp.edit().putString("carTiles", v.take(AUTO_TILE_COUNT).joinToString(",")).apply()
+
+    /** How many tiles the car screen shows (one of [com.dashwise.auto.CarTiles.COUNTS]). */
+    var autoTileCount: Int
+        get() = sp.getInt("carTileCount", com.dashwise.auto.CarTiles.DEFAULT_COUNT).let { n ->
+            if (n in com.dashwise.auto.CarTiles.COUNTS) n else com.dashwise.auto.CarTiles.DEFAULT_COUNT
+        }
+        set(v) = sp.edit().putInt("carTileCount", v).apply()
 
     /** Car screen layout: "tiles" (grid with icons) or "list" (rows with a status word). */
     var autoLayout: String
         get() = sp.getString("carLayout", AUTO_LAYOUT_TILES)?.takeIf { it == AUTO_LAYOUT_TILES || it == AUTO_LAYOUT_LIST } ?: AUTO_LAYOUT_TILES
         set(v) = sp.edit().putString("carLayout", v).apply()
+
+    /** The car screen opens on the full-screen dashboard instead of the tiles (last choice). */
+    var autoDashboard: Boolean
+        get() = sp.getBoolean("carDashboard", false)
+        set(v) = sp.edit().putBoolean("carDashboard", v).apply()
+
+    /** Tile size on the car screen: 0 = Android Auto's normal, 1 = bigger (medium), 2 = biggest (large). */
+    var autoTileSize: Int
+        get() = sp.getInt("carTileSize", 0).coerceIn(0, 2)
+        set(v) = sp.edit().putInt("carTileSize", v.coerceIn(0, 2)).apply()
 
     /** Full-screen warnings on the car screen (engine hot, battery not charging). */
     var autoAlerts: Boolean
@@ -347,7 +371,7 @@ class Prefs(context: Context) {
 
     companion object {
         const val DEFAULT_LAYOUT = "Default"
-        const val AUTO_TILE_COUNT = com.dashwise.auto.CarTiles.COUNT
+        const val AUTO_TILE_COUNT = com.dashwise.auto.CarTiles.MAX_COUNT
         const val AUTO_LAYOUT_TILES = "tiles"
         const val AUTO_LAYOUT_LIST = "list"
         val DEFAULT_AUTO_TILES = com.dashwise.auto.CarTiles.DEFAULT

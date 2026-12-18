@@ -12,15 +12,31 @@
         <package android:name="moe.shizuku.privileged.api" />
     </queries>
 
+    <!-- Full-screen dashboard: Android Auto only lets navigation apps draw on the car display. -->
+    <uses-permission android:name="androidx.car.app.ACCESS_SURFACE" />
+    <uses-permission android:name="androidx.car.app.NAVIGATION_TEMPLATES" />
+
     <application>
-        <!-- Android Auto: a plain template app (GridTemplate / PaneTemplate / MessageTemplate) in the
-             IOT category. Not a navigation app: no drawing surface, no navigation permissions. -->
+        <!-- Android Auto, normal mode: tiles / list. Not a navigation app, so Google Maps keeps
+             navigating while it is on screen. -->
         <service
             android:name=".auto.DashWiseCarAppService"
             android:exported="true">
             <intent-filter>
                 <action android:name="androidx.car.app.CarAppService" />
                 <category android:name="androidx.car.app.category.IOT" />
+            </intent-filter>
+        </service>
+        <!-- Android Auto, navigation mode: the full-screen dashboard. Only navigation apps may draw on
+             the car display; DashWise never navigates, but while this is open Android Auto pauses
+             Google Maps' route guidance. The "Dashboard" and "Tiles" buttons switch between the two. -->
+        <service
+            android:name=".auto.DashboardCarAppService"
+            android:label="DashWise Dash"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="androidx.car.app.CarAppService" />
+                <category android:name="androidx.car.app.category.NAVIGATION" />
             </intent-filter>
         </service>
         <!-- Wakes the app when Bluetooth connects (wireless Android Auto) so it can offer to open on the car screen. -->
