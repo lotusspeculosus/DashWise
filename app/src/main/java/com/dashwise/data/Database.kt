@@ -99,6 +99,9 @@ interface ScanDao {
     @Upsert
     suspend fun upsertResult(r: DidResultEntity)
 
+    @Query("DELETE FROM did_result WHERE header = :header AND did = :did")
+    suspend fun deleteResult(header: String, did: Int)
+
     @Query("SELECT * FROM did_result ORDER BY header, did")
     fun results(): Flow<List<DidResultEntity>>
 

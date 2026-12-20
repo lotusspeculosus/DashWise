@@ -3,6 +3,7 @@ package com.dashwise.community
 import com.dashwise.data.DidStatus
 import com.dashwise.data.UserDidEntity
 import com.dashwise.decode.Formula
+import com.dashwise.deepscan.DeepScanPlan
 import com.dashwise.garage.Vin
 import com.dashwise.obd.EngineBlock
 import org.json.JSONArray
@@ -51,7 +52,7 @@ object Community {
     /** The user's own confirmed decodes that may be shared (not taken from the community). */
     fun toShare(users: List<UserDidEntity>, adopted: Set<String>): List<Decode> =
         users.asSequence()
-            .filter { it.status == DidStatus.CONFIRMED && shareableHeader(it.header) && it.did in 0..0xFFFF }
+            .filter { it.status == DidStatus.CONFIRMED && shareableHeader(it.header) && it.did in 0..0xFFFF && it.did !in DeepScanPlan.SKIP }
             .filter { key(it.header, it.did) !in adopted }
             .filter { !EngineBlock.isWholeBlock(it.header, it.did) }
             .mapNotNull { u ->
@@ -70,7 +71,7 @@ object Community {
             val header = d.optString("header")
             val did = d.optInt("did", -1)
             val formula = d.optString("formula")
-            if (!shareableHeader(header) || did !in 0..0xFFFF || Formula.tryParse(formula) == null) return@mapNotNull null
+            if (!shareableHeader(header) || did !in 0..0xFFFF || did in DeepScanPlan.SKIP || Formula.tryParse(formula) == null) return@mapNotNull null
             Decode(header, did, clean(d.optString("name"), 40).ifEmpty { "?" }, clean(d.optString("unit"), 12), formula, d.optInt("cars", 1))
         }
     }

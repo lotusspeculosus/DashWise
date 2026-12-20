@@ -17,6 +17,8 @@ data class LoggedDrive(val start: Long, val durationMs: Long, val file: File?, v
     val km: Double get() = trip?.distanceKm ?: 0.0
     val key: String get() = "$start ${file?.name}"
     fun day(zone: ZoneId = ZoneId.systemDefault()): LocalDate = Instant.ofEpochMilli(start).atZone(zone).toLocalDate()
+    /** The day it ended: the next one for a drive past midnight. */
+    fun lastDay(zone: ZoneId): LocalDate = Instant.ofEpochMilli(start + durationMs).atZone(zone).toLocalDate()
 }
 
 /**
@@ -106,7 +108,7 @@ object DriveExport {
                 zip.closeEntry()
             }
             if (debugLogs.isNotEmpty()) {
-                val days = drives.map { it.day(zone).toString() }.toSet()
+                val days = drives.flatMap { listOf(it.day(zone), it.lastDay(zone)) }.map { it.toString() }.toSet()
                 zip.putNextEntry(ZipEntry("debug_log.txt"))
                 var keep = false // lines without a date (stack traces) belong to the line before
                 for (f in debugLogs) {

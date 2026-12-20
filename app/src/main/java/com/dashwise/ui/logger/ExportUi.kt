@@ -37,6 +37,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -66,7 +67,9 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -97,13 +100,14 @@ class ExportViewModel(app: Application) : AndroidViewModel(app) {
     private val _state = MutableStateFlow<State>(State.Idle)
     val state: StateFlow<State> = _state.asStateFlow()
 
-    /** Every drive, newest first. */
-    val drives: StateFlow<List<LoggedDrive>> = combine(c.logger.files, c.drive.trips) { files, trips -> DriveExport.drives(files, trips) }
+    /** The log being written now. */
+    val recording: StateFlow<File?> = c.logger.state.map { s -> s.file.takeIf { s.recording } }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    /** Every drive, newest first. Looked at again when a recording ends: only then is its length known. */
+    val drives: StateFlow<List<LoggedDrive>> = combine(c.logger.files, c.drive.trips, recording) { files, trips, _ -> DriveExport.drives(files, trips) }
         .flowOn(Dispatchers.IO)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-
-    fun exportable(all: List<LoggedDrive>): List<LoggedDrive> =
-        DriveExport.exportable(all, c.logger.state.value.let { if (it.recording) it.file else null })
 
     private var job: Job? = null
 
@@ -111,7 +115,11 @@ class ExportViewModel(app: Application) : AndroidViewModel(app) {
 
     fun cancel() { job?.cancel() }
 
-    fun save(to: Uri, name: String, drives: List<LoggedDrive>, debug: Boolean) = run(drives, debug) { write ->
+    /**
+     * [keys]: the drives chosen before the save screen opened. Android may have closed DashWise behind
+     * that screen, so they are looked up again, once the drives are loaded.
+     */
+    fun save(to: Uri, keys: Set<String>, debug: Boolean) = run({ drives.first { it.isNotEmpty() }.filter { it.key in keys } }, debug) { chosen, write ->
         val resolver = getApplication<Application>().contentResolver
         try {
             write(resolver.openOutputStream(to, "wt") ?: throw IOException("no access"))
@@ -120,25 +128,27 @@ class ExportViewModel(app: Application) : AndroidViewModel(app) {
             runCatching { android.provider.DocumentsContract.deleteDocument(resolver, to) }
             throw e
         }
-        State.Saved(name)
+        State.Saved(DriveExport.fileName(chosen))
     }
 
-    fun share(drives: List<LoggedDrive>, debug: Boolean) = run(drives, debug) { write ->
+    fun share(drives: List<LoggedDrive>, debug: Boolean) = run({ drives }, debug) { chosen, write ->
         val dir = File(getApplication<Application>().cacheDir, "share").apply { deleteRecursively(); mkdirs() }
-        val file = File(dir, DriveExport.fileName(drives))
+        val file = File(dir, DriveExport.fileName(chosen))
         write(file.outputStream())
         State.ToShare(file)
     }
 
-    private fun run(drives: List<LoggedDrive>, debug: Boolean, block: ((OutputStream) -> Unit) -> State) {
+    private fun run(choose: suspend () -> List<LoggedDrive>, debug: Boolean, block: (List<LoggedDrive>, (OutputStream) -> Unit) -> State) {
         if (_state.value == State.Busy) return
         _state.value = State.Busy
         job = viewModelScope.launch {
             _state.value = try {
+                val drives = choose()
+                if (drives.isEmpty()) throw IOException("the chosen drives are no longer there")
                 withContext(Dispatchers.IO) {
                     val names = c.garage.cars.value.associate { it.id to it.name }
                     val logs = if (debug) DebugLog.filesForSharing() else emptyList()
-                    block { out -> DriveExport.write(out, drives, logs, carName = names::get, checkpoint = { ensureActive() }) }
+                    block(drives) { out -> DriveExport.write(out, drives, logs, carName = names::get, checkpoint = { ensureActive() }) }
                 }.also { DebugLog.log("EXPORT", "${drives.size} drives exported") }
             } catch (e: CancellationException) {
                 State.Idle
@@ -160,11 +170,13 @@ fun ExportDialog(onDismiss: () -> Unit, vm: ExportViewModel = viewModel()) {
     val all by vm.drives.collectAsStateWithLifecycle()
     val state by vm.state.collectAsStateWithLifecycle()
     val busy = state == ExportViewModel.State.Busy
-    val drives = remember(all) { vm.exportable(all) }
-    var period by remember { mutableStateOf(Period.LAST) }
-    var picked by remember { mutableStateOf<Pair<LocalDate, LocalDate>?>(null) }
-    var unticked by remember { mutableStateOf(emptySet<String>()) }
-    var debug by remember { mutableStateOf(false) }
+    val recording by vm.recording.collectAsStateWithLifecycle()
+    val drives = remember(all, recording) { DriveExport.exportable(all, recording) }
+    var period by rememberSaveable { mutableStateOf(Period.LAST) }
+    var picked by rememberSaveable { mutableStateOf<Pair<LocalDate, LocalDate>?>(null) }
+    var unticked by rememberSaveable { mutableStateOf(emptySet<String>()) }
+    var debug by rememberSaveable { mutableStateOf(false) }
+    var saving by rememberSaveable { mutableStateOf(emptySet<String>()) } // what the open save screen is for
     var calendar by remember { mutableStateOf(false) }
 
     val shown = remember(drives, period, picked) {
@@ -185,7 +197,7 @@ fun ExportDialog(onDismiss: () -> Unit, vm: ExportViewModel = viewModel()) {
     fun choose(p: Period) { period = p; unticked = emptySet(); vm.reset() }
 
     val saver = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
-        if (uri != null) vm.save(uri, DriveExport.fileName(chosen), chosen, debug)
+        if (uri != null) vm.save(uri, saving, debug)
     }
     LaunchedEffect(Unit) { vm.reset() }
     LaunchedEffect(state) {
@@ -243,7 +255,7 @@ fun ExportDialog(onDismiss: () -> Unit, vm: ExportViewModel = viewModel()) {
                     else -> Unit
                 }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    BigButton(t("Save to phone"), { saver.launch(DriveExport.fileName(chosen)) }, Modifier.weight(1f), enabled = chosen.isNotEmpty() && !busy)
+                    BigButton(t("Save to phone"), { saving = chosen.map { it.key }.toSet(); saver.launch(DriveExport.fileName(chosen)) }, Modifier.weight(1f), enabled = chosen.isNotEmpty() && !busy)
                     if (busy) CircularProgressIndicator(Modifier.size(28.dp), color = Palette.Accent, strokeWidth = 3.dp)
                     else GhostButton(t("Share"), { vm.share(chosen, debug) }, enabled = chosen.isNotEmpty())
                 }

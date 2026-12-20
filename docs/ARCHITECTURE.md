@@ -19,7 +19,7 @@ Bluetooth      →  ELM327 link  →  OBD session  →  LiveEngine (polling)  �
 | `safety/` | `CommandGuard` – the whitelist (see [SAFETY.md](SAFETY.md)) |
 | `obd/` | Signals and the ~60-entry PID catalog, units, fuel types, trouble-code texts and readiness (`Diagnostics`), the engine data block (`EngineBlock`), and `LiveEngine`: demand-driven polling (only what's on screen, on the car display or needed by trips), supported-PID detection, history and min/max |
 | `drive/` | `DriveMonitor`: automatic trips, warm-up guide, turbo cool-down, car health checks, trip summaries; performance timers and the G-force meter |
-| `log/` | `CsvLogger` (one row per poll cycle + raw engine block) |
+| `log/` | `CsvLogger` (one row per poll cycle + raw engine block), `DriveExport` + `DriveSheet` (zip with logs and an Excel summary) |
 | `scan/` | Mode 22 scanner, DID poller for the Decode tool, the one-off service-21 test (debug builds) |
 | `decode/` | Recording format, `Analyzer` (correlates unknown bytes with standard values), formula language, DID database |
 | `auto/` | Android Auto (only with `-PenableAndroidAuto=true`): template car app in the IOT category, tiles or status list (`CarTiles` text, `CarScreenModel` items shared with the phone preview), details and warning screens (`CarAlerts`), throttled updates, codes and cool-down screens, auto-open. Logs with tag `DashWiseCar` |
@@ -38,14 +38,15 @@ Bluetooth      →  ELM327 link  →  OBD session  →  LiveEngine (polling)  �
 ## Design notes
 
 - **Demand-driven polling.** Fast values (rpm, speed, boost) every cycle, slow ones (temperatures,
-  trims, battery) every 5th; the engine data block at most every 2 s. Values nobody needs aren't read.
-- **The car screen can't crash Android Auto.** Templates only (no drawing surface), at most one
-  update every 1.5 s, and every template, click and coroutine is wrapped and logged (`DashWiseCar`).
+  trims, battery) every 5th; the engine data block at most every 2 s. Boost, rpm and speed are read in
+  between (`PollPlan`). Values nobody needs aren't read.
+- **The car screen can't crash Android Auto.** The tiles ask for at most four
+  updates a second, the dashboard draws at most 30 frames a second, and every template, click and coroutine is wrapped and logged (`DashWiseCar`).
 - **Guesses stay guesses.** Decode suggestions never become gauges without the user's confirmation;
   the DID database ships empty.
 - **Privacy.** No GPS. Uploads are optional and opt-in; debug logs are scrubbed before upload. The VIN
   is only held in memory while connected: cars are recognised by a salted hash, reports keep the
-  maker code and model year, and `09 02` replies are not written to the traffic log.
+  maker code and model year, and a reply that holds the VIN (`09 02` or a service 22 value) is never written to the traffic log.
 - **Make-specific requests stay on that make.** `21 00` and the Swift features only run when the VIN
   says Suzuki (or there is no VIN).
 - **Translations.** Texts are looked up by their English wording. A translation whose placeholders

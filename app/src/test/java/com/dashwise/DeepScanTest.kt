@@ -53,6 +53,9 @@ class DeepScanTest {
         assertFalse(DeepScanPlan.keep(bytes("xx" + vin.takeLast(8)), vin)) // the real VIN's serial part
         assertFalse(DeepScanPlan.keep(bytes("WVWZZZ1KZAW000001"), null)) // anything that looks like a VIN
         assertFalse(DeepScanPlan.keep(IntArray(DeepScanPlan.MAX_BYTES + 1), null))
+        assertTrue(com.dashwise.elm.VinReply.asks("22F190") && com.dashwise.elm.VinReply.asks("0902"))
+        assertFalse(com.dashwise.elm.VinReply.asks("221005") || com.dashwise.elm.VinReply.asks("010C"))
+        assertTrue(com.dashwise.elm.VinReply.holdsVin("7E8101462123454534D\r7E821415A433533534C\r7E82230313233343536\r\r"))
         assertTrue(DeepScanPlan.keep(intArrayOf(0x7B), vin))
         assertTrue(DeepScanPlan.keep(bytes("SW 1.02.03"), vin))
     }

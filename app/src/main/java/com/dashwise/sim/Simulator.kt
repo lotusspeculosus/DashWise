@@ -55,6 +55,9 @@ object Simulator {
     @Volatile var testNeverAnswers = false
     /** Unit tests: an adapter that answers "?" to every command (seen with a vLinker MS). */
     @Volatile var testRejectsAll = false
+    /** Unit tests: a car that gives this VIN (and after how long). */
+    @Volatile var testVin: String? = null
+    @Volatile var testVinDelayMs = 0L
     /** The adapter's protocol (ATSPx); '0' = automatic search not done yet. */
     private var adapterProtocol = '6'
     private var autoFound = false
@@ -159,7 +162,10 @@ object Simulator {
                 pidData(pid)?.let { frame(0x41, pid, *it) } ?: "NO DATA"
             }
             0x03 -> frame(0x43, 0x00) // no stored codes
-            0x09 -> "NO DATA"         // like many cars, no VIN this way
+            0x09 -> testVin?.takeIf { cmd == "0902" }?.let { vin ->
+                extraDelayMs = testVinDelayMs
+                multiFrame(intArrayOf(0x49, 0x02, 0x01) + vin.map { it.code })
+            } ?: "NO DATA"            // like many cars, no VIN this way
             0x22 -> if (header == "7E0" && cmd.length == 6) did(cmd.substring(2).toInt(16)) else if (header == "7DF") "NO DATA" else frame(0x7F, 0x22, 0x11)
             0x21 -> if (header == "7E0" && cmd == "2100") engineBlock() else "NO DATA"
             else -> "NO DATA"
@@ -234,7 +240,10 @@ object Simulator {
         data[21] = a(128 + 9.0)
         data[42] = a(coolant() + 40)
         data[43] = a(iat() + 40)
-        val payload = intArrayOf(0x61, 0x00) + data
+        return multiFrame(intArrayOf(0x61, 0x00) + data)
+    }
+
+    private fun multiFrame(payload: IntArray): String {
         val lines = mutableListOf<String>()
         lines += "7E8" + hex2(0x10 or (payload.size shr 8)) + hex2(payload.size and 0xFF) + payload.take(6).joinToString("") { hex2(it) }
         var i = 6

@@ -2,6 +2,21 @@
 
 All notable changes to DashWise. Newest first.
 
+## 1.2.9 – 2026-12-20
+
+### Fixed
+- **Export drives** could save an empty zip when Android closed DashWise behind the save screen. The
+  drives you chose are now kept.
+- A finished log shows its duration right away.
+- The debug log of a drive past midnight is exported completely.
+- Switching off auto-upload also drops the files it still had waiting.
+
+### Privacy
+- The scanner no longer asks for the VIN or serial numbers, doesn't keep a reply with a VIN in it, and
+  removes one that an earlier version saved. Such replies also stay out of the debug log.
+- The server's address no longer shows in error messages or the debug log.
+- Adapter and car names are removed from a debug log before it is uploaded or exported.
+
 ## 1.2.8 – 2026-12-20
 
 ### New

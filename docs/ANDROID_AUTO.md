@@ -17,18 +17,25 @@ DashWise, and Settings has no Android Auto page. The phone/tablet app works the 
 
 ## What the car screen shows
 
-DashWise is a plain **template app** in Android Auto's IOT category. It is *not* a navigation app:
-it doesn't draw on the car's display surface and asks for no navigation permissions. (Earlier
-builds did, and that crashed Android Auto on a real head unit.)
+DashWise has **two icons** on the car screen, which are two car services of the same app:
 
-- **Six values, as tiles or as a list** (Settings → Android Auto → *Car screen layout*). Default:
-  RPM, speed, LTFT, coolant, oil temperature, boost; change them on the same page.
-  - **Tiles**: Android Auto's own grid. The name is the tile's title, the value its second line,
-    and the icon is green / yellow / red with the value's status (grey with *Not supported by this
+- **DashWise** (IOT category): tiles or a list, made of Android Auto's own templates. Google Maps
+  keeps navigating next to it.
+- **DashWise Dash** (navigation category): a full-screen dashboard that DashWise draws itself, at most
+  30 times a second. Only navigation apps may draw on the car display, so Android Auto pauses Google
+  Maps' directions while it is open. DashWise itself never navigates. Choose what it shows in
+  Settings → Android Auto → *DashWise Dash*.
+
+The **Dashboard** and **Tiles** buttons switch between the two. In the tiles / list mode:
+
+- **Four to ten values, as tiles or as a list** (Settings → Android Auto → *Car screen layout*).
+  Default: RPM, speed, LTFT, coolant, oil temperature, boost; change them on the same page.
+  - **Tiles**: Android Auto's own grid. The name is the tile's title, the picture a live gauge with
+    the value, coloured green / yellow / red by its status (grey with *Not supported by this
     car* when the engine doesn't report it).
   - **List**: rows in two fixed sections, *Engine* and *Electrical & codes*, with the value and a
     coloured status word (*Normal* / *Attention* / *Warning*) and a *Trouble codes* row. If the car
-    allows only 6 rows, the codes row is left out (the Codes button stays in the header).
+    allows only 6 rows, the codes row is left out (*Trouble codes* stays in the More menu).
 - **Preview on the phone** (Settings → Android Auto): a picture of the main car screen in the chosen
   layout, drawn from the same items the car gets (`CarScreenModel`), live when connected. Tiles keep
   the car's 800 × 440 shape; the list shows all rows (the car scrolls).
@@ -43,19 +50,18 @@ builds did, and that crashed Android Auto on a real head unit.)
   counts while the engine runs and after the first 30 s. Each problem shows **once** and stays
   until **OK** is tapped (no timer); it comes back only after the value was clearly normal again.
   *Show values* opens the details.
-- **Log** (or **Stop log**) starts or stops a CSV log, the same as on the Logger tab.
-- **Codes** reads the stored trouble codes (mode 03, read-only).
+- **More → Log** (or **Stop log**) starts or stops a CSV log, the same as on the Logger tab.
+- **More → Trouble codes** reads the stored trouble codes (mode 03, read-only).
 - **Not connected / Connecting… / ECU not answering**: a clear message with a **Connect** or
   **Disconnect** button (it uses the last adapter picked on the phone).
 - After hard driving the **turbo cool-down** countdown pops up by itself.
 
-Android Auto lays out the grid itself; on an 800 × 480 screen all six tiles fit without scrolling.
-The car screen uses only icons and text (no pictures of numbers), and its accent colour comes from
-the car theme (`CarAppTheme`, amber).
+Android Auto lays out the grid itself (four or five tiles per row). The accent colour comes from the
+car theme (`CarAppTheme`, amber).
 
 ### Staying under Android Auto's limits
 
-- The screen asks Android Auto for an update **at most every 1.5 seconds**, and only when a shown
+- The screen asks Android Auto for an update **at most four times a second**, and only when a shown
   value (or its colour) actually changed. Once a minute the log says how many updates were sent.
 - Every template, button and background task is wrapped: if something fails, it is logged and the
   car shows a short message instead of crashing Android Auto.

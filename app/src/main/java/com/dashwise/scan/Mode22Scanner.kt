@@ -6,6 +6,8 @@ import com.dashwise.data.DidResultEntity
 import com.dashwise.data.ScanDao
 import com.dashwise.data.ScanSessionEntity
 import com.dashwise.data.ScanStatus
+import com.dashwise.deepscan.DeepScanPlan
+import com.dashwise.elm.ElmParser
 import com.dashwise.elm.ElmTimeoutException
 import com.dashwise.elm.LinkLostException
 import com.dashwise.elm.ObdException
@@ -13,6 +15,8 @@ import com.dashwise.elm.ObdSession
 import com.dashwise.elm.hex4
 import com.dashwise.elm.nrcName
 import com.dashwise.elm.toHex
+import com.dashwise.elm.u
+import com.dashwise.garage.Vin
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -71,6 +75,8 @@ class Mode22Scanner(
         class Positive(val data: IntArray, val payload: IntArray) : Outcome
         class Negative(val nrc: Int) : Outcome
         data object NoReply : Outcome
+        /** Never asked or never kept: the VIN and serial numbers (see DeepScanPlan.SKIP). */
+        data object Private : Outcome
     }
 
     private val _progress = MutableStateFlow(Progress())
@@ -81,6 +87,10 @@ class Mode22Scanner(
 
     init {
         scope.launch {
+            // Versions up to 1.2.8 also saved these: remove a VIN or serial number found back then.
+            dao.resultsNow().filter { it.header.startsWith("7E") }
+                .filter { it.did in DeepScanPlan.SKIP || Vin.isIn(ElmParser.hexToBytes(it.dataHex).let { b -> IntArray(b.size) { i -> b[i].u() } }) }
+                .forEach { dao.deleteResult(it.header, it.did) }
             val s = dao.latestUnfinished()
             if (s != null) {
                 _progress.value = Progress(
@@ -171,7 +181,7 @@ class Mode22Scanner(
                         _progress.update { it.copy(waitingForLink = false) }
                     }
                     val outcome = try {
-                        probe(s.header, did)
+                        if (did in DeepScanPlan.SKIP) Outcome.Private else probe(s.header, did)
                     } catch (e: LinkLostException) {
                         continue // same DID again once the link is back
                     } catch (e: ElmTimeoutException) {
@@ -188,6 +198,7 @@ class Mode22Scanner(
                         }
                         is Outcome.Negative -> negative++
                         Outcome.NoReply -> noReply++
+                        Outcome.Private -> Unit
                     }
                     // NRC 11/7F means "I don't do service 22 at all" (not "this DID doesn't exist").
                     // After that many in a row with nothing found, scanning further is pointless.
@@ -250,6 +261,7 @@ class Mode22Scanner(
             val reply = session.request(header, "22" + hex4(did), 1_000)
             val data = reply.positive(0x22, prefix, rx)
             if (data != null) {
+                if (Vin.isIn(data)) return Outcome.Private
                 val payload = intArrayOf(0x62) + prefix + data
                 return Outcome.Positive(data, payload)
             }

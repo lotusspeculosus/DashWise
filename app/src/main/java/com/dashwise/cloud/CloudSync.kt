@@ -42,6 +42,8 @@ class CloudSync(private val context: Context, private val prefs: Prefs, private 
         val size: Long = 0,
         val modified: Long = 0,
         val updatedAt: Long = System.currentTimeMillis(),
+        /** Queued by auto-upload, not by tapping "Upload". */
+        val auto: Boolean = false,
     )
 
     data class LocalAnalysis(
@@ -234,6 +236,8 @@ class CloudSync(private val context: Context, private val prefs: Prefs, private 
     fun setAutoUpload(v: Boolean) {
         prefs.cloudAutoUpload = v
         _autoUpload.value = v
+        // Off means off: what auto-upload still had waiting is not sent either.
+        if (!v) _items.value.values.filter { it.auto && it.status != Status.DONE && it.status != Status.UPLOADING }.forEach { remove(it.path) }
     }
 
     fun setWifiOnly(v: Boolean) {
@@ -272,10 +276,10 @@ class CloudSync(private val context: Context, private val prefs: Prefs, private 
 
     /** Called when a log or recording is finished; queued only if auto-upload is on. */
     fun onFileFinished(file: File, kind: String) {
-        if (_autoUpload.value) enqueue(file, kind)
+        if (_autoUpload.value) enqueue(file, kind, auto = true)
     }
 
-    fun enqueue(file: File, kind: String) {
+    fun enqueue(file: File, kind: String, auto: Boolean = false) {
         if (!file.exists()) return
         if ((com.dashwise.sim.Simulator.active || file.name.startsWith("sim_")) && kind != "debug") {
             com.dashwise.DebugLog.log("CLOUD", "simulator: not uploading ${file.name}")
@@ -283,7 +287,7 @@ class CloudSync(private val context: Context, private val prefs: Prefs, private 
         }
         val existing = _items.value[file.absolutePath]
         if (existing?.status == Status.DONE && existing.size == file.length() && existing.modified == file.lastModified()) return
-        put(Item(file.absolutePath, kind, Status.PENDING, size = file.length(), modified = file.lastModified()))
+        put(Item(file.absolutePath, kind, Status.PENDING, size = file.length(), modified = file.lastModified(), auto = auto))
         wake.update { it + 1 }
     }
 
@@ -479,7 +483,7 @@ class CloudSync(private val context: Context, private val prefs: Prefs, private 
                         put(
                             JSONObject().put("path", i.path).put("kind", i.kind).put("status", i.status.name)
                                 .put("remoteId", i.remoteId ?: JSONObject.NULL).put("error", i.error ?: JSONObject.NULL)
-                                .put("size", i.size).put("modified", i.modified).put("updatedAt", i.updatedAt),
+                                .put("size", i.size).put("modified", i.modified).put("updatedAt", i.updatedAt).put("auto", i.auto),
                         )
                     }
                 })
@@ -517,6 +521,7 @@ class CloudSync(private val context: Context, private val prefs: Prefs, private 
                     remoteId = if (j.isNull("remoteId")) null else j.getInt("remoteId"),
                     error = if (j.isNull("error")) null else j.getString("error"),
                     size = j.optLong("size"), modified = j.optLong("modified"), updatedAt = j.optLong("updatedAt"),
+                    auto = j.optBoolean("auto"),
                 )
                 map[item.path] = item
             }

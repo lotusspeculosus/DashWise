@@ -49,6 +49,40 @@ class ProtocolSearchTest {
         Simulator.testProtocol = null
         Simulator.testNeverAnswers = false
         Simulator.testRejectsAll = false
+        Simulator.testVin = null
+        Simulator.testVinDelayMs = 0
+    }
+
+    private val vin = "TSMAZC53SL0123456"
+    private val vinHex = vin.map { "%02X".format(it.code) }.joinToString("")
+
+    /** The VIN as it would show in a log line: the frames, with their CAN ID and counter in between. */
+    private fun logsVin(lines: Collection<String>) = lines.any { l -> vinHex.chunked(8).any { it in l } || vin in l }
+
+    @Test
+    fun theVinIsReadButNeverLogged() {
+        Simulator.testVin = vin
+        val s = connect(Memory())
+        assertEquals(vin, s.ready().vin)
+        assertTrue(!logsVin(s.traffic.value))
+    }
+
+    @Test
+    fun aVinThatComesTooLateIsNotLoggedEither() {
+        Simulator.testVin = vin
+        Simulator.testVinDelayMs = 5_500 // 0902 gives up after 3 s, the next command waits 1.5 s more
+        val s = connect(Memory())
+        assertEquals(null, s.ready().vin)
+        val seen = LinkedHashSet<String>() // the traffic list only keeps the last 80 lines
+        runBlocking {
+            val end = System.currentTimeMillis() + 4_000
+            while (System.currentTimeMillis() < end) {
+                try { s.at("ATRV") } catch (e: com.dashwise.elm.ObdException) { }
+                seen += s.traffic.value
+            }
+        }
+        assertTrue(seen.toString(), !logsVin(seen))
+        assertTrue("the late reply did arrive: $seen", seen.any { "VIN reply" in it && vin.length * 2 < Regex("\\d+").find(it)!!.value.toInt() })
     }
 
     private fun connect(memory: Memory): ObdSession {

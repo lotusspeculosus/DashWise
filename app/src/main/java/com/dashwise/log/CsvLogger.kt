@@ -59,7 +59,8 @@ class CsvLogger(private val context: Context, private val live: LiveEngine, priv
         // Logs recorded from the simulator get their own prefix so they are never uploaded.
         val prefix = if (com.dashwise.sim.Simulator.active) "sim_" else "log_"
         val file = File(dir(), "$prefix$stamp.csv")
-        live.acquire(TAG, signals.map { it.id })
+        val tag = "$TAG-${file.name}" // its own, so a recording that is still closing can't switch off the next one
+        live.acquire(tag, signals.map { it.id })
         job = scope.launch(Dispatchers.IO) {
             val t0 = System.currentTimeMillis()
             val iso = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSXXX", Locale.ROOT)
@@ -105,8 +106,8 @@ class CsvLogger(private val context: Context, private val live: LiveEngine, priv
             } catch (e: java.io.IOException) {
                 _state.update { it.copy(error = e.message) }
             } finally {
-                live.release(TAG)
-                _state.update { it.copy(recording = false) }
+                live.release(tag)
+                _state.update { if (it.file == file) it.copy(recording = false) else it }
                 refreshFiles()
             }
         }

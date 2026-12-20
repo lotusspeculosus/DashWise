@@ -256,6 +256,14 @@ object Vin {
 
     fun plausible(vin: String?): Boolean = vin != null && valid.matches(vin) && vin.toSet().size > 3
 
+    /** Whether [data] holds 17 characters in a row that look like a VIN. */
+    fun isIn(data: IntArray): Boolean {
+        if (data.size < 17) return false
+        val text = String(CharArray(data.size) { i -> data[i].takeIf { it in 0x20..0x7E }?.toChar() ?: '\u0000' }).uppercase()
+        return IN_TEXT.findAll(text).any { plausible(it.value) }
+    }
+    private val IN_TEXT = Regex("[A-HJ-NPR-Z0-9]{17}")
+
     /** Only the most common European/Asian/US makers; anything else is just "Car". */
     private val makers = mapOf(
         "JS" to "Suzuki", "TSM" to "Suzuki", "MA3" to "Suzuki",

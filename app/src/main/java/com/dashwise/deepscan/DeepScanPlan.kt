@@ -62,9 +62,7 @@ object DeepScanPlan {
         if (data.size > MAX_BYTES) return false
         val text = String(CharArray(data.size) { i -> data[i].takeIf { it in 0x20..0x7E }?.toChar() ?: '\u0000' })
         if (vin != null && vin.length >= 8 && text.contains(vin.takeLast(8), ignoreCase = true)) return false
-        // Any 17 printable characters in a row that look like a VIN.
-        Regex("[A-HJ-NPR-Z0-9]{17}").findAll(text.uppercase()).forEach { if (Vin.plausible(it.value)) return false }
-        return true
+        return !Vin.isIn(data)
     }
 
     const val MAX_BYTES = 128

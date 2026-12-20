@@ -55,6 +55,15 @@ data class CloudConfig(val url: String, val token: String) {
 
 private const val UNEXPECTED = "Unexpected answer from the server. Is the server up to date?"
 
+/** Why a connection failed, in words. Android's own message names the server's address, which is never shown or logged. */
+internal fun reason(e: IOException): String = when (e) {
+    is java.net.UnknownHostException -> "no internet, or the server can't be found"
+    is java.net.SocketTimeoutException -> "no answer in time"
+    is java.net.ConnectException -> "the server can't be reached"
+    is javax.net.ssl.SSLException -> "no secure connection"
+    else -> "the connection broke (${e.javaClass.simpleName})"
+}
+
 class CloudException(message: String, val retryable: Boolean = false, val httpCode: Int = 0) : Exception(message) {
     /** The server no longer accepts this phone's key (signed out elsewhere, account deleted). */
     val signedOut: Boolean get() = httpCode == 401
@@ -113,7 +122,7 @@ class CloudClient(private val config: () -> CloudConfig) {
             conn.inputStream.use { input -> dest.outputStream().use { input.copyTo(it) } }
             dest
         } catch (e: IOException) {
-            throw CloudException("No connection to the server: ${e.message}", retryable = true)
+            throw CloudException("No connection to the server: ${reason(e)}", retryable = true)
         } catch (e: JSONException) {
             throw CloudException(UNEXPECTED)
         } finally {
@@ -135,7 +144,7 @@ class CloudClient(private val config: () -> CloudConfig) {
                 conn.outputStream.use { it.write(body.toString().toByteArray()) }
                 readJson(conn)
             } catch (e: IOException) {
-                throw CloudException("No connection to the server: ${e.message}", retryable = true)
+                throw CloudException("No connection to the server: ${reason(e)}", retryable = true)
             } catch (e: JSONException) {
                 throw CloudException(UNEXPECTED)
             } finally {
@@ -160,7 +169,7 @@ class CloudClient(private val config: () -> CloudConfig) {
                 conn.outputStream.use { it.write(body.toString().toByteArray()) }
                 parse(readJson(conn))
             } catch (e: IOException) {
-                throw CloudException("No connection to the server: ${e.message}", retryable = true)
+                throw CloudException("No connection to the server: ${reason(e)}", retryable = true)
             } catch (e: JSONException) {
                 throw CloudException(UNEXPECTED)
             } finally {
@@ -247,7 +256,7 @@ class CloudClient(private val config: () -> CloudConfig) {
             }
             onProgress(done)
         } catch (e: IOException) {
-            throw CloudException("Download interrupted: ${e.message}", retryable = true)
+            throw CloudException("Download interrupted: ${reason(e)}", retryable = true)
         } finally {
             conn.disconnect()
         }
@@ -294,7 +303,7 @@ class CloudClient(private val config: () -> CloudConfig) {
                 }
                 readJson(conn).getJSONObject("upload").getInt("id")
             } catch (e: IOException) {
-                throw CloudException("Upload interrupted: ${e.message}", retryable = true)
+                throw CloudException("Upload interrupted: ${reason(e)}", retryable = true)
             } catch (e: JSONException) {
                 throw CloudException(UNEXPECTED)
             } finally {
@@ -314,7 +323,7 @@ class CloudClient(private val config: () -> CloudConfig) {
             conn.outputStream.use { it.write(body.toString().toByteArray()) }
             readJson(conn).getJSONObject("analysis").getInt("id")
         } catch (e: IOException) {
-            throw CloudException("No connection to your server: ${e.message}", retryable = true)
+            throw CloudException("No connection to your server: ${reason(e)}", retryable = true)
         } catch (e: JSONException) {
             throw CloudException(UNEXPECTED)
         } finally {
@@ -343,7 +352,7 @@ class CloudClient(private val config: () -> CloudConfig) {
             try {
                 parse(readJson(conn))
             } catch (e: IOException) {
-                throw CloudException("No connection to your server: ${e.message}", retryable = true)
+                throw CloudException("No connection to your server: ${reason(e)}", retryable = true)
             } catch (e: JSONException) {
                 throw CloudException(UNEXPECTED)
             } finally {

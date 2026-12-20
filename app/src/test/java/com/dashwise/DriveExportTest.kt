@@ -112,6 +112,14 @@ class DriveExportTest {
     }
 
     @Test
+    fun theDebugLogOfADrivePastMidnightIsComplete() {
+        val debug = File(dir, "debug_log.txt").apply { writeText("2026-12-19 23:58:00.000 A one\n2026-12-20 00:10:00.000 A two\n2026-12-21 00:10:00.000 A three\n") }
+        val text = export(DriveExport.drives(emptyList(), listOf(trip("2026-12-19T23:50:00", 30, 20.0, null))), listOf(debug)).getValue("debug_log.txt").decodeToString()
+        assertTrue("one" in text && "two" in text)
+        assertFalse("three" in text)
+    }
+
+    @Test
     fun aDeletedLogDoesNotStopTheExport() {
         val a = log("20261219_133944"); val b = log("20261220_130720")
         val drives = DriveExport.drives(listOf(a, b), emptyList())

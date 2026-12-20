@@ -150,16 +150,16 @@ class GarageStore(private val context: Context, private val prefs: Prefs, privat
             known != null -> if (known.id != _activeId.value) {
                 select(known.id)
                 _events.tryEmit(t("Recognised %1\$s", known.name))
-                DebugLog.log("GARAGE", "recognised car ${known.name} by VIN")
+                DebugLog.log("GARAGE", "recognised another car by VIN")
             }
             active.vinKey == null -> {
                 updateActive { it.withVin(vin, prefs.vinSalt) }
-                DebugLog.log("GARAGE", "car recognition set up for ${active.name} (VIN hash only)")
+                DebugLog.log("GARAGE", "car recognition set up (VIN hash only)")
             }
             else -> {
                 val car = add(Vin.defaultName(vin), vin)
                 _events.tryEmit(t("New car: %1\$s. Rename it in Settings → Cars.", car.name))
-                DebugLog.log("GARAGE", "new car profile ${car.name}")
+                DebugLog.log("GARAGE", "new car profile")
             }
         }
     }

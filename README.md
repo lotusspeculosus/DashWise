@@ -73,7 +73,8 @@ warning, and the details of one value.
   make gets them through a downloaded brand profile.
 - **Engine oil temperature on Suzuki engines**, read from the engine's own data block
   (`21 00`), which standard OBD doesn't offer. See [docs/ENGINE_BLOCK.md](docs/ENGINE_BLOCK.md).
-- **Logger**: CSV with one row per poll cycle (the raw engine data block included). Share or delete files.
+- **Logger**: CSV with one row per poll cycle (the raw engine data block included). Export the drives you pick
+  as one zip with an Excel summary, or share and delete files one by one.
 - **Decode tool**: find out what unknown manufacturer values mean. It records them next to standard
   values and suggests what they are. Suggestions stay guesses until you confirm them.
 - **Updates from your own server** (optional): the app downloads new builds by itself and checks the
@@ -177,7 +178,7 @@ Details: [docs/ANDROID_AUTO.md](docs/ANDROID_AUTO.md).
 - the compatibility report JSON
 - the deep scan (which control units it asks, plan coverage, guard, VIN filtering, resume state)
 - every translation file, and that every label shown on screen has a translation
-- the Android Auto screens (template rules, the six values, the 0.25 s update limit, error handling).
+- the Android Auto screens (template rules, the chosen values, the 0.25 s update limit, error handling).
 
 ## Disclaimer
 
