@@ -1,4 +1,4 @@
-# DashWise el – generated, 944/956 strings. Native review welcome.
+# DashWise el – generated, 958/970 strings. Native review welcome.
 No stored trouble codes.	Δεν υπάρχουν αποθηκευμένοι κωδικοί σφαλμάτων.
 Could not read codes: %1$s	Η ανάγνωση των κωδικών απέτυχε: %1$s
 Your car	Το αυτοκίνητό σας
@@ -943,3 +943,17 @@ Left gauge	Αριστερό όργανο
 Right gauge	Δεξί όργανο
 Value %1$s	Τιμή %1$s
 Preview of the dashboard	Προεπισκόπηση του ταμπλό
+Export	Εξαγωγή
+Export drives	Εξαγωγή διαδρομών
+Today	Σήμερα
+Last 7 days	Τελευταίες 7 ημέρες
+This month	Αυτόν τον μήνα
+Everything	Όλα
+Pick dates	Επιλογή ημερομηνιών
+Drives: %1$s · %2$s km · about %3$s MB	Διαδρομές: %1$s · %2$s χλμ. · περίπου %3$s MB
+Add the debug log of these days. Bluetooth addresses, device names and the phone model are removed.	Προσθήκη του αρχείου εντοπισμού σφαλμάτων αυτών των ημερών. Οι διευθύνσεις Bluetooth, τα ονόματα συσκευών και το μοντέλο του τηλεφώνου αφαιρούνται.
+Save to phone	Αποθήκευση στο τηλέφωνο
+No drives in this period	Δεν υπάρχουν διαδρομές σε αυτήν την περίοδο
+You get one zip file: the log of every drive and an Excel file with a summary row per drive.	Λαμβάνετε ένα αρχείο zip: την καταγραφή κάθε διαδρομής και ένα αρχείο Excel με μία γραμμή σύνοψης ανά διαδρομή.
+Exported: %1$s	Έγινε εξαγωγή: %1$s
+Export failed: %1$s	Η εξαγωγή απέτυχε: %1$s

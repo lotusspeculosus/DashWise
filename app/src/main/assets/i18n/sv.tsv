@@ -1,4 +1,4 @@
-# DashWise sv – generated, 944/956 strings. Native review welcome.
+# DashWise sv – generated, 958/970 strings. Native review welcome.
 No stored trouble codes.	Inga sparade felkoder.
 Could not read codes: %1$s	Kunde inte läsa koder: %1$s
 Your car	Din bil
@@ -943,3 +943,17 @@ Left gauge	Vänster mätare
 Right gauge	Höger mätare
 Value %1$s	Värde %1$s
 Preview of the dashboard	Förhandsvisning av instrumentpanelen
+Export	Exportera
+Export drives	Exportera resor
+Today	I dag
+Last 7 days	Senaste 7 dagarna
+This month	Den här månaden
+Everything	Allt
+Pick dates	Välj datum
+Drives: %1$s · %2$s km · about %3$s MB	Resor: %1$s · %2$s km · cirka %3$s MB
+Add the debug log of these days. Bluetooth addresses, device names and the phone model are removed.	Lägg till felsökningsloggen för de här dagarna. Bluetooth-adresser, enhetsnamn och telefonmodellen tas bort.
+Save to phone	Spara på telefonen
+No drives in this period	Inga resor under den här perioden
+You get one zip file: the log of every drive and an Excel file with a summary row per drive.	Du får en zip-fil: loggen för varje resa och en Excel-fil med en sammanfattande rad per resa.
+Exported: %1$s	Exporterat: %1$s
+Export failed: %1$s	Exporten misslyckades: %1$s

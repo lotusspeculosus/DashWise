@@ -1,4 +1,4 @@
-# DashWise hr – generated, 944/956 strings. Native review welcome.
+# DashWise hr – generated, 958/970 strings. Native review welcome.
 No stored trouble codes.	Nema spremljenih kodova grešaka.
 Could not read codes: %1$s	Čitanje kodova nije uspjelo: %1$s
 Your car	Vaš automobil
@@ -943,3 +943,17 @@ Left gauge	Lijevi mjerač
 Right gauge	Desni mjerač
 Value %1$s	Vrijednost %1$s
 Preview of the dashboard	Pretpregled ploče s instrumentima
+Export	Izvezi
+Export drives	Izvoz vožnji
+Today	Danas
+Last 7 days	Posljednjih 7 dana
+This month	Ovaj mjesec
+Everything	Sve
+Pick dates	Odaberi datume
+Drives: %1$s · %2$s km · about %3$s MB	Vožnje: %1$s · %2$s km · oko %3$s MB
+Add the debug log of these days. Bluetooth addresses, device names and the phone model are removed.	Dodaj zapisnik za otklanjanje pogrešaka za te dane. Bluetooth adrese, nazivi uređaja i model telefona uklanjaju se.
+Save to phone	Spremi na telefon
+No drives in this period	Nema vožnji u tom razdoblju
+You get one zip file: the log of every drive and an Excel file with a summary row per drive.	Dobivate jednu zip datoteku: zapis svake vožnje i Excel datoteku sa sažetim retkom za svaku vožnju.
+Exported: %1$s	Izvezeno: %1$s
+Export failed: %1$s	Izvoz nije uspio: %1$s

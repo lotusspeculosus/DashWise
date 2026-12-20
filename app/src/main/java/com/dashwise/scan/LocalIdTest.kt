@@ -27,7 +27,7 @@ class LocalIdTest(
     private val session: ObdSession,
     private val live: LiveEngine,
     private val scope: CoroutineScope,
-    /** Folder for the test's own log file (the normal debug log rolls over at 2 MB). */
+    /** Folder for the test's own log file (the normal debug log rolls over at 4 MB). */
     private val dir: java.io.File?,
 ) {
     data class State(val running: Boolean = false, val sample: Int = 0, val total: Int = 0, val last: String? = null)

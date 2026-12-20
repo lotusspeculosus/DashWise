@@ -1,4 +1,4 @@
-# DashWise nl – generated, 944/956 strings. Native review welcome.
+# DashWise nl – generated, 958/970 strings. Native review welcome.
 No stored trouble codes.	Geen opgeslagen foutcodes.
 Could not read codes: %1$s	Kon codes niet lezen: %1$s
 Your car	Je auto
@@ -943,3 +943,17 @@ Left gauge	Linkermeter
 Right gauge	Rechtermeter
 Value %1$s	Waarde %1$s
 Preview of the dashboard	Voorbeeld van het dashboard
+Export	Exporteren
+Export drives	Ritten exporteren
+Today	Vandaag
+Last 7 days	Laatste 7 dagen
+This month	Deze maand
+Everything	Alles
+Pick dates	Datums kiezen
+Drives: %1$s · %2$s km · about %3$s MB	Ritten: %1$s · %2$s km · ongeveer %3$s MB
+Add the debug log of these days. Bluetooth addresses, device names and the phone model are removed.	Voeg het debuglogboek van deze dagen toe. Bluetooth-adressen, apparaatnamen en het telefoonmodel worden verwijderd.
+Save to phone	Opslaan op telefoon
+No drives in this period	Geen ritten in deze periode
+You get one zip file: the log of every drive and an Excel file with a summary row per drive.	Je krijgt één zipbestand: het logboek van elke rit en een Excel-bestand met een samenvatting per rit.
+Exported: %1$s	Geëxporteerd: %1$s
+Export failed: %1$s	Exporteren mislukt: %1$s

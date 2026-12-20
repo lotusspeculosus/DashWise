@@ -2,6 +2,24 @@
 
 All notable changes to DashWise. Newest first.
 
+## 1.2.8 – 2026-12-20
+
+### New
+- **Export drives** (Logger → Export): the last drive, today, the last 7 days, this month, dates you
+  pick, or everything; untick the drives you don't want. You get one zip with the logs and an Excel
+  file with a summary row per drive, saved on the phone or shared. The debug log can be added.
+- Saved logs are grouped by day and show the time, distance and duration of the drive.
+
+### Changed
+- **Rpm and speed update about twice as often** (about every 0.5 s instead of 1.1 s) while boost keeps
+  its pace of about 5 times a second. Values that are only on the phone's own screen are read less
+  often while the app is not open there.
+- The debug log keeps about 4 hours of driving instead of 40 minutes: a command and its answer share
+  one line, and up to 16 MB is kept.
+
+### Fixed
+- The warm-up time of a drive was missing when the app connected with the engine already running.
+
 ## 1.2.7 – 2026-12-18
 
 ### New

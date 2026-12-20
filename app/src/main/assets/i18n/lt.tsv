@@ -1,4 +1,4 @@
-# DashWise lt – generated, 944/956 strings. Native review welcome.
+# DashWise lt – generated, 958/970 strings. Native review welcome.
 No stored trouble codes.	Išsaugotų klaidų kodų nėra.
 Could not read codes: %1$s	Nepavyko nuskaityti kodų: %1$s
 Your car	Jūsų automobilis
@@ -943,3 +943,17 @@ Left gauge	Kairysis matuoklis
 Right gauge	Dešinysis matuoklis
 Value %1$s	%1$s vertė
 Preview of the dashboard	Prietaisų skydelio peržiūra
+Export	Eksportuoti
+Export drives	Eksportuoti keliones
+Today	Šiandien
+Last 7 days	Pastarosios 7 dienos
+This month	Šis mėnuo
+Everything	Viskas
+Pick dates	Pasirinkti datas
+Drives: %1$s · %2$s km · about %3$s MB	Kelionės: %1$s · %2$s km · apie %3$s MB
+Add the debug log of these days. Bluetooth addresses, device names and the phone model are removed.	Pridėti šių dienų derinimo žurnalą. „Bluetooth“ adresai, įrenginių pavadinimai ir telefono modelis pašalinami.
+Save to phone	Išsaugoti telefone
+No drives in this period	Šiuo laikotarpiu kelionių nėra
+You get one zip file: the log of every drive and an Excel file with a summary row per drive.	Gausite vieną zip failą: kiekvienos kelionės žurnalą ir „Excel“ failą su suvestinės eilute kiekvienai kelionei.
+Exported: %1$s	Eksportuota: %1$s
+Export failed: %1$s	Eksportuoti nepavyko: %1$s

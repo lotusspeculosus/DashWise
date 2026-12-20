@@ -1,4 +1,4 @@
-# DashWise da – generated, 944/956 strings. Native review welcome.
+# DashWise da – generated, 958/970 strings. Native review welcome.
 No stored trouble codes.	Ingen gemte fejlkoder.
 Could not read codes: %1$s	Kunne ikke læse koder: %1$s
 Your car	Din bil
@@ -943,3 +943,17 @@ Left gauge	Venstre måler
 Right gauge	Højre måler
 Value %1$s	Værdi %1$s
 Preview of the dashboard	Forhåndsvisning af instrumentbrættet
+Export	Eksportér
+Export drives	Eksportér ture
+Today	I dag
+Last 7 days	Seneste 7 dage
+This month	Denne måned
+Everything	Alt
+Pick dates	Vælg datoer
+Drives: %1$s · %2$s km · about %3$s MB	Ture: %1$s · %2$s km · ca. %3$s MB
+Add the debug log of these days. Bluetooth addresses, device names and the phone model are removed.	Tilføj fejlfindingsloggen for disse dage. Bluetooth-adresser, enhedsnavne og telefonmodellen fjernes.
+Save to phone	Gem på telefonen
+No drives in this period	Ingen ture i denne periode
+You get one zip file: the log of every drive and an Excel file with a summary row per drive.	Du får én zip-fil: loggen for hver tur og en Excel-fil med en oversigtslinje pr. tur.
+Exported: %1$s	Eksporteret: %1$s
+Export failed: %1$s	Eksporten mislykkedes: %1$s

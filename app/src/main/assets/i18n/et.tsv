@@ -1,4 +1,4 @@
-# DashWise et – generated, 944/956 strings. Native review welcome.
+# DashWise et – generated, 958/970 strings. Native review welcome.
 No stored trouble codes.	Salvestatud veakoode pole.
 Could not read codes: %1$s	Koodide lugemine ebaõnnestus: %1$s
 Your car	Sinu auto
@@ -943,3 +943,17 @@ Left gauge	Vasak näidik
 Right gauge	Parem näidik
 Value %1$s	Väärtus %1$s
 Preview of the dashboard	Armatuuri eelvaade
+Export	Ekspordi
+Export drives	Ekspordi sõidud
+Today	Täna
+Last 7 days	Viimased 7 päeva
+This month	See kuu
+Everything	Kõik
+Pick dates	Vali kuupäevad
+Drives: %1$s · %2$s km · about %3$s MB	Sõidud: %1$s · %2$s km · umbes %3$s MB
+Add the debug log of these days. Bluetooth addresses, device names and the phone model are removed.	Lisa nende päevade silumislogi. Bluetoothi aadressid, seadmete nimed ja telefoni mudel eemaldatakse.
+Save to phone	Salvesta telefoni
+No drives in this period	Sel perioodil sõite pole
+You get one zip file: the log of every drive and an Excel file with a summary row per drive.	Saad ühe zip-faili: iga sõidu logi ja Exceli faili, kus iga sõidu kohta on kokkuvõttev rida.
+Exported: %1$s	Eksporditud: %1$s
+Export failed: %1$s	Eksport ebaõnnestus: %1$s

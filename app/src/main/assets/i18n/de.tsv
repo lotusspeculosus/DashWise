@@ -1,4 +1,4 @@
-# DashWise de – generated, 944/956 strings. Native review welcome.
+# DashWise de – generated, 958/970 strings. Native review welcome.
 No stored trouble codes.	Keine gespeicherten Fehlercodes.
 Could not read codes: %1$s	Codes konnten nicht gelesen werden: %1$s
 Your car	Dein Auto
@@ -943,3 +943,17 @@ Left gauge	Linke Anzeige
 Right gauge	Rechte Anzeige
 Value %1$s	Wert %1$s
 Preview of the dashboard	Vorschau des Armaturenbretts
+Export	Exportieren
+Export drives	Fahrten exportieren
+Today	Heute
+Last 7 days	Letzte 7 Tage
+This month	Dieser Monat
+Everything	Alles
+Pick dates	Zeitraum wählen
+Drives: %1$s · %2$s km · about %3$s MB	Fahrten: %1$s · %2$s km · etwa %3$s MB
+Add the debug log of these days. Bluetooth addresses, device names and the phone model are removed.	Debug-Protokoll dieser Tage hinzufügen. Bluetooth-Adressen, Gerätenamen und das Telefonmodell werden entfernt.
+Save to phone	Auf dem Telefon speichern
+No drives in this period	Keine Fahrten in diesem Zeitraum
+You get one zip file: the log of every drive and an Excel file with a summary row per drive.	Du bekommst eine Zip-Datei: das Protokoll jeder Fahrt und eine Excel-Datei mit einer Übersichtszeile pro Fahrt.
+Exported: %1$s	Exportiert: %1$s
+Export failed: %1$s	Export fehlgeschlagen: %1$s

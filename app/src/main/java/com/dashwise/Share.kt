@@ -21,7 +21,11 @@ object Share {
         } else {
             Intent(Intent.ACTION_SEND_MULTIPLE).putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(uris))
         }
-        send.type = if (files.all { it.extension == "csv" }) "text/csv" else "text/plain"
+        send.type = when {
+            files.all { it.extension == "csv" } -> "text/csv"
+            files.all { it.extension == "zip" } -> "application/zip"
+            else -> "text/plain"
+        }
         send.putExtra(Intent.EXTRA_SUBJECT, title)
         send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         val clip = ClipData.newRawUri(title, uris[0])

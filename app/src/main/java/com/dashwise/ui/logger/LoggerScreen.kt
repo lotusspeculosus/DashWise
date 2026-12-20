@@ -78,8 +78,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.io.File
-import java.text.DateFormat
-import java.util.Date
 
 class LoggerViewModel(app: Application) : AndroidViewModel(app) {
     private val c = container
@@ -125,6 +123,10 @@ fun LoggerScreen(vm: LoggerViewModel = viewModel()) {
     val locked = LocalDriving.current
     val driveVm: DriveViewModel = viewModel()
     var rightTab by rememberSaveable { mutableIntStateOf(0) }
+    val exportVm: ExportViewModel = viewModel()
+    val drives by exportVm.drives.collectAsStateWithLifecycle()
+    var exporting by rememberSaveable { mutableStateOf(false) }
+    if (exporting) ExportDialog({ exporting = false }, exportVm)
     askFile?.let { f ->
         AskClaudeDialog(t("Logger CSV"), listOf(f to "log"), onDismiss = { askFile = null }, vm = cloudVm)
     }
@@ -191,15 +193,25 @@ fun LoggerScreen(vm: LoggerViewModel = viewModel()) {
             modifier = paneModifier,
             title = if (rightTab == 0) "Trips" else t("Saved logs"),
             subtitle = if (rightTab == 0) t("Recorded automatically with the engine") else t("Share to Drive, e-mail, Files …"),
-            trailing = { Segmented(listOf("Trips", "Logs"), rightTab, { rightTab = it }) },
+            trailing = {
+                Segmented(listOf("Trips", "Logs"), rightTab, { rightTab = it })
+                SmallTextButton(t("Export"), { exporting = true }, enabled = !locked && drives.isNotEmpty())
+            },
         ) {
             if (rightTab == 0) {
                 TripsList(driveVm, locked)
             } else if (files.isEmpty()) {
                 EmptyState(t("No logs yet"), t("Start a recording and it will appear here."))
             } else {
+                val byDay = remember(drives, files) {
+                    val present = files.toSet()
+                    drives.filter { it.file in present }.distinctBy { it.file }.groupBy { it.day() }
+                }
                 LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    items(files, key = { it.absolutePath }) { f ->
+                    byDay.forEach { (day, list) ->
+                    item(key = day.toString()) { DayHeader(day) }
+                    items(list, key = { it.key }) { d ->
+                        val f = d.file ?: return@items
                         Column(
                             Modifier
                                 .fillMaxWidth()
@@ -211,11 +223,11 @@ fun LoggerScreen(vm: LoggerViewModel = viewModel()) {
                             val active = state.recording && state.file == f
                             Column {
                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    Text(f.name, style = MaterialTheme.typography.titleSmall)
+                                    Text(driveTitle(d), style = MaterialTheme.typography.titleSmall)
                                     UploadBadge(cloudItems[f.absolutePath])
                                 }
                                 Text(
-                                    t("%1\$s · %2\$s KB", DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(f.lastModified())), f.length() / 1024),
+                                    t("%1\$s · %2\$s KB", f.name, f.length() / 1024),
                                     style = MaterialTheme.typography.bodySmall, color = Palette.TextDim,
                                 )
                             }
@@ -230,6 +242,7 @@ fun LoggerScreen(vm: LoggerViewModel = viewModel()) {
                                 SmallTextButton(t("Delete"), { vm.delete(f) }, color = Palette.Alarm, enabled = !(state.recording && state.file == f) && !locked)
                             }
                         }
+                    }
                     }
                 }
             }

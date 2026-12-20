@@ -1,4 +1,4 @@
-# DashWise mt – generated, 944/956 strings. Native review welcome.
+# DashWise mt – generated, 958/970 strings. Native review welcome.
 No stored trouble codes.	M’hemm l-ebda kodiċi tal-iżbalji maħżun.
 Could not read codes: %1$s	Il-qari tal-kodiċijiet falla: %1$s
 Your car	Il-karozza tiegħek
@@ -943,3 +943,17 @@ Left gauge	Gauge tax-xellug
 Right gauge	Gauge tal-lemin
 Value %1$s	Valur %1$s
 Preview of the dashboard	Previżjoni tad-dashboard
+Export	Esporta
+Export drives	Esporta l-vjaġġi
+Today	Illum
+Last 7 days	L-aħħar 7 ijiem
+This month	Dan ix-xahar
+Everything	Kollox
+Pick dates	Agħżel id-dati
+Drives: %1$s · %2$s km · about %3$s MB	Vjaġġi: %1$s · %2$s km · madwar %3$s MB
+Add the debug log of these days. Bluetooth addresses, device names and the phone model are removed.	Żid il-log tad-debugging ta' dawn il-jiem. L-indirizzi tal-Bluetooth, l-ismijiet tal-apparati u l-mudell tat-telefown jitneħħew.
+Save to phone	Issejvja fuq it-telefown
+No drives in this period	M'hemm l-ebda vjaġġ f'dan il-perjodu
+You get one zip file: the log of every drive and an Excel file with a summary row per drive.	Tirċievi fajl zip wieħed: il-log ta' kull vjaġġ u fajl Excel b'ringiela ta' sommarju għal kull vjaġġ.
+Exported: %1$s	Esportat: %1$s
+Export failed: %1$s	L-esportazzjoni falliet: %1$s

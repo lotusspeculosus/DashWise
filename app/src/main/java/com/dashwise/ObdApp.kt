@@ -198,7 +198,7 @@ class AppContainer(val app: Application) {
         scope.launch {
             kotlinx.coroutines.flow.combine(layouts.layouts, layouts.current) { all, cur -> all[cur].orEmpty().map { it.signalId } }
                 .distinctUntilChanged()
-                .collect { live.setWanted("layout", it) }
+                .collect { live.setWanted(com.dashwise.obd.PollPlan.SCREEN, it) }
         }
         // Android Auto: the values on the car screen (only in builds with Android Auto).
         if (BuildConfig.ENABLE_ANDROID_AUTO) scope.launch {

@@ -1,4 +1,4 @@
-# DashWise sk – generated, 944/956 strings. Native review welcome.
+# DashWise sk – generated, 958/970 strings. Native review welcome.
 No stored trouble codes.	Žiadne uložené chybové kódy.
 Could not read codes: %1$s	Načítanie kódov zlyhalo: %1$s
 Your car	Vaše auto
@@ -943,3 +943,17 @@ Left gauge	Ľavý ukazovateľ
 Right gauge	Pravý ukazovateľ
 Value %1$s	Hodnota č. %1$s
 Preview of the dashboard	Ukážka prístrojovej dosky
+Export	Exportovať
+Export drives	Export jázd
+Today	Dnes
+Last 7 days	Posledných 7 dní
+This month	Tento mesiac
+Everything	Všetko
+Pick dates	Vybrať dátumy
+Drives: %1$s · %2$s km · about %3$s MB	Jazdy: %1$s · %2$s km · asi %3$s MB
+Add the debug log of these days. Bluetooth addresses, device names and the phone model are removed.	Pridať ladiaci protokol z týchto dní. Adresy Bluetooth, názvy zariadení a model telefónu sa odstránia.
+Save to phone	Uložiť do telefónu
+No drives in this period	V tomto období nie sú žiadne jazdy
+You get one zip file: the log of every drive and an Excel file with a summary row per drive.	Získate jeden súbor zip: záznam každej jazdy a súbor Excel so súhrnným riadkom pre každú jazdu.
+Exported: %1$s	Exportované: %1$s
+Export failed: %1$s	Export zlyhal: %1$s

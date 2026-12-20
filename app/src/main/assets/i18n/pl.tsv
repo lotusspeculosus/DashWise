@@ -1,4 +1,4 @@
-# DashWise pl – generated, 944/956 strings. Native review welcome.
+# DashWise pl – generated, 958/970 strings. Native review welcome.
 No stored trouble codes.	Brak zapisanych kodów błędów.
 Could not read codes: %1$s	Nie udało się odczytać kodów: %1$s
 Your car	Twój samochód
@@ -943,3 +943,17 @@ Left gauge	Lewy wskaźnik
 Right gauge	Prawy wskaźnik
 Value %1$s	Wartość %1$s
 Preview of the dashboard	Podgląd deski rozdzielczej
+Export	Eksportuj
+Export drives	Eksport przejazdów
+Today	Dzisiaj
+Last 7 days	Ostatnie 7 dni
+This month	Ten miesiąc
+Everything	Wszystko
+Pick dates	Wybierz daty
+Drives: %1$s · %2$s km · about %3$s MB	Przejazdy: %1$s · %2$s km · około %3$s MB
+Add the debug log of these days. Bluetooth addresses, device names and the phone model are removed.	Dodaj dziennik debugowania z tych dni. Adresy Bluetooth, nazwy urządzeń i model telefonu są usuwane.
+Save to phone	Zapisz w telefonie
+No drives in this period	Brak przejazdów w tym okresie
+You get one zip file: the log of every drive and an Excel file with a summary row per drive.	Otrzymasz jeden plik zip: dziennik każdego przejazdu oraz plik Excel z wierszem podsumowania dla każdego przejazdu.
+Exported: %1$s	Wyeksportowano: %1$s
+Export failed: %1$s	Eksport nie powiódł się: %1$s

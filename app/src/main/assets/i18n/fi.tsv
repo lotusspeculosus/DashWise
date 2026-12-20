@@ -1,4 +1,4 @@
-# DashWise fi – generated, 944/956 strings. Native review welcome.
+# DashWise fi – generated, 958/970 strings. Native review welcome.
 No stored trouble codes.	Ei tallennettuja vikakoodeja.
 Could not read codes: %1$s	Koodien lukeminen epäonnistui: %1$s
 Your car	Autosi
@@ -943,3 +943,17 @@ Left gauge	Vasen mittari
 Right gauge	Oikea mittari
 Value %1$s	Arvo %1$s
 Preview of the dashboard	Mittariston esikatselu
+Export	Vie
+Export drives	Vie ajot
+Today	Tänään
+Last 7 days	Viimeiset 7 päivää
+This month	Tämä kuukausi
+Everything	Kaikki
+Pick dates	Valitse päivät
+Drives: %1$s · %2$s km · about %3$s MB	Ajot: %1$s · %2$s km · noin %3$s Mt
+Add the debug log of these days. Bluetooth addresses, device names and the phone model are removed.	Lisää näiden päivien virheenkorjausloki. Bluetooth-osoitteet, laitteiden nimet ja puhelimen malli poistetaan.
+Save to phone	Tallenna puhelimeen
+No drives in this period	Ei ajoja tällä ajanjaksolla
+You get one zip file: the log of every drive and an Excel file with a summary row per drive.	Saat yhden zip-tiedoston: jokaisen ajon lokin ja Excel-tiedoston, jossa on yhteenvetorivi ajoa kohden.
+Exported: %1$s	Viety: %1$s
+Export failed: %1$s	Vienti epäonnistui: %1$s

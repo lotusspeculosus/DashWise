@@ -1,4 +1,4 @@
-# DashWise bg – generated, 944/956 strings. Native review welcome.
+# DashWise bg – generated, 958/970 strings. Native review welcome.
 No stored trouble codes.	Няма запаметени кодове за грешки.
 Could not read codes: %1$s	Неуспешно четене на кодовете: %1$s
 Your car	Вашата кола
@@ -943,3 +943,17 @@ Left gauge	Ляв уред
 Right gauge	Десен уред
 Value %1$s	Стойност %1$s
 Preview of the dashboard	Преглед на таблото
+Export	Експорт
+Export drives	Експорт на пътувания
+Today	Днес
+Last 7 days	Последните 7 дни
+This month	Този месец
+Everything	Всичко
+Pick dates	Избор на дати
+Drives: %1$s · %2$s km · about %3$s MB	Пътувания: %1$s · %2$s км · около %3$s MB
+Add the debug log of these days. Bluetooth addresses, device names and the phone model are removed.	Добавяне на журнала за грешки за тези дни. Bluetooth адресите, имената на устройствата и моделът на телефона се премахват.
+Save to phone	Запазване в телефона
+No drives in this period	Няма пътувания в този период
+You get one zip file: the log of every drive and an Excel file with a summary row per drive.	Получавате един zip файл: записа на всяко пътуване и Excel файл с обобщен ред за всяко пътуване.
+Exported: %1$s	Експортирано: %1$s
+Export failed: %1$s	Експортът не бе успешен: %1$s

@@ -103,15 +103,17 @@ class FeedbackViewModel(app: Application) : AndroidViewModel(app) {
 
     /** The last ~250 kB of the debug log with Bluetooth addresses, device names, phone model and VIN removed. */
     private fun scrubbedLog(): String? {
-        val lines = DebugLog.filesForSharing().flatMap { it.readLines() }
-        if (lines.isEmpty()) return null
-        val out = StringBuilder()
-        for (line in lines.asReversed()) {
-            val s = PrivacyScrubber.scrubLine(line)
-            if (out.length + s.length > 250_000) break
-            out.insert(0, s + "\n")
+        val kept = ArrayDeque<String>()
+        var length = 0
+        files@ for (file in DebugLog.filesForSharing().asReversed()) { // newest first: older ones are rarely needed
+            for (line in file.readLines().asReversed()) {
+                val s = PrivacyScrubber.scrubLine(line)
+                if (length + s.length > 250_000) break@files
+                kept.addFirst(s)
+                length += s.length + 1
+            }
         }
-        return out.toString()
+        return if (kept.isEmpty()) null else kept.joinToString("\n", postfix = "\n")
     }
 }
 

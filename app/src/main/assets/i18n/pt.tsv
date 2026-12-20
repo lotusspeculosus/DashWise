@@ -1,4 +1,4 @@
-# DashWise pt – generated, 944/956 strings. Native review welcome.
+# DashWise pt – generated, 958/970 strings. Native review welcome.
 No stored trouble codes.	Não há códigos de avaria guardados.
 Could not read codes: %1$s	Não foi possível ler os códigos: %1$s
 Your car	O seu carro
@@ -943,3 +943,17 @@ Left gauge	Indicador esquerdo
 Right gauge	Indicador direito
 Value %1$s	Valor %1$s
 Preview of the dashboard	Pré-visualização do painel
+Export	Exportar
+Export drives	Exportar viagens
+Today	Hoje
+Last 7 days	Últimos 7 dias
+This month	Este mês
+Everything	Tudo
+Pick dates	Escolher datas
+Drives: %1$s · %2$s km · about %3$s MB	Viagens: %1$s · %2$s km · cerca de %3$s MB
+Add the debug log of these days. Bluetooth addresses, device names and the phone model are removed.	Adicionar o registo de depuração destes dias. Os endereços Bluetooth, os nomes dos dispositivos e o modelo do telemóvel são removidos.
+Save to phone	Guardar no telemóvel
+No drives in this period	Nenhuma viagem neste período
+You get one zip file: the log of every drive and an Excel file with a summary row per drive.	Recebe um ficheiro zip: o registo de cada viagem e um ficheiro Excel com uma linha de resumo por viagem.
+Exported: %1$s	Exportado: %1$s
+Export failed: %1$s	A exportação falhou: %1$s

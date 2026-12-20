@@ -29,7 +29,8 @@ import kotlinx.coroutines.sync.withLock
  *
  * Only signals somebody asked for are read ([setWanted] / [acquire] with ids), plus a few the driving
  * features always need. That keeps the cycle fast even though the catalog has ~60 values.
- * Fast signals are read every cycle, slow ones (temperatures, LTFT, baro, battery) every 5th.
+ * Fast signals are read every cycle, slow ones (temperatures, LTFT, baro, battery) every 5th. Boost,
+ * rpm and speed are read in between, see [PollPlan].
  */
 class LiveEngine(private val session: ObdSession, scope: CoroutineScope) {
 
@@ -137,11 +138,15 @@ class LiveEngine(private val session: ObdSession, scope: CoroutineScope) {
     @Volatile private var focus: Set<String>? = null
 
     /**
-     * Boost first: MAP is read again whenever [PRIORITY_MS] passed, between the other values, so
-     * boost moves about 5× a second instead of once per cycle (~1.5×); the others get a little
-     * slower. Only the order changes – the same service 01 requests as always.
+     * Boost first: MAP is read again whenever [PollPlan.PRIORITY_MS] passed, between the other values, so
+     * boost moves about 5× a second instead of once per cycle (~1.5×). Rpm and speed follow about
+     * twice a second; the others get a little slower. Only the order changes – the same service 01
+     * requests as always.
      */
     @Volatile var boostFirst: Boolean = true
+
+    /** The app is on the phone's screen. If not, values only shown there are read less often. */
+    @Volatile var screenVisible: Boolean = false
 
     fun setFocus(ids: Set<String>?) {
         focus = ids
@@ -240,6 +245,7 @@ class LiveEngine(private val session: ObdSession, scope: CoroutineScope) {
         rebuildAvailable()
         detectSupported() // every connection: cheap (3 requests) and catches a different car/adapter
         var cycle = 0
+        val plan = PollPlan()
         while (currentCoroutineContext().isActive) {
             val started = SystemClock.elapsedRealtime()
             val slowTurn = cycle % 5 == 0
@@ -247,23 +253,44 @@ class LiveEngine(private val session: ObdSession, scope: CoroutineScope) {
             val priority = if (boostFirst && focus == null && Signals.BOOST.id in ids) {
                 _available.value.firstOrNull { it.id == Signals.MAP.id && it.kind == Kind.PID }
             } else null
-            var lastPriority = 0L
+            val gauges = if (priority == null) emptyList() else _available.value.filter { it.id in GAUGES && it.kind == Kind.PID }
+            val gaugeIds = gauges.map { it.id }
+            val background = if (focus == null) PollPlan.background(wanted.value, ESSENTIALS, screenVisible) else emptySet()
+            var inBackground = 0
+            var reads = 0
             suspend fun readPriority() {
                 val p = priority ?: return
                 read(p)
                 updateBoost()
-                lastPriority = SystemClock.elapsedRealtime()
+                plan.read(p.id, SystemClock.elapsedRealtime())
+                reads++
             }
-            readPriority()
+            suspend fun readPriorityIfDue() {
+                if (priority != null && plan.due(priority.id, SystemClock.elapsedRealtime(), PollPlan.PRIORITY_MS)) readPriority()
+            }
+            /** Boost when it is due and at most one gauge value, so the others keep moving on any adapter. */
+            suspend fun readBetween() {
+                readPriorityIfDue()
+                val id = plan.gaugeDue(gaugeIds, SystemClock.elapsedRealtime(), _cycleMs.value) ?: return
+                read(gauges.first { it.id == id })
+                plan.read(id, SystemClock.elapsedRealtime())
+                reads++
+                readPriorityIfDue()
+            }
+            readBetween()
             for (signal in _available.value) {
                 if (signal.kind == Kind.BOOST || signal.kind == Kind.CALC) continue
                 if (signal.kind != Kind.DID && signal.id !in ids) continue
                 if (focus != null && signal.kind == Kind.DID) continue
                 if (!signal.fast && !slowTurn && signal.kind != Kind.LOCAL) continue // LOCAL paces itself
-                if (signal === priority) continue // read between the others
+                if (signal === priority || signal in gauges) continue // read between the others
+                // Not visible anywhere: take turns, so every cycle stays about as long.
+                if (signal.fast && signal.id in background && (cycle + inBackground++) % PollPlan.BACKGROUND_EVERY != 0) continue
                 read(signal)
-                if (priority != null && SystemClock.elapsedRealtime() - lastPriority >= PRIORITY_MS) readPriority()
+                if (signal.kind != Kind.LOCAL) reads++ // usually from the cache, not a request
+                readBetween()
             }
+            if (reads == 0) readPriority() // nothing else to read: boost sets the pace
             updateBoost()
             updateFuel()
             val values = _readings.value.mapValues { it.value.value }
@@ -422,8 +449,8 @@ class LiveEngine(private val session: ObdSession, scope: CoroutineScope) {
 
         /** How often the 21 00 engine block is read (oil temperature changes ≤ 1 °C per 2 s). */
         const val LOCAL_INTERVAL_MS = 2_000L
-        /** Boost first: MAP again after this long (two other values at ~60 ms each). */
-        const val PRIORITY_MS = 110L
+        /** Read between the others, about twice a second. */
+        private val GAUGES = setOf("rpm", "speed")
 
         private val VOLTS = Regex("(\\d+(?:\\.\\d+)?)\\s*V")
         fun parseVolts(raw: String): Double? = VOLTS.find(raw)?.groupValues?.get(1)?.toDoubleOrNull()

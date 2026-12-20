@@ -18,11 +18,12 @@ import java.util.concurrent.TimeUnit
  * logger and recorder events, and crashes with stack traces.
  *
  * Written on its own thread to Android/data/com.dashwise/files/debug/debug_log.txt, flushed at
- * least once a second and immediately on a crash. When it passes 2 MB it is renamed to
- * debug_log.1.txt (the previous .1 is dropped), so at most ~4 MB is kept.
+ * least once a second and immediately on a crash. When it passes 4 MB it becomes debug_log.1.txt,
+ * .1 becomes .2 and so on; with [OLD_FILES] old ones at most ~16 MB is kept, about 4 hours of driving.
  */
 object DebugLog {
-    private const val MAX_BYTES = 2_000_000L
+    private const val MAX_BYTES = 4_000_000L
+    private const val OLD_FILES = 3
     private const val TAG = "DebugLog"
 
     private val executor = Executors.newSingleThreadScheduledExecutor { r -> Thread(r, "DebugLog").apply { isDaemon = true } }
@@ -32,6 +33,7 @@ object DebugLog {
     private var writer: BufferedWriter? = null
     private var size = 0L
     private var flushScheduled = false // only touched on the executor thread
+    private val elm = ElmLines()       // only touched on the executor thread
 
     fun init(context: Context) {
         dir = File(context.getExternalFilesDir(null), "debug").apply { mkdirs() }
@@ -86,19 +88,22 @@ object DebugLog {
 
     /** Flushes and returns the log files, oldest first. Call off the main thread. */
     fun filesForSharing(): List<File> {
-        runAndWait { writer?.flush() }
-        return listOfNotNull(old(), current()).filter { it.exists() && it.length() > 0 }
+        runAndWait {
+            elm.takeWaiting()?.let { writeLine(it) }
+            writer?.flush()
+        }
+        return files().filter { it.exists() && it.length() > 0 }
     }
 
     /** Total size of the log files in bytes. */
-    fun sizeBytes(): Long = listOfNotNull(old(), current()).filter { it.exists() }.sumOf { it.length() }
+    fun sizeBytes(): Long = files().filter { it.exists() }.sumOf { it.length() }
 
     fun clear() {
         runAndWait {
             writer?.close()
             writer = null
-            current()?.delete()
-            old()?.delete()
+            elm.takeWaiting()
+            files().forEach { it.delete() }
             size = 0
         }
         log("APP", "log cleared")
@@ -119,12 +124,16 @@ object DebugLog {
     }
 
     private fun current(): File? = dir?.let { File(it, "debug_log.txt") }
-    private fun old(): File? = dir?.let { File(it, "debug_log.1.txt") }
+    private fun old(n: Int): File? = dir?.let { File(it, "debug_log.$n.txt") }
+    /** Oldest first. */
+    private fun files(): List<File> = (OLD_FILES downTo 1).mapNotNull { old(it) } + listOfNotNull(current())
 
-    private fun write(time: Long, tag: String, message: String) {
+    private fun write(time: Long, tag: String, message: String) = elm.add(time, tag, message).forEach { writeLine(it) }
+
+    private fun writeLine(l: ElmLines.Line) {
         try {
             val w = writer ?: open() ?: return
-            val line = "${timeFormat.format(Date(time))} ${tag.padEnd(7)} $message\n"
+            val line = "${timeFormat.format(Date(l.time))} ${l.tag.padEnd(7)} ${l.message}\n"
             w.write(line)
             size += line.length
             if (size > MAX_BYTES) {
@@ -156,8 +165,9 @@ object DebugLog {
     private fun rotate() {
         writer?.close()
         writer = null
-        old()?.delete()
-        current()?.renameTo(old()!!)
+        old(OLD_FILES)?.delete()
+        for (n in OLD_FILES - 1 downTo 1) old(n)?.takeIf { it.exists() }?.renameTo(old(n + 1)!!)
+        current()?.renameTo(old(1)!!)
         size = 0
     }
 }

@@ -1,4 +1,4 @@
-# DashWise hu – generated, 944/956 strings. Native review welcome.
+# DashWise hu – generated, 958/970 strings. Native review welcome.
 No stored trouble codes.	Nincs tárolt hibakód.
 Could not read codes: %1$s	A kódok olvasása sikertelen: %1$s
 Your car	Az autód
@@ -943,3 +943,17 @@ Left gauge	Bal műszer
 Right gauge	Jobb műszer
 Value %1$s	%1$s. érték
 Preview of the dashboard	A műszerfal előnézete
+Export	Exportálás
+Export drives	Utak exportálása
+Today	Ma
+Last 7 days	Utolsó 7 nap
+This month	Ez a hónap
+Everything	Minden
+Pick dates	Dátumok kiválasztása
+Drives: %1$s · %2$s km · about %3$s MB	Utak: %1$s · %2$s km · kb. %3$s MB
+Add the debug log of these days. Bluetooth addresses, device names and the phone model are removed.	A napok hibakeresési naplójának hozzáadása. A Bluetooth-címek, az eszköznevek és a telefon típusa törlődik belőle.
+Save to phone	Mentés a telefonra
+No drives in this period	Nincs út ebben az időszakban
+You get one zip file: the log of every drive and an Excel file with a summary row per drive.	Egyetlen zip fájlt kapsz: minden út naplóját és egy Excel-fájlt, utanként egy összefoglaló sorral.
+Exported: %1$s	Exportálva: %1$s
+Export failed: %1$s	Az exportálás nem sikerült: %1$s

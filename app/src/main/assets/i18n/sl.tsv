@@ -1,4 +1,4 @@
-# DashWise sl – generated, 944/956 strings. Native review welcome.
+# DashWise sl – generated, 958/970 strings. Native review welcome.
 No stored trouble codes.	Ni shranjenih kod napak.
 Could not read codes: %1$s	Branje kod ni uspelo: %1$s
 Your car	Vaš avto
@@ -943,3 +943,17 @@ Left gauge	Levi merilnik
 Right gauge	Desni merilnik
 Value %1$s	Vrednost %1$s
 Preview of the dashboard	Predogled armaturne plošče
+Export	Izvozi
+Export drives	Izvoz voženj
+Today	Danes
+Last 7 days	Zadnjih 7 dni
+This month	Ta mesec
+Everything	Vse
+Pick dates	Izberi datume
+Drives: %1$s · %2$s km · about %3$s MB	Vožnje: %1$s · %2$s km · približno %3$s MB
+Add the debug log of these days. Bluetooth addresses, device names and the phone model are removed.	Dodaj dnevnik za odpravljanje napak za te dni. Naslovi Bluetooth, imena naprav in model telefona se odstranijo.
+Save to phone	Shrani v telefon
+No drives in this period	V tem obdobju ni voženj
+You get one zip file: the log of every drive and an Excel file with a summary row per drive.	Dobite eno datoteko zip: dnevnik vsake vožnje in datoteko Excel s povzetkom za vsako vožnjo.
+Exported: %1$s	Izvoženo: %1$s
+Export failed: %1$s	Izvoz ni uspel: %1$s

@@ -99,8 +99,14 @@ class MainActivity : ComponentActivity() {
         val pendingPage = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
     }
 
+    override fun onStart() {
+        super.onStart()
+        (application as ObdApp).container.live.screenVisible = true
+    }
+
     override fun onStop() {
         super.onStop()
+        (application as ObdApp).container.live.screenVisible = false
         com.dashwise.DebugLog.flushSoon()
     }
 }

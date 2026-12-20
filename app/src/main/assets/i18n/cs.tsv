@@ -1,4 +1,4 @@
-# DashWise cs – generated, 944/956 strings. Native review welcome.
+# DashWise cs – generated, 958/970 strings. Native review welcome.
 No stored trouble codes.	Žádné uložené chybové kódy.
 Could not read codes: %1$s	Načtení kódů selhalo: %1$s
 Your car	Vaše auto
@@ -943,3 +943,17 @@ Left gauge	Levý ukazatel
 Right gauge	Pravý ukazatel
 Value %1$s	Hodnota %1$s
 Preview of the dashboard	Náhled přístrojové desky
+Export	Exportovat
+Export drives	Export jízd
+Today	Dnes
+Last 7 days	Posledních 7 dní
+This month	Tento měsíc
+Everything	Vše
+Pick dates	Vybrat data
+Drives: %1$s · %2$s km · about %3$s MB	Jízdy: %1$s · %2$s km · asi %3$s MB
+Add the debug log of these days. Bluetooth addresses, device names and the phone model are removed.	Přidat ladicí protokol z těchto dní. Adresy Bluetooth, názvy zařízení a model telefonu se odstraní.
+Save to phone	Uložit do telefonu
+No drives in this period	V tomto období nejsou žádné jízdy
+You get one zip file: the log of every drive and an Excel file with a summary row per drive.	Získáte jeden soubor zip: záznam každé jízdy a soubor Excel se souhrnným řádkem pro každou jízdu.
+Exported: %1$s	Exportováno: %1$s
+Export failed: %1$s	Export se nezdařil: %1$s

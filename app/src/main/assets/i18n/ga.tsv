@@ -1,4 +1,4 @@
-# DashWise ga – generated, 944/956 strings. Native review welcome.
+# DashWise ga – generated, 958/970 strings. Native review welcome.
 No stored trouble codes.	Níl aon chóid earráide stóráilte.
 Could not read codes: %1$s	Theip ar léamh na gcód: %1$s
 Your car	Do charr
@@ -943,3 +943,17 @@ Left gauge	Tomhsaire clé
 Right gauge	Tomhsaire deas
 Value %1$s	Luach %1$s
 Preview of the dashboard	Réamhamharc ar an bpainéal
+Export	Easpórtáil
+Export drives	Easpórtáil turais
+Today	Inniu
+Last 7 days	Na 7 lá seo caite
+This month	An mhí seo
+Everything	Gach rud
+Pick dates	Roghnaigh dátaí
+Drives: %1$s · %2$s km · about %3$s MB	Turais: %1$s · %2$s km · thart ar %3$s MB
+Add the debug log of these days. Bluetooth addresses, device names and the phone model are removed.	Cuir logchomhad dífhabhtaithe na laethanta seo leis. Baintear seoltaí Bluetooth, ainmneacha gléasanna agus samhail an fhóin.
+Save to phone	Sábháil ar an bhfón
+No drives in this period	Níl aon turas sa tréimhse seo
+You get one zip file: the log of every drive and an Excel file with a summary row per drive.	Faigheann tú comhad zip amháin: logchomhad gach turais agus comhad Excel le líne achoimre do gach turas.
+Exported: %1$s	Easpórtáilte: %1$s
+Export failed: %1$s	Theip ar an easpórtáil: %1$s

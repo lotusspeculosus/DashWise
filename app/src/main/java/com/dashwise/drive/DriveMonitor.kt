@@ -89,7 +89,7 @@ class DriveMonitor(
     fun setLockOn(v: Boolean) { prefs.lockWhileDriving = v; _lockOn.value = v }
 
     /** Trip in progress (accumulators). */
-    private class Accum(val start: Long, val startedCold: Boolean) {
+    private class Accum(val start: Long) {
         /** Started while connected to the simulator: never saved as a trip or uploaded. */
         val simulated = com.dashwise.sim.Simulator.active
         var lastTick = start
@@ -107,7 +107,7 @@ class DriveMonitor(
         var runVSum = 0.0; var runVN = 0           // ECU voltage (PID 42) while charging
         var runAdapterSum = 0.0; var runAdapterN = 0 // adapter reading (ATRV), used when the car has no PID 42
         var badVoltageTicks = 0
-        var warmAt: Long? = null
+        val warmUp = WarmUpTimer(start)
         var autoLogger = false
         var logFile: String? = null
         val warnings = LinkedHashMap<String, String>()
@@ -226,7 +226,7 @@ class DriveMonitor(
             else -> null
         }
         _warmUp.value = WarmUp(level, temp, source, limit)
-        acc?.let { a -> if (a.startedCold && a.warmAt == null && level == WarmUp.Level.WARM) a.warmAt = now }
+        acc?.warmUp?.update(now, _warmUp.value)
     }
 
     private fun setLimits(level: WarmUp.Level?) {
@@ -297,8 +297,7 @@ class DriveMonitor(
     // ---- trips ---------------------------------------------------------------------------------
 
     private fun startTrip(now: Long) {
-        val level = _warmUp.value.level
-        val a = Accum(now, startedCold = level == WarmUp.Level.COLD || level == WarmUp.Level.WARMING)
+        val a = Accum(now)
         acc = a
         live.resetExtremes() // peak values on the gauges are per trip
         DebugLog.log("DRIVE", "trip started (engine running)")
@@ -394,7 +393,7 @@ class DriveMonitor(
             maxBoost = a.maxBoost,
             avgStftWarm = if (a.stftN > 0) a.stftSum / a.stftN else null,
             avgLtftWarm = if (a.ltftN > 0) a.ltftSum / a.ltftN else null,
-            warmUpS = a.warmAt?.let { (it - a.start) / 1000 },
+            warmUpS = a.warmUp.seconds,
             health = a.health,
             warnings = a.warnings.values.toList() +
                 listOfNotNull(cutShort?.let { "Engine switched off $it s before the turbo cool-down finished" }),

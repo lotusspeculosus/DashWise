@@ -1,4 +1,4 @@
-# DashWise lv – generated, 944/956 strings. Native review welcome.
+# DashWise lv – generated, 958/970 strings. Native review welcome.
 No stored trouble codes.	Nav saglabātu kļūdu kodu.
 Could not read codes: %1$s	Kodu nolasīšana neizdevās: %1$s
 Your car	Jūsu auto
@@ -943,3 +943,17 @@ Left gauge	Kreisais mērinstruments
 Right gauge	Labais mērinstruments
 Value %1$s	%1$s. vērtība
 Preview of the dashboard	Paneļa priekšskatījums
+Export	Eksportēt
+Export drives	Eksportēt braucienus
+Today	Šodien
+Last 7 days	Pēdējās 7 dienas
+This month	Šis mēnesis
+Everything	Viss
+Pick dates	Izvēlēties datumus
+Drives: %1$s · %2$s km · about %3$s MB	Braucieni: %1$s · %2$s km · apmēram %3$s MB
+Add the debug log of these days. Bluetooth addresses, device names and the phone model are removed.	Pievienot šo dienu atkļūdošanas žurnālu. Bluetooth adreses, ierīču nosaukumi un tālruņa modelis tiek noņemti.
+Save to phone	Saglabāt tālrunī
+No drives in this period	Šajā periodā braucienu nav
+You get one zip file: the log of every drive and an Excel file with a summary row per drive.	Jūs saņemat vienu zip failu: katra brauciena žurnālu un Excel failu ar kopsavilkuma rindu katram braucienam.
+Exported: %1$s	Eksportēts: %1$s
+Export failed: %1$s	Eksportēt neizdevās: %1$s
