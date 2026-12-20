@@ -16,7 +16,8 @@ val contribToken: String = (findProperty("dashwise.contribToken") as String?) ?:
 // gradle.properties). Off = the car service, its receiver and metadata are not in the manifest at all.
 val enableAndroidAuto: Boolean = (findProperty("enableAndroidAuto") as String?)?.trim()?.toBoolean() ?: false
 // Test tools (the simulator "test car", the service 21 test card, the "test build" labels) are on for
-// local builds. Builds that are published (GitHub release, in-app update) use -PtestTools=false.
+// local debug builds (off with -PtestTools=false). The release build, which is what gets published,
+// never has them.
 val testTools: Boolean = (findProperty("testTools") as String?)?.trim()?.toBoolean() ?: true
 
 // The server address and token are not stored as readable text in the APK: each is XOR-mixed with a
@@ -49,7 +50,7 @@ android {
         // Every build gets a higher number (minutes since 2026-01-01 UTC), so the in-app updater
         // always sees a newly uploaded build as newer. Fits an Int until the year 6000.
         versionCode = buildNumber
-        versionName = "1.2.9"
+        versionName = "1.2.10"
         val (urlData, urlKey) = obscure(serverUrl)
         val (tokData, tokKey) = obscure(contribToken.filter { it.isLetterOrDigit() || it == '_' })
         buildConfigField("int[]", "S1", urlData)
@@ -63,6 +64,10 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
+            // The same key as the debug builds that were published up to 1.2.9: Android only installs an
+            // update signed with the key of the installed app. Debugging is off in this build.
+            signingConfig = signingConfigs.getByName("debug")
+            buildConfigField("boolean", "TEST_TOOLS", "false")
         }
     }
 

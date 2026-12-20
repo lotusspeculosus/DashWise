@@ -2,6 +2,17 @@
 
 All notable changes to DashWise. Newest first.
 
+## 1.2.10 – 2026-12-20
+
+### Changed
+- DashWise is now published as a **release build** instead of a debug build. The download is about 30 %
+  smaller (12.6 instead of 18 MB). It is signed with the same key, so it installs as a normal update and
+  keeps your data.
+
+### Privacy
+- The app's private files, such as your sign-in, can no longer be read over USB debugging.
+- Only Android Auto itself can connect to the car screens; before, any app could.
+
 ## 1.2.9 – 2026-12-20
 
 ### Fixed

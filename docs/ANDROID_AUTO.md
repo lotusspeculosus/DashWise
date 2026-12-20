@@ -68,7 +68,7 @@ car theme (`CarAppTheme`, amber).
 
 ### Debugging
 
-Test builds: the simulator (Settings → Connection → *Simulator (demo car)*) starts with a cold
+Debug builds only: the simulator (Settings → Connection → *Simulator (demo car)*) starts with a cold
 engine, so warm-up mode shows for about a minute. To see the coolant warning, create the file
 `files/sim_hot` (`adb shell run-as com.dashwise touch files/sim_hot`) and reconnect the simulator:
 the coolant then climbs to 115 °C. Remove the file afterwards.

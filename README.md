@@ -110,6 +110,12 @@ Requirements: Android Studio (or its bundled JDK) and the Android SDK, platform 
 # APK: app/build/outputs/apk/debug/app-debug.apk
 ```
 
+The published APKs are release builds: `./gradlew -PenableAndroidAuto=true assembleRelease`
+(`app/build/outputs/apk/release/app-release.apk`). Those can't be debugged, have no simulator or other
+test tools, and only let Android Auto itself connect to the car screens. Both builds are signed with the
+debug key of the computer that builds them, so your own build can't be installed over a published one
+without uninstalling it first.
+
 Android Auto is off by default. Add `-PenableAndroidAuto=true` to build it in
 ([docs/ANDROID_AUTO.md](docs/ANDROID_AUTO.md)).
 
@@ -178,7 +184,8 @@ Details: [docs/ANDROID_AUTO.md](docs/ANDROID_AUTO.md).
 - the compatibility report JSON
 - the deep scan (which control units it asks, plan coverage, guard, VIN filtering, resume state)
 - every translation file, and that every label shown on screen has a translation
-- the Android Auto screens (template rules, the chosen values, the 0.25 s update limit, error handling).
+- the Android Auto screens (template rules, the chosen values, the 0.25 s update limit, error handling)
+- which apps may connect to the car screens in a published build.
 
 ## Disclaimer
 
