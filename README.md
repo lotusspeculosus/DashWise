@@ -9,17 +9,41 @@ BLE. It finds the car's OBD2 protocol by itself: CAN 11-bit or 29-bit (roughly e
 car from about 2008 on), and the older K-line (ISO 9141-2, KWP2000) and J1850 protocols. The app speaks the 24 official EU languages and follows the phone's
 language.
 
-## Download
+## Get started
 
 **[⬇ Download the latest APK](https://github.com/lotusspeculosus/DashWise/releases/latest)** (Android 8.0+)
+ · **[📖 Manual](docs/MANUAL.md)** · **[🚗 Android Auto manual](docs/ANDROID_AUTO.md)**
 
-1. Open the downloaded `DashWise-<version>.apk` on your phone and allow installing from your browser or
-   file manager when Android asks.
-2. Open DashWise, then Settings → Connection to pair your OBD2 adapter.
-3. For Android Auto: Settings → Android Auto → **Set up Android Auto** walks you through the three steps.
+1. **Install**: open the downloaded APK on your phone and allow the install when Android asks.
+2. **Connect**: plug your OBD2 adapter into the car, switch the ignition on, and pick the adapter in
+   DashWise under Settings → Connection.
+3. **Car screen**: follow the Android Auto steps below.
 
-Later versions arrive through the app itself (Settings → About → App updates). What changed in each
-version: [CHANGELOG.md](CHANGELOG.md).
+Later versions arrive through the app itself (Settings → About). What changed in each version:
+[CHANGELOG.md](CHANGELOG.md).
+
+## Android Auto in three steps
+
+DashWise isn't in the Play Store, so **Android Auto hides it until you turn on one switch**. You do this
+once, on your phone. In DashWise, **Settings → Android Auto → Set up Android Auto** takes you through it:
+
+1. **Install Android Auto**, if your phone doesn't have it yet.
+2. **Turn on Unknown sources in the Android Auto app**: open Android Auto's settings, tap **Version** at the
+   bottom about 10 times, then **⋮ → Developer settings → Unknown sources**.
+3. **Disconnect the phone from the car and connect it again**, then open DashWise from the app list on the
+   car screen.
+
+<p>
+  <img src="docs/screenshots/aa_setup_card.png" width="300" alt="The Set up Android Auto card in DashWise">
+  <img src="docs/screenshots/aa_unknown_sources.png" width="300" alt="DashWise explains how to turn on Unknown sources">
+</p>
+
+You then see **two icons**:
+
+- **DashWise** shows tiles or a list. Google Maps keeps giving directions.
+- **DashWise Dash** is a full-screen dashboard. Android Auto pauses Google Maps' directions while it is open.
+
+**Not on the car screen?** → [What to try, in order](docs/ANDROID_AUTO.md#dashwise-is-not-on-the-car-screen)
 
 ## Screenshots
 
@@ -30,15 +54,15 @@ Taken with the built-in simulator (a pretend car in test builds), so no real car
 <p>
   <img src="docs/screenshots/app_live.png" width="260" alt="Live gauges with warm-up and turbo cool-down cards">
   <img src="docs/screenshots/app_logger.png" width="260" alt="Logger recording a CSV log">
-  <img src="docs/screenshots/app_aa_settings.png" width="260" alt="Android Auto settings: tiles or list, warnings, live preview">
+  <img src="docs/screenshots/app_aa_settings.png" width="260" alt="Android Auto settings: choose what the dashboard shows, with a live preview">
 </p>
 
-**On the car screen** (Android Auto): tiles, the status list while the engine warms up, a one-time
-warning, and the details of one value.
+**On the car screen** (Android Auto): the tiles and the full-screen dashboard as the app's own preview draws
+them, a one-time warning, and the details of one value.
 
 <p>
-  <img src="docs/screenshots/car_tiles.png" width="400" alt="Car screen: six tiles with name, value and status icon">
-  <img src="docs/screenshots/car_list_warm.png" width="400" alt="Car screen: status list with the warm-up row">
+  <img src="docs/screenshots/car_tiles.png" width="400" alt="Car screen: six live gauges with name and status">
+  <img src="docs/screenshots/car_dashboard.png" width="400" alt="Car screen: full-screen dashboard with a big boost gauge">
 </p>
 <p>
   <img src="docs/screenshots/car_warning.png" width="400" alt="Car screen: coolant warning with OK and Show values">
@@ -60,7 +84,7 @@ warning, and the details of one value.
 - **Maintenance**: oil-change and service reminders by distance or time, with an odometer that can come
   from the car itself.
 - **Performance**: 0–100 km/h, 80–120 km/h and 1/4-mile timers, plus a G-force meter.
-- **Android Auto** (optional build flag): four to ten live gauges as tiles or a status list, with a
+- **Android Auto**: four to ten live gauges as tiles or a status list, with a
   More menu (Log, Trouble codes), a details screen per value, a warm-up hint and one-time warnings
   (engine hot, not charging), built so it can't crash Android Auto. A second icon, **DashWise Dash**,
   opens a full-screen dashboard with a big boost gauge. Google Maps keeps navigating next to the
@@ -94,10 +118,12 @@ warning, and the details of one value.
 
 | | |
 |---|---|
+| [docs/MANUAL.md](docs/MANUAL.md) | **Start here**: install, connect, first drive, export, problems |
+| [docs/ANDROID_AUTO.md](docs/ANDROID_AUTO.md) | **The Android Auto manual**: set it up, use it, fix it |
 | [docs/FEATURES.md](docs/FEATURES.md) | Every screen and setting, explained |
-| [docs/ANDROID_AUTO.md](docs/ANDROID_AUTO.md) | The car screen, testing with the DHU, auto-open, sideloading |
 | [docs/SAFETY.md](docs/SAFETY.md) | Exactly what may be sent to the car, and how that is enforced |
 | [docs/ENGINE_BLOCK.md](docs/ENGINE_BLOCK.md) | The Suzuki engine data block (21 00): oil temperature and more |
+| [docs/ANDROID_AUTO_DEV.md](docs/ANDROID_AUTO_DEV.md) | For developers: how the car screen works, testing with the DHU |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the code is organised |
 | [CHANGELOG.md](CHANGELOG.md) | What changed in each version |
 
@@ -116,8 +142,8 @@ test tools, and only let Android Auto itself connect to the car screens. Both bu
 debug key of the computer that builds them, so your own build can't be installed over a published one
 without uninstalling it first.
 
-Android Auto is off by default. Add `-PenableAndroidAuto=true` to build it in
-([docs/ANDROID_AUTO.md](docs/ANDROID_AUTO.md)).
+In your own builds Android Auto is off by default. Add `-PenableAndroidAuto=true` to build it in
+([docs/ANDROID_AUTO_DEV.md](docs/ANDROID_AUTO_DEV.md)).
 
 The build uses AGP 9, Kotlin 2.3 with Jetpack Compose, Room, and the Android for Cars App Library 1.7.
 Every build gets a higher `versionCode` (minutes since 2026-01-01 UTC), so a newer build always counts
@@ -145,28 +171,6 @@ dashwise.serverUrl=https://example.com/api/api.php
 For a one-off test build you can also pass it on the command line:
 `./gradlew assembleDebug -Pdashwise.serverUrl=http://127.0.0.1:8099/api/api.php`. Debug builds allow
 plain HTTP to 127.0.0.1 only; use `adb reverse tcp:8099 tcp:8099`.
-
-### Installing a sideloaded build so Android Auto shows it
-
-Android Auto hides apps that don't come from Google Play unless *Unknown sources* is on in Android
-Auto's developer settings. The app's **Set up Android Auto** card (Settings → Android Auto) walks
-through it:
-
-1. Install Android Auto.
-2. Turn on *Unknown sources* in Android Auto's developer settings.
-3. Open DashWise on the car screen.
-
-With *Unknown sources* on, a plain install was enough in testing (DHU 2.1, Android 17).
-
-If an Android Auto version still hides the app, install with Play as the installer of record, or use
-UnknownAuto (via Shizuku) on the phone – the setup card's *Still not on the car screen?* →
-**Fix it on this phone, step by step** walks through installing both and reinstalling DashWise:
-
-```bash
-adb install -r -i com.android.vending app/build/outputs/apk/debug/app-debug.apk
-```
-
-Details: [docs/ANDROID_AUTO.md](docs/ANDROID_AUTO.md).
 
 ## Tests
 

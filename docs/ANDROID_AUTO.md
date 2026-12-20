@@ -1,144 +1,174 @@
-# Android Auto
+# Android Auto: the manual
 
-## Switched off by default
+How to get DashWise on your car screen, and how to use it there.
 
-Android Auto is **not in a normal build**. The car service, its Bluetooth wake-up receiver and the
-Android Auto metadata only get into the app when you build with the Gradle property
-`enableAndroidAuto=true`:
+**Not on the car screen yet?** Do the [three steps](#set-it-up-once). **Did them and still nothing?** Go to
+[DashWise is not on the car screen](#dashwise-is-not-on-the-car-screen).
 
-```bash
-./gradlew installDebug -PenableAndroidAuto=true
+## How it fits together
+
+```
+car's OBD2 port  →  Bluetooth adapter  →  your phone (DashWise)  →  Android Auto  →  car screen
 ```
 
-Without it (the default in `gradle.properties`), `src/noAndroidAuto/AndroidManifest.xml` also removes
-the helper components the Car App Library adds by itself. Android Auto then never lists or starts
-DashWise, and Settings has no Android Auto page. The phone/tablet app works the same either way.
-`BuildConfig.ENABLE_ANDROID_AUTO` tells the code which build it is.
+- The OBD2 adapter connects to your **phone**. Don't pair it with the car radio.
+- DashWise runs on your phone. Android Auto only shows it on the car screen, so there is nothing to
+  install in the car.
+- Android Auto hides every app that isn't from Google Play until you turn on one switch, called
+  **Unknown sources**. That switch is the step most people miss.
 
-## What the car screen shows
+**You need**
 
-DashWise has **two icons** on the car screen, which are two car services of the same app:
+- A car or radio with **Android Auto**, by cable or wireless. Cars with Google built in (Android
+  Automotive) can't run DashWise themselves, and Apple CarPlay is not supported.
+- An Android phone with DashWise installed and **connected to your adapter once**
+  ([manual, steps 1 to 3](MANUAL.md)). Do that first: the car screen uses the adapter you picked on the phone.
 
-- **DashWise** (IOT category): tiles or a list, made of Android Auto's own templates. Google Maps
-  keeps navigating next to it.
-- **DashWise Dash** (navigation category): a full-screen dashboard that DashWise draws itself, at most
-  30 times a second. Only navigation apps may draw on the car display, so Android Auto pauses Google
-  Maps' directions while it is open. DashWise itself never navigates. Choose what it shows in
-  Settings → Android Auto → *DashWise Dash*.
+## Set it up (once)
 
-The **Dashboard** and **Tiles** buttons switch between the two. In the tiles / list mode:
+Do this at home or parked. In DashWise on your phone, open **Settings → Android Auto**. The card
+**Set up Android Auto** shows which step is next, and the blue button does it with you.
 
-- **Four to ten values, as tiles or as a list** (Settings → Android Auto → *Car screen layout*).
-  Default: RPM, speed, LTFT, coolant, oil temperature, boost; change them on the same page.
-  - **Tiles**: Android Auto's own grid. The name is the tile's title, the picture a live gauge with
-    the value, coloured green / yellow / red by its status (grey with *Not supported by this
-    car* when the engine doesn't report it).
-  - **List**: rows in two fixed sections, *Engine* and *Electrical & codes*, with the value and a
-    coloured status word (*Normal* / *Attention* / *Warning*) and a *Trouble codes* row. If the car
-    allows only 6 rows, the codes row is left out (*Trouble codes* stays in the More menu).
-- **Preview on the phone** (Settings → Android Auto): a picture of the main car screen in the chosen
-  layout, drawn from the same items the car gets (`CarScreenModel`), live when connected. Tiles keep
-  the car's 800 × 440 shape; the list shows all rows (the car scrolls).
-- **Tap any value** for its details: now, and the lowest and highest of this trip.
-- **Warm-up** (cold engine, Suzuki features on): shown inside the main screen, never as an extra
-  screen. The temperature tile turns blue with *cold*, the RPM tile shows *max 3000*; in the
-  list a *Warming up* row comes first (*Coolant 41 °C · keep below 3000 rpm*). The header and
-  section names never change.
-- **Warnings** (Settings → Android Auto → *Warnings on the car screen*, on by default): a
-  full-screen message when coolant reaches 110 °C, oil 135 °C, the charging voltage stays low for a
-  minute (below 12.8 V at the ECU, 12.3 V at the adapter) or above 15.5 V for 30 s. Voltage only
-  counts while the engine runs and after the first 30 s. Each problem shows **once** and stays
-  until **OK** is tapped (no timer); it comes back only after the value was clearly normal again.
-  *Show values* opens the details.
-- **More → Log** (or **Stop log**) starts or stops a CSV log, the same as on the Logger tab.
-- **More → Trouble codes** reads the stored trouble codes (mode 03, read-only).
-- **Not connected / Connecting… / ECU not answering**: a clear message with a **Connect** or
-  **Disconnect** button (it uses the last adapter picked on the phone).
-- After hard driving the **turbo cool-down** countdown pops up by itself.
+<img src="screenshots/aa_setup_card.png" width="320" alt="The Set up Android Auto card: step 1 ticked, step 2 is next">
 
-Android Auto lays out the grid itself (four or five tiles per row). The accent colour comes from the
-car theme (`CarAppTheme`, amber).
+### Step 1: install Android Auto
 
-### Staying under Android Auto's limits
+Most phones already have it, and then this step is ticked. If not, the button opens it in the Play Store.
 
-- The screen asks Android Auto for an update **at most four times a second**, and only when a shown
-  value (or its colour) actually changed. Once a minute the log says how many updates were sent.
-- Every template, button and background task is wrapped: if something fails, it is logged and the
-  car shows a short message instead of crashing Android Auto.
+### Step 2: turn on Unknown sources
 
-### Debugging
+This is a switch in the **Android Auto app**, not in Android's own settings. It sits in a hidden menu
+that you unlock first:
 
-Debug builds only: the simulator (Settings → Connection → *Simulator (demo car)*) starts with a cold
-engine, so warm-up mode shows for about a minute. To see the coolant warning, create the file
-`files/sim_hot` (`adb shell run-as com.dashwise touch files/sim_hot`) and reconnect the simulator:
-the coolant then climbs to 115 °C. Remove the file afterwards.
+1. Tap **Do it now**, then **Open Android Auto**. Android Auto's settings open.
+2. Scroll all the way down to **Version** and tap it about **10 times**, until a question about developer
+   settings appears. Tap **OK**. (On some phones, tapping Version first opens a line below it: then tap that line.)
+3. Tap **⋮** (the three dots, top right) and choose **Developer settings**.
+4. Scroll to **Unknown sources** and tick it. Leave everything else as it is.
+5. Go back to DashWise and tap **I did it**.
 
-Everything on the car side logs with the tag `DashWiseCar`:
+<img src="screenshots/aa_unknown_sources.png" width="320" alt="The same five steps, as DashWise shows them on the phone">
 
-```bash
-adb logcat -s DashWiseCar CarApp CarAppService AndroidRuntime
-```
+### Step 3: open DashWise on the car screen
 
-Test with the Desktop Head Unit **2.1** (DHU 2.0 crashes current Android Auto versions):
-Android Auto → developer settings → *Start head unit server*, then
+1. If the phone is connected to the car, **disconnect it and connect it again**. Android Auto only looks
+   at the switch when it starts.
+2. Open the **app list** on the car screen (the round button or the grid of dots).
+3. Tap **DashWise**.
 
-```bash
-adb forward tcp:5277 tcp:5277
-desktop-head-unit.exe -c config/default.ini       # 800 × 480
-desktop-head-unit.exe -c config/default_720p.ini  # 1280 × 720
-```
+The step ticks itself as soon as the car has opened DashWise. You're done: from now on it is in the app
+list every time you drive.
 
-## Opening DashWise when Android Auto starts
+## Two icons: which one do I tap?
 
-- If DashWise isn't on the car screen a few seconds after Android Auto starts, it adds
-  **"Tap to open DashWise"** to the car's notifications. Android Auto only lets an app open after a
-  tap on the car screen; there is no silent way.
-- This needs DashWise running on the phone at that moment. With wireless Android Auto the phone's
-  Bluetooth connection to the car wakes it.
-- Off by default. Switch it on in Settings → Android Auto → *Open DashWise when Android Auto starts*.
+The app list shows DashWise twice. Both belong to the same app.
 
-## Installing your own build so Android Auto lists it
+| | **DashWise** | **DashWise Dash** |
+|---|---|---|
+| What you see | Tiles or a list with 4 to 10 values | A full-screen dashboard with one big gauge |
+| Google Maps | **Keeps giving directions** | **Directions pause** while it is open |
+| Best for | Every day, next to your navigation | When you want the gauges and don't need a route |
 
-**In the app:** Settings → Android Auto → *Set up Android Auto* – three steps with one **Do it now**
-button for the next one: install Android Auto (opens the Play Store), turn on *Unknown sources* in
-Android Auto's developer settings (opens Android Auto's settings and says what to tap), open DashWise
-on the car screen (ticks itself once the car has opened it). Tested with the DHU: with *Unknown
-sources* on, Android Auto lists DashWise even when it was installed from a browser download
-(installer "none"), so the Google Play installer trick below is only a last resort – the card shows it
-under *Still not on the car screen?*.
+**Why do the directions stop?** Android Auto only lets navigation apps draw a full screen, so DashWise Dash
+has to count as one, and only one navigation app can be active. DashWise itself never navigates. Open
+Google Maps again to get your route back.
 
+You can switch without the app list: tap **Dashboard** on the tiles, or **Tiles** on the dashboard.
 
-Android Auto only shows apps it trusts – normally apps from Google Play. For a sideloaded build:
+### DashWise: tiles or a list
 
-```bash
-adb install -r -i com.android.vending app/build/outputs/apk/debug/app-debug.apk
-```
+<p>
+  <img src="screenshots/car_tiles.png" width="400" alt="Tiles: six live gauges with name and status, and the buttons Dashboard and More">
+  <img src="screenshots/car_list.png" width="400" alt="List: the same values as rows with a coloured status word">
+</p>
 
-This records Google Play as the *installer of record*. Tools like UnknownAuto (through Shizuku) do the
-same on the phone. Also turn on Android Auto's developer settings → *Unknown sources*.
+- **Tap a value** to see it now, and its lowest and highest of this trip.
+- **Colours**: green is normal, yellow needs attention, red is a warning, blue is still cold. Grey with
+  *Not supported by this car* means your engine doesn't report that value.
+- **More → Log** starts or stops a recording. Drives are also recorded by themselves.
+- **More → Trouble codes** shows the stored fault codes. DashWise can't clear them, because it only reads.
 
-Without a computer: Settings → Android Auto → *Set up Android Auto* → *Still not on the car screen?* →
-**Fix it on this phone, step by step**. Four guided steps, each with one button; installed apps tick
-themselves when you come back:
+### DashWise Dash: the full-screen dashboard
 
-1. *Install Shizuku* – opens [Shizuku](https://shizuku.rikka.app/) in the Play Store.
-2. *Start Shizuku* – opens it, with plain instructions (Wireless debugging, pairing code once, Wi-Fi).
-3. *Install UnknownAuto* – DashWise downloads one fixed release of
-   [UnknownAuto](https://github.com/GitMag/UnknownAuto) (v1.6, 66 KB) from GitHub, checks its SHA-256
-   and only then opens Android's installer. A changed file is never installed. The request carries no
-   user data. Android asks once to allow installs from DashWise.
-4. *Reinstall DashWise* – DashWise hands its own installed APK to UnknownAuto, which reinstalls it with
-   Google Play as the installer (settings and trips stay).
-A plain `adb install` resets the installer and Android Auto hides the app again.
+<img src="screenshots/car_dashboard.png" width="500" alt="Dashboard: rpm on the left, a big boost gauge in the middle, speed on the right and four values below">
 
-The same applies to an update installed from inside the app (Settings → About → App updates): Android
-records its package installer as the installer. If DashWise disappears from the car screen after such
-an update, install it once more with the `adb` command above, or keep *Unknown sources* on in Android
-Auto's developer settings. The app shows this hint on the update card.
+- The buttons **Tiles**, **Log** and **Codes** are at the top. Android Auto hides them after a few seconds:
+  **tap the screen** to bring them back.
+- The yellow mark on the big gauge is the highest value so far, and the line at the top is a shift light.
 
-## Known limits
+## Choose what the car shows
 
-- Android Auto decides the tile size and the fonts. The value is the tile's second line, so it is
-  smaller than the name on some head units. Very long names are cut off with "…".
-- If the phone app is killed or reinstalled while Android Auto stays connected, Android Auto simply
-  opens a new session (tested in the DHU).
+On the phone: **Settings → Android Auto**. Changes appear in the car straight away, and the page shows a
+preview. While you drive, settings on the phone are locked.
+
+| Setting | What it does |
+|---|---|
+| **Car screen layout** | Tiles or a list |
+| **Tile size** | Normal, Bigger or Biggest |
+| **Number of tiles** | 4, 5, 6, 8 or 10. Most cars fit four or five in a row, so 5 or 10 fills the rows |
+| **1. RPM, 2. Speed …** | Tap one to put another value there |
+| **DashWise Dash** | Tap a gauge or a value in the preview to change it |
+| **Warnings on the car screen** | On by default: a message when the engine gets too hot or the battery stops charging. Each problem shows once, until you tap **OK** |
+| **Open DashWise when Android Auto starts** | Off by default. Shows **Tap to open DashWise** on the car screen. Android Auto doesn't let an app open by itself, so one tap is always needed |
+
+<img src="screenshots/app_aa_settings.png" width="260" alt="The DashWise Dash settings with a live preview">
+
+## Every drive after that
+
+1. Start the car and let the phone connect to Android Auto.
+2. Open DashWise from the app list. It connects to your adapter by itself.
+
+After you park, DashWise lets go of the adapter so it doesn't drain the car battery, and it connects again
+the next time.
+
+## Something isn't working
+
+### DashWise is not on the car screen
+
+Try these in order, and look at the car screen after each one:
+
+1. **Disconnect the phone from the car and connect it again.** With wireless Android Auto, switch Bluetooth
+   on the phone off and on.
+2. **Look through the whole app list.** It can be longer than one page.
+3. **Check that Unknown sources is still ticked** (step 2 above).
+4. **Check that the app isn't hidden**: Android Auto's settings on the phone → **Customize launcher** →
+   DashWise must be ticked.
+5. **Restart the phone.**
+6. **Last resort.** Some Android Auto versions only show apps that look as if Google Play installed them.
+   In DashWise: **Settings → Android Auto → Still not on the car screen? → Fix it on this phone, step by
+   step**. Four steps of about 5 minutes in total, no computer needed. Your settings and trips stay.
+
+   <img src="screenshots/aa_fix_on_phone.png" width="260" alt="Fix it on this phone: install Shizuku, start Shizuku, install UnknownAuto, reinstall DashWise">
+
+   Have a computer with `adb`? Then this one line does the same, with the name of the file you downloaded:
+   `adb install -r -i com.android.vending DashWise.apk`
+
+### It was there, but it disappeared
+
+This can happen after an update of DashWise or Android Auto. Check **Unknown sources** again and reconnect
+the phone. If that doesn't help, do the last resort above once more.
+
+### What the car screen says
+
+| Message | What to do |
+|---|---|
+| **Not connected** | Tap **Connect** (on the dashboard, tap the screen first). If it says to pick your adapter on the phone first, do that in **Settings → Connection** |
+| **Connecting…** and it stays there | Is the adapter in the OBD2 port? Close other OBD apps, because most adapters talk to one app at a time |
+| **ECU not answering** | Switch the ignition on, or start the engine. DashWise keeps trying |
+| **Adapter rejects commands** | Unplug the adapter for 10 seconds and plug it back in |
+| **Not supported by this car** | Your engine doesn't report that value. Pick another one in **Settings → Android Auto** |
+
+### Google Maps stopped giving directions
+
+**DashWise Dash** is open. Tap **Tiles**, or open Google Maps again.
+
+### Still stuck?
+
+[Open an issue](https://github.com/lotusspeculosus/DashWise/issues/new) with your phone, your car or radio,
+the Android Auto version and the step where it stops. Issues are public, so leave out your VIN and number
+plate. You can also write from the app: **Settings → Feedback & ideas**.
+
+---
+
+Building DashWise yourself, or testing with the Desktop Head Unit? See
+[Android Auto for developers](ANDROID_AUTO_DEV.md).
